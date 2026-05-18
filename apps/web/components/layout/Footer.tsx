@@ -19,7 +19,6 @@ const footerLinks = {
   ],
   Plan: [
     { label: "AI Itinerary Planner", href: "/plan" },
-    { label: "Visa & Entry", href: "/plan/visa" },
     { label: "Visa & Entry", href: "/visa" },
   ],
   Community: [

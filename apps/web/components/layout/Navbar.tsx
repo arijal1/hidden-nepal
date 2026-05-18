@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SignedIn, SignedOut, UserButton, SignInButton } from "@clerk/nextjs";
 import { cn } from "@/lib/utils/formatters";
-import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, type LucideIcon } from "lucide-react";
+import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, FileText, ShieldAlert, type LucideIcon } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────
 
@@ -46,9 +46,23 @@ const navItems: NavItem[] = [
       { label: "Spiritual & Cultural", href: "/spiritual", description: "Sacred temples, monasteries, and pilgrimage sites", icon: HandHeart },
     ],
   },
-  { label: "Community", href: "/community" },
-  { label: "Safety", href: "/safety" },
-  { label: "About", href: "/about" },
+  {
+    label: "Plan",
+    href: "/plan",
+    submenu: [
+      { label: "AI Itinerary Planner", href: "/plan", description: "Build a custom trip in minutes", icon: Sparkles },
+      { label: "Visa & Entry", href: "/visa", description: "Tourist visa, fees, entry points", icon: FileText },
+      { label: "Safety Alerts", href: "/safety", description: "Trail conditions and travel warnings", icon: ShieldAlert },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
+    submenu: [
+      { label: "About Hideout Nepal", href: "/about", description: "Mission, sources, disclaimer", icon: Compass },
+      { label: "Community", href: "/community", description: "Reviews, stories, submissions", icon: HandHeart },
+    ],
+  },
 ];
 
 // ─── Search Bar ───────────────────────────────────────
