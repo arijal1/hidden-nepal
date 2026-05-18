@@ -318,7 +318,7 @@ export function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img src="/hideout-nepal-logo.png" alt="Hideout Nepal" className="h-14 w-auto object-contain" />
+            <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-14 w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}
