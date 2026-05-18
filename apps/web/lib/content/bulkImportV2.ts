@@ -195,7 +195,35 @@ export async function* discoverCandidates(options: {
       const totalImages = (imageUrl ? 1 : 0) + galleryUrls.length;
       const { score, reasons } = scoreCandidate(osm, !!article, totalImages);
 
+      // ─── TRUST SCORE: cross-source verification ───
+      let trustScore = 0;
+      const trustReasons: string[] = [];
+      if (osm.tags?.source !== "wikipedia_category") {
+        trustScore += 30; trustReasons.push("✓ Found in OpenStreetMap");
+      } else {
+        trustScore += 15; trustReasons.push("✓ Listed in Wikipedia category");
+      }
+      if (article) {
+        trustScore += 30; trustReasons.push("✓ Has Wikipedia article");
+        const articleCoords: any = (article as any).coordinates;
+        if (articleCoords && articleCoords.lat && articleCoords.lng && osm.lat && osm.lng) {
+          const distKm = haversineKm({ lat: osm.lat, lng: osm.lng }, { lat: articleCoords.lat, lng: articleCoords.lng });
+          if (distKm < 1) { trustScore += 20; trustReasons.push(`✓ OSM+Wikipedia coords agree (${distKm.toFixed(2)}km)`); }
+          else if (distKm < 5) { trustScore += 10; trustReasons.push(`✓ Coords roughly agree (${distKm.toFixed(1)}km)`); }
+          else { trustScore -= 10; trustReasons.push(`⚠ Coords disagree (${distKm.toFixed(1)}km apart)`); }
+        }
+        if ((article as any).extract && (article as any).extract.length > 200) {
+          trustScore += 5; trustReasons.push("✓ Rich Wikipedia content");
+        }
+      }
+      if (osm.nameNepali) { trustScore += 5; trustReasons.push("✓ Bilingual name"); }
+      if (osm.elevation) { trustScore += 5; trustReasons.push(`✓ Elevation: ${osm.elevation}m`); }
+      if (imageUrl) { trustScore += 5; trustReasons.push("✓ Has cover photo"); }
+      if (galleryUrls.length >= 3) { trustScore += 5; trustReasons.push("✓ Photo gallery"); }
+      trustScore = Math.min(100, Math.max(0, trustScore));
+
       if (score < minScore) continue;
+      if (trustScore < minTrust) continue;
       if (hideDuplicates && alreadyExists) continue;
       if (requireWikipedia && !article) continue;
       if (requirePhoto && !imageUrl) continue;
