@@ -69,7 +69,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="absolute top-full left-0 right-0 mt-2 mx-4 z-50"
     >
-      <div className="bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] p-4 rounded-2xl shadow-2xl">
+      <form onSubmit={handleSubmit} className="bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] p-4 rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3 mb-4">
           <span className="text-white/30 text-lg">🔍</span>
           <input
