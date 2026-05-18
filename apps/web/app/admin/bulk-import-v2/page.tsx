@@ -20,6 +20,8 @@ type Candidate = {
   score: number;
   trustScore: number;
   trustReasons: string[];
+  trustScore: number;
+  trustReasons: string[];
   reasons: string[];
   alreadyExists: boolean;
 };
