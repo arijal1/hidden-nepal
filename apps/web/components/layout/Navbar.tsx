@@ -55,6 +55,13 @@ const navItems: NavItem[] = [
 
 function SearchBar({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
+  const router = useRouter();
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!query.trim()) return;
+    onClose();
+    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+  }
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
