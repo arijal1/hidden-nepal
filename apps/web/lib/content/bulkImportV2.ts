@@ -28,7 +28,20 @@ export interface Candidate {
   galleryUrls: string[];
   score: number;
   reasons: string[];
+  trustScore: number;
+  trustReasons: string[];
   alreadyExists: boolean;
+}
+
+// ─── Distance helper for coord cross-check ────────────
+function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const R = 6371;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const lat1 = (a.lat * Math.PI) / 180;
+  const lat2 = (b.lat * Math.PI) / 180;
+  const x = Math.sin(dLat / 2) ** 2 + Math.sin(dLng / 2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
+  return 2 * R * Math.asin(Math.sqrt(x));
 }
 
 // ─── Scoring algorithm ───────────────────────────────
@@ -76,13 +89,14 @@ function scoreCandidate(
 export async function* discoverCandidates(options: {
   category: string;
   minScore?: number;
+  minTrust?: number;
   maxResults?: number;
   province?: string;
   hideDuplicates?: boolean;
   requireWikipedia?: boolean;
   requirePhoto?: boolean;
 }): AsyncGenerator<{ type: string; current?: number; total?: number; message?: string; candidate?: Candidate; error?: string }> {
-  const { category, minScore = 30, maxResults = 25, province, hideDuplicates = true, requireWikipedia = false, requirePhoto = false } = options;
+  const { category, minScore = 0, minTrust = 50, maxResults = 25, province, hideDuplicates = true, requireWikipedia = false, requirePhoto = false } = options;
   const supabase = createAdminClient();
 
   yield { type: "start", message: `Searching OpenStreetMap for ${category}…` };
@@ -205,6 +219,8 @@ export async function* discoverCandidates(options: {
         galleryUrls,
         score,
         reasons,
+        trustScore,
+        trustReasons,
         alreadyExists,
       };
 
@@ -215,7 +231,7 @@ export async function* discoverCandidates(options: {
   }
 
   // Sort by score descending
-  candidates.sort((a, b) => b.score - a.score);
+  candidates.sort((a, b) => b.trustScore - a.trustScore);
   const top = candidates.slice(0, maxResults);
 
   for (const c of top) {
