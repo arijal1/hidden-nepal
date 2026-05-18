@@ -69,22 +69,22 @@ function SearchBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="absolute top-full left-0 right-0 mt-2 mx-4 z-50"
     >
-      <form onSubmit={handleSubmit} className="bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] p-4 rounded-2xl shadow-2xl">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-white/30 text-lg">🔍</span>
+      <form onSubmit={handleSubmit} className="bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] p-6 rounded-2xl shadow-2xl">
+        <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/[0.06]">
+          <span className="text-white/40 text-2xl">🔍</span>
           <input
             ref={inputRef}
             type="text"
             placeholder="Search destinations, treks, hidden gems..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-white placeholder:text-white/25 text-base outline-none font-body"
+            className="flex-1 bg-transparent text-white placeholder:text-white/25 text-lg outline-none font-body py-1"
           />
           <button type="button" onClick={onClose} className="text-white/30 hover:text-white/60 transition-colors text-sm">ESC</button>
         </div>
 
         {query.length > 0 ? (
-          <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-xl text-sm font-medium">Search for "{query}" →</button>
+          <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-base font-medium">Search for "{query}" →</button>
         ) : (
           <div className="space-y-1">
             <p className="text-white/25 text-xs font-mono tracking-wider uppercase mb-2">
