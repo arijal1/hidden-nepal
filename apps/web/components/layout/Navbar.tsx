@@ -329,7 +329,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center">
+          <nav className="hidden lg:flex items-center lg:ml-auto lg:mr-12">
             <div className="nav-pill flex items-center gap-1 px-2 py-1.5">
               {navItems.map((item) => (
                 <div
