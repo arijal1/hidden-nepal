@@ -260,6 +260,39 @@ export async function* discoverCandidates(options: {
   }
 
   // Sort by score descending
+  // Persist candidates to DB so we remember discoveries
+  if (candidates.length > 0) {
+    const rows = candidates.map((c) => ({
+      osm_id: c.osmId,
+      name: c.name,
+      name_nepali: c.nameNepali ?? null,
+      slug: slugify(c.name),
+      category: c.category,
+      province: c.province,
+      lat: c.lat,
+      lng: c.lng,
+      elevation_m: c.elevation ?? null,
+      wikipedia_title: c.wikipediaTitle ?? null,
+      wiki_summary: c.wikiSummary ?? null,
+      image_url: c.imageUrl ?? null,
+      gallery_urls: c.galleryUrls,
+      score: c.score,
+      trust_score: c.trustScore,
+      trust_reasons: c.trustReasons,
+      status: c.alreadyExists ? "imported" : "pending",
+      last_discovered_at: new Date().toISOString(),
+    }));
+    // Upsert by slug — increments last_discovered_at, keeps status
+    for (const row of rows) {
+      await supabase.from("import_candidates").upsert(row, {
+        onConflict: "slug",
+        ignoreDuplicates: false,
+      }).then(({ error }) => {
+        if (error) console.error("Persist failed:", error.message);
+      });
+    }
+  }
+
   candidates.sort((a, b) => b.trustScore - a.trustScore);
   const top = candidates.slice(0, maxResults);
 
