@@ -43,7 +43,6 @@ export default async function DestinationPage({
 }) {
   const destination = await getDestinationBySlug((await params).slug);
   if (!destination) notFound();
-  console.log("[DEBUG dest]", JSON.stringify(destination, null, 2).slice(0, 2000));
 
   const inSeason = isBestSeason((destination as any).best_season ?? destination.bestSeason);
 
@@ -61,9 +60,9 @@ export default async function DestinationPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbSchema([
-              { name: "Home", url: "https://hiddennepal.com" },
-              { name: "Destinations", url: "https://hiddennepal.com/destinations" },
-              { name: destination.name, url: `https://hiddennepal.com/destinations/${destination.slug}` },
+              { name: "Home", url: "https://hideoutnepal.com" },
+              { name: "Destinations", url: "https://hideoutnepal.com/destinations" },
+              { name: destination.name, url: `https://hideoutnepal.com/destinations/${destination.slug}` },
             ])
           ),
         }}

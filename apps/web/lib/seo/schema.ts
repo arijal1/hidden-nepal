@@ -3,7 +3,7 @@
 
 import type { Destination, Trek, Review } from "@/types";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hiddennepal.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 
 // ─── Tourist Attraction ───────────────────────────────
 

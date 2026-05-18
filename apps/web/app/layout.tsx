@@ -42,7 +42,7 @@ const mukta = Mukta({
 // ─── Site Metadata ─────────────────────────────────────
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hiddennepal.com"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com"
   ),
   title: {
     default: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://hiddennepal.com",
+    url: "https://hideoutnepal.com",
     siteName: "Hideout Nepal",
     title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     description:

@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import type { Destination, Trek } from "@/types";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hiddennepal.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 const SITE_NAME = "Hidden Nepal";
 
 // ─── Destination Page Metadata ────────────────────────

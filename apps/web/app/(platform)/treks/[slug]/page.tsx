@@ -41,9 +41,9 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trekSchema(trek)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(breadcrumbSchema([
-          { name: "Home", url: "https://hiddennepal.com" },
-          { name: "Treks", url: "https://hiddennepal.com/treks" },
-          { name: trek.name, url: `https://hiddennepal.com/treks/${trek.slug}` },
+          { name: "Home", url: "https://hideoutnepal.com" },
+          { name: "Treks", url: "https://hideoutnepal.com/treks" },
+          { name: trek.name, url: `https://hideoutnepal.com/treks/${trek.slug}` },
         ]))
       }} />
 

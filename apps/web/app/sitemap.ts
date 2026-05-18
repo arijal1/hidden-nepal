@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { getAllDestinationSlugs } from "@/lib/supabase/queries/destinations";
 import { getAllTrekSlugs } from "@/lib/supabase/queries/treks";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hiddennepal.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 
 export const revalidate = 86400; // 24 hours
 

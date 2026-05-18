@@ -28,7 +28,7 @@ file_size_limit = "50MiB"
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["https://hiddennepal.com"]
+additional_redirect_urls = ["https://hideoutnepal.com"]
 jwt_expiry = 3600
 enable_signup = true
 

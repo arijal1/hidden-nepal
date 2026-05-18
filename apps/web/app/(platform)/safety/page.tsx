@@ -159,7 +159,7 @@ export default async function SafetyPage() {
                 <p className="text-white/35 text-xs leading-relaxed mb-4">
                   Know about a road closure, safety hazard, or condition not listed here?
                 </p>
-                <a href="mailto:safety@hiddennepal.com" className="btn-ghost w-full text-center block text-sm py-2.5 rounded-xl">
+                <a href="mailto:safety@hideoutnepal.com" className="btn-ghost w-full text-center block text-sm py-2.5 rounded-xl">
                   Report to our team
                 </a>
               </div>
