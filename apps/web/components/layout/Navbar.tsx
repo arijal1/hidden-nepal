@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SignedIn, SignedOut, UserButton, SignInButton } from "@clerk/nextjs";
 import { cn } from "@/lib/utils/formatters";
-import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, type LucideIcon } from "lucide-react";
+import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, type LucideIcon } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────
 
@@ -74,11 +74,11 @@ function SearchBar({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute top-full left-0 right-0 mt-2 mx-4 z-50"
+      className="absolute top-full right-0 mt-3 w-[420px] max-w-[calc(100vw-2rem)] z-50"
     >
-      <form onSubmit={handleSubmit} className="bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] p-6 rounded-2xl shadow-2xl">
+      <form onSubmit={handleSubmit} className="bg-base-900/98 backdrop-blur-2xl border border-white/[0.1] p-5 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] ring-1 ring-brand-500/5">
         <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/[0.06]">
-          <span className="text-white/40 text-2xl">🔍</span>
+          <Search size={20} strokeWidth={1.75} className="text-brand-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -376,14 +376,15 @@ export function Navbar() {
             <button
               onClick={() => setSearchOpen((prev) => !prev)}
               className={cn(
-                "hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border text-sm transition-all duration-200",
+                "hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm min-w-[180px] transition-all duration-200",
                 searchOpen
-                  ? "bg-white/[0.08] border-white/20 text-white"
-                  : "bg-white/[0.04] border-white/[0.08] text-white/40 hover:text-white/70 hover:bg-white/[0.07]"
+                  ? "bg-brand-500/10 border-brand-500/40 text-brand-400"
+                  : "bg-white/[0.04] border-white/[0.08] text-white/55 hover:text-white hover:bg-white/[0.07] hover:border-white/15"
               )}
             >
-              <span>🔍</span>
-              <span className="text-xs font-mono hidden md:block">⌘K</span>
+              <Search size={16} strokeWidth={1.75} />
+              <span className="flex-1 text-left">Search</span>
+              <span className="text-xs font-mono text-white/30 hidden md:block">⌘K</span>
             </button>
 
             {/* Saved (signed-in only) */}
