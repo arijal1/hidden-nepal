@@ -18,8 +18,6 @@ type Candidate = {
   imageUrl?: string;
   galleryUrls: string[];
   score: number;
-  trustScore: number;
-  trustReasons: string[];
   reasons: string[];
   alreadyExists: boolean;
 };
@@ -38,7 +36,7 @@ const CATEGORIES = [
 export default function BulkImportV2Page() {
   const [step, setStep] = useState<"discover" | "review" | "importing">("discover");
   const [category, setCategory] = useState("lake");
-  const [minTrust, setMinTrust] = useState(40);
+  const [minScore, setMinScore] = useState(40);
   const [maxResults, setMaxResults] = useState(25);
   const [provinceFilter, setProvinceFilter] = useState("all");
   const [hideDuplicates, setHideDuplicates] = useState(true);
@@ -61,7 +59,7 @@ export default function BulkImportV2Page() {
       const res = await fetch("/api/admin/bulk-import-v2", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "discover", category, minTrust, maxResults, province: provinceFilter, hideDuplicates, requireWikipedia, requirePhoto }),
+        body: JSON.stringify({ action: "discover", category, minScore, maxResults, province: provinceFilter, hideDuplicates, requireWikipedia, requirePhoto }),
       });
       if (!res.body) throw new Error("No response");
       const reader = res.body.getReader();
@@ -157,7 +155,7 @@ export default function BulkImportV2Page() {
     setSelected(new Set());
   }
   function selectHighQuality() {
-    setSelected(new Set(candidates.filter((c) => c.trustScore >= 70 && !c.alreadyExists).map((c) => c.osmId)));
+    setSelected(new Set(candidates.filter((c) => c.score >= 70 && !c.alreadyExists).map((c) => c.osmId)));
   }
 
   const importable = candidates.filter((c) => !c.alreadyExists);
@@ -195,14 +193,14 @@ export default function BulkImportV2Page() {
             </select>
           </div>
           <div>
-            <label className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2 block">Min score ({minTrust})</label>
+            <label className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2 block">Min score ({minScore})</label>
             <input
               type="range"
               min={0}
               max={100}
               step={10}
-              value={minTrust}
-              onChange={(e) => setMinTrust(Number(e.target.value))}
+              value={minScore}
+              onChange={(e) => setMinScore(Number(e.target.value))}
               disabled={busy}
               className="w-full"
             />
@@ -291,7 +289,7 @@ export default function BulkImportV2Page() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {candidates.map((c) => {
               const isSelected = selected.has(c.osmId);
-              const scoreColor = c.trustScore >= 70 ? "text-emerald-400 border-emerald-400/30" : c.trustScore >= 50 ? "text-yellow-400 border-yellow-400/30" : "text-red-400 border-red-400/30";
+              const scoreColor = c.score >= 70 ? "text-emerald-400 border-emerald-400/30" : c.score >= 50 ? "text-yellow-400 border-yellow-400/30" : "text-red-400 border-red-400/30";
               return (
                 <div
                   key={c.osmId}
@@ -314,12 +312,12 @@ export default function BulkImportV2Page() {
                           <p className="text-white font-medium text-sm truncate">{c.name}</p>
                           {c.nameNepali && <p className="text-white/40 text-xs truncate">{c.nameNepali}</p>}
                         </div>
-                        <span className={`text-xs font-mono border px-2 py-0.5 rounded ${scoreColor}`} title={`Trust ${c.trustScore} / Quality ${c.score}`}>{c.trustScore}</span>
+                        <span className={`text-xs font-mono border px-2 py-0.5 rounded ${scoreColor}`}>{c.score}</span>
                       </div>
                       <p className="text-white/40 text-xs mb-2">{c.province} · {c.lat.toFixed(3)}, {c.lng.toFixed(3)}</p>
                       {c.alreadyExists && <p className="text-yellow-400 text-xs mb-2">Already in DB</p>}
                       <div className="space-y-0.5">
-                        {(c.trustReasons ?? c.reasons).slice(0, 5).map((r, i) => (
+                        {c.reasons.slice(0, 4).map((r, i) => (
                           <p key={i} className="text-white/45 text-[11px]">✓ {r}</p>
                         ))}
                       </div>
