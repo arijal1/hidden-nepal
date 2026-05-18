@@ -376,7 +376,7 @@ export function Navbar() {
             <button
               onClick={() => setSearchOpen((prev) => !prev)}
               className={cn(
-                "hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm min-w-[180px] transition-all duration-200",
+                "hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm min-w-[140px] transition-all duration-200",
                 searchOpen
                   ? "bg-brand-500/10 border-brand-500/40 text-brand-400"
                   : "bg-white/[0.04] border-white/[0.08] text-white/55 hover:text-white hover:bg-white/[0.07] hover:border-white/15"
