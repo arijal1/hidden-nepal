@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ shareToke
   if (!itinerary) return {};
   return {
     title: itinerary.title ?? `${itinerary.days}-Day Nepal Itinerary`,
-    description: `A ${itinerary.days}-day ${itinerary.travel_style} Nepal itinerary generated with Hidden Nepal AI Planner.`,
+    description: `A ${itinerary.days}-day ${itinerary.travel_style} Nepal itinerary generated with Hideout Nepal AI Planner.`,
   };
 }
 

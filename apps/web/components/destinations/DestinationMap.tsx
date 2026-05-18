@@ -73,7 +73,7 @@ export function DestinationMap({ coordinates, name }: DestinationMapProps) {
               .setHTML(`
                 <div style="font-family: 'DM Sans', sans-serif;">
                   <p style="color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 0.1em; margin: 0 0 4px; font-family: 'DM Mono', monospace; text-transform: uppercase;">
-                    Hidden Nepal
+                    Hideout Nepal
                   </p>
                   <p style="color: white; font-size: 16px; font-weight: 600; margin: 0;">
                     ${name}

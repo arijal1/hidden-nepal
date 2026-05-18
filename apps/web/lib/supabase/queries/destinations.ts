@@ -151,7 +151,7 @@ export async function getNearbyDestinations(
     return [];
   }
 
-  return (data ?? []) as Destination[];
+  return ((data ?? []) as any[]).map((d: any) => snakeToCamel(d)) as Destination[];
 }
 
 export async function getFeaturedDestinations(limit = 6): Promise<Destination[]> {

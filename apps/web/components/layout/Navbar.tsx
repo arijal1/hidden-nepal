@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SignedIn, SignedOut, UserButton, SignInButton } from "@clerk/nextjs";
@@ -79,15 +80,11 @@ function SearchBar({ onClose }: { onClose: () => void }) {
             onChange={(e) => setQuery(e.target.value)}
             className="flex-1 bg-transparent text-white placeholder:text-white/25 text-base outline-none font-body"
           />
-          <button onClick={onClose} className="text-white/30 hover:text-white/60 transition-colors text-sm">
-            ESC
-          </button>
+          <button type="button" onClick={onClose} className="text-white/30 hover:text-white/60 transition-colors text-sm">ESC</button>
         </div>
 
         {query.length > 0 ? (
-          <p className="text-white/30 text-sm text-center py-4 font-mono">
-            Searching for "{query}"...
-          </p>
+          <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-xl text-sm font-medium">Search for "{query}" →</button>
         ) : (
           <div className="space-y-1">
             <p className="text-white/25 text-xs font-mono tracking-wider uppercase mb-2">
@@ -106,7 +103,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         )}
-      </div>
+      </form>
     </motion.div>
   );
 }
@@ -313,7 +310,7 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-50 transition-all duration-400",
           scrolled || searchOpen
             ? "bg-base-950/92 backdrop-blur-2xl border-b border-white/[0.06]"
-            : "bg-transparent"
+            : "bg-base-950/40 backdrop-blur-md"
         )}
         style={{ height: "var(--nav-height)", top: 3 }}
       >
@@ -321,7 +318,7 @@ export function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img src="/logo.png" alt="Hidden Nepal" className="h-12 w-auto object-contain" />
+            <img src="/hideout-nepal-logo.png" alt="Hideout Nepal" className="h-14 w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}

@@ -39,7 +39,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     getWikimediaImages(c.name, 6).catch(() => []),
   ]);
 
-  const prompt = `You are writing for Hidden Nepal. Return ONLY JSON:
+  const prompt = `You are writing for Hideout Nepal. Return ONLY JSON:
 {
   "tagline": "10-15 word evocative line",
   "description": "300-450 words, concrete opening, specific details",

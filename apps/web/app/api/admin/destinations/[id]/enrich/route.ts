@@ -42,7 +42,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     getWikipediaArticle(wikiTitle).catch(() => null),
   ]);
 
-  const prompt = `You are writing for Hidden Nepal — editorial, knowledgeable, specific (not brochure language).
+  const prompt = `You are writing for Hideout Nepal — editorial, knowledgeable, specific (not brochure language).
 
 Fill these MISSING fields for this destination. Return ONLY valid JSON with EXACTLY these keys: ${missingList.join(", ")}.
 

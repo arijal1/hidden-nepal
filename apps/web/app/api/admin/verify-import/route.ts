@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     ]);
 
     // AI enrich
-    const prompt = `You are writing for Hidden Nepal — editorial, knowledgeable, specific. Return ONLY valid JSON:
+    const prompt = `You are writing for Hideout Nepal — editorial, knowledgeable, specific. Return ONLY valid JSON:
 
 {
   "tagline": "10-15 word evocative line",

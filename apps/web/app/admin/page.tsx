@@ -60,7 +60,7 @@ export default async function AdminLandingPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Admin</h1>
-        <p className="text-white/40 text-sm">Hidden Nepal control center</p>
+        <p className="text-white/40 text-sm">Hideout Nepal control center</p>
       </div>
 
       {/* Stats overview */}

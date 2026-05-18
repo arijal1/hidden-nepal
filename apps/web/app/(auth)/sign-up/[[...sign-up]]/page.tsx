@@ -13,7 +13,7 @@ export default function SignUpPage() {
         <div className="text-center mb-8">
           <a href="/" className="inline-flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-brand-gradient flex items-center justify-center text-white text-lg">◈</div>
-            <span className="text-white text-xl font-display font-semibold">Hidden Nepal</span>
+            <span className="text-white text-xl font-display font-semibold">Hideout Nepal</span>
           </a>
           <p className="text-white/35 text-sm mt-3">
             Join 50,000+ travelers discovering Nepal's hidden side

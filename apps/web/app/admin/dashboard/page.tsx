@@ -43,7 +43,7 @@ export default async function AdminDashboard() {
     <div>
       <div className="mb-8">
         <h1 className="text-white font-display text-2xl font-semibold">Dashboard</h1>
-        <p className="text-white/35 text-sm mt-1">Hidden Nepal CMS</p>
+        <p className="text-white/35 text-sm mt-1">Hideout Nepal CMS</p>
       </div>
 
       {/* Stats grid */}

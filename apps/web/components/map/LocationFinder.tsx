@@ -354,7 +354,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
             ) : (
               <>
                 <span>◈</span>
-                Import "{selectedGeocode.name}" to Hidden Nepal
+                Import "{selectedGeocode.name}" to Hideout Nepal
                 {isPublished && " · Publish live"}
               </>
             )}
@@ -367,7 +367,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
         <div className="glass-card p-6 text-center border-brand-500/25">
           <p className="text-4xl mb-4">◈</p>
           <p className="text-white font-display text-xl mb-2">
-            "{selectedGeocode?.name}" is now on Hidden Nepal!
+            "{selectedGeocode?.name}" is now on Hideout Nepal!
           </p>
           <p className="text-white/40 text-sm mb-6">
             {isPublished ? "Live at:" : "Saved as draft:"}

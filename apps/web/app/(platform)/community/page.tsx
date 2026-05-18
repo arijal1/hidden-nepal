@@ -3,8 +3,8 @@ import Link from "next/link";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "Community — Hidden Nepal",
-  description: "Join the Hidden Nepal community. Submit hidden gems, write reviews, share travel stories, and connect with local guides.",
+  title: "Community — Hideout Nepal",
+  description: "Join the Hideout Nepal community. Submit hidden gems, write reviews, share travel stories, and connect with local guides.",
 };
 
 const ACTIONS = [

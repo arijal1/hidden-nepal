@@ -116,7 +116,7 @@ export function AboutThisPage({
       </div>
 
       <p className="text-white/30 text-[10px] font-mono uppercase tracking-widest mt-10 text-center">
-        Hidden Nepal — Editorial travel platform. See <a href="/about" className="text-white/60 hover:text-white">about</a> for full disclaimer.
+        Hideout Nepal — Editorial travel platform. See <a href="/about" className="text-white/60 hover:text-white">about</a> for full disclaimer.
       </p>
     </section>
   );

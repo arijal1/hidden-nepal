@@ -4,7 +4,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
   title: "About — How we curate, where data comes from",
-  description: "Hidden Nepal is a curated travel platform. Here's how content is researched, where images come from, and our disclaimers.",
+  description: "Hideout Nepal is a curated travel platform. Here's how content is researched, where images come from, and our disclaimers.",
 };
 
 export default function AboutPage() {
@@ -22,7 +22,7 @@ export default function AboutPage() {
               The Nepal we<br /><span className="italic text-brand-400 font-normal">wanted to read about.</span>
             </h1>
             <p className="text-white/55 text-base font-light mt-5 leading-relaxed max-w-2xl">
-              Hidden Nepal is a curated travel platform built around a simple idea — that the most interesting Nepal isn't in the brochures. We focus on the places, people, and stories that don't show up in the first ten Google results.
+              Hideout Nepal is a curated travel platform built around a simple idea — that the most interesting Nepal isn't in the brochures. We focus on the places, people, and stories that don't show up in the first ten Google results.
             </p>
           </AnimatedSection>
         </div>
@@ -42,7 +42,7 @@ export default function AboutPage() {
         <AnimatedSection>
           <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-4">How we curate</h2>
           <div className="space-y-4 text-white/75 leading-relaxed">
-            <p>Every destination on Hidden Nepal is researched from at least two sources: <strong className="text-white">OpenStreetMap</strong> for geographic accuracy, and either <strong className="text-white">Wikipedia</strong> or <strong className="text-white">Wikivoyage</strong> for context, history, and travel-relevant details.</p>
+            <p>Every destination on Hideout Nepal is researched from at least two sources: <strong className="text-white">OpenStreetMap</strong> for geographic accuracy, and either <strong className="text-white">Wikipedia</strong> or <strong className="text-white">Wikivoyage</strong> for context, history, and travel-relevant details.</p>
             <p>Our content engine scores each candidate destination on notability signals (does it have a Wikipedia article, an OpenStreetMap tourism tag, multilingual names, photographs) and only the higher-scoring ones make it onto the site. We don't fill the database with random map points just to inflate the count.</p>
             <p>Writing is drafted by Anthropic's Claude using verified source material, then reviewed and edited by us. We avoid the bland "must-visit hidden gem nestled in the breathtaking" travel-template language wherever possible.</p>
           </div>
@@ -84,10 +84,10 @@ export default function AboutPage() {
         <AnimatedSection>
           <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-4">Disclaimer</h2>
           <div className="bg-gold-400/[0.05] border border-gold-400/15 rounded-xl p-5 space-y-3 text-white/70 text-sm leading-relaxed">
-            <p>Hidden Nepal is an editorial travel guide, not a travel agency. Information on this site is provided for inspiration and reference. We cross-reference our sources carefully, but conditions in remote regions change quickly — roads close, permits get revised, prices shift seasonally.</p>
+            <p>Hideout Nepal is an editorial travel guide, not a travel agency. Information on this site is provided for inspiration and reference. We cross-reference our sources carefully, but conditions in remote regions change quickly — roads close, permits get revised, prices shift seasonally.</p>
             <p><strong className="text-white">Before traveling</strong>, verify trail conditions, permits, and safety advisories with current sources: the Department of Tourism Nepal (tourism.gov.np), your embassy, and licensed local operators.</p>
             <p><strong className="text-white">For high-altitude treks</strong>, acclimatization is non-negotiable. Altitude sickness is real, sudden, and serious. Use a registered guide on any trek above 3,000m. Do not rely on this site as a sole source of medical or safety information.</p>
-            <p>Hidden Nepal and its authors accept no liability for decisions made based on content here. Travel at your own discretion.</p>
+            <p>Hideout Nepal and its authors accept no liability for decisions made based on content here. Travel at your own discretion.</p>
           </div>
         </AnimatedSection>
 

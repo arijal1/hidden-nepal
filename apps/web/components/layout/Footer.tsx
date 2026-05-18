@@ -32,7 +32,7 @@ const footerLinks = {
     { label: "Safety Alerts", href: "/safety" },
   ],
   About: [
-    { label: "About Hidden Nepal", href: "/about" },
+    { label: "About Hideout Nepal", href: "/about" },
     { label: "Data Sources", href: "/about#data-sources" },
     { label: "Disclaimer", href: "/about#disclaimer" },
     { label: "Privacy", href: "/about#data-collection" },
@@ -63,7 +63,7 @@ export function Footer() {
                 ◈
               </div>
               <span className="text-white text-lg font-display font-semibold">
-                Hidden Nepal
+                Hideout Nepal
               </span>
             </Link>
 
@@ -140,7 +140,7 @@ export function Footer() {
       <div className="border-t border-white/[0.05]">
         <div className="container max-w-[1200px] mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/20 text-sm text-center sm:text-left">
-            © 2025 Hidden Nepal. Made with ♥ in Kathmandu.
+            © 2025 Hideout Nepal. Made with ♥ in Kathmandu.
           </p>
 
           <div className="flex items-center gap-4">

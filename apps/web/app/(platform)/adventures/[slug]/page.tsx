@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const adv = await getAdventure(slug);
   if (!adv) return { title: "Adventure not found" };
   return {
-    title: adv.seoTitle ?? `${adv.name} — Hidden Nepal`,
+    title: adv.seoTitle ?? `${adv.name} — Hideout Nepal`,
     description: adv.seoDescription ?? adv.tagline,
     openGraph: { images: adv.coverImageUrl ? [adv.coverImageUrl] : [] },
   };

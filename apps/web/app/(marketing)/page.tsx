@@ -21,7 +21,7 @@ import {
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Hidden Nepal — Discover Nepal's Best-Kept Secrets",
+  title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
   description: "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
 };
 
