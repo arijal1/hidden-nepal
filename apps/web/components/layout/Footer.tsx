@@ -19,16 +19,12 @@ const footerLinks = {
   ],
   Plan: [
     { label: "AI Itinerary Planner", href: "/plan" },
-    { label: "How To Reach", href: "/plan/transport" },
-    { label: "Budget Calculator", href: "/plan/budget" },
     { label: "Visa & Entry", href: "/plan/visa" },
-    { label: "Packing Lists", href: "/plan/packing" },
+    { label: "Visa & Entry", href: "/visa" },
   ],
   Community: [
     { label: "Submit a Gem", href: "/community/submit-gem" },
     { label: "Write a Review", href: "/community/review" },
-    { label: "Travel Stories", href: "/community/stories" },
-    { label: "Local Guides", href: "/community/guides" },
     { label: "Safety Alerts", href: "/safety" },
   ],
   About: [
