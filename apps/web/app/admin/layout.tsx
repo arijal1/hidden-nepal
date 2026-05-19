@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { label: "Discovery History", href: "/admin/discovery-history", icon: "📚" },
   { label: "Inquiries",       href: "/admin/inquiries",     icon: "📨" },
   { label: "Operators",       href: "/admin/operators",     icon: "🤝" },
+  { label: "Pricing Config",  href: "/admin/pricing",       icon: "💰" },
   { label: "Data Quality",    href: "/admin/data-quality",  icon: "🩺" },
   { label: "Trek Routes",     href: "/admin/trek-routes",   icon: "🗺" },
   { label: "Trek Import",    href: "/admin/trek-import",  icon: "🥾" },
