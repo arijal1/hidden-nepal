@@ -4,6 +4,7 @@ import { getAdventure } from "@/lib/supabase/queries/adventures";
 import { InquiryForm } from "@/components/adventures/InquiryForm";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
+import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 
 export const revalidate = 1800;
 
@@ -205,6 +206,16 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
             )}
           </aside>
         </div>
+
+        <HotelsNearby
+          contentType="adventure"
+          contentId={adv.id}
+          contentSlug={adv.slug}
+          contentName={adv.name}
+          searchQuery={`${adv.name} Nepal`}
+          bgImage={adv.cover_image_url}
+        />
+
         <AboutThisPage
           contentType="adventure"
           contentName={adv.name}

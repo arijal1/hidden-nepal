@@ -16,6 +16,7 @@ import { SaveButton } from "@/components/destinations/SaveButton";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
+import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 
 // ─── Static Generation ────────────────────────────────────────
 

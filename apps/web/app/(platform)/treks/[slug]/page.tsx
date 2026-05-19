@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 import { TrekRouteMap } from "@/components/treks/TrekRouteMap";
 import { getTrekRoute } from "@/lib/content/trek-routes";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
+import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 
 export default async function TrekDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const trek = await getTrekBySlug((await params).slug);
@@ -215,6 +216,18 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               </AnimatedSection>
             </aside>
           </div>
+
+          <AnimatedSection>
+            <HotelsNearby
+              contentType="trek"
+              contentId={trek.id}
+              contentSlug={trek.slug}
+              contentName={trek.name}
+              searchQuery={`${trek.name} Nepal`}
+              bgImage={trek.coverImageUrl}
+            />
+          </AnimatedSection>
+
           <AboutThisPage
             contentType="trek"
             contentName={trek.name}
