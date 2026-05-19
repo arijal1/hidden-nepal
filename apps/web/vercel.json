@@ -1,4 +1,6 @@
 {
+  "buildCommand": "cd ../.. && pnpm build --filter=@hidden-nepal/web",
+  "installCommand": "cd ../.. && NODE_ENV=development pnpm install --frozen-lockfile=false --prod=false",
   "crons": [
     {
       "path": "/api/cron/pricing-refresh",
