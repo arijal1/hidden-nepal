@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/server";
+import { InquiryStatusActions } from "@/components/admin/InquiryStatusActions";
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +91,7 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
                 <a href={`mailto:${i.email}?subject=Re: Your ${i.adventure?.name ?? "inquiry"} inquiry`} className="text-xs px-3 py-1.5 border border-white/15 rounded text-white/80 hover:bg-white/[0.05]">Reply</a>
                 {i.phone && <a href={`tel:${i.phone}`} className="text-xs px-3 py-1.5 border border-white/15 rounded text-white/80 hover:bg-white/[0.05]">Call</a>}
                 {i.whatsapp && <a href={`https://wa.me/${i.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" className="text-xs px-3 py-1.5 border border-emerald-400/30 rounded text-emerald-400 hover:bg-emerald-400/10">WhatsApp</a>}
+                <div className="ml-auto"><InquiryStatusActions id={i.id} currentStatus={i.status} /></div>
               </div>
             </div>
           ))}
