@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/server";
 import { EnrichButton } from "@/components/admin/EnrichButton";
+import { VerifyButton } from "@/components/admin/VerifyButton";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +77,7 @@ export default async function DataQualityPage() {
                   <td className={`text-center ${statusClass(d.best_season?.length > 0)}`}>{status(d.best_season?.length > 0)}</td>
                   <td className={`text-center ${statusClass(!!d.cover_image_url)}`}>{status(!!d.cover_image_url)}</td>
                   <td className="text-right py-3 px-3">
-                    {completeness < 100 && <EnrichButton id={d.id} name={d.name} />}
+                    <div className="flex gap-2 justify-end items-center">{completeness < 100 && <EnrichButton id={d.id} name={d.name} />}<VerifyButton id={d.id} /></div>
                   </td>
                 </tr>
               );
