@@ -1,5 +1,8 @@
 {
-  "buildCommand": "cd ../.. && NODE_ENV=development pnpm install --frozen-lockfile=false --prod=false && pnpm build --filter=@hidden-nepal/web",
-  "installCommand": "NODE_ENV=development pnpm install --frozen-lockfile=false --prod=false",
-  "framework": "nextjs"
+  "crons": [
+    {
+      "path": "/api/cron/pricing-refresh",
+      "schedule": "0 8 1 * *"
+    }
+  ]
 }
