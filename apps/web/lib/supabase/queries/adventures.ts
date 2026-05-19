@@ -171,9 +171,11 @@ export async function createInquiry(input: CreateInquiryInput) {
 
   if (error) throw new Error(error.message);
 
-  // Bump inquiry count on adventure
+  // Bump inquiry count on adventure (don't fail if RPC missing)
   if (input.adventureId) {
-    await admin.rpc("increment_inquiry_count", { adv_id: input.adventureId }).catch(() => {});
+    try {
+      await admin.rpc("increment_inquiry_count", { adv_id: input.adventureId });
+    } catch {}
   }
 
   return data;
