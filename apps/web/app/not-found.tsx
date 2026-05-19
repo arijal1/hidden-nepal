@@ -14,7 +14,8 @@ export default function NotFound() {
           ◈
         </div>
 
-        <h1 className="text-white font-display text-3xl font-medium mb-3">
+        <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-24 w-auto object-contain mx-auto mb-8" />
+          <h1 className="text-white font-display text-3xl font-medium mb-3">
           Lost in the Himalayas
         </h1>
         <p className="text-white/40 text-base font-light leading-relaxed mb-8">
