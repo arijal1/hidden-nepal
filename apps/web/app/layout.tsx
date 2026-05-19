@@ -78,7 +78,7 @@ export const metadata: Metadata = {
       "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
     images: [
       {
-        url: "/og-home.png",
+        url: "/og-home.jpg",
         width: 1200,
         height: 630,
         alt: "Hideout Nepal — Himalayan Horizons Await",
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     description:
       "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
-    images: ["/og-home.png"],
+    images: ["/og-home.jpg"],
   },
   robots: {
     index: true,
