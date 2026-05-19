@@ -29,21 +29,12 @@ export function getDestinationMetadata(destination: Destination): Metadata {
       title,
       description,
       url: `${SITE_URL}/destinations/${destination.slug}`,
-      images: [
-        {
-          url: destination.coverImageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${destination.name}, Nepal`,
-        },
-      ],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [destination.coverImageUrl],
     },
     alternates: {
       canonical: `${SITE_URL}/destinations/${destination.slug}`,
@@ -71,7 +62,7 @@ export function getTrekMetadata(trek: Trek): Metadata {
       title,
       description,
       url: `${SITE_URL}/treks/${trek.slug}`,
-      images: [{ url: trek.coverImageUrl, width: 1200, height: 630 }],
+
       type: "article",
     },
     alternates: {
