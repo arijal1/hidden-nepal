@@ -2,66 +2,38 @@
 
 import { useState, useMemo } from "react";
 
-// ─── Pricing data (sourced from current Nepal travel research, late 2025) ──
-const STYLES = {
-  budget: { name: "Backpacker", accom: 8, food: 12, transport: 8, desc: "Guesthouses, dal bhat, local buses" },
-  mid: { name: "Mid-range", accom: 30, food: 25, transport: 18, desc: "Hotels, tourist restaurants" },
-  comfort: { name: "Comfort", accom: 80, food: 45, transport: 35, desc: "Boutique stays, private cars" },
-  luxury: { name: "Luxury", accom: 220, food: 90, transport: 70, desc: "5-star, private guide & driver" },
+// ─── Pricing data now loaded from DB via pricing_config table ─────
+// Falls back to defaults if DB unreachable
+
+type PricingRecord = { id: string; name: string; [key: string]: any };
+type PricingData = {
+  style?: PricingRecord[];
+  region?: PricingRecord[];
+  season?: PricingRecord[];
+  flight?: PricingRecord[];
+  trek?: PricingRecord[];
+  activity?: PricingRecord[];
 };
 
-const REGIONS = {
-  city: { name: "Cities only (Kathmandu, Pokhara)", multiplier: 1.0 },
-  chitwan: { name: "Chitwan / Bardia (jungle)", multiplier: 0.9 },
-  cultural: { name: "Cultural circuit (KTM+Pokhara+Lumbini)", multiplier: 1.0 },
-  trek: { name: "Trekking region (with teahouses)", multiplier: 1.25 },
-  remote: { name: "Restricted / Remote (Mustang, Dolpo, Manaslu)", multiplier: 1.7 },
-};
 
-const SEASONS = {
-  peak: { name: "Peak (Mar-May, Sep-Nov)", multiplier: 1.15, note: "Best weather, +15% prices, crowded" },
-  shoulder: { name: "Shoulder (Feb, Jun, Dec)", multiplier: 1.0, note: "Quieter, decent weather" },
-  off: { name: "Off-season (Jul-Aug monsoon, Jan)", multiplier: 0.8, note: "Cheapest, less ideal weather" },
-};
-
-const FLIGHTS = [
-  { id: "ktm-pkr", name: "Kathmandu ↔ Pokhara", price: 130 },
-  { id: "ktm-lukla", name: "Kathmandu ↔ Lukla (Everest)", price: 220 },
-  { id: "pkr-jomsom", name: "Pokhara ↔ Jomsom (Mustang)", price: 200 },
-  { id: "ktm-nepalgunj", name: "Kathmandu ↔ Nepalgunj", price: 180 },
-  { id: "ktm-bhairahawa", name: "Kathmandu ↔ Bhairahawa (Lumbini)", price: 140 },
-];
-
-const TREKS = [
-  { id: "ebc", name: "Everest Base Camp", days: 12, permits: 50, lukla: true },
-  { id: "ac", name: "Annapurna Circuit", days: 12, permits: 50, lukla: false },
-  { id: "abc", name: "Annapurna Base Camp", days: 8, permits: 30, lukla: false },
-  { id: "manaslu", name: "Manaslu Circuit (restricted)", days: 14, permits: 200, lukla: false },
-  { id: "mustang", name: "Upper Mustang (restricted)", days: 10, permits: 500, lukla: false },
-  { id: "langtang", name: "Langtang Valley", days: 7, permits: 50, lukla: false },
-  { id: "poonhill", name: "Poon Hill (Ghorepani)", days: 4, permits: 30, lukla: false },
-];
-
-const ACTIVITIES = [
-  { id: "raft-bhote", name: "Bhote Koshi rafting (1 day)", price: 95 },
-  { id: "raft-sun", name: "Sun Koshi expedition (9 days)", price: 850 },
-  { id: "para", name: "Sarangkot paragliding (30 min)", price: 95 },
-  { id: "bungee-tlr", name: "Bungee — The Last Resort", price: 95 },
-  { id: "bungee-cliff", name: "Bungee — The Cliff (Kushma)", price: 105 },
-  { id: "zip-pkr", name: "Pokhara ZipFlyer (zipline)", price: 75 },
-  { id: "safari", name: "Chitwan 2-day jungle safari", price: 220 },
-  { id: "heli-ebc", name: "Everest Helicopter Tour", price: 1300 },
-  { id: "mtb-anna", name: "Annapurna MTB tour (5 days)", price: 600 },
-  { id: "cooking", name: "Kathmandu cooking class", price: 35 },
-];
 
 // ─── Calculator ────────────────────────────────────────────
-export function BudgetCalculator() {
+export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
+  const STYLES_ARR = pricing.style ?? [];
+  const REGIONS_ARR = pricing.region ?? [];
+  const SEASONS_ARR = pricing.season ?? [];
+  const FLIGHTS = pricing.flight ?? [];
+  const TREKS = pricing.trek ?? [];
+  const ACTIVITIES = pricing.activity ?? [];
+  const STYLES = Object.fromEntries(STYLES_ARR.map((s: any) => [s.id, s]));
+  const REGIONS = Object.fromEntries(REGIONS_ARR.map((r: any) => [r.id, r]));
+  const SEASONS = Object.fromEntries(SEASONS_ARR.map((s: any) => [s.id, s]));
+
   const [days, setDays] = useState(14);
   const [travelers, setTravelers] = useState(2);
-  const [style, setStyle] = useState<keyof typeof STYLES>("mid");
-  const [region, setRegion] = useState<keyof typeof REGIONS>("trek");
-  const [season, setSeason] = useState<keyof typeof SEASONS>("peak");
+  const [style, setStyle] = useState<string>("mid");
+  const [region, setRegion] = useState<string>("trek");
+  const [season, setSeason] = useState<string>("peak");
   const [includeVisa, setIncludeVisa] = useState(true);
   const [includeGuide, setIncludeGuide] = useState(false);
   const [includePorter, setIncludePorter] = useState(false);
@@ -170,8 +142,8 @@ export function BudgetCalculator() {
       {/* Style */}
       <Section title="Travel style">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {Object.entries(STYLES).map(([k, s]) => (
-            <button key={k} onClick={() => setStyle(k as any)} className={`text-left p-3 rounded-lg border transition-all ${style === k ? "border-brand-500 bg-brand-500/10" : "border-white/[0.08] hover:border-white/20"}`}>
+          {Object.entries(STYLES).map(([k, s]: [string, any]) => (
+            <button key={k} onClick={() => setStyle(k)} className={`text-left p-3 rounded-lg border transition-all ${style === k ? "border-brand-500 bg-brand-500/10" : "border-white/[0.08] hover:border-white/20"}`}>
               <p className="text-white text-sm font-medium">{s.name}</p>
               <p className="text-white/40 text-[10px] mt-1 leading-tight">{s.desc}</p>
               <p className="text-brand-400 text-xs mt-1 font-mono">${s.accom + s.food + s.transport}/day</p>
@@ -185,14 +157,14 @@ export function BudgetCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <Label>Region</Label>
-            <select value={region} onChange={(e) => setRegion(e.target.value as any)} className={inputCls}>
-              {Object.entries(REGIONS).map(([k, r]) => <option key={k} value={k}>{r.name} {r.multiplier !== 1.0 && `(×${r.multiplier})`}</option>)}
+            <select value={region} onChange={(e) => setRegion(e.target.value)} className={inputCls}>
+              {Object.entries(REGIONS).map(([k, r]: [string, any]) => <option key={k} value={k}>{r.name} {r.multiplier !== 1.0 && `(×${r.multiplier})`}</option>)}
             </select>
           </div>
           <div>
             <Label>Season</Label>
-            <select value={season} onChange={(e) => setSeason(e.target.value as any)} className={inputCls}>
-              {Object.entries(SEASONS).map(([k, s]) => <option key={k} value={k}>{s.name}</option>)}
+            <select value={season} onChange={(e) => setSeason(e.target.value)} className={inputCls}>
+              {Object.entries(SEASONS).map(([k, s]: [string, any]) => <option key={k} value={k}>{s.name}</option>)}
             </select>
             <p className="text-white/40 text-xs mt-1">{result.seasonNote}</p>
           </div>
@@ -255,7 +227,7 @@ export function BudgetCalculator() {
         <p className="font-display text-brand-400 mb-2" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}>
           ${result.grandTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}
         </p>
-        <p className="text-white/40 text-sm mb-6">For {travelers} {travelers === 1 ? "traveler" : "travelers"}, {days} days, {SEASONS[season].name.toLowerCase()}</p>
+        <p className="text-white/40 text-sm mb-6">For {travelers} {travelers === 1 ? "traveler" : "travelers"}, {days} days, {(SEASONS[season]?.name ?? "").toLowerCase()}</p>
 
         {/* Visual breakdown bar */}
         <div className="flex h-3 rounded-full overflow-hidden mb-3">

@@ -2,13 +2,29 @@ import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { BudgetCalculator } from "./BudgetCalculator";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Nepal Trip Budget Calculator",
   description: "Estimate the cost of your Nepal trip — accommodation, permits, food, transport, guides. Real prices from local research.",
 };
 
-export default function BudgetPage() {
+export default async function BudgetPage() {
+  const supabase = await createClient();
+  const { data: pricing } = await supabase
+    .from("pricing_config")
+    .select("category, key, name, data, display_order")
+    .eq("is_active", true)
+    .order("display_order");
+
+  const grouped: Record<string, any[]> = {};
+  (pricing ?? []).forEach((r: any) => {
+    if (!grouped[r.category]) grouped[r.category] = [];
+    grouped[r.category].push({ id: r.key, name: r.name, ...r.data });
+  });
+
   return (
     <div className="min-h-screen bg-base-950 pb-24">
       <section className="pt-12 pb-10 px-5 border-b border-white/[0.06]">
@@ -30,7 +46,7 @@ export default function BudgetPage() {
 
       <div className="container max-w-[1000px] mx-auto px-5 py-14 space-y-14">
         <AnimatedSection>
-          <BudgetCalculator />
+          <BudgetCalculator pricing={grouped} />
         </AnimatedSection>
 
         {/* Reference rates */}
