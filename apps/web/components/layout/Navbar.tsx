@@ -52,6 +52,8 @@ const navItems: NavItem[] = [
     submenu: [
       { label: "AI Itinerary Planner", href: "/plan", description: "Build a custom trip in minutes", icon: Sparkles },
       { label: "Visa & Entry", href: "/visa", description: "Tourist visa, fees, entry points", icon: FileText },
+      { label: "Budget Calculator", href: "/plan/budget", description: "Estimate trip cost in real numbers", icon: Compass },
+      { label: "Packing List", href: "/plan/packing", description: "Interactive checklist by trip type", icon: Mountain },
       { label: "Safety Alerts", href: "/safety", description: "Trail conditions and travel warnings", icon: ShieldAlert },
     ],
   },

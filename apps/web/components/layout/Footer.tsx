@@ -20,6 +20,8 @@ const footerLinks = {
   Plan: [
     { label: "AI Itinerary Planner", href: "/plan" },
     { label: "Visa & Entry", href: "/visa" },
+    { label: "Budget Calculator", href: "/plan/budget" },
+    { label: "Packing List", href: "/plan/packing" },
   ],
   Community: [
     { label: "Submit a Gem", href: "/community/submit-gem" },
