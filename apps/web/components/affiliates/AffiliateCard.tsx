@@ -56,6 +56,7 @@ export function AffiliateCard({ partner, partnerName, url, contentType, contentI
         {description && <p className="text-white/55 text-sm mb-5 leading-relaxed">{description}</p>}
 
         
+        <a
           href={url}
           target="_blank"
           rel="sponsored noopener"
