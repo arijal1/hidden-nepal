@@ -44,6 +44,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com"
   ),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     template: "%s | Hideout Nepal",
