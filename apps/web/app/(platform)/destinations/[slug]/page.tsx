@@ -258,6 +258,17 @@ export default async function DestinationPage({
               excludeId={destination.id}
             />
           </AnimatedSection>
+          <AnimatedSection>
+            <HotelsNearby
+              contentType="destination"
+              contentId={destination.id}
+              contentSlug={destination.slug}
+              contentName={destination.name}
+              latitude={destination.coordinates?.lat}
+              longitude={destination.coordinates?.lng}
+              bgImage={destination.coverImageUrl}
+            />
+          </AnimatedSection>
 
 
           <AboutThisPage
