@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface InquiryEmailData {
   inquiryId: string;
   name: string;
@@ -57,6 +55,7 @@ export async function sendInquiryNotification(data: InquiryEmailData) {
   `;
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const result = await resend.emails.send({
       from: "Hideout Nepal <onboarding@resend.dev>",
       to,
