@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getFestivalBySlug, getFestivalSlugs, getFestivalsBySeason, getKathmanduValleyFestivals } from "@/lib/supabase/queries/festivals";
+import { SeasonView, SEASON_INFO } from "@/components/festivals/SeasonView";
+import { FestivalDetail } from "@/components/festivals/FestivalDetail";
+import { KVJatraView } from "@/components/festivals/KVJatraView";
+
+export const revalidate = 3600;
+
+const SEASON_SLUGS = ["spring", "monsoon", "autumn", "winter"];
+
+export async function generateStaticParams() {
+  const festivalSlugs = await getFestivalSlugs();
+  return [
+    ...SEASON_SLUGS.map((s) => ({ slug: s })),
+    { slug: "kathmandu-valley-jatra" },
+    ...festivalSlugs.map((s) => ({ slug: s })),
+  ];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+
+  // Season meta
+  if (SEASON_SLUGS.includes(slug)) {
+    const info = SEASON_INFO[slug];
+    return {
+      title: `${info.label} Festivals in Nepal — ${info.months}`,
+      description: info.description.slice(0, 155),
+      alternates: { canonical: `https://hideoutnepal.com/festivals/${slug}` },
+    };
+  }
+
+  // KV Jatra meta
+  if (slug === "kathmandu-valley-jatra") {
+    return {
+      title: "Kathmandu Valley Jatras & Festivals — Complete Guide",
+      description: "Every major jatra and festival in Kathmandu, Patan, Bhaktapur, and Kirtipur. Living Goddess processions, chariot festivals, masked dances, and Newar traditions.",
+      alternates: { canonical: "https://hideoutnepal.com/festivals/kathmandu-valley-jatra" },
+    };
+  }
+
+  // Individual festival meta
+  const festival = await getFestivalBySlug(slug);
+  if (!festival) return { title: "Festival not found — Hideout Nepal" };
+
+  return {
+    title: festival.seoTitle ?? `${festival.name} — ${festival.primaryRegion ?? "Nepal"} Festival Guide`,
+    description: festival.seoDescription ?? festival.description ?? festival.tagline ?? `${festival.name} festival guide`,
+    alternates: { canonical: `https://hideoutnepal.com/festivals/${slug}` },
+  };
+}
+
+export default async function FestivalSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+
+  // Season landing
+  if (SEASON_SLUGS.includes(slug)) {
+    const festivals = await getFestivalsBySeason(slug);
+    return <SeasonView season={slug} festivals={festivals} />;
+  }
+
+  // KV Jatra special page
+  if (slug === "kathmandu-valley-jatra") {
+    const festivals = await getKathmanduValleyFestivals();
+    return <KVJatraView festivals={festivals} />;
+  }
+
+  // Individual festival
+  const festival = await getFestivalBySlug(slug);
+  if (!festival) notFound();
+  return <FestivalDetail festival={festival} />;
+}
