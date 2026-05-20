@@ -21,6 +21,7 @@ export function WhatsAppButton({ contentType, contentName, variant = "primary", 
 
   return (
     
+<a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
