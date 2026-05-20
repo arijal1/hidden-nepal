@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 
 // ─── Data ─────────────────────────────────────────────
 
@@ -51,8 +52,24 @@ const socials = [
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.06] bg-black/30">
+      {/* Newsletter banner */}
+      <div className="container max-w-[1200px] mx-auto px-5 pt-16 pb-2">
+        <div className="bg-gradient-to-br from-brand-500/10 to-base-950 border border-white/[0.06] rounded-2xl p-6 md:p-8 mb-2">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div>
+              <p className="text-brand-400 text-[10px] font-mono uppercase tracking-[0.3em] mb-2">Newsletter</p>
+              <h3 className="text-white font-display text-2xl md:text-3xl mb-2 leading-tight">The Nepal we wanted to read about — in your inbox.</h3>
+              <p className="text-white/55 text-sm leading-relaxed">One thoughtful email a week. Destinations, festivals, practical updates. No spam.</p>
+            </div>
+            <div className="md:min-w-[320px]">
+              <NewsletterSignup source="footer" variant="footer" title="" subtitle="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Main footer */}
-      <div className="container max-w-[1200px] mx-auto px-5 py-16">
+      <div className="container max-w-[1200px] mx-auto px-5 pt-8 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
 
           {/* Brand column */}
