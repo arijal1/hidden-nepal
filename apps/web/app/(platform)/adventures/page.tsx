@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
@@ -70,7 +71,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
                 <StaggerItem key={adv.id}>
                   <Link href={`/adventures/${adv.slug}`} className="group block rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
                     <div className="relative aspect-[4/3] overflow-hidden">
-                      {adv.coverImageUrl && <img src={adv.coverImageUrl} alt={adv.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />}
+                      {adv.coverImageUrl && <Image src={adv.coverImageUrl} alt={adv.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px" className="object-cover group-hover:scale-105 transition-transform duration-700" />}
                       <div className="absolute inset-0 bg-gradient-to-t from-base-950 via-base-950/30 to-transparent" />
                       {adv.isSignature && <span className="absolute top-3 left-3 bg-brand-500/95 text-white text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full">Signature</span>}
                       <span className="absolute top-3 right-3 text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-md" style={{ background: accent + "cc", color: "#fff" }}>{TYPE_LABELS[adv.type] ?? adv.type}</span>

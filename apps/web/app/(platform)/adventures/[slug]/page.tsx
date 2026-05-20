@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getAdventure } from "@/lib/supabase/queries/adventures";
 import { InquiryForm } from "@/components/adventures/InquiryForm";
@@ -35,7 +36,7 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[450px]">
         {adv.coverImageUrl && (
-          <img src={adv.coverImageUrl} alt={adv.name} className="absolute inset-0 w-full h-full object-cover" />
+          <Image src={adv.coverImageUrl} alt={adv.name} fill sizes="100vw" priority className="object-cover" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-base-950 via-base-950/40 to-base-950/30" />
         <div className="absolute bottom-0 left-0 right-0 px-5 pb-10">

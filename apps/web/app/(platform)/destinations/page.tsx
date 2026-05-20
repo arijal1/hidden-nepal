@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getDestinations } from "@/lib/supabase/queries/destinations";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -248,7 +249,7 @@ function DestCard({ d, showProvince }: { d: any; showProvince?: boolean }) {
     <Link href={`/destinations/${d.slug}`} className="group block rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
       <div className="relative aspect-[4/3] overflow-hidden">
         {d.coverImageUrl && (
-          <img src={d.coverImageUrl} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <Image src={d.coverImageUrl} alt={d.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-base-950 via-base-950/30 to-transparent" />
         {d.isHiddenGem && (
