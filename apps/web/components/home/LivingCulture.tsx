@@ -236,10 +236,16 @@ export function LivingCulture() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.25} className="text-center">
-          <Link href="/plan" className="inline-flex items-center gap-2 border border-brand-500/40 hover:bg-brand-500/10 text-brand-400 px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
-            Plan a trip around a festival
-            <span>→</span>
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/festivals" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
+              Explore all festivals
+              <span>→</span>
+            </Link>
+            <Link href="/festivals/kathmandu-valley-jatra" className="inline-flex items-center gap-2 border border-brand-500/40 hover:bg-brand-500/10 text-brand-400 px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
+              Kathmandu Valley Jatras
+              <span>→</span>
+            </Link>
+          </div>
         </AnimatedSection>
       </div>
     </section>
