@@ -3,6 +3,41 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 
+// Resolve festival location to coords for Booking.com search
+// Generic regions ("Nationwide") default to Kathmandu — primary travel hub
+const CITY_COORDS: Record<string, { lat: number; lng: number; name: string }> = {
+  Kathmandu: { lat: 27.7172, lng: 85.3240, name: "Kathmandu" },
+  Patan: { lat: 27.6726, lng: 85.3239, name: "Patan" },
+  Lalitpur: { lat: 27.6710, lng: 85.3250, name: "Lalitpur" },
+  Bhaktapur: { lat: 27.6710, lng: 85.4298, name: "Bhaktapur" },
+  Kirtipur: { lat: 27.6786, lng: 85.2773, name: "Kirtipur" },
+  Pokhara: { lat: 28.2096, lng: 83.9856, name: "Pokhara" },
+  Lumbini: { lat: 27.4833, lng: 83.2761, name: "Lumbini" },
+  Boudhanath: { lat: 27.7215, lng: 85.3618, name: "Boudhanath" },
+  Pashupatinath: { lat: 27.7106, lng: 85.3486, name: "Pashupatinath" },
+  Janakpurdham: { lat: 26.7288, lng: 85.9266, name: "Janakpurdham" },
+  Janakpur: { lat: 26.7288, lng: 85.9266, name: "Janakpur" },
+  Gosaikunda: { lat: 28.0833, lng: 85.4167, name: "Gosaikunda" },
+  Namche: { lat: 27.8047, lng: 86.7099, name: "Namche Bazaar" },
+  Tengboche: { lat: 27.8367, lng: 86.7647, name: "Tengboche" },
+  Devghat: { lat: 27.7000, lng: 84.4333, name: "Devghat" },
+};
+
+function resolveBookingLocation(festival: Festival): { lat: number; lng: number; name: string } {
+  // 1. Try exact match on primary_region or first city
+  for (const candidate of [festival.primaryRegion, ...festival.cities]) {
+    if (!candidate) continue;
+    // Try exact key match
+    if (CITY_COORDS[candidate]) return CITY_COORDS[candidate];
+    // Try partial — e.g. "Tundikhel, Kathmandu" → Kathmandu
+    for (const cityKey of Object.keys(CITY_COORDS)) {
+      if (candidate.includes(cityKey)) return CITY_COORDS[cityKey];
+    }
+  }
+  // 2. Default to Kathmandu (primary travel hub for international visitors)
+  return CITY_COORDS.Kathmandu;
+}
+
 export function FestivalDetail({ festival }: { festival: Festival }) {
   const dateRange = formatDateRange(festival.startDate, festival.endDate);
 
@@ -135,14 +170,20 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
           )}
 
           {/* Affiliate */}
-          <AnimatedSection>
-            <HotelsNearby
-              contentType="adventure"
-              contentSlug={festival.slug}
-              contentName={festival.primaryRegion ?? festival.name}
-              searchQuery={`${festival.primaryRegion ?? "Nepal"} hotels`}
-            />
-          </AnimatedSection>
+          {(() => {
+            const loc = resolveBookingLocation(festival);
+            return (
+              <AnimatedSection>
+                <HotelsNearby
+                  contentType="adventure"
+                  contentSlug={festival.slug}
+                  contentName={`${festival.name} (${loc.name})`}
+                  latitude={loc.lat}
+                  longitude={loc.lng}
+                />
+              </AnimatedSection>
+            );
+          })()}
 
           {/* Related */}
           {festival.relatedDestinationSlugs.length > 0 && (
