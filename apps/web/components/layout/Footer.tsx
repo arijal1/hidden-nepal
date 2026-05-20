@@ -122,29 +122,7 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-16 p-8 rounded-2xl border border-white/[0.07] bg-brand-500/[0.04]">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-white font-display text-xl font-medium mb-1">
-                Nepal, delivered to your inbox
-              </h3>
-              <p className="text-white/40 text-sm">
-                New hidden gems, seasonal guides, safety alerts. No spam, ever.
-              </p>
-            </div>
-            <div className="flex gap-3 w-full md:w-auto">
-              <input
-                type="email"
-                placeholder="you@email.com"
-                className="flex-1 md:w-64 bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-white placeholder:text-white/25 text-sm outline-none focus:border-brand-500/50 transition-colors"
-              />
-              <button className="btn-primary px-5 py-3 rounded-xl text-sm whitespace-nowrap">
-                Subscribe ✦
-              </button>
-            </div>
-          </div>
-        </div>
+
       </div>
 
       {/* Bottom bar */}
