@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { websiteSchema } from "@/lib/seo/schema";
 import { getDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
-import { getTreks } from "@/lib/supabase/queries/treks";
+import { getTreks, getTrekCount } from "@/lib/supabase/queries/treks";
 import { HeroSection } from "@/components/home/HeroSection";
 import { StatsBanner } from "@/components/home/StatsBanner";
 import { DestinationsGrid } from "@/components/home/DestinationsGrid";
@@ -27,17 +27,19 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   // Fetch real data in parallel
-  const [destResp, gems, treks, totalTreksResp, adventures] = await Promise.all([
+  // Fetch everything in parallel — one round-trip instead of two
+  const [destResp, gems, treks, totalTreksResp, adventures, visualFramesResp] = await Promise.all([
     getDestinations({}, 1, 6),
     getHiddenGems(6),
     getTreks(undefined, 6),
-    getTreks(undefined, 1000),
+    getTrekCount(),
     getSignatureAdventures(),
+    getDestinations({}, 1, 24),
   ]);
   const destinations = destResp.data;
   const destinationCount = destResp.total ?? destResp.data.length;
-  const visualFrames = (await getDestinations({}, 1, 24)).data.filter((d: any) => d.coverImageUrl).slice(0, 8);
-  const trekCount = totalTreksResp.length;
+  const visualFrames = visualFramesResp.data.filter((d: any) => d.coverImageUrl).slice(0, 8);
+  const trekCount = totalTreksResp;
 
   return (
     <>

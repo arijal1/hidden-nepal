@@ -18,6 +18,8 @@ import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 
+export const revalidate = 3600;
+
 // ─── Static Generation ────────────────────────────────────────
 
 export async function generateStaticParams() {

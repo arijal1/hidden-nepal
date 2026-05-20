@@ -50,6 +50,16 @@ export async function getAllTrekSlugs(): Promise<string[]> {
 }
 
 
+export async function getTrekCount(): Promise<number> {
+  const { createAdminClient } = await import("@/lib/supabase/server");
+  const supabase = createAdminClient();
+  const { count } = await supabase
+    .from("treks")
+    .select("*", { count: "exact", head: true })
+    .eq("is_published", true);
+  return count ?? 0;
+}
+
 export async function getTrekBySlug(slug: string) {
   const supabase = await createClient();
   const { data, error } = await supabase
