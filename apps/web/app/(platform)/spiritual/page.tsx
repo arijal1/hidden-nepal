@@ -57,6 +57,16 @@ export default async function SpiritualPage() {
             <p className="text-white/55 text-base font-light mt-5 leading-relaxed">
               Hinduism, Buddhism, and Newari syncretism — Nepal is one of the world's most religiously layered countries. Temples are not museums here; they are still in daily use.
             </p>
+            <div className="flex flex-wrap gap-3 mt-6">
+              <Link href="/festivals" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-all">
+                Festivals & Jatras
+                <span>→</span>
+              </Link>
+              <Link href="/festivals/kathmandu-valley-jatra" className="inline-flex items-center gap-2 border border-brand-500/40 hover:bg-brand-500/10 text-brand-400 px-4 py-2 rounded-md text-sm font-medium transition-all">
+                Kathmandu Valley Jatras
+                <span>→</span>
+              </Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
