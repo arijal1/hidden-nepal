@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { getAdventure } from "@/lib/supabase/queries/adventures";
 import { InquiryForm } from "@/components/adventures/InquiryForm";
+import { WhatsAppButton } from "@/components/inquiry/WhatsAppButton";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
@@ -162,6 +163,9 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
                 </div>
               )}
 
+              <WhatsAppButton contentType="adventure" contentName={adv.name} className="w-full justify-center mb-3">
+                Chat on WhatsApp
+              </WhatsAppButton>
               <InquiryForm adventureId={adv.id} adventureName={adv.name} buttonClassName="w-full bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-md text-sm font-medium tracking-wide transition-all flex items-center justify-center gap-2" />
 
               <div className="mt-5 pt-5 border-t border-white/[0.08] space-y-3">

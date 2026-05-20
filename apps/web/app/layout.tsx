@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
+import { WhatsAppFloating } from "@/components/inquiry/WhatsAppFloating";
 import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
@@ -155,6 +156,7 @@ export default function RootLayout({
       <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1419" }}>
         <ClerkProvider>
           {children}
+          <WhatsAppFloating />
           <Toaster
             theme="dark"
             toastOptions={{
