@@ -18,7 +18,7 @@ export function PlannerTeaser() {
         <AnimatedSection className="text-center mb-12 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-3 mb-5">
             <div className="h-px w-10 bg-brand-500/60" />
-            <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 04 · Plan</span>
+            <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 05 · Plan</span>
             <div className="h-px w-10 bg-brand-500/60" />
           </div>
           <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>

@@ -37,7 +37,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
         <AnimatedSection className="flex items-end justify-between gap-4 flex-wrap mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 06 · Adventures</span>
+              <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 04 · Adventures</span>
               <div className="h-px w-16 bg-brand-500/60" />
             </div>
             <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>

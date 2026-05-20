@@ -121,7 +121,7 @@ export function LivingCulture() {
         <AnimatedSection className="mb-12 max-w-2xl mx-auto text-center">
           <div className="inline-flex items-center gap-3 mb-5">
             <div className="h-px w-10 bg-brand-500/60" />
-            <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 05 · Living Culture</span>
+            <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 06 · Living Culture</span>
             <div className="h-px w-10 bg-brand-500/60" />
           </div>
           <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
