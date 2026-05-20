@@ -67,9 +67,17 @@ export function AffiliateCard({ partner, partnerName, url, contentType, contentI
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
         </a>
 
-        <p className="text-white/30 text-[10px] mt-4">
-          We may earn a small commission if you book through this link, at no extra cost to you.
-        </p>
+        <div className="mt-4 inline-flex items-center gap-1.5 group/disc relative">
+          <span className="text-white/30 text-[10px] cursor-help" tabIndex={0} aria-label="Affiliate disclosure">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="inline">
+              <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </span>
+          <span className="text-white/35 text-[10px]">Disclosure</span>
+          <span className="invisible group-hover/disc:visible focus-within:visible absolute bottom-full left-0 mb-2 w-64 p-2.5 bg-base-900 border border-white/[0.12] rounded-md text-white/70 text-[11px] leading-snug shadow-xl z-10">
+            We may earn a small commission if you book through this link, at no extra cost to you.
+          </span>
+        </div>
       </div>
     </div>
   );
