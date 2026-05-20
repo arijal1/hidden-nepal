@@ -9,6 +9,8 @@ const footerLinks = {
     { label: "By Province", href: "/explore/provinces" },
     { label: "Near Me", href: "/nearby" },
     { label: "Seasonal Guide", href: "/explore/seasons" },
+    { label: "Festivals & Jatras", href: "/festivals" },
+    { label: "Kathmandu Valley Jatras", href: "/festivals/kathmandu-valley-jatra" },
   ],
   Trekking: [
     { label: "All Routes", href: "/treks" },

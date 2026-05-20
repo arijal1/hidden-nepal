@@ -44,6 +44,7 @@ const navItems: NavItem[] = [
       { label: "Trekking", href: "/treks", description: "From day hikes to 22-day Himalayan circuits", icon: Mountain },
       { label: "Adventure Sports", href: "/adventures", description: "Rafting, paragliding, bungee, mountain biking", icon: Zap },
       { label: "Spiritual & Cultural", href: "/spiritual", description: "Sacred temples, monasteries, and pilgrimage sites", icon: HandHeart },
+      { label: "Festivals & Jatras", href: "/festivals", description: "Year-round festival calendar and Newar jatras", icon: Sparkles },
     ],
   },
   {

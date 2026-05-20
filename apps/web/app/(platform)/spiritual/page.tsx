@@ -120,11 +120,30 @@ export default async function SpiritualPage() {
         </section>
       )}
 
+      {/* Festivals callout */}
+      <section className="container max-w-[1200px] mx-auto px-5 py-12">
+        <Link href="/festivals" className="block relative overflow-hidden rounded-2xl border border-white/[0.08] hover:border-brand-500/40 group transition-all">
+          <div className="bg-gradient-to-br from-brand-500/15 to-base-900 p-8 md:p-10">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-brand-400 text-[10px] font-mono tracking-[0.3em] uppercase">Festivals & Jatras</span>
+              <div className="h-px w-12 bg-brand-500/60" />
+            </div>
+            <h2 className="font-display text-white text-3xl md:text-4xl mb-3 group-hover:text-brand-400 transition-colors">
+              Time your trip around a festival
+            </h2>
+            <p className="text-white/65 text-base max-w-2xl leading-relaxed mb-5">
+              Chariot processions, masked dances, Buddha Jayanti at Lumbini, sadhus at Pashupatinath under one full moon — Nepal's spiritual life lives in its calendar.
+            </p>
+            <span className="text-brand-400 text-sm font-mono">Browse the festival calendar →</span>
+          </div>
+        </Link>
+      </section>
+
       {/* CTA */}
       <section className="container max-w-[1200px] mx-auto px-5 py-12 text-center">
-        <p className="text-white/60 text-base mb-4">Want to time your trip around a festival?</p>
+        <p className="text-white/60 text-base mb-4">Ready to plan a spiritual journey?</p>
         <Link href="/plan" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
-          Plan a spiritual journey <span>→</span>
+          Build your itinerary <span>→</span>
         </Link>
       </section>
     </div>
