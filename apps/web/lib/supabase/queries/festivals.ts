@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server";
 
 export type Festival = {
   id: string;
@@ -75,7 +75,7 @@ function transformRow(row: any): Festival {
 }
 
 export async function getAllFestivals(): Promise<Festival[]> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("festivals")
     .select("*")
@@ -86,7 +86,7 @@ export async function getAllFestivals(): Promise<Festival[]> {
 }
 
 export async function getFestivalsBySeason(season: string): Promise<Festival[]> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data } = await supabase
     .from("festivals")
     .select("*")
@@ -97,7 +97,7 @@ export async function getFestivalsBySeason(season: string): Promise<Festival[]> 
 }
 
 export async function getKathmanduValleyFestivals(): Promise<Festival[]> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data } = await supabase
     .from("festivals")
     .select("*")
@@ -108,7 +108,7 @@ export async function getKathmanduValleyFestivals(): Promise<Festival[]> {
 }
 
 export async function getFestivalBySlug(slug: string): Promise<Festival | null> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data } = await supabase
     .from("festivals")
     .select("*")
@@ -119,7 +119,7 @@ export async function getFestivalBySlug(slug: string): Promise<Festival | null> 
 }
 
 export async function getFestivalSlugs(): Promise<string[]> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data } = await supabase
     .from("festivals")
     .select("slug")
@@ -128,7 +128,7 @@ export async function getFestivalSlugs(): Promise<string[]> {
 }
 
 export async function getUpcomingFestivals(limit = 6): Promise<Festival[]> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const { data } = await supabase
     .from("festivals")
