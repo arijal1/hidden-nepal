@@ -41,10 +41,8 @@ const footerLinks = {
 };
 
 const socials = [
-  { label: "Instagram", href: "https://instagram.com/hiddennepal", icon: "📸" },
-  { label: "YouTube", href: "https://youtube.com/@hiddennepal", icon: "▶" },
-  { label: "X (Twitter)", href: "https://x.com/hiddennepal", icon: "✕" },
-  { label: "Facebook", href: "https://facebook.com/hiddennepal", icon: "f" },
+  { label: "Instagram", href: "https://www.instagram.com/hideoutnepal", icon: "📸" },
+  { label: "Facebook", href: "https://www.facebook.com/share/18wK52N9eC/", icon: "f" },
 ];
 
 // ─── Footer ───────────────────────────────────────────
