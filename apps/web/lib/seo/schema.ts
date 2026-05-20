@@ -1,12 +1,41 @@
-// lib/seo/schema.ts
-// JSON-LD structured data generators for SEO
-
+// lib/seo/schema.ts — Structured data generators for SEO
 import type { Destination, Trek, Review } from "@/types";
+import type { Festival } from "@/lib/supabase/queries/festivals";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
+const BRAND_NAME = "Hideout Nepal";
+
+// ─── Organization (site-wide) ─────────────────────────
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: BRAND_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/hideout-logo.png`,
+    sameAs: [],
+    description: "Curated travel discovery platform for Nepal — destinations, treks, adventures, festivals, and trip planning.",
+  };
+}
+
+// ─── Website (with search) ────────────────────────────
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: BRAND_NAME,
+    url: SITE_URL,
+    description: "Curated travel discovery platform for Nepal.",
+    publisher: { "@type": "Organization", name: BRAND_NAME, url: SITE_URL },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
 
 // ─── Tourist Attraction ───────────────────────────────
-
 export function destinationSchema(destination: Destination) {
   return {
     "@context": "https://schema.org",
@@ -36,39 +65,68 @@ export function destinationSchema(destination: Destination) {
           },
         }
       : {}),
-    touristType: "Adventure travelers, Backpackers, Trekkers",
+    touristType: "Adventure travelers, Backpackers, Trekkers, Cultural travelers",
   };
 }
 
-// ─── Trekking Route ───────────────────────────────────
-
+// ─── Trek (enhanced: TouristTrip with itinerary) ──────
 export function trekSchema(trek: Trek) {
   return {
     "@context": "https://schema.org",
-    "@type": "ExerciseAction",
+    "@type": "TouristTrip",
     name: trek.name,
     description: trek.description,
     url: `${SITE_URL}/treks/${trek.slug}`,
     image: trek.coverImageUrl,
-    distance: {
-      "@type": "QuantitativeValue",
-      value: trek.distanceKm,
-      unitCode: "KMT",
-    },
-    exerciseType: "Hiking",
-    location: {
-      "@type": "Place",
-      name: trek.startPoint,
-      address: { "@type": "PostalAddress", addressCountry: "NP" },
+    touristType: "Trekkers, Adventure travelers",
+    ...(trek.distanceKm
+      ? {
+          subjectOf: {
+            "@type": "ExerciseAction",
+            exerciseType: "Hiking",
+            distance: { "@type": "QuantitativeValue", value: trek.distanceKm, unitCode: "KMT" },
+          },
+        }
+      : {}),
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: trek.durationDays ?? 1,
+      itemListElement: [
+        {
+          "@type": "Place",
+          name: trek.startPoint ?? "Start point",
+          address: { "@type": "PostalAddress", addressCountry: "NP" },
+        },
+      ],
     },
   };
 }
 
-// ─── Breadcrumb ───────────────────────────────────────
+// ─── Festival (Event schema) ──────────────────────────
+export function festivalSchema(festival: Festival) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    name: festival.name,
+    alternateName: festival.nameNepali ?? undefined,
+    description: festival.description,
+    startDate: festival.startDate,
+    endDate: festival.endDate ?? festival.startDate,
+    url: `${SITE_URL}/festivals/${festival.slug}`,
+    image: festival.coverImageUrl ?? undefined,
+    location: {
+      "@type": "Place",
+      name: festival.primaryRegion ?? "Nepal",
+      address: { "@type": "PostalAddress", addressCountry: "NP", addressRegion: festival.primaryRegion ?? "" },
+    },
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    organizer: { "@type": "Organization", name: BRAND_NAME, url: SITE_URL },
+  };
+}
 
-export function breadcrumbSchema(
-  items: { name: string; url: string }[]
-) {
+// ─── Breadcrumb ───────────────────────────────────────
+export function breadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -82,10 +140,7 @@ export function breadcrumbSchema(
 }
 
 // ─── FAQ ──────────────────────────────────────────────
-
-export function faqSchema(
-  items: { question: string; answer: string }[]
-) {
+export function faqSchema(items: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -94,25 +149,5 @@ export function faqSchema(
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
-  };
-}
-
-// ─── Website ──────────────────────────────────────────
-
-export function websiteSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Hidden Nepal",
-    url: SITE_URL,
-    description: "The ultimate digital companion for exploring Nepal.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }

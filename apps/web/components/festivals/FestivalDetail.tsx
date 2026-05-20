@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
 import type { Festival } from "@/lib/supabase/queries/festivals";
+import { festivalSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
 
 // Resolve festival location to coords for Booking.com search
 // Generic regions ("Nationwide") default to Kathmandu — primary travel hub
@@ -43,29 +44,20 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
 
   return (
     <>
-      {/* Schema.org Event markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Festival",
-            name: festival.name,
-            alternateName: festival.nameNepali,
-            description: festival.description,
-            startDate: festival.startDate,
-            endDate: festival.endDate ?? festival.startDate,
-            location: {
-              "@type": "Place",
-              name: festival.primaryRegion,
-              address: { "@type": "PostalAddress", addressCountry: "NP", addressRegion: festival.primaryRegion },
-            },
-            eventStatus: "https://schema.org/EventScheduled",
-            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-            organizer: { "@type": "Organization", name: "Hideout Nepal", url: "https://hideoutnepal.com" },
-          }),
-        }}
-      />
+      {/* Schema.org JSON-LD: Festival + Breadcrumb + FAQ */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(festivalSchema(festival)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(breadcrumbSchema([
+          { name: "Home", url: "https://hideoutnepal.com" },
+          { name: "Festivals", url: "https://hideoutnepal.com/festivals" },
+          { name: festival.name, url: `https://hideoutnepal.com/festivals/${festival.slug}` },
+        ]))
+      }} />
+      {festival.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema(festival.faqs.map((f: any) => ({ question: f.q, answer: f.a }))))
+        }} />
+      )}
 
       <div className="min-h-screen bg-base-950 pb-24">
         {/* Hero */}

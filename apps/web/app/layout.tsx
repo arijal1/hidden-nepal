@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
@@ -147,6 +148,9 @@ export default function RootLayout({
           href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css"
           rel="stylesheet"
         />
+        {/* Site-wide structured data */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
       </head>
       <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1419" }}>
         <ClerkProvider>
