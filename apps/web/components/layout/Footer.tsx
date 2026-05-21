@@ -35,7 +35,8 @@ const footerLinks = {
     { label: "About Hideout Nepal", href: "/about" },
     { label: "Data Sources", href: "/about#data-sources" },
     { label: "Disclaimer", href: "/about#disclaimer" },
-    { label: "Privacy", href: "/about#data-collection" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
     { label: "Contact", href: "/about#contact" },
   ],
 };
