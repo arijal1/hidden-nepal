@@ -161,7 +161,7 @@ export default function TermsPage() {
 
           <h2>15. Contact</h2>
           <p>
-            Questions or concerns? Email <a href="mailto:info@hideoutnepal.com">info@hideoutnepal.com</a>.
+            Questions or concerns? Email <a href="mailto:hello@hideoutnepal.com">hello@hideoutnepal.com</a>.
           </p>
 
         </article>

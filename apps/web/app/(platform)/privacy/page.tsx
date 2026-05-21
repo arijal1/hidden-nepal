@@ -108,7 +108,7 @@ export default function PrivacyPage() {
             <li>Lodge a complaint with the <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">Office of the Australian Information Commissioner (OAIC)</a></li>
           </ul>
           <p>
-            To exercise any of these rights, email <a href="mailto:info@hideoutnepal.com">info@hideoutnepal.com</a>. We respond within 30 days.
+            To exercise any of these rights, email <a href="mailto:hello@hideoutnepal.com">hello@hideoutnepal.com</a>. We respond within 30 days.
           </p>
 
           <h2>9. Data security</h2>
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
 
           <h2>12. Contact us</h2>
           <p>
-            Questions about this policy or your data? Email <a href="mailto:info@hideoutnepal.com">info@hideoutnepal.com</a>.
+            Questions about this policy or your data? Email <a href="mailto:hello@hideoutnepal.com">hello@hideoutnepal.com</a>.
           </p>
 
         </article>

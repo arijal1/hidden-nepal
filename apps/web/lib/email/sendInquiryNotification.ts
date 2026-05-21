@@ -57,7 +57,7 @@ export async function sendInquiryNotification(data: InquiryEmailData) {
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const result = await resend.emails.send({
-      from: "Hideout Nepal <info@hideoutnepal.com>",
+      from: "Hideout Nepal <hello@hideoutnepal.com>",
       to,
       replyTo: data.email,
       subject,

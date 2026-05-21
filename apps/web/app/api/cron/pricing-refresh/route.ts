@@ -131,7 +131,7 @@ Only include entries you're confident need updating. Skip stable items. Be conse
     </div>`;
 
     await resend.emails.send({
-      from: "Hideout Nepal <info@hideoutnepal.com>",
+      from: "Hideout Nepal <hello@hideoutnepal.com>",
       to: process.env.INQUIRY_NOTIFICATION_EMAIL,
       subject: `📊 Monthly pricing review — ${suggestions.length} AI suggestion(s)`,
       html,

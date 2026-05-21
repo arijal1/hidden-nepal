@@ -61,7 +61,7 @@ export async function sendWelcomeEmail(opts: {
 
   try {
     const result = await resend.emails.send({
-      from: "Hideout Nepal <info@hideoutnepal.com>",
+      from: "Hideout Nepal <hello@hideoutnepal.com>",
       to: opts.email,
       subject: "Welcome to Hideout Nepal 🇳🇵",
       html,
