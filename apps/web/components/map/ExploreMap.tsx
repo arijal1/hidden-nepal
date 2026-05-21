@@ -14,7 +14,11 @@ export function ExploreMap({ markers }: ExploreMapProps) {
   useEffect(() => {
     if (!mapRef.current || !process.env.NEXT_PUBLIC_MAPBOX_TOKEN) return;
 
+    let mapInstance: any = null;
+    let cancelled = false;
+
     import("mapbox-gl").then((module) => {
+      if (cancelled) return;
       const mapboxgl = module.default ?? module;
       mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
 
@@ -69,7 +73,16 @@ export function ExploreMap({ markers }: ExploreMapProps) {
 
         setLoaded(true);
       });
+
+      mapInstance = map;
     });
+
+    return () => {
+      cancelled = true;
+      if (mapInstance) {
+        try { mapInstance.remove(); } catch {}
+      }
+    };
   }, [markers]);
 
   return (
