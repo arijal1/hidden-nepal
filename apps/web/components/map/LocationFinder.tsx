@@ -238,7 +238,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
                 mono
               />
               {enriched.elevationM && (
-                <InfoRow label="Elevation" value={`${enriched.elevationM.toLocaleString()}m`} mono />
+                <InfoRow label="Elevation" value={`${enriched.elevationM.toLocaleString("en-US")}m`} mono />
               )}
 
               <div>

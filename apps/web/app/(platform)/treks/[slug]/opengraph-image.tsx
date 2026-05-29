@@ -39,7 +39,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             </div>
             <div style={{ display: "flex", gap: 24, fontSize: 22, color: "rgba(255,255,255,0.7)", fontFamily: "monospace" }}>
               {trek?.durationDays && <span>{trek.durationDays} days</span>}
-              {trek?.maxElevationM && <span>↑ {trek.maxElevationM.toLocaleString()}m</span>}
+              {trek?.maxElevationM && <span>↑ {trek.maxElevationM.toLocaleString("en-US")}m</span>}
             </div>
           </div>
         </div>

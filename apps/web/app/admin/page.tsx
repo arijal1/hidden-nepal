@@ -88,7 +88,7 @@ export default async function AdminLandingPage() {
                     <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${i.status === "new" ? "bg-blue-400/15 text-blue-400" : "bg-white/5 text-white/40"}`}>{i.status}</span>
                   </div>
                   <p className="text-white/40 text-xs truncate">{i.adventure?.name ?? i.inquiry_type}</p>
-                  <p className="text-white/30 text-[10px] font-mono mt-1">{new Date(i.created_at).toLocaleString()}</p>
+                  <p className="text-white/30 text-[10px] font-mono mt-1">{new Date(i.created_at).toLocaleString("en-US")}</p>
                 </Link>
               ))}
             </div>

@@ -48,7 +48,7 @@ function Row({ item }: { item: any }) {
         body: JSON.stringify({ data }),
       });
       if (res.ok) {
-        setSavedAt(new Date().toLocaleTimeString());
+        setSavedAt(new Date().toLocaleTimeString("en-US"));
         router.refresh();
       }
     } finally {
@@ -68,7 +68,7 @@ function Row({ item }: { item: any }) {
         </div>
         <div className="text-right">
           <p className={`text-[10px] font-mono ${isStale ? "text-yellow-400" : "text-white/30"}`}>
-            {lastUpdate ? `Updated ${lastUpdate.toLocaleDateString()}` : "Never edited"}
+            {lastUpdate ? `Updated ${lastUpdate.toLocaleDateString("en-US")}` : "Never edited"}
           </p>
         </div>
       </div>

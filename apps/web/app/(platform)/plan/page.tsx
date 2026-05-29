@@ -127,7 +127,7 @@ function StepBudget() {
       <div>
         <div className="flex justify-between items-baseline mb-3">
           <span className="text-white/50 text-sm font-mono uppercase tracking-wider">Total Budget (USD)</span>
-          <span className="text-gold-400 font-display text-4xl font-medium">${input.budgetUsd.toLocaleString()}</span>
+          <span className="text-gold-400 font-display text-4xl font-medium">${input.budgetUsd.toLocaleString("en-US")}</span>
         </div>
         <input
           type="range" min={300} max={6000} step={50} value={input.budgetUsd}
@@ -151,7 +151,7 @@ function StepBudget() {
             )}
           >
             <div className="text-sm font-medium">{p.label}</div>
-            <div className="text-xs font-mono text-gold-400/70 mt-0.5">${p.amount.toLocaleString()} USD</div>
+            <div className="text-xs font-mono text-gold-400/70 mt-0.5">${p.amount.toLocaleString("en-US")} USD</div>
             <div className="text-xs text-white/30 mt-0.5">{p.desc}</div>
           </button>
         ))}
@@ -382,7 +382,7 @@ function ItineraryResult({ itinerary }: { itinerary: GeneratedItinerary }) {
 
       {/* Budget breakdown */}
       <div className="glass-card p-5">
-        <p className="section-label mb-4">Budget Breakdown — ~${total.toLocaleString()} total</p>
+        <p className="section-label mb-4">Budget Breakdown — ~${total.toLocaleString("en-US")} total</p>
         <div className="grid grid-cols-4 gap-4">
           {Object.entries(itinerary.totalBudgetBreakdown).map(([key, val]) => (
             <div key={key}>
@@ -611,7 +611,7 @@ export default function PlanPage() {
                 <p className="section-label mb-5">Your Trip Summary</p>
                 <dl className="space-y-4">
                   <SummaryRow label="Duration" value={`${input.days} days`} />
-                  <SummaryRow label="Budget" value={`$${input.budgetUsd.toLocaleString()} USD`} />
+                  <SummaryRow label="Budget" value={`$${input.budgetUsd.toLocaleString("en-US")} USD`} />
                   <SummaryRow label="Style" value={TRAVEL_STYLES.find(s => s.value === input.travelStyle)?.label ?? input.travelStyle} />
                   <SummaryRow label="Trekking" value={input.trekkingLevel} />
                   {input.interests.length > 0 && (

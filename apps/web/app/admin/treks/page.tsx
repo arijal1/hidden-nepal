@@ -47,7 +47,7 @@ export default async function AdminTreksPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-white/50 text-xs font-mono">{trek.duration_days}d</td>
-                  <td className="px-4 py-3 text-white/50 text-xs font-mono">{trek.max_elevation_m?.toLocaleString()}m</td>
+                  <td className="px-4 py-3 text-white/50 text-xs font-mono">{trek.max_elevation_m?.toLocaleString("en-US")}m</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs ${trek.permit_required ? "text-gold-400" : "text-white/30"}`}>
                       {trek.permit_required ? "Required" : "None"}

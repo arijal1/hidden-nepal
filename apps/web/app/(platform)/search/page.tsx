@@ -147,7 +147,7 @@ export default async function SearchPage({
                       <div>
                         <p className="text-white/85 text-sm font-medium">{t.name}</p>
                         <p className="text-white/35 text-xs font-mono mt-0.5 capitalize">{t.difficulty} · {t.duration_days} days</p>
-                        <p className="text-white/30 text-xs mt-1">↑ {t.max_elevation_m?.toLocaleString()}m</p>
+                        <p className="text-white/30 text-xs mt-1">↑ {t.max_elevation_m?.toLocaleString("en-US")}m</p>
                       </div>
                     </Link>
                   </StaggerItem>

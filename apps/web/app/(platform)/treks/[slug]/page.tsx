@@ -73,7 +73,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
             <h1 className="text-display-xl text-white mb-3">{trek.name}</h1>
             <div className="flex flex-wrap gap-6 text-sm font-mono">
               <span className="text-white/50">📅 {trek.durationDays} days</span>
-              <span className="text-white/50">↑ {trek.maxElevationM?.toLocaleString()}m max</span>
+              <span className="text-white/50">↑ {trek.maxElevationM?.toLocaleString("en-US")}m max</span>
               <span className="text-white/50">📏 {trek.distanceKm}km</span>
               <span className="text-white/50">🚩 {trek.startPoint} → {trek.endPoint}</span>
             </div>
@@ -167,7 +167,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   <h3 className="section-label mb-4">Quick Stats</h3>
                   <dl className="space-y-3">
                     <FactRow label="Duration" value={`${trek.durationDays} days`} />
-                    <FactRow label="Max Elevation" value={`${trek.maxElevationM?.toLocaleString()}m`} />
+                    <FactRow label="Max Elevation" value={`${trek.maxElevationM?.toLocaleString("en-US")}m`} />
                     <FactRow label="Distance" value={`${trek.distanceKm}km`} />
                     <FactRow label="Difficulty" value={cfg.label} valueStyle={{ color: cfg.color }} />
                     <FactRow label="Start" value={trek.startPoint} />

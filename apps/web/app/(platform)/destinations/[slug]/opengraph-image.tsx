@@ -60,7 +60,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             </div>
             {destination?.elevationM && (
               <span style={{ fontSize: 22, color: "rgba(255,255,255,0.7)", fontFamily: "monospace" }}>
-                ↑ {destination.elevationM.toLocaleString()}m
+                ↑ {destination.elevationM.toLocaleString("en-US")}m
               </span>
             )}
           </div>

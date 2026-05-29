@@ -83,7 +83,7 @@ export default async function DestinationPage({
           <AnimatedSection>
             <div className="flex flex-wrap items-center gap-6 py-8 border-b border-white/[0.06]">
               {destination.elevationM && (
-                <StatItem icon="↑" label="Elevation" value={`${destination.elevationM.toLocaleString()}m`} />
+                <StatItem icon="↑" label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m`} />
               )}
               <StatItem icon="⭐" label="Rating" value={`${destination.avgRating} (${destination.reviewCount} reviews)`} />
               <StatItem icon="🗓" label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />
@@ -220,7 +220,7 @@ export default async function DestinationPage({
                     <FactRow label="Category" value={capitalize(destination.category.replace("_", " "))} />
                     <FactRow label="Province" value={destination.province} />
                     {destination.elevationM && (
-                      <FactRow label="Elevation" value={`${destination.elevationM.toLocaleString()}m / ${Math.round(destination.elevationM * 3.281).toLocaleString()}ft`} />
+                      <FactRow label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m / ${Math.round(destination.elevationM * 3.281).toLocaleString("en-US")}ft`} />
                     )}
                     <FactRow label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />
                     {destination.isHiddenGem && (

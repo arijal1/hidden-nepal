@@ -70,14 +70,14 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-white/40 text-xs font-mono">{new Date(i.created_at).toLocaleString()}</p>
+                  <p className="text-white/40 text-xs font-mono">{new Date(i.created_at).toLocaleString("en-US")}</p>
                   {i.adventure && <p className="text-brand-400 text-sm mt-1">{i.adventure.name}</p>}
                   {i.destination && <p className="text-brand-400 text-sm mt-1">{i.destination.name}</p>}
                 </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-3">
-                {i.preferred_date && <Stat label="Date" value={new Date(i.preferred_date).toLocaleDateString()} />}
+                {i.preferred_date && <Stat label="Date" value={new Date(i.preferred_date).toLocaleDateString("en-US")} />}
                 {i.flexible_dates && <Stat label="Flexible?" value="Yes" />}
                 {i.group_size && <Stat label="Group" value={String(i.group_size)} />}
                 {i.budget_usd && <Stat label="Budget" value={`$${i.budget_usd}`} />}

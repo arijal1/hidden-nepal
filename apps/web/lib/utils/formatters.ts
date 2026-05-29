@@ -31,7 +31,7 @@ export function formatUSD(amount: number): string {
 // ─── Elevation ────────────────────────────────────────
 
 export function formatElevation(meters: number): string {
-  return `${meters.toLocaleString()}m`;
+  return `${meters.toLocaleString("en-US")}m`;
 }
 
 export function metersToFeet(meters: number): number {

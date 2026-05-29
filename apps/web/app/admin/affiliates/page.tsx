@@ -145,7 +145,7 @@ export default async function AffiliatesAdminPage() {
                   <span className="text-white/70">{c.content_type}/{c.content_slug}</span>
                   {c.country_code && <span className="text-white/30 text-xs ml-2">· {c.country_code}</span>}
                 </div>
-                <span className="text-white/30 text-xs font-mono">{new Date(c.created_at).toLocaleString()}</span>
+                <span className="text-white/30 text-xs font-mono">{new Date(c.created_at).toLocaleString("en-US")}</span>
               </div>
             ))}
           </div>
@@ -163,7 +163,7 @@ function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="bg-base-900 border border-white/[0.08] rounded-xl p-5">
       <p className="text-white/40 text-xs font-mono uppercase tracking-widest mb-2">{label}</p>
-      <p className="text-white font-display text-4xl">{value.toLocaleString()}</p>
+      <p className="text-white font-display text-4xl">{value.toLocaleString("en-US")}</p>
     </div>
   );
 }

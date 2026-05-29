@@ -118,7 +118,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
               {destination.coordinates && (
                 <p className="text-white/25 text-xs font-mono tracking-wider">
                   {destination.coordinates.lat.toFixed(4)}°N · {destination.coordinates.lng.toFixed(4)}°E
-                  {destination.elevationM && ` · ${destination.elevationM.toLocaleString()}m`}
+                  {destination.elevationM && ` · ${destination.elevationM.toLocaleString("en-US")}m`}
                 </p>
               )}
             </motion.div>

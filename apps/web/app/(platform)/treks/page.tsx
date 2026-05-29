@@ -132,7 +132,7 @@ function TrekCard({ trek }: { trek: any }) {
         <h3 className="text-white font-display font-semibold text-lg mb-3">{trek.name}</h3>
         <div className="grid grid-cols-3 gap-3 text-center">
           <Stat label="Days" value={trek.durationDays} />
-          <Stat label="Max Elev" value={`${trek.maxElevationM?.toLocaleString()}m`} />
+          <Stat label="Max Elev" value={`${trek.maxElevationM?.toLocaleString("en-US")}m`} />
           <Stat label="Distance" value={`${trek.distanceKm}km`} />
         </div>
         <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/[0.06]">

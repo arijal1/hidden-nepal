@@ -46,7 +46,7 @@ export function ReviewModerationClient({ reviews: initial }: { reviews: any[] })
               <p className="text-white/45 text-sm leading-relaxed line-clamp-3">{review.body}</p>
               <p className="text-white/20 text-xs font-mono mt-2">
                 {review.profiles?.full_name ?? review.profiles?.username ?? "Anonymous"} ·{" "}
-                {new Date(review.created_at).toLocaleDateString()}
+                {new Date(review.created_at).toLocaleDateString("en-US")}
               </p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">

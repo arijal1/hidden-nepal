@@ -239,7 +239,7 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
           {chartItems.filter(i => i.value > 0).map((item) => (
             <div key={item.label} className="text-xs">
               <div className="flex items-center gap-1.5 mb-0.5"><span className="w-2 h-2 rounded-full" style={{ background: item.color }} /><span className="text-white/55">{item.label}</span></div>
-              <p className="text-white font-mono">${Math.round(item.value).toLocaleString()}</p>
+              <p className="text-white font-mono">${Math.round(item.value).toLocaleString("en-US")}</p>
             </div>
           ))}
         </div>
@@ -292,7 +292,7 @@ function Row({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex justify-between items-baseline border-b border-white/[0.04] py-1.5">
       <span className="text-white/65">{label}</span>
-      <span className="text-white font-mono">${Math.round(value).toLocaleString()}</span>
+      <span className="text-white font-mono">${Math.round(value).toLocaleString("en-US")}</span>
     </div>
   );
 }

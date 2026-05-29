@@ -64,7 +64,7 @@ export function WeatherWidget({ lat, lng, elevationM, name }: WeatherWidgetProps
           </p>
           {elevationM && (
             <p className="text-white/20 text-xs font-mono">
-              ↑ {elevationM.toLocaleString()}m
+              ↑ {elevationM.toLocaleString("en-US")}m
             </p>
           )}
         </div>

@@ -71,7 +71,7 @@ function TrekCard({ trek }: { trek: any }) {
         <span className="text-white/20">·</span>
         <span style={{ color: cfg.color }}>{cfg.label}</span>
         <span className="text-white/20">·</span>
-        <span className="text-white/40">↑ {trek.maxElevationM?.toLocaleString() ?? trek.elevation}m</span>
+        <span className="text-white/40">↑ {trek.maxElevationM?.toLocaleString("en-US") ?? trek.elevation}m</span>
       </div>
       <div className="mt-3 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
         <div

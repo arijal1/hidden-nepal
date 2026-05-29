@@ -59,7 +59,7 @@ export function StageCards({ stages }: { stages: TrekStage[] }) {
                       <span className="text-brand-400">↑ +{stage.elevationGainM}m gain</span>
                     )}
                     {stage.maxElevationM && (
-                      <span className="text-white/40">Max: {stage.maxElevationM.toLocaleString()}m</span>
+                      <span className="text-white/40">Max: {stage.maxElevationM.toLocaleString("en-US")}m</span>
                     )}
                     {stage.accommodation && (
                       <span className="text-white/40">🏨 {stage.accommodation}</span>
