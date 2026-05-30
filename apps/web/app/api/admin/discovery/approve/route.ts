@@ -2,6 +2,32 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 
+
+// Map raw source category → destination_category enum
+function mapCategory(raw?: string | null): string {
+  if (!raw) return "hidden_gem";
+  const c = raw.toLowerCase();
+  if (/^(city|town|capital|metropolis)/.test(c)) return "city";
+  if (/^(village|hamlet|locality)/.test(c)) return "village";
+  if (/lake|reservoir|pond|water/.test(c)) return "lake";
+  if (/waterfall/.test(c)) return "waterfall";
+  if (/peak|mountain|summit|hill/.test(c)) return "viewpoint";
+  if (/viewpoint|attraction|tourism/.test(c)) return "viewpoint";
+  if (/temple|monastery|stupa|shrine|religious|place_of_worship/.test(c)) return "temple";
+  if (/valley/.test(c)) return "valley";
+  if (/park|protected|reserve|national/.test(c)) return "park";
+  if (/heritage|museum|historic|cultural|fort|palace|durbar/.test(c)) return "cultural";
+  if (/trek|trail|route/.test(c)) return "trek";
+  return "hidden_gem";
+}
+
+const VALID_PROVINCES = ["Koshi","Madhesh","Bagmati","Gandaki","Lumbini","Karnali","Sudurpashchim"];
+function normalizeProvince(raw?: string | null): string {
+  if (!raw) return "Bagmati"; // safest default — admin can change
+  const match = VALID_PROVINCES.find(p => p.toLowerCase() === raw.toLowerCase().trim());
+  return match ?? "Bagmati";
+}
+
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
@@ -40,8 +66,8 @@ export async function POST(req: NextRequest) {
           name_nepali: merged.name_nepali ?? null,
           tagline: merged.description_short ?? merged.description?.slice(0, 200) ?? null,
           description: merged.description,
-          province: merged.province ?? null,
-          category: merged.category ?? null,
+          province: normalizeProvince(edits?.province ?? merged.province),
+          category: mapCategory(edits?.category ?? merged.category),
           elevation_m: merged.elevation_m ?? null,
           coordinates: merged.latitude && merged.longitude
             ? `POINT(${merged.longitude} ${merged.latitude})`

@@ -357,7 +357,7 @@ function QueueTab() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="grid grid-cols-3 gap-3 mb-4">
               <div>
                 <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Slug</label>
                 <input
@@ -368,13 +368,24 @@ function QueueTab() {
                 />
               </div>
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Province</label>
-                <input
-                  type="text"
-                  defaultValue={current.province ?? ""}
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Province *</label>
+                <select
+                  defaultValue={current.province ?? "Bagmati"}
                   onChange={e => setEditing({ ...editing, province: e.target.value })}
                   className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none"
-                />
+                >
+                  {["Koshi","Madhesh","Bagmati","Gandaki","Lumbini","Karnali","Sudurpashchim"].map(p => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Category *</label>
+                <select
+                  defaultValue={current.category ?? "hidden_gem"}
+                  onChange={e => setEditing({ ...editing, category: e.target.value })}
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none"
+                >
+                  {["city","village","lake","trek","temple","waterfall","viewpoint","valley","park","cultural","hidden_gem"].map(c => <option key={c} value={c}>{c}</option>)}
+                </select>
               </div>
             </div>
 
