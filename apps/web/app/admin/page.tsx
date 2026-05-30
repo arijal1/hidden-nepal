@@ -37,6 +37,9 @@ const QUICK_ACTIONS = [
     { name: "Discovery Dashboard", href: "/admin/discovery", desc: "Search OSM + Wikipedia + Wikidata + Mapbox" },
     { name: "Trek Import", href: "/admin/trek-import", desc: "Import curated treks" },
   ]},
+  { label: "Marketing", items: [
+    { name: "Social Posts", href: "/admin/social", desc: "Generate + approve social media posts" },
+  ]},
   { label: "Quality & Routes", items: [
     { name: "Data Quality", href: "/admin/data-quality", desc: "Find & AI-fill gaps" },
     { name: "Trek Routes", href: "/admin/trek-routes", desc: "Edit waypoints" },

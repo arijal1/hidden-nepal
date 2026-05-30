@@ -1,0 +1,304 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
+const PLATFORMS = [
+  { id: "pinterest", label: "Pinterest", icon: "📌", color: "text-red-400" },
+  { id: "instagram", label: "Instagram", icon: "◉", color: "text-pink-400" },
+  { id: "reddit", label: "Reddit", icon: "▼", color: "text-orange-400" },
+  { id: "facebook", label: "Facebook", icon: "f", color: "text-blue-400" },
+  { id: "youtube_shorts", label: "YT Shorts", icon: "▶", color: "text-red-500" },
+  { id: "tiktok", label: "TikTok", icon: "♪", color: "text-violet-400" },
+  { id: "x", label: "X", icon: "✕", color: "text-white/60" },
+];
+
+export function SocialClient({ entities }: { entities: any }) {
+  const [tab, setTab] = useState<"generate" | "queue">("generate");
+
+  return (
+    <div className="min-h-screen bg-base-950 px-5 py-10">
+      <div className="max-w-[1200px] mx-auto">
+        <header className="mb-8">
+          <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2">Admin</p>
+          <h1 className="text-white font-display text-3xl md:text-4xl">Social Dashboard</h1>
+          <p className="text-white/55 text-sm mt-2">AI-generate platform-specific posts. Review, edit, approve.</p>
+        </header>
+
+        <div className="flex gap-1 border-b border-white/[0.08] mb-6">
+          {[
+            { id: "generate", label: "Generate" },
+            { id: "queue", label: "Review Queue" },
+          ].map(t => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id as any)}
+              className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
+                tab === t.id ? "text-brand-400 border-brand-500" : "text-white/45 border-transparent hover:text-white/70"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "generate" && <GenerateTab entities={entities} />}
+        {tab === "queue" && <QueueTab />}
+      </div>
+    </div>
+  );
+}
+
+function GenerateTab({ entities }: { entities: any }) {
+  const [entityType, setEntityType] = useState<"destination" | "trek" | "adventure" | "festival">("destination");
+  const [selectedEntity, setSelectedEntity] = useState<any>(null);
+  const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["pinterest", "instagram", "reddit"]));
+  const [generating, setGenerating] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const entityList = entities[entityType + "s"] ?? entities[entityType + "s"] ?? [];
+
+  function togglePlatform(p: string) {
+    const next = new Set(selectedPlatforms);
+    if (next.has(p)) next.delete(p);
+    else next.add(p);
+    setSelectedPlatforms(next);
+  }
+
+  async function generate() {
+    if (!selectedEntity || selectedPlatforms.size === 0) return;
+    setGenerating(true);
+    setMsg(null);
+    try {
+      const r = await fetch("/api/admin/social/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entityType,
+          entityId: selectedEntity.id,
+          platforms: Array.from(selectedPlatforms),
+        }),
+      });
+      const data = await r.json();
+      if (data.success) {
+        setMsg(`✓ Generated ${data.generated} drafts. Review them in the Queue tab.`);
+      } else {
+        setMsg(`✗ ${data.error}`);
+      }
+    } catch (e: any) {
+      setMsg(`✗ ${e.message}`);
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Entity type selector */}
+      <div className="flex gap-2 flex-wrap">
+        {["destination", "trek", "adventure", "festival"].map(t => (
+          <button
+            key={t}
+            onClick={() => { setEntityType(t as any); setSelectedEntity(null); }}
+            className={`px-4 py-2 rounded-md text-sm transition-colors ${
+              entityType === t ? "bg-brand-500/15 text-brand-400 border border-brand-500/30"
+                              : "bg-white/[0.03] text-white/55 border border-white/[0.08] hover:bg-white/[0.06]"
+            }`}
+          >
+            {t.charAt(0).toUpperCase() + t.slice(1)}s
+          </button>
+        ))}
+      </div>
+
+      {/* Entity grid */}
+      <div>
+        <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Pick a {entityType} to generate posts about</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 max-h-80 overflow-y-auto">
+          {entityList.map((e: any) => (
+            <button
+              key={e.id}
+              onClick={() => setSelectedEntity(e)}
+              className={`flex items-center gap-3 p-2 rounded-md border transition-all text-left ${
+                selectedEntity?.id === e.id ? "bg-brand-500/10 border-brand-500/40"
+                                            : "bg-base-900 border-white/[0.06] hover:border-white/[0.15]"
+              }`}
+            >
+              {e.cover_image_url && <img src={e.cover_image_url} alt="" className="w-10 h-10 object-cover rounded" />}
+              <div className="min-w-0">
+                <p className="text-white text-xs font-medium truncate">{e.name}</p>
+                {e.province && <p className="text-white/35 text-[10px] truncate">{e.province}</p>}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Platform selector */}
+      {selectedEntity && (
+        <div>
+          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Platforms to generate for</p>
+          <div className="flex flex-wrap gap-2">
+            {PLATFORMS.map(p => {
+              const active = selectedPlatforms.has(p.id);
+              return (
+                <button
+                  key={p.id}
+                  onClick={() => togglePlatform(p.id)}
+                  className={`px-3 py-1.5 rounded-md text-sm transition-colors border ${
+                    active ? "bg-brand-500/15 text-brand-400 border-brand-500/30"
+                           : "bg-white/[0.03] text-white/55 border-white/[0.08] hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <span className={p.color + " mr-1"}>{p.icon}</span> {p.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {selectedEntity && (
+        <div className="flex items-center gap-3 pt-2 border-t border-white/[0.06]">
+          <button
+            onClick={generate}
+            disabled={generating || selectedPlatforms.size === 0}
+            className="bg-brand-500 hover:bg-brand-600 text-white font-medium px-6 py-3 rounded-md transition-all disabled:opacity-50"
+          >
+            {generating ? `Generating ${selectedPlatforms.size} posts…` : `Generate ${selectedPlatforms.size} posts for ${selectedEntity.name}`}
+          </button>
+        </div>
+      )}
+
+      {msg && (
+        <div className={`px-4 py-3 rounded-md text-sm ${msg.startsWith("✓") ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400" : "bg-red-500/10 border border-red-500/30 text-red-400"}`}>
+          {msg}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function QueueTab() {
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<string>("");
+  const [editing, setEditing] = useState<Record<string, any>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+
+  async function load() {
+    setLoading(true);
+    const url = filter ? `/api/admin/social/queue?platform=${filter}` : "/api/admin/social/queue";
+    const r = await fetch(url);
+    const data = await r.json();
+    setPosts(data.posts ?? []);
+    setLoading(false);
+  }
+
+  useEffect(() => { load(); }, [filter]);
+
+  async function act(id: string, action: "approve" | "reject") {
+    setBusy(id);
+    try {
+      const body: any = { id, action };
+      if (action === "approve") body.edits = editing[id];
+      if (action === "reject") body.rejectionReason = prompt("Reason for rejection (optional):") ?? null;
+      const r = await fetch("/api/admin/social/queue", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if ((await r.json()).success) {
+        setPosts(prev => prev.filter(p => p.id !== id));
+      }
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  if (loading) return <p className="text-white/45 text-sm">Loading queue…</p>;
+
+  return (
+    <div>
+      <div className="flex items-center gap-2 mb-4 flex-wrap">
+        <button onClick={() => setFilter("")} className={`text-xs px-3 py-1 rounded ${!filter ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>All</button>
+        {PLATFORMS.map(p => (
+          <button key={p.id} onClick={() => setFilter(p.id)} className={`text-xs px-3 py-1 rounded ${filter === p.id ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>
+            <span className={p.color + " mr-1"}>{p.icon}</span> {p.label}
+          </button>
+        ))}
+        <button onClick={load} className="ml-auto text-brand-400 hover:text-brand-300 text-xs font-mono">↻ Reload</button>
+      </div>
+
+      {posts.length === 0 && (
+        <div className="bg-base-900 border border-white/[0.08] rounded-xl p-12 text-center">
+          <p className="text-white/40 text-2xl mb-2">📭</p>
+          <p className="text-white/65">No drafts. Generate some in the Generate tab.</p>
+        </div>
+      )}
+
+      <div className="space-y-4">
+        {posts.map(p => {
+          const plat = PLATFORMS.find(pl => pl.id === p.platform);
+          return (
+            <div key={p.id} className="bg-base-900 border border-white/[0.08] rounded-xl p-5">
+              <div className="flex items-start gap-4 mb-3">
+                {p.image_url && <img src={p.image_url} alt="" className="w-20 h-20 object-cover rounded-md" />}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={`${plat?.color} text-lg`}>{plat?.icon}</span>
+                    <span className="text-white/45 text-xs font-mono uppercase">{plat?.label}</span>
+                    <span className="text-white/35 text-xs">→ {p.entity_name}</span>
+                  </div>
+                  {p.subreddit && <span className="bg-orange-500/15 text-orange-400 text-[10px] px-2 py-0.5 rounded font-mono">{p.subreddit}</span>}
+                  {p.fb_group_suggestion && <span className="bg-blue-500/15 text-blue-400 text-[10px] px-2 py-0.5 rounded font-mono ml-1">{p.fb_group_suggestion}</span>}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div>
+                  <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Title</label>
+                  <input
+                    type="text"
+                    defaultValue={p.title}
+                    onChange={e => setEditing({ ...editing, [p.id]: { ...editing[p.id], title: e.target.value } })}
+                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Caption ({p.caption?.length ?? 0} chars)</label>
+                  <textarea
+                    defaultValue={p.caption}
+                    onChange={e => setEditing({ ...editing, [p.id]: { ...editing[p.id], caption: e.target.value } })}
+                    rows={4}
+                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none"
+                  />
+                </div>
+                {p.hashtags?.length > 0 && (
+                  <div>
+                    <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Hashtags</label>
+                    <p className="text-brand-400/85 text-xs font-mono break-all">{p.hashtags.map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ")}</p>
+                  </div>
+                )}
+                <p className="text-white/30 text-[10px] font-mono truncate">→ {p.link_url}</p>
+              </div>
+
+              <div className="flex gap-2 pt-3 mt-3 border-t border-white/[0.06]">
+                <button onClick={() => act(p.id, "approve")} disabled={busy === p.id} className="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                  {busy === p.id ? "..." : "✓ Approve"}
+                </button>
+                <button onClick={() => act(p.id, "reject")} disabled={busy === p.id} className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                  ✗ Reject
+                </button>
+                <button
+                  onClick={() => { navigator.clipboard.writeText(`${p.title}\n\n${p.caption}\n\n${(p.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ")}\n\n${p.link_url}`); }}
+                  className="ml-auto bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] text-sm font-medium px-4 py-2 rounded"
+                >
+                  📋 Copy to clipboard
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

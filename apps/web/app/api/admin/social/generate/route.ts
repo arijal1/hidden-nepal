@@ -1,0 +1,110 @@
+import { NextRequest } from "next/server";
+import { auth } from "@clerk/nextjs/server";
+import { createAdminClient } from "@/lib/supabase/server";
+import { generatePost, type GeneratorInput } from "@/lib/social/post-generator";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+type EntityType = "destination" | "trek" | "adventure" | "festival";
+const TABLE_MAP: Record<EntityType, string> = {
+  destination: "destinations",
+  trek: "treks",
+  adventure: "adventures",
+  festival: "festivals",
+};
+
+export async function POST(req: NextRequest) {
+  const { sessionClaims } = await auth();
+  const role = (sessionClaims?.metadata as { role?: string })?.role;
+  if (role !== "admin") return Response.json({ error: "Forbidden" }, { status: 403 });
+
+  try {
+    const { entityType, entityId, platforms } = await req.json();
+    if (!entityType || !entityId || !Array.isArray(platforms) || platforms.length === 0) {
+      return Response.json({ error: "entityType, entityId, and platforms[] required" }, { status: 400 });
+    }
+
+    const supabase = createAdminClient();
+
+    // Load the entity
+    const table = TABLE_MAP[entityType as EntityType];
+    if (!table) return Response.json({ error: "Invalid entityType" }, { status: 400 });
+
+    const { data: entity, error: eErr } = await supabase
+      .from(table)
+      .select("*")
+      .eq("id", entityId)
+      .single();
+    if (eErr || !entity) return Response.json({ error: "Entity not found" }, { status: 404 });
+
+    // Generate for each platform in parallel
+    const results = await Promise.allSettled(
+      platforms.map(async (platform: string) => {
+        const input: GeneratorInput = {
+          entityType: entityType as any,
+          entitySlug: entity.slug,
+          entityName: entity.name,
+          entityTagline: entity.tagline,
+          entityDescription: entity.description,
+          category: entity.category,
+          province: entity.province,
+          elevation_m: entity.elevation_m,
+          coverImageUrl: entity.cover_image_url,
+          platform: platform as any,
+        };
+        const post = await generatePost(input);
+        return { platform, post };
+      })
+    );
+
+    // Insert successful drafts
+    const rows = [];
+    const errors: any[] = [];
+    for (const r of results) {
+      if (r.status === "fulfilled") {
+        const { platform, post } = r.value;
+        rows.push({
+          entity_type: entityType,
+          entity_id: entityId,
+          entity_slug: entity.slug,
+          entity_name: entity.name,
+          platform,
+          title: post.title,
+          caption: post.caption,
+          hashtags: post.hashtags,
+          image_url: entity.cover_image_url,
+          image_aspect_ratio: post.imageAspectRatio,
+          link_url: post.linkUrl,
+          subreddit: post.subreddit ?? null,
+          fb_group_suggestion: post.fbGroupSuggestion ?? null,
+          generated_by: "claude-haiku-4-5",
+          status: "draft",
+        });
+      } else {
+        errors.push(r.reason?.message ?? String(r.reason));
+      }
+    }
+
+    if (rows.length === 0) {
+      return Response.json({ error: "All generations failed", errors }, { status: 500 });
+    }
+
+    const { data, error: iErr } = await supabase
+      .from("social_posts")
+      .insert(rows)
+      .select("id, platform");
+
+    if (iErr) return Response.json({ error: iErr.message }, { status: 500 });
+
+    return Response.json({
+      success: true,
+      generated: data?.length ?? 0,
+      requested: platforms.length,
+      failures: errors,
+    });
+  } catch (e: any) {
+    console.error("[/api/admin/social/generate]", e);
+    return Response.json({ error: e.message ?? "Generation failed" }, { status: 500 });
+  }
+}
