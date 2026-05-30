@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
           category: merged.category ?? null,
           elevation_m: merged.elevation_m ?? null,
           coordinates: merged.latitude && merged.longitude
-            ? { lat: merged.latitude, lng: merged.longitude }
+            ? `POINT(${merged.longitude} ${merged.latitude})`
             : null,
           cover_image_url: merged.photos?.[0]?.url ?? null,
           gallery_urls: merged.photos?.map((p: any) => p.url) ?? [],
