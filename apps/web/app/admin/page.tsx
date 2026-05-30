@@ -33,9 +33,8 @@ const QUICK_ACTIONS = [
     { name: "Adventures", href: "/adventures", desc: "View adventures (admin DB only)" },
     { name: "Hidden Gems", href: "/admin/gems", desc: "Community submissions" },
   ]},
-  { label: "Imports", items: [
-    { name: "Bulk Import V2", href: "/admin/bulk-import-v2", desc: "Curated OSM + Wikipedia" },
-    { name: "Location Import", href: "/admin/locations", desc: "Add single location" },
+  { label: "Discovery", items: [
+    { name: "Discovery Dashboard", href: "/admin/discovery", desc: "Search OSM + Wikipedia + Wikidata + Mapbox" },
     { name: "Trek Import", href: "/admin/trek-import", desc: "Import curated treks" },
   ]},
   { label: "Quality & Routes", items: [
