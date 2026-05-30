@@ -32,6 +32,24 @@ export function DestinationEditClient({ destination: initial }: { destination: a
   const toggleSeason = (s: string) =>
     set("bestSeason", form.bestSeason.includes(s) ? form.bestSeason.filter((x: string) => x !== s) : [...form.bestSeason, s]);
 
+  const [enriching, setEnriching] = useState(false);
+  const handleEnrichPhotos = async () => {
+    setEnriching(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${initial.id}/enrich-photos`, { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`Added ${data.photosAdded} photos. Total: ${data.galleryCount}`);
+        setTimeout(() => router.refresh(), 800);
+      } else {
+        toast.error(data.message ?? "No photos found");
+      }
+    } catch {
+      toast.error("Enrichment failed");
+    } finally {
+      setEnriching(false);
+    }
+  };
   const handleSave = async () => {
     setSaving(true);
     try {
@@ -75,6 +93,14 @@ export function DestinationEditClient({ destination: initial }: { destination: a
             <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
             <AdminInput label="Image URL" value={form.coverImageUrl} onChange={(v) => set("coverImageUrl", v)} placeholder="https://..." />
             {form.coverImageUrl && <img src={form.coverImageUrl} alt="" className="rounded-xl h-40 w-full object-cover" />}
+            <button
+              type="button"
+              onClick={handleEnrichPhotos}
+              disabled={enriching}
+              className="w-full bg-brand-500/15 hover:bg-brand-500/25 text-brand-400 border border-brand-500/30 text-xs font-medium px-4 py-2.5 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {enriching ? "Fetching from Wikipedia..." : "✨ Enrich photos from Wikipedia"}
+            </button>
           </div>
         </div>
 
