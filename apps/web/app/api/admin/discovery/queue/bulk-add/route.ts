@@ -48,9 +48,11 @@ export async function POST(req: NextRequest) {
       status: "pending",
     }));
 
+    // Plain insert — duplicates already filtered by /bulk-find
+    // If a unique index violation occurs (race condition), skip those rows
     const { data, error } = await supabase
       .from("discovery_candidates")
-      .upsert(rows, { onConflict: "(source_ids->>osm_id)", ignoreDuplicates: true })
+      .insert(rows)
       .select("id");
 
     if (error) {
