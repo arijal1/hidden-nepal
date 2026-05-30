@@ -193,3 +193,13 @@ export async function getInquiries(opts: { status?: string; limit?: number } = {
   if (error || !data) return [];
   return data;
 }
+
+
+export async function getAllAdventuresForSitemap(): Promise<{ slug: string; updated_at: string }[]> {
+  const supabase = createAdminClient();
+  const { data } = await supabase
+    .from("adventures")
+    .select("slug, updated_at")
+    .order("updated_at", { ascending: false });
+  return data ?? [];
+}

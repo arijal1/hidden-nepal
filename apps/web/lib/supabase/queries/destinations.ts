@@ -204,3 +204,15 @@ export async function getAllDestinationSlugs(): Promise<string[]> {
 }
 
 // For static generation — get all published slugs
+
+
+// For sitemap.xml — returns slug + updated_at for accurate lastmod
+export async function getAllDestinationsForSitemap(): Promise<{ slug: string; updated_at: string }[]> {
+  const { createAdminClient } = await import("@/lib/supabase/server");
+  const supabase = createAdminClient();
+  const { data } = await supabase
+    .from("destinations")
+    .select("slug, updated_at")
+    .order("updated_at", { ascending: false });
+  return data ?? [];
+}

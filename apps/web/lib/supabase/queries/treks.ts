@@ -78,3 +78,14 @@ export async function getTrekBySlug(slug: string) {
   if (error || !data) return null;
   return snakeToCamel(data) as any;
 }
+
+
+export async function getAllTreksForSitemap(): Promise<{ slug: string; updated_at: string }[]> {
+  const { createAdminClient } = await import("@/lib/supabase/server");
+  const supabase = createAdminClient();
+  const { data } = await supabase
+    .from("treks")
+    .select("slug, updated_at")
+    .order("updated_at", { ascending: false });
+  return data ?? [];
+}
