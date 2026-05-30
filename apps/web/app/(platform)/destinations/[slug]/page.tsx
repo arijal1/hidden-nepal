@@ -203,14 +203,16 @@ export default async function DestinationPage({
               </AnimatedSection>
 
               {/* Weather */}
-              <AnimatedSection delay={0.1}>
-                <WeatherWidget
-                  lat={destination.coordinates.lat}
-                  lng={destination.coordinates.lng}
-                  elevationM={destination.elevationM}
-                  name={destination.name}
-                />
-              </AnimatedSection>
+              {destination.coordinates && (
+                <AnimatedSection delay={0.1}>
+                  <WeatherWidget
+                    lat={destination.coordinates.lat}
+                    lng={destination.coordinates.lng}
+                    elevationM={destination.elevationM}
+                    name={destination.name}
+                  />
+                </AnimatedSection>
+              )}
 
               {/* Quick Facts */}
               <AnimatedSection delay={0.1}>
@@ -252,14 +254,16 @@ export default async function DestinationPage({
           </div>
 
           {/* Nearby */}
-          <AnimatedSection delay={0.2} className="mt-20">
-            <SectionHeader label="Explore More" title="Nearby destinations" />
-            <NearbyAttractions
-              lat={destination.coordinates.lat}
-              lng={destination.coordinates.lng}
-              excludeId={destination.id}
-            />
-          </AnimatedSection>
+          {destination.coordinates && (
+            <AnimatedSection delay={0.2} className="mt-20">
+              <SectionHeader label="Explore More" title="Nearby destinations" />
+              <NearbyAttractions
+                lat={destination.coordinates.lat}
+                lng={destination.coordinates.lng}
+                excludeId={destination.id}
+              />
+            </AnimatedSection>
+          )}
           <AnimatedSection>
             <HotelsNearby
               contentType="destination"

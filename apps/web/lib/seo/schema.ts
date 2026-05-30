@@ -44,11 +44,13 @@ export function destinationSchema(destination: Destination) {
     description: destination.description,
     url: `${SITE_URL}/destinations/${destination.slug}`,
     image: destination.galleryUrls?.[0] ?? destination.coverImageUrl,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: destination.coordinates.lat,
-      longitude: destination.coordinates.lng,
-    },
+    ...(destination.coordinates ? {
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: destination.coordinates.lat,
+        longitude: destination.coordinates.lng,
+      },
+    } : {}),
     address: {
       "@type": "PostalAddress",
       addressRegion: destination.province,
