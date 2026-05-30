@@ -389,11 +389,30 @@ function QueueTab() {
               </div>
             </div>
 
-            {current.latitude && (
-              <p className="text-white/35 text-xs font-mono mb-4">
-                📍 {current.latitude.toFixed(4)}, {current.longitude.toFixed(4)}
-              </p>
-            )}
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              <div>
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Latitude *</label>
+                <input
+                  type="number"
+                  step="0.0001"
+                  defaultValue={current.latitude ?? ""}
+                  onChange={e => setEditing({ ...editing, latitude: parseFloat(e.target.value) })}
+                  placeholder="e.g. 27.7104"
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none font-mono"
+                />
+              </div>
+              <div>
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Longitude *</label>
+                <input
+                  type="number"
+                  step="0.0001"
+                  defaultValue={current.longitude ?? ""}
+                  onChange={e => setEditing({ ...editing, longitude: parseFloat(e.target.value) })}
+                  placeholder="e.g. 85.3489"
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none font-mono"
+                />
+              </div>
+            </div>
 
             {current.confidence_reasons?.length > 0 && (
               <div className="text-white/35 text-[11px] font-mono mb-4">

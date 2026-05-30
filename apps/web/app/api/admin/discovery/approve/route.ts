@@ -69,9 +69,11 @@ export async function POST(req: NextRequest) {
           province: normalizeProvince(edits?.province ?? merged.province),
           category: mapCategory(edits?.category ?? merged.category),
           elevation_m: merged.elevation_m ?? null,
-          coordinates: merged.latitude && merged.longitude
-            ? `POINT(${merged.longitude} ${merged.latitude})`
-            : null,
+          coordinates: (edits?.latitude && edits?.longitude)
+            ? `POINT(${edits.longitude} ${edits.latitude})`
+            : (merged.latitude && merged.longitude)
+              ? `POINT(${merged.longitude} ${merged.latitude})`
+              : null,
           cover_image_url: merged.photos?.[0]?.url ?? null,
           gallery_urls: merged.photos?.map((p: any) => p.url) ?? [],
           is_published: false, // draft
