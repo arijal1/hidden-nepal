@@ -128,11 +128,7 @@ export function DiscoveryClient() {
           </div>
         )}
 
-        {tab === "queue" && (
-          <div className="bg-base-900 border border-white/[0.08] rounded-xl p-8 text-center">
-            <p className="text-white/40 text-sm">Review Queue — coming in Phase 2</p>
-          </div>
-        )}
+        {tab === "queue" && <QueueTab />}
       </div>
     </div>
   );
@@ -215,6 +211,199 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+
+function QueueTab() {
+  const [candidates, setCandidates] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [editing, setEditing] = useState<any>(null);
+
+  async function loadQueue() {
+    setLoading(true);
+    const r = await fetch("/api/admin/discovery/queue");
+    const data = await r.json();
+    setCandidates(data.candidates ?? []);
+    setCurrentIdx(0);
+    setLoading(false);
+  }
+
+  // Load on mount
+  useState(() => { loadQueue(); });
+
+  const current = candidates[currentIdx];
+
+  async function approve() {
+    if (!current) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await fetch("/api/admin/discovery/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidateId: current.id, edits: editing }),
+      });
+      const data = await r.json();
+      if (data.success) {
+        setMsg(`✓ Promoted to ${data.promotedTo}. Edit at ${data.editUrl}`);
+        setEditing(null);
+        // Advance + remove from list
+        setCandidates(prev => prev.filter((_, i) => i !== currentIdx));
+        if (currentIdx >= candidates.length - 1) setCurrentIdx(Math.max(0, currentIdx - 1));
+      } else {
+        setMsg(`✗ ${data.error}`);
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reject() {
+    if (!current) return;
+    const reason = prompt("Reason for rejection (optional):");
+    if (reason === null) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await fetch("/api/admin/discovery/reject", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidateId: current.id, reason }),
+      });
+      const data = await r.json();
+      if (data.success) {
+        setMsg("✗ Rejected");
+        setCandidates(prev => prev.filter((_, i) => i !== currentIdx));
+        if (currentIdx >= candidates.length - 1) setCurrentIdx(Math.max(0, currentIdx - 1));
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (loading) return <p className="text-white/45 text-sm">Loading queue...</p>;
+
+  if (candidates.length === 0) {
+    return (
+      <div className="bg-base-900 border border-white/[0.08] rounded-xl p-12 text-center">
+        <p className="text-white/40 text-2xl mb-2">🎉</p>
+        <p className="text-white/65 text-base">Queue is empty</p>
+        <p className="text-white/35 text-sm mt-2">All candidates reviewed. Search or run Bulk Find to add more.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-white/55 text-sm">
+          <span className="text-white">{currentIdx + 1}</span> of {candidates.length} pending
+        </p>
+        <button onClick={loadQueue} className="text-brand-400 hover:text-brand-300 text-xs font-mono">↻ Reload</button>
+      </div>
+
+      {msg && (
+        <div className={`mb-4 px-4 py-3 rounded-md text-sm ${msg.startsWith("✓") ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400" : "bg-red-500/10 border border-red-500/30 text-red-400"}`}>
+          {msg}
+        </div>
+      )}
+
+      {current && (
+        <div className="bg-base-900 border border-white/[0.08] rounded-xl overflow-hidden">
+          {current.photos?.[0]?.url && (
+            <img src={current.photos[0].url} alt={current.name} className="w-full h-64 object-cover" />
+          )}
+          <div className="p-6">
+            <div className="flex items-start justify-between gap-4 mb-3">
+              <div>
+                <input
+                  type="text"
+                  defaultValue={current.name}
+                  onChange={e => setEditing({ ...editing, name: e.target.value })}
+                  className="bg-transparent text-white font-display text-2xl border-b border-white/[0.08] focus:border-brand-500 outline-none w-full pb-1"
+                />
+                {current.name_nepali && <p className="text-white/45 text-sm font-mono mt-1">{current.name_nepali}</p>}
+              </div>
+              <div className={`px-3 py-1.5 rounded-md text-sm font-mono border ${
+                current.confidence_score >= 70 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" :
+                current.confidence_score >= 40 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" :
+                "bg-white/[0.05] text-white/50 border-white/[0.1]"
+              }`}>
+                {current.confidence_score}/100
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 mb-4 text-[10px] font-mono">
+              <span className="bg-brand-500/15 border border-brand-500/30 text-brand-400 px-2 py-0.5 rounded uppercase">{current.entity_type}</span>
+              {current.category && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{current.category}</span>}
+              {current.elevation_m && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{current.elevation_m}m</span>}
+              {(current.raw_data?.merged_sources ?? [current.source]).map((s: string) => (
+                <span key={s} className="bg-white/[0.04] border border-white/[0.08] text-white/45 px-2 py-0.5 rounded">{s}</span>
+              ))}
+            </div>
+
+            <div className="mb-4">
+              <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2 block">Description</label>
+              <textarea
+                defaultValue={current.description ?? ""}
+                onChange={e => setEditing({ ...editing, description: e.target.value })}
+                rows={4}
+                className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-2 text-white/85 text-sm focus:border-brand-500 outline-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              <div>
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Slug</label>
+                <input
+                  type="text"
+                  defaultValue={current.slug_suggested ?? ""}
+                  onChange={e => setEditing({ ...editing, slug_suggested: e.target.value })}
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none font-mono"
+                />
+              </div>
+              <div>
+                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Province</label>
+                <input
+                  type="text"
+                  defaultValue={current.province ?? ""}
+                  onChange={e => setEditing({ ...editing, province: e.target.value })}
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-1.5 text-white/85 text-sm focus:border-brand-500 outline-none"
+                />
+              </div>
+            </div>
+
+            {current.latitude && (
+              <p className="text-white/35 text-xs font-mono mb-4">
+                📍 {current.latitude.toFixed(4)}, {current.longitude.toFixed(4)}
+              </p>
+            )}
+
+            {current.confidence_reasons?.length > 0 && (
+              <div className="text-white/35 text-[11px] font-mono mb-4">
+                {current.confidence_reasons.join(" · ")}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-white/[0.06]">
+              <button onClick={approve} disabled={busy} className="bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-5 py-2.5 rounded-md text-sm disabled:opacity-50">
+                {busy ? "..." : "✓ Approve & Publish as Draft"}
+              </button>
+              <button onClick={reject} disabled={busy} className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 font-medium px-5 py-2.5 rounded-md text-sm disabled:opacity-50">
+                ✗ Reject
+              </button>
+              <button onClick={() => { setCurrentIdx(i => Math.min(candidates.length - 1, i + 1)); setEditing(null); }} disabled={currentIdx >= candidates.length - 1} className="bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] px-5 py-2.5 rounded-md text-sm disabled:opacity-30">
+                Skip →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
