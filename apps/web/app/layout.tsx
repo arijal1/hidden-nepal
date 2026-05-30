@@ -141,6 +141,7 @@ export default function RootLayout({
     >
       <head>
         {/* Preconnect to external origins */}
+        <meta name="p:domain_verify" content="6abdb5e062d302fda8e3a58f1e5c5cfe" />
         <link rel="preconnect" href="https://api.mapbox.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
