@@ -23,6 +23,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
     elevationM: initial.elevation_m?.toString() ?? "",
     bestSeason: initial.best_season ?? [],
     coverImageUrl: initial.cover_image_url ?? "",
+    galleryUrls: initial.gallery_urls ?? [],
     tags: (initial.tags ?? []).join(", "),
     seoTitle: initial.seo_title ?? "",
     seoDescription: initial.seo_description ?? "",
@@ -101,6 +102,42 @@ export function DestinationEditClient({ destination: initial }: { destination: a
             >
               {enriching ? "Fetching from Wikipedia..." : "✨ Enrich photos from Wikipedia"}
             </button>
+
+            {/* Gallery editor */}
+            {form.galleryUrls && form.galleryUrls.length > 0 && (
+              <div>
+                <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">Gallery ({form.galleryUrls.length})</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {form.galleryUrls.map((url: string, i: number) => (
+                    <div key={url} className="relative group rounded-lg overflow-hidden border border-white/[0.08]">
+                      <img src={url} alt="" className="w-full h-20 object-cover" />
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => set("galleryUrls", form.galleryUrls.filter((u: string) => u !== url))}
+                          className="bg-red-500/80 hover:bg-red-500 text-white text-[10px] font-medium px-2 py-1 rounded"
+                        >
+                          Remove
+                        </button>
+                        {form.coverImageUrl !== url && (
+                          <button
+                            type="button"
+                            onClick={() => set("coverImageUrl", url)}
+                            className="bg-brand-500/80 hover:bg-brand-500 text-white text-[10px] font-medium px-2 py-1 rounded"
+                          >
+                            Set as cover
+                          </button>
+                        )}
+                        {form.coverImageUrl === url && (
+                          <span className="text-white text-[10px] font-mono">★ Cover</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-white/30 text-[10px] mt-2">Hover any photo to remove or set as cover. Click Save Changes when done.</p>
+              </div>
+            )}
           </div>
         </div>
 

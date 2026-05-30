@@ -28,6 +28,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         elevation_m: data.elevationM ? parseInt(data.elevationM) : null,
         best_season: data.bestSeason,
         cover_image_url: data.coverImageUrl || null,
+        gallery_urls: Array.isArray(data.galleryUrls) ? data.galleryUrls : undefined,
         tags: data.tags ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : [],
         seo_title: data.seoTitle || null,
         seo_description: data.seoDescription || null,
