@@ -37,18 +37,19 @@ export async function POST(req: NextRequest) {
         .insert({
           slug: merged.slug_suggested,
           name: merged.name,
-          short_description: merged.description_short ?? merged.description?.slice(0, 200),
+          name_nepali: merged.name_nepali ?? null,
+          tagline: merged.description_short ?? merged.description?.slice(0, 200) ?? null,
           description: merged.description,
-          province: merged.province,
+          province: merged.province ?? null,
+          category: merged.category ?? null,
+          elevation_m: merged.elevation_m ?? null,
           coordinates: merged.latitude && merged.longitude
             ? { lat: merged.latitude, lng: merged.longitude }
             : null,
           cover_image_url: merged.photos?.[0]?.url ?? null,
           gallery_urls: merged.photos?.map((p: any) => p.url) ?? [],
-          status: "draft",
-          source_url: merged.raw_data?.wikipedia_title
-            ? `https://en.wikipedia.org/wiki/${encodeURIComponent(merged.raw_data.wikipedia_title)}`
-            : null,
+          is_published: false, // draft
+          source: merged.source ?? null,
         })
         .select("id")
         .single();
