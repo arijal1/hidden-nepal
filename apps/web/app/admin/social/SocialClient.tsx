@@ -180,20 +180,56 @@ function GenerateTab({ entities }: { entities: any }) {
 function QueueTab() {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<string>("");
+  const [filter, setFilter] = useState<string>("draft");
   const [editing, setEditing] = useState<Record<string, any>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const [boards, setBoards] = useState<any[]>([]);
+  const [boardChoice, setBoardChoice] = useState<Record<string, string>>({});
+  const [publishMsg, setPublishMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    fetch("/api/admin/social/pinterest/boards")
+      .then(r => r.json())
+      .then(d => { if (d.success) setBoards(d.boards); })
+      .catch(() => {});
+  }, []);
+
+  const [statusFilter, setStatusFilter] = useState<string>("draft");
   async function load() {
     setLoading(true);
-    const url = filter ? `/api/admin/social/queue?platform=${filter}` : "/api/admin/social/queue";
-    const r = await fetch(url);
+    const r = await fetch(`/api/admin/social/queue?status=${statusFilter}`);
     const data = await r.json();
     setPosts(data.posts ?? []);
     setLoading(false);
   }
 
-  useEffect(() => { load(); }, [filter]);
+  useEffect(() => { load(); }, [statusFilter]);
+
+  async function publish(post: any) {
+    const boardId = boardChoice[post.id];
+    if (post.platform === "pinterest" && !boardId) {
+      setPublishMsg(`✗ Select a board for "${post.title}" first`);
+      return;
+    }
+    setBusy(post.id);
+    setPublishMsg(null);
+    try {
+      const r = await fetch("/api/admin/social/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ postId: post.id, boardId }),
+      });
+      const data = await r.json();
+      if (data.success) {
+        setPublishMsg(`✓ Published! View: ${data.pinUrl ?? "platform"}`);
+        setPosts(prev => prev.filter(p => p.id !== post.id));
+      } else {
+        setPublishMsg(`✗ ${data.error}`);
+      }
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function act(id: string, action: "approve" | "reject") {
     setBusy(id);
@@ -219,14 +255,14 @@ function QueueTab() {
   return (
     <div>
       <div className="flex items-center gap-2 mb-4 flex-wrap">
-        <button onClick={() => setFilter("")} className={`text-xs px-3 py-1 rounded ${!filter ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>All</button>
-        {PLATFORMS.map(p => (
-          <button key={p.id} onClick={() => setFilter(p.id)} className={`text-xs px-3 py-1 rounded ${filter === p.id ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>
-            <span className={p.color + " mr-1"}>{p.icon}</span> {p.label}
-          </button>
+        {["draft", "approved", "published", "rejected", "failed"].map(s => (
+          <button key={s} onClick={() => setStatusFilter(s)} className={`text-xs px-3 py-1 rounded capitalize ${statusFilter === s ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>{s}</button>
         ))}
         <button onClick={load} className="ml-auto text-brand-400 hover:text-brand-300 text-xs font-mono">↻ Reload</button>
       </div>
+      {publishMsg && (
+        <div className={`mb-4 px-4 py-3 rounded-md text-sm ${publishMsg.startsWith("✓") ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400" : "bg-red-500/10 border border-red-500/30 text-red-400"}`}>{publishMsg}</div>
+      )}
 
       {posts.length === 0 && (
         <div className="bg-base-900 border border-white/[0.08] rounded-xl p-12 text-center">
@@ -281,19 +317,48 @@ function QueueTab() {
                 <p className="text-white/30 text-[10px] font-mono truncate">→ {p.link_url}</p>
               </div>
 
-              <div className="flex gap-2 pt-3 mt-3 border-t border-white/[0.06]">
-                <button onClick={() => act(p.id, "approve")} disabled={busy === p.id} className="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
-                  {busy === p.id ? "..." : "✓ Approve"}
-                </button>
-                <button onClick={() => act(p.id, "reject")} disabled={busy === p.id} className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
-                  ✗ Reject
-                </button>
-                <button
-                  onClick={() => { navigator.clipboard.writeText(`${p.title}\n\n${p.caption}\n\n${(p.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ")}\n\n${p.link_url}`); }}
-                  className="ml-auto bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] text-sm font-medium px-4 py-2 rounded"
-                >
-                  📋 Copy to clipboard
-                </button>
+              <div className="pt-3 mt-3 border-t border-white/[0.06] space-y-2">
+                {p.status === "approved" && p.platform === "pinterest" && (
+                  <div className="flex items-center gap-2">
+                    <label className="text-white/45 text-[10px] font-mono uppercase">Board:</label>
+                    <select
+                      value={boardChoice[p.id] ?? ""}
+                      onChange={e => setBoardChoice({ ...boardChoice, [p.id]: e.target.value })}
+                      className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-xs focus:border-brand-500 outline-none"
+                    >
+                      <option value="">— pick a board —</option>
+                      {boards.map((b: any) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                    </select>
+                  </div>
+                )}
+                <div className="flex gap-2 flex-wrap">
+                  {p.status === "draft" && (
+                    <>
+                      <button onClick={() => act(p.id, "approve")} disabled={busy === p.id} className="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                        {busy === p.id ? "..." : "✓ Approve"}
+                      </button>
+                      <button onClick={() => act(p.id, "reject")} disabled={busy === p.id} className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                        ✗ Reject
+                      </button>
+                    </>
+                  )}
+                  {p.status === "approved" && p.platform === "pinterest" && (
+                    <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                      {busy === p.id ? "Publishing…" : "📌 Publish to Pinterest"}
+                    </button>
+                  )}
+                  {p.status === "published" && p.platform_post_url && (
+                    <a href={p.platform_post_url} target="_blank" rel="noopener noreferrer" className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-sm font-medium px-4 py-2 rounded">
+                      ↗ View on Pinterest
+                    </a>
+                  )}
+                  <button
+                    onClick={() => { navigator.clipboard.writeText(`${p.title}\n\n${p.caption}\n\n${(p.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ")}\n\n${p.link_url}`); }}
+                    className="ml-auto bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] text-sm font-medium px-4 py-2 rounded"
+                  >
+                    📋 Copy
+                  </button>
+                </div>
               </div>
             </div>
           );
