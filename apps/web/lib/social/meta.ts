@@ -89,7 +89,11 @@ export async function postToInstagramFeed(opts: {
     access_token: token(),
   });
   const cr = await fetch(containerUrl, { method: "POST", body: containerBody });
-  if (!cr.ok) throw new Error(`IG container create failed: ${await cr.text()}`);
+  if (!cr.ok) {
+    const errBody = await cr.text();
+    console.error("[IG container error]", errBody);
+    throw new Error(`IG container create failed: ${errBody}`);
+  }
   const container = await cr.json();
   if (!container.id) throw new Error(`IG container had no id: ${JSON.stringify(container)}`);
 
@@ -100,7 +104,11 @@ export async function postToInstagramFeed(opts: {
     access_token: token(),
   });
   const pr = await fetch(publishUrl, { method: "POST", body: publishBody });
-  if (!pr.ok) throw new Error(`IG publish failed: ${await pr.text()}`);
+  if (!pr.ok) {
+    const errBody = await pr.text();
+    console.error("[IG publish error]", errBody);
+    throw new Error(`IG publish failed: ${errBody}`);
+  }
   const published = await pr.json();
 
   // Get permalink
