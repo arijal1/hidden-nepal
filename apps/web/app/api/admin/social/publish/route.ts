@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   if (role !== "admin") return Response.json({ error: "Forbidden" }, { status: 403 });
 
   try {
-    const { postId, boardId } = await req.json();
+    const { postId, boardId, asStory } = await req.json();
     if (!postId) return Response.json({ error: "postId required" }, { status: 400 });
 
     const supabase = createAdminClient();
@@ -65,8 +65,6 @@ export async function POST(req: NextRequest) {
 
     if (post.platform === "instagram") {
       if (!post.image_url) return Response.json({ error: "Instagram requires an image_url" }, { status: 400 });
-
-      const { asStory } = await req.clone().json().catch(() => ({ asStory: false }));
 
       if (asStory) {
         // Stories: image only, no caption (Instagram Stories API doesn't support captions)
