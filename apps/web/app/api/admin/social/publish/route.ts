@@ -65,6 +65,23 @@ export async function POST(req: NextRequest) {
 
     if (post.platform === "instagram") {
       if (!post.image_url) return Response.json({ error: "Instagram requires an image_url" }, { status: 400 });
+
+      const { asStory } = await req.clone().json().catch(() => ({ asStory: false }));
+
+      if (asStory) {
+        // Stories: image only, no caption (Instagram Stories API doesn't support captions)
+        const result = await postToInstagramStory({ imageUrl: post.image_url });
+        await supabase.from("social_posts").update({
+          status: "published",
+          published_at: new Date().toISOString(),
+          platform_post_id: result.id,
+          platform_post_url: null,
+          engagement_data: { posted_as: "story" },
+        }).eq("id", postId);
+        return Response.json({ success: true, platform: "instagram_story", postId: result.id });
+      }
+
+      // Regular feed post
       const hashtagText = (post.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ");
       const caption = `${post.caption ?? ""}\n\n${hashtagText}`.trim();
       const result = await postToInstagramFeed({ imageUrl: post.image_url, caption });

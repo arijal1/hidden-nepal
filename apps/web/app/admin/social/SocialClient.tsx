@@ -205,25 +205,25 @@ function QueueTab() {
 
   useEffect(() => { load(); }, [statusFilter]);
 
-  async function publish(post: any) {
+  async function publish(post: any, asStory: boolean = false) {
     const boardId = boardChoice[post.id];
     if (post.platform === "pinterest" && !boardId) {
       setPublishMsg(`✗ Select a board for "${post.title}" first`);
       return;
     }
-    setBusy(post.id);
+    setBusy(post.id + (asStory ? "_story" : ""));
     setPublishMsg(null);
     try {
       const r = await fetch("/api/admin/social/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ postId: post.id, boardId }),
+        body: JSON.stringify({ postId: post.id, boardId, asStory }),
       });
       const data = await r.json();
       if (data.success) {
         const url = data.pinUrl ?? data.postUrl ?? "platform";
         setPublishMsg(`✓ Published to ${data.platform}! ${url}`);
-        setPosts(prev => prev.filter(p => p.id !== post.id));
+        if (!asStory) setPosts(prev => prev.filter(p => p.id !== post.id));
       } else {
         setPublishMsg(`✗ ${data.error}`);
       }
@@ -354,9 +354,14 @@ function QueueTab() {
                     </button>
                   )}
                   {p.status === "approved" && p.platform === "instagram" && (
-                    <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
-                      {busy === p.id ? "Publishing…" : "◉ Publish to Instagram"}
-                    </button>
+                    <>
+                      <button onClick={() => publish(p, false)} disabled={busy === p.id || busy === p.id + "_story"} className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                        {busy === p.id ? "Publishing…" : "◉ Publish to Feed"}
+                      </button>
+                      <button onClick={() => publish(p, true)} disabled={busy === p.id || busy === p.id + "_story"} className="bg-gradient-to-r from-purple-500 to-orange-500 hover:from-purple-600 hover:to-orange-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                        {busy === p.id + "_story" ? "Publishing…" : "○ Publish to Story"}
+                      </button>
+                    </>
                   )}
                   {p.status === "published" && p.platform_post_url && (
                     <a href={p.platform_post_url} target="_blank" rel="noopener noreferrer" className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-sm font-medium px-4 py-2 rounded">
