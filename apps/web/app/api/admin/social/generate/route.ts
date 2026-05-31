@@ -39,6 +39,19 @@ export async function POST(req: NextRequest) {
       .single();
     if (eErr || !entity) return Response.json({ error: "Entity not found" }, { status: 404 });
 
+    // Find recently-used templates for this entity to encourage variety
+    const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+    const { data: recentPosts } = await supabase
+      .from("social_posts")
+      .select("template")
+      .eq("entity_id", entityId)
+      .eq("entity_type", entityType)
+      .not("template", "is", null)
+      .gte("created_at", fourteenDaysAgo)
+      .order("created_at", { ascending: false })
+      .limit(5);
+    const recentlyUsedTemplateIds = (recentPosts ?? []).map((p: any) => p.template).filter(Boolean);
+
     // Generate for each platform in parallel
     const results = await Promise.allSettled(
       platforms.map(async (platform: string) => {
