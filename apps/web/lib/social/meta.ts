@@ -22,19 +22,11 @@ function igId(): string {
 
 
 // Instagram requires: HTTPS, jpg, dimensions between 4:5 and 1.91:1, max 8MB.
-// We proxy through wsrv.nl (free, no auth) to crop to 1080x1080 square JPG — always valid.
-function igSafeImageUrl(originalUrl: string): string {
+// We proxy through our own /api/image-proxy to crop to 1080x1080 square JPG — always valid.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
+function igSafeImageUrl(originalUrl: string, w = 1080, h = 1080): string {
   if (!originalUrl) return originalUrl;
-  const params = new URLSearchParams({
-    url: originalUrl,
-    w: "1080",
-    h: "1080",
-    fit: "cover",
-    a: "attention",   // crop using salience detection
-    output: "jpg",
-    q: "85",
-  });
-  return `https://wsrv.nl/?${params.toString()}`;
+  return `${SITE_URL}/api/image-proxy?url=${encodeURIComponent(originalUrl)}&w=${w}&h=${h}`;
 }
 
 // ─── FACEBOOK PAGE ────────────────────────────────────
@@ -129,8 +121,7 @@ export async function postToInstagramStory(opts: {
   imageUrl: string;
 }): Promise<IgPostResult> {
   // Stories: 9:16 portrait (1080x1920)
-  const params = new URLSearchParams({ url: opts.imageUrl, w: "1080", h: "1920", fit: "cover", a: "attention", output: "jpg", q: "85" });
-  const safeUrl = `https://wsrv.nl/?${params.toString()}`;
+  const safeUrl = igSafeImageUrl(opts.imageUrl, 1080, 1920);
   const containerUrl = `${API_BASE}/${igId()}/media`;
   const containerBody = new URLSearchParams({
     image_url: safeUrl,
