@@ -31,11 +31,11 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev https://api.mapbox.com https://challenges.cloudflare.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev https://clerk.hideoutnepal.com https://api.mapbox.com https://challenges.cloudflare.com",
               "style-src 'self' 'unsafe-inline' https://api.mapbox.com https://fonts.googleapis.com",
               "img-src 'self' data: blob: https:",
               "media-src 'self' https:",
-              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.clerk.com https://*.clerk.accounts.dev https://api.anthropic.com https://api.mapbox.com https://events.mapbox.com https://challenges.cloudflare.com",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.clerk.com https://*.clerk.accounts.dev https://clerk.hideoutnepal.com https://api.anthropic.com https://api.mapbox.com https://events.mapbox.com https://challenges.cloudflare.com",
               "font-src 'self' data: https://fonts.gstatic.com",
               "frame-src 'self' https://*.clerk.com https://challenges.cloudflare.com",
               "frame-ancestors 'self'",
