@@ -27,6 +27,12 @@ export function DestinationEditClient({ destination: initial }: { destination: a
     tags: (initial.tags ?? []).join(", "),
     seoTitle: initial.seo_title ?? "",
     seoDescription: initial.seo_description ?? "",
+    slug: initial.slug ?? "",
+    videoUrl: initial.video_url ?? "",
+    highlights: initial.highlights ?? [],
+    warnings: initial.warnings ?? [],
+    latitude: initial.coordinates?.lat?.toString() ?? "",
+    longitude: initial.coordinates?.lng?.toString() ?? "",
   });
 
   const set = (k: string, v: any) => setForm((p) => ({ ...p, [k]: v }));
@@ -180,6 +186,92 @@ export function DestinationEditClient({ destination: initial }: { destination: a
         </div>
 
         <div className="space-y-5">
+          {/* Slug + Video URL */}
+          <div className="glass-card p-5 space-y-3">
+            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">URL & Video</h3>
+            <AdminInput label="Slug (URL path)" value={form.slug} onChange={(v) => set("slug", v)} placeholder="e.g. namche-bazaar" />
+            <p className="text-white/30 text-[10px]">⚠ Changing slug breaks existing links and SEO. Only edit if necessary.</p>
+            <AdminInput label="Video URL (YouTube/Vimeo)" value={form.videoUrl} onChange={(v) => set("videoUrl", v)} placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          {/* Coordinates */}
+          <div className="glass-card p-5 space-y-3">
+            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">📍 Coordinates</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <AdminInput label="Latitude" value={form.latitude} onChange={(v) => set("latitude", v)} placeholder="27.8054" />
+              <AdminInput label="Longitude" value={form.longitude} onChange={(v) => set("longitude", v)} placeholder="86.7140" />
+            </div>
+            <p className="text-white/30 text-[10px]">Used for map markers, weather widget, and nearby destinations.</p>
+          </div>
+
+          {/* Highlights */}
+          <div className="glass-card p-5 space-y-2">
+            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">✨ Highlights (Quick Facts)</h3>
+            <p className="text-white/30 text-[10px]">Short phrases shown on the destination page.</p>
+            {form.highlights.map((h: string, i: number) => (
+              <div key={i} className="flex gap-2">
+                <input
+                  type="text"
+                  value={h}
+                  onChange={(e) => {
+                    const next = [...form.highlights];
+                    next[i] = e.target.value;
+                    set("highlights", next);
+                  }}
+                  className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-sm focus:border-brand-500 outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => set("highlights", form.highlights.filter((_: any, ix: number) => ix !== i))}
+                  className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-xs px-2 rounded"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => set("highlights", [...form.highlights, ""])}
+              className="w-full bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] text-xs py-2 rounded"
+            >
+              + Add highlight
+            </button>
+          </div>
+
+          {/* Warnings */}
+          <div className="glass-card p-5 space-y-2">
+            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">⚠ Warnings & Safety</h3>
+            <p className="text-white/30 text-[10px]">Cautions travelers should know.</p>
+            {form.warnings.map((w: string, i: number) => (
+              <div key={i} className="flex gap-2">
+                <input
+                  type="text"
+                  value={w}
+                  onChange={(e) => {
+                    const next = [...form.warnings];
+                    next[i] = e.target.value;
+                    set("warnings", next);
+                  }}
+                  className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-sm focus:border-brand-500 outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => set("warnings", form.warnings.filter((_: any, ix: number) => ix !== i))}
+                  className="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-xs px-2 rounded"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => set("warnings", [...form.warnings, ""])}
+              className="w-full bg-white/[0.04] hover:bg-white/[0.08] text-white/65 border border-white/[0.08] text-xs py-2 rounded"
+            >
+              + Add warning
+            </button>
+          </div>
+
           {/* Classification */}
           <div className="glass-card p-5 space-y-4">
             <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Classification</h3>

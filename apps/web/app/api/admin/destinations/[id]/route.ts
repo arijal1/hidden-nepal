@@ -29,6 +29,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         best_season: data.bestSeason,
         cover_image_url: data.coverImageUrl || null,
         gallery_urls: Array.isArray(data.galleryUrls) ? data.galleryUrls : undefined,
+        slug: data.slug || undefined,
+        video_url: data.videoUrl || null,
+        highlights: Array.isArray(data.highlights) ? data.highlights.filter((h: string) => h && h.trim()) : undefined,
+        warnings: Array.isArray(data.warnings) ? data.warnings.filter((w: string) => w && w.trim()) : undefined,
+        coordinates: (data.latitude && data.longitude && !isNaN(parseFloat(data.latitude)) && !isNaN(parseFloat(data.longitude)))
+          ? `POINT(${parseFloat(data.longitude)} ${parseFloat(data.latitude)})`
+          : undefined,
         tags: data.tags ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : [],
         seo_title: data.seoTitle || null,
         seo_description: data.seoDescription || null,
