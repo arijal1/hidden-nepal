@@ -1,5 +1,6 @@
 "use client";
 
+import { TransportRoutesEditor } from "./TransportRoutesEditor";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -182,6 +183,13 @@ export function DestinationEditClient({ destination: initial }: { destination: a
                 <p className="text-white/30 text-[10px] mt-2">Hover any photo to remove or set as cover. Click Save Changes when done.</p>
               </div>
             )}
+          </div>
+
+          {/* Transport routes */}
+          <div className="glass-card p-5 space-y-3">
+            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">🚌 Transport Routes (How to get there)</h3>
+            <p className="text-white/30 text-[10px]">Each entry shows on the destination page as a transport option.</p>
+            <TransportRoutesEditor destinationId={initial.id} />
           </div>
         </div>
 
