@@ -111,10 +111,19 @@ export async function generatePost(input: GeneratorInput): Promise<GeneratedPost
     input.elevation_m && `Elevation: ${input.elevation_m}m`,
   ].filter(Boolean).join("\n");
 
+  // Pick template
+  let template = input.templateId ? (getTemplateById(input.templateId) ?? pickTemplate({ entity: input.entity ?? {}, entityType: input.entityType, recentlyUsedIds: input.recentlyUsedTemplateIds ?? [] })) : pickTemplate({ entity: input.entity ?? {}, entityType: input.entityType, recentlyUsedIds: input.recentlyUsedTemplateIds ?? [] });
+
   const prompt = `You are writing social media content for Hideout Nepal, an independent travel discovery platform for Nepal that curates editorial guides to destinations, treks, and cultural experiences. Brand voice: thoughtful, knowledgeable, no clickbait, no hype, treats readers as intelligent travelers.
 
 You're creating a ${input.platform.toUpperCase()} post about this place:
 ${context}
+
+CONTENT TEMPLATE: "${template.name}"
+${template.description}
+- Voice: ${template.voice}
+- Hook approach: ${template.hook}
+- Structure: ${template.structure}
 
 PLATFORM GUIDE: ${spec.guide}
 
