@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
       failures: errors,
     });
   } catch (e: any) {
-    console.error("[/api/admin/social/generate]", e);
-    return Response.json({ error: e.message ?? "Generation failed" }, { status: 500 });
+    console.error("[/api/admin/social/generate] FULL ERROR:", e.message, e.stack);
+    return Response.json({ error: e.message ?? "Generation failed", stack: e.stack?.slice(0, 500) }, { status: 500 });
   }
 }
