@@ -20,6 +20,23 @@ function igId(): string {
   return id;
 }
 
+
+// Instagram requires: HTTPS, jpg, dimensions between 4:5 and 1.91:1, max 8MB.
+// We proxy through wsrv.nl (free, no auth) to crop to 1080x1080 square JPG — always valid.
+function igSafeImageUrl(originalUrl: string): string {
+  if (!originalUrl) return originalUrl;
+  const params = new URLSearchParams({
+    url: originalUrl,
+    w: "1080",
+    h: "1080",
+    fit: "cover",
+    a: "attention",   // crop using salience detection
+    output: "jpg",
+    q: "85",
+  });
+  return `https://wsrv.nl/?${params.toString()}`;
+}
+
 // ─── FACEBOOK PAGE ────────────────────────────────────
 export type FbPostResult = { id: string; post_id?: string; url: string };
 
@@ -71,10 +88,11 @@ export async function postToInstagramFeed(opts: {
   imageUrl: string;
   caption: string;
 }): Promise<IgPostResult> {
+  const safeUrl = igSafeImageUrl(opts.imageUrl);
   // Step 1: Create media container
   const containerUrl = `${API_BASE}/${igId()}/media`;
   const containerBody = new URLSearchParams({
-    image_url: opts.imageUrl,
+    image_url: safeUrl,
     caption: opts.caption,
     access_token: token(),
   });
@@ -110,9 +128,12 @@ export async function postToInstagramFeed(opts: {
 export async function postToInstagramStory(opts: {
   imageUrl: string;
 }): Promise<IgPostResult> {
+  // Stories: 9:16 portrait (1080x1920)
+  const params = new URLSearchParams({ url: opts.imageUrl, w: "1080", h: "1920", fit: "cover", a: "attention", output: "jpg", q: "85" });
+  const safeUrl = `https://wsrv.nl/?${params.toString()}`;
   const containerUrl = `${API_BASE}/${igId()}/media`;
   const containerBody = new URLSearchParams({
-    image_url: opts.imageUrl,
+    image_url: safeUrl,
     media_type: "STORIES",
     access_token: token(),
   });
