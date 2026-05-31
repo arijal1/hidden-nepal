@@ -12,6 +12,18 @@ const PLATFORMS = [
   { id: "x", label: "X", icon: "✕", color: "text-white/60" },
 ];
 
+const TEMPLATES_UI = [
+  { id: "", label: "🎲 Auto-pick (rotate)", desc: "System picks template based on entity + recent variety" },
+  { id: "hidden_gem", label: "💎 Hidden Gem Alert", desc: "Insider voice, contrarian, for under-the-radar spots" },
+  { id: "did_you_know", label: "❓ Did You Know?", desc: "Surprising fact-led, educational" },
+  { id: "best_time", label: "🗓 Best Time To Visit", desc: "Seasonal practical guide" },
+  { id: "photo_story", label: "📸 Photo Story", desc: "Vivid, atmospheric, image-led storytelling" },
+  { id: "cost_reality", label: "💵 Cost Reality", desc: "Practical transparent pricing" },
+  { id: "top_highlights", label: "⚡ Quick Highlights", desc: "Scannable listicle of key reasons" },
+  { id: "local_insider", label: "🗣 Local Insider", desc: "First-person voice as if local" },
+  { id: "altitude_challenge", label: "⛰ Altitude Challenge", desc: "Physical experience focus" },
+];
+
 export function SocialClient({ entities }: { entities: any }) {
   const [tab, setTab] = useState<"generate" | "queue">("generate");
 
@@ -52,6 +64,7 @@ function GenerateTab({ entities }: { entities: any }) {
   const [entityType, setEntityType] = useState<"destination" | "trek" | "adventure" | "festival">("destination");
   const [selectedEntity, setSelectedEntity] = useState<any>(null);
   const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["pinterest", "instagram", "reddit"]));
+  const [templateId, setTemplateId] = useState<string>("");
   const [generating, setGenerating] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -76,6 +89,7 @@ function GenerateTab({ entities }: { entities: any }) {
           entityType,
           entityId: selectedEntity.id,
           platforms: Array.from(selectedPlatforms),
+          templateId: templateId || undefined,
         }),
       });
       const data = await r.json();
@@ -153,6 +167,32 @@ function GenerateTab({ entities }: { entities: any }) {
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* Template picker */}
+      {selectedEntity && (
+        <div>
+          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Content template</p>
+          <select
+            value={templateId}
+            onChange={(e) => setTemplateId(e.target.value)}
+            className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm focus:border-brand-500 outline-none"
+          >
+            {TEMPLATES_UI.map(t => (
+              <option key={t.id} value={t.id}>{t.label}</option>
+            ))}
+          </select>
+          {templateId && (
+            <p className="text-white/35 text-[11px] mt-1.5 italic">
+              {TEMPLATES_UI.find(t => t.id === templateId)?.desc}
+            </p>
+          )}
+          {!templateId && (
+            <p className="text-white/35 text-[11px] mt-1.5 italic">
+              The system will auto-pick a template based on entity type + variety (avoiding recently-used ones).
+            </p>
+          )}
         </div>
       )}
 
@@ -280,10 +320,15 @@ function QueueTab() {
               <div className="flex items-start gap-4 mb-3">
                 {p.image_url && <img src={p.image_url} alt="" className="w-20 h-20 object-cover rounded-md" />}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <span className={`${plat?.color} text-lg`}>{plat?.icon}</span>
                     <span className="text-white/45 text-xs font-mono uppercase">{plat?.label}</span>
                     <span className="text-white/35 text-xs">→ {p.entity_name}</span>
+                    {p.template && (
+                      <span className="bg-purple-500/15 text-purple-400 text-[10px] px-2 py-0.5 rounded font-mono uppercase tracking-wider">
+                        {p.template.replace(/_/g, " ")}
+                      </span>
+                    )}
                   </div>
                   {p.subreddit && <span className="bg-orange-500/15 text-orange-400 text-[10px] px-2 py-0.5 rounded font-mono">{p.subreddit}</span>}
                   {p.fb_group_suggestion && <span className="bg-blue-500/15 text-blue-400 text-[10px] px-2 py-0.5 rounded font-mono ml-1">{p.fb_group_suggestion}</span>}

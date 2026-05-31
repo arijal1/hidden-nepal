@@ -2,6 +2,7 @@
 // Generate platform-specific social posts from destination/trek/adventure/festival data
 
 import Anthropic from "@anthropic-ai/sdk";
+import { pickTemplate, getTemplateById, ContentTemplate } from "./templates";
 
 const SITE_URL = "https://hideoutnepal.com";
 
@@ -16,6 +17,12 @@ export type GeneratorInput = {
   elevation_m?: number;
   coverImageUrl?: string;
   platform: "pinterest" | "instagram" | "reddit" | "facebook" | "youtube_shorts" | "tiktok" | "x";
+  // Full entity object for template requirement checks
+  entity?: any;
+  // Optional: force a specific template. If omitted, auto-picks based on entity + recent usage.
+  templateId?: string;
+  // Recently-used template IDs for this entity (to avoid repetition)
+  recentlyUsedTemplateIds?: string[];
 };
 
 export type GeneratedPost = {
@@ -26,6 +33,8 @@ export type GeneratedPost = {
   fbGroupSuggestion?: string;
   imageAspectRatio: string;
   linkUrl: string;
+  template: string;  // ID of the template used
+  templateName: string;
 };
 
 // Per-platform constraints + prompt fragments
@@ -147,5 +156,7 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
     fbGroupSuggestion: parsed.fbGroupSuggestion,
     imageAspectRatio: spec.aspect,
     linkUrl,
+    template: template.id,
+    templateName: template.name,
   };
 }

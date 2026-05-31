@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   if (role !== "admin") return Response.json({ error: "Forbidden" }, { status: 403 });
 
   try {
-    const { entityType, entityId, platforms } = await req.json();
+    const { entityType, entityId, platforms, templateId } = await req.json();
     if (!entityType || !entityId || !Array.isArray(platforms) || platforms.length === 0) {
       return Response.json({ error: "entityType, entityId, and platforms[] required" }, { status: 400 });
     }
@@ -31,9 +31,10 @@ export async function POST(req: NextRequest) {
     const table = TABLE_MAP[entityType as EntityType];
     if (!table) return Response.json({ error: "Invalid entityType" }, { status: 400 });
 
+    const selectFields = entityType === "destination" ? "*, transport_routes(*)" : "*";
     const { data: entity, error: eErr } = await supabase
       .from(table)
-      .select("*")
+      .select(selectFields)
       .eq("id", entityId)
       .single();
     if (eErr || !entity) return Response.json({ error: "Entity not found" }, { status: 404 });
@@ -52,6 +53,9 @@ export async function POST(req: NextRequest) {
           elevation_m: entity.elevation_m,
           coverImageUrl: entity.cover_image_url,
           platform: platform as any,
+          entity, // full data for template requirement checks
+          templateId, // optional: force specific template (from UI)
+          recentlyUsedTemplateIds,
         };
         const post = await generatePost(input);
         return { platform, post };
@@ -80,6 +84,7 @@ export async function POST(req: NextRequest) {
           fb_group_suggestion: post.fbGroupSuggestion ?? null,
           generated_by: "claude-haiku-4-5",
           status: "draft",
+          template: post.template,
         });
       } else {
         errors.push(r.reason?.message ?? String(r.reason));
