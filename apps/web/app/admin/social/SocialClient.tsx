@@ -221,7 +221,8 @@ function QueueTab() {
       });
       const data = await r.json();
       if (data.success) {
-        setPublishMsg(`✓ Published! View: ${data.pinUrl ?? "platform"}`);
+        const url = data.pinUrl ?? data.postUrl ?? "platform";
+        setPublishMsg(`✓ Published to ${data.platform}! ${url}`);
         setPosts(prev => prev.filter(p => p.id !== post.id));
       } else {
         setPublishMsg(`✗ ${data.error}`);
@@ -345,6 +346,16 @@ function QueueTab() {
                   {p.status === "approved" && p.platform === "pinterest" && (
                     <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
                       {busy === p.id ? "Publishing…" : "📌 Publish to Pinterest"}
+                    </button>
+                  )}
+                  {p.status === "approved" && p.platform === "facebook" && (
+                    <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                      {busy === p.id ? "Publishing…" : "f Publish to Facebook"}
+                    </button>
+                  )}
+                  {p.status === "approved" && p.platform === "instagram" && (
+                    <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
+                      {busy === p.id ? "Publishing…" : "◉ Publish to Instagram"}
                     </button>
                   )}
                   {p.status === "published" && p.platform_post_url && (

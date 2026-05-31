@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { createPin } from "@/lib/social/pinterest";
+import { postToFacebookPage, postToInstagramFeed, postToInstagramStory } from "@/lib/social/meta";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -45,6 +46,35 @@ export async function POST(req: NextRequest) {
       }).eq("id", postId);
 
       return Response.json({ success: true, platform: "pinterest", pinId: pin.id, pinUrl: pin.url });
+    }
+
+    if (post.platform === "facebook") {
+      const result = await postToFacebookPage({
+        message: `${post.title ? post.title + "\n\n" : ""}${post.caption ?? ""}`.trim(),
+        link: post.link_url,
+        imageUrl: post.image_url,
+      });
+      await supabase.from("social_posts").update({
+        status: "published",
+        published_at: new Date().toISOString(),
+        platform_post_id: result.id,
+        platform_post_url: result.url,
+      }).eq("id", postId);
+      return Response.json({ success: true, platform: "facebook", postId: result.id, postUrl: result.url });
+    }
+
+    if (post.platform === "instagram") {
+      if (!post.image_url) return Response.json({ error: "Instagram requires an image_url" }, { status: 400 });
+      const hashtagText = (post.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ");
+      const caption = `${post.caption ?? ""}\n\n${hashtagText}`.trim();
+      const result = await postToInstagramFeed({ imageUrl: post.image_url, caption });
+      await supabase.from("social_posts").update({
+        status: "published",
+        published_at: new Date().toISOString(),
+        platform_post_id: result.id,
+        platform_post_url: result.permalink ?? null,
+      }).eq("id", postId);
+      return Response.json({ success: true, platform: "instagram", postId: result.id, postUrl: result.permalink });
     }
 
     return Response.json({ error: `Auto-publish for ${post.platform} not yet implemented` }, { status: 400 });
