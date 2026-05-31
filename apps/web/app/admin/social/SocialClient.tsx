@@ -365,7 +365,7 @@ function QueueTab() {
                   )}
                   {p.status === "published" && p.platform_post_url && (
                     <a href={p.platform_post_url} target="_blank" rel="noopener noreferrer" className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-sm font-medium px-4 py-2 rounded">
-                      ↗ View on Pinterest
+                      ↗ View on {plat?.label ?? p.platform}
                     </a>
                   )}
                   <button
