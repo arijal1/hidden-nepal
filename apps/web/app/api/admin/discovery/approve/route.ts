@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { enrichDestinationContent } from "@/lib/discovery/content-enrichment";
 
 
 // Map raw source category → destination_category enum
@@ -83,6 +84,26 @@ export async function POST(req: NextRequest) {
         .single();
       if (error) throw error;
       promotedId = data.id;
+
+      // Auto-enrich content with AI (description, tagline, SEO fields, highlights)
+      try {
+        const enriched = await enrichDestinationContent({
+          name: merged.name,
+          province: normalizeProvince(edits?.province ?? merged.province),
+          category: mapCategory(edits?.category ?? merged.category),
+          elevation_m: merged.elevation_m,
+          existingDescription: merged.description,
+        });
+        await supabase.from("destinations").update({
+          tagline: enriched.tagline,
+          description: enriched.description,
+          seo_title: enriched.seoTitle,
+          seo_description: enriched.seoDescription,
+          highlights: enriched.highlights,
+        }).eq("id", promotedId);
+      } catch (enrichErr: any) {
+        console.warn("[approve] enrichment failed, continuing:", enrichErr.message);
+      }
     } else if (merged.entity_type === "trek") {
       promotedTable = "treks";
       const { data, error } = await supabase

@@ -34,6 +34,25 @@ export function DestinationEditClient({ destination: initial }: { destination: a
     set("bestSeason", form.bestSeason.includes(s) ? form.bestSeason.filter((x: string) => x !== s) : [...form.bestSeason, s]);
 
   const [enriching, setEnriching] = useState(false);
+  const [enrichingContent, setEnrichingContent] = useState(false);
+  const handleEnrichContent = async (force: boolean = false) => {
+    setEnrichingContent(true);
+    try {
+      const url = `/api/admin/destinations/${initial.id}/enrich-content${force ? "?force=true" : ""}`;
+      const res = await fetch(url, { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`Enriched: ${data.updatedFields.join(", ")}`);
+        setTimeout(() => router.refresh(), 800);
+      } else {
+        toast.error(data.message ?? data.error ?? "Enrichment failed");
+      }
+    } catch {
+      toast.error("Network error");
+    } finally {
+      setEnrichingContent(false);
+    }
+  };
   const handleEnrichPhotos = async () => {
     setEnriching(true);
     try {
@@ -102,6 +121,25 @@ export function DestinationEditClient({ destination: initial }: { destination: a
             >
               {enriching ? "Fetching from Wikipedia..." : "✨ Enrich photos from Wikipedia"}
             </button>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleEnrichContent(false)}
+                disabled={enrichingContent}
+                className="flex-1 bg-purple-500/15 hover:bg-purple-500/25 text-purple-400 border border-purple-500/30 text-xs font-medium px-3 py-2.5 rounded-lg transition-all disabled:opacity-50"
+              >
+                {enrichingContent ? "Writing..." : "🪄 Enrich content with AI"}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleEnrichContent(true)}
+                disabled={enrichingContent}
+                title="Overwrite all existing description, tagline, SEO fields"
+                className="bg-purple-500/10 hover:bg-purple-500/20 text-purple-400/70 border border-purple-500/20 text-xs font-medium px-3 py-2.5 rounded-lg transition-all disabled:opacity-50"
+              >
+                ↻ Force
+              </button>
+            </div>
 
             {/* Gallery editor */}
             {form.galleryUrls && form.galleryUrls.length > 0 && (
