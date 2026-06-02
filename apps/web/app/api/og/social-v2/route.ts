@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import sharp from "sharp";
 import TextToSVG from "text-to-svg";
 import path from "path";
+import fs from "fs";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -13,6 +14,19 @@ const H = 1080;
 
 // Load Inter font once
 let textToSVG: any = null;
+let logoBuffer: Buffer | null = null;
+function getLogoBuffer(): Buffer | null {
+  if (logoBuffer === null) {
+    try {
+      const logoPath = path.join(process.cwd(), "public", "hideout-logo.png");
+      logoBuffer = fs.readFileSync(logoPath);
+    } catch {
+      logoBuffer = Buffer.alloc(0);
+    }
+  }
+  return logoBuffer.length > 0 ? logoBuffer : null;
+}
+
 function getFontRenderer() {
   if (!textToSVG) {
     const fontPath = path.join(process.cwd(), "public", "fonts", "InterVariable.ttf");
@@ -62,11 +76,9 @@ function wrap(text: string, maxCharsPerLine: number, maxLines = 6): string[] {
   return lines;
 }
 
-function brandBadgeSvg(x: number, y: number): string {
-  return `
-    <circle cx="${x + 6}" cy="${y - 8}" r="6" fill="${ACCENT}" />
-    ${renderText("HIDEOUT NEPAL", { x: x + 22, y, fontSize: 20, fill: "#ffffff" })}
-  `;
+function brandBadgeSvg(_x: number, _y: number): string {
+  // Logo composited as image layer instead of text — see GET handler
+  return "";
 }
 
 function gradientDefs(): string {
@@ -205,8 +217,26 @@ export async function GET(req: NextRequest) {
       base = sharp({ create: { width: W, height: H, channels: 3, background: BG } });
     }
 
+    const compositeLayers: sharp.OverlayOptions[] = [
+      { input: Buffer.from(svg), top: 0, left: 0 },
+    ];
+
+    // Add logo at bottom-right
+    const logo = getLogoBuffer();
+    if (logo) {
+      const LOGO_W = 200;
+      const resizedLogo = await sharp(logo).resize({ width: LOGO_W, withoutEnlargement: true }).png().toBuffer();
+      const meta = await sharp(resizedLogo).metadata();
+      const logoH = meta.height ?? 80;
+      compositeLayers.push({
+        input: resizedLogo,
+        top: H - logoH - 50,
+        left: W - LOGO_W - 50,
+      });
+    }
+
     const composited = await base
-      .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+      .composite(compositeLayers)
       .jpeg({ quality: 88, mozjpeg: true })
       .toBuffer();
 
