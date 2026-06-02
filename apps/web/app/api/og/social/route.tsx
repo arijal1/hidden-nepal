@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
+// Edge runtime removed because we need Node Buffer for image base64 conversion
 
 const BG = "#0a0f17";
 const ACCENT = "#10b981";
@@ -11,6 +11,20 @@ const TEXT_TERTIARY = "rgba(255,255,255,0.45)";
 
 const SIZE = { width: 1080, height: 1080 };
 
+async function fetchImageAsDataUrl(imageUrl: string): Promise<string> {
+  if (!imageUrl) return "";
+  try {
+    const r = await fetch(imageUrl, { headers: { "User-Agent": "Hideout-Nepal-Bot" } });
+    if (!r.ok) return "";
+    const buf = await r.arrayBuffer();
+    const contentType = r.headers.get("content-type") ?? "image/jpeg";
+    const base64 = Buffer.from(buf).toString("base64");
+    return `data:${contentType};base64,${base64}`;
+  } catch {
+    return "";
+  }
+}
+
 export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const type = url.searchParams.get("type") ?? "quote";
@@ -18,7 +32,8 @@ export async function GET(req: NextRequest) {
   const subtitle = url.searchParams.get("subtitle") ?? "";
   const destination = url.searchParams.get("destination") ?? "";
   const province = url.searchParams.get("province") ?? "";
-  const image = url.searchParams.get("image") ?? "";
+  const imageUrl = url.searchParams.get("image") ?? "";
+  const image = imageUrl ? await fetchImageAsDataUrl(imageUrl) : "";
 
   try {
     let element: any;
