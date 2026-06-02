@@ -65,6 +65,7 @@ function GenerateTab({ entities }: { entities: any }) {
   const [selectedEntity, setSelectedEntity] = useState<any>(null);
   const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["pinterest", "instagram", "reddit"]));
   const [templateId, setTemplateId] = useState<string>("");
+  const [useRawImage, setUseRawImage] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -90,6 +91,7 @@ function GenerateTab({ entities }: { entities: any }) {
           entityId: selectedEntity.id,
           platforms: Array.from(selectedPlatforms),
           templateId: templateId || undefined,
+          useRawImage,
         }),
       });
       const data = await r.json();
@@ -193,6 +195,33 @@ function GenerateTab({ entities }: { entities: any }) {
               The system will auto-pick a template based on entity type + variety (avoiding recently-used ones).
             </p>
           )}
+        </div>
+      )}
+
+      {/* Image style toggle */}
+      {selectedEntity && (
+        <div>
+          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Image style</p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setUseRawImage(false)}
+              className={`flex-1 px-4 py-3 rounded-md border text-sm transition-all ${
+                !useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/55 hover:bg-white/[0.06]"
+              }`}
+            >
+              🎨 Branded card<span className="block text-[10px] mt-0.5 opacity-60">Photo + text overlay + brand</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setUseRawImage(true)}
+              className={`flex-1 px-4 py-3 rounded-md border text-sm transition-all ${
+                useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/55 hover:bg-white/[0.06]"
+              }`}
+            >
+              📷 Raw photo<span className="block text-[10px] mt-0.5 opacity-60">Just the destination photo</span>
+            </button>
+          </div>
         </div>
       )}
 

@@ -35,6 +35,8 @@ export type GeneratedPost = {
   linkUrl: string;
   template: string;  // ID of the template used
   templateName: string;
+  visualHook: string;     // Short punchy text (10-18 words) for image overlay
+  visualSubtitle: string; // Optional supporting context (5-10 words)
 };
 
 // Per-platform constraints + prompt fragments
@@ -134,10 +136,14 @@ CONSTRAINTS:
 ${input.platform === "reddit" ? "- Suggest the most relevant subreddit (e.g. r/Nepal, r/solotravel, r/travel, r/IndiaTravel, r/backpacking)" : ""}
 ${input.platform === "facebook" ? "- Suggest one specific Facebook group type (e.g. 'Nepal Backpackers')" : ""}
 
+Also generate a "visualHook" — a punchy 10-18 word headline-style phrase distilled from the caption, suitable for overlaying on a branded image. This should be the SINGLE most striking idea from the post, not a summary. Plus a "visualSubtitle" (5-10 words, optional context like attribution, season, or elevation).
+
 Output ONLY valid JSON with these keys (no markdown fences, no commentary):
 {
   "title": "...",
   "caption": "...",
+  "visualHook": "...",
+  "visualSubtitle": "...",
   "hashtags": ["...", "..."]${input.platform === "reddit" ? ',\n  "subreddit": "r/..."' : ""}${input.platform === "facebook" ? ',\n  "fbGroupSuggestion": "..."' : ""}
 }`;
 
@@ -167,5 +173,7 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
     linkUrl,
     template: template.id,
     templateName: template.name,
+    visualHook: parsed.visualHook ?? input.entityName,
+    visualSubtitle: parsed.visualSubtitle ?? "",
   };
 }

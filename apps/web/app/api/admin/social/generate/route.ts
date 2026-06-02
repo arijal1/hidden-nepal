@@ -14,13 +14,58 @@ const TABLE_MAP: Record<EntityType, string> = {
   festival: "festivals",
 };
 
+const SITE_URL = "https://hideoutnepal.com";
+
+// Maps content template ID → visual card type for /api/og/social-v2
+const TEMPLATE_TO_VISUAL: Record<string, "quote" | "stat" | "fact" | "alert"> = {
+  hidden_gem: "alert",
+  did_you_know: "fact",
+  best_time: "quote",
+  photo_story: "quote",
+  cost_reality: "stat",
+  top_highlights: "quote",
+  local_insider: "quote",
+  altitude_challenge: "stat",
+};
+
+function buildOgImageUrl(opts: {
+  template: string;
+  visualHook: string;
+  visualSubtitle: string;
+  destination: string;
+  province?: string;
+  coverImageUrl?: string;
+  elevation_m?: number;
+}): string {
+  const visualType = TEMPLATE_TO_VISUAL[opts.template] ?? "quote";
+
+  // For stat-type cards on altitude_challenge, use elevation as the big number
+  let text = opts.visualHook;
+  let subtitle = opts.visualSubtitle;
+  if (opts.template === "altitude_challenge" && opts.elevation_m) {
+    text = `${opts.elevation_m}m`;
+    subtitle = opts.visualHook;
+  }
+
+  const params = new URLSearchParams({
+    type: visualType,
+    text,
+    subtitle,
+    destination: opts.destination,
+    province: opts.province ?? "",
+  });
+  if (opts.coverImageUrl) params.set("image", opts.coverImageUrl);
+
+  return `${SITE_URL}/api/og/social-v2?${params.toString()}`;
+}
+
 export async function POST(req: NextRequest) {
   const { sessionClaims } = await auth();
   const role = (sessionClaims?.metadata as { role?: string })?.role;
   if (role !== "admin") return Response.json({ error: "Forbidden" }, { status: 403 });
 
   try {
-    const { entityType, entityId, platforms, templateId } = await req.json();
+    const { entityType, entityId, platforms, templateId, useRawImage } = await req.json();
     if (!entityType || !entityId || !Array.isArray(platforms) || platforms.length === 0) {
       return Response.json({ error: "entityType, entityId, and platforms[] required" }, { status: 400 });
     }
@@ -90,7 +135,15 @@ export async function POST(req: NextRequest) {
           title: post.title,
           caption: post.caption,
           hashtags: post.hashtags,
-          image_url: entity.cover_image_url,
+          image_url: useRawImage ? entity.cover_image_url : buildOgImageUrl({
+            template: post.template,
+            visualHook: post.visualHook,
+            visualSubtitle: post.visualSubtitle,
+            destination: entity.name,
+            province: entity.province,
+            coverImageUrl: entity.cover_image_url,
+            elevation_m: entity.elevation_m,
+          }),
           image_aspect_ratio: post.imageAspectRatio,
           link_url: post.linkUrl,
           subreddit: post.subreddit ?? null,
