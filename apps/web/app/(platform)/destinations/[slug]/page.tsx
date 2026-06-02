@@ -86,7 +86,6 @@ export default async function DestinationPage({
                 <StatItem icon="↑" label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m`} />
               )}
               <StatItem icon="⭐" label="Rating" value={`${destination.avgRating} (${destination.reviewCount} reviews)`} />
-              <StatItem icon="🗓" label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />
               <StatItem icon="📍" label="Province" value={destination.province} />
               {inSeason && (
                 <span className="ml-auto flex items-center gap-2 text-brand-400 text-sm font-medium">
