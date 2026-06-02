@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
               position: "absolute",
               inset: 0,
               display: "flex",
-              background: "linear-gradient(180deg, rgba(10,15,23,0.55) 0%, rgba(10,15,23,0.5) 30%, rgba(10,15,23,0.78) 65%, rgba(10,15,23,0.97) 100%)",
+              backgroundImage: "linear-gradient(180deg, rgba(10,15,23,0.55) 0%, rgba(10,15,23,0.5) 30%, rgba(10,15,23,0.78) 65%, rgba(10,15,23,0.97) 100%)",
             }}
           />
           {/* Content */}
