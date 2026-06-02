@@ -26,6 +26,10 @@ function igId(): string {
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 function igSafeImageUrl(originalUrl: string, w = 1080, h = 1080): string {
   if (!originalUrl) return originalUrl;
+  // If already a Hideout Nepal URL (OG generator or image-proxy), use directly — already proper JPEG at right dimensions
+  if (originalUrl.startsWith(SITE_URL) || originalUrl.startsWith("https://hideoutnepal.com")) {
+    return originalUrl;
+  }
   return `${SITE_URL}/api/image-proxy?url=${encodeURIComponent(originalUrl)}&w=${w}&h=${h}`;
 }
 
