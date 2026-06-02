@@ -61,7 +61,7 @@ function PhotoBackground({ image }: { image?: string }) {
           style: {
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(180deg, rgba(10,15,23,0.5) 0%, rgba(10,15,23,0.65) 40%, rgba(10,15,23,0.92) 80%, rgba(10,15,23,0.98) 100%)",
+background: "linear-gradient(180deg, rgba(10,15,23,0.35) 0%, rgba(10,15,23,0.2) 35%, rgba(10,15,23,0.75) 70%, rgba(10,15,23,0.96) 100%)",
           },
         }},
       ],
