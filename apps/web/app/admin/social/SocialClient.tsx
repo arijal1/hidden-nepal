@@ -245,6 +245,35 @@ function QueueTab() {
 
   useEffect(() => { load(); }, [statusFilter]);
 
+  async function schedule(post: any, dt: string) {
+    if (!dt) return;
+    const r = await fetch("/api/admin/social/queue", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: post.id, action: "schedule", scheduledFor: new Date(dt).toISOString() }),
+    });
+    const data = await r.json();
+    if (data.success) {
+      setPublishMsg(`✓ Scheduled for ${new Date(dt).toLocaleString()}`);
+      load();
+    } else {
+      setPublishMsg(`✗ ${data.error}`);
+    }
+  }
+
+  async function unschedule(post: any) {
+    const r = await fetch("/api/admin/social/queue", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: post.id, action: "unschedule" }),
+    });
+    const data = await r.json();
+    if (data.success) {
+      setPublishMsg(`✓ Unscheduled`);
+      load();
+    }
+  }
+
   async function publish(post: any, asStory: boolean = false) {
     const boardId = boardChoice[post.id];
     if (post.platform === "pinterest" && !boardId) {
@@ -364,6 +393,38 @@ function QueueTab() {
               </div>
 
               <div className="pt-3 mt-3 border-t border-white/[0.06] space-y-2">
+                {/* Scheduling */}
+                {p.status === "approved" && (
+                  <div className="bg-white/[0.02] border border-white/[0.06] rounded p-2.5">
+                    {p.scheduled_for ? (
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <p className="text-white/45 text-[10px] font-mono uppercase">Scheduled</p>
+                          <p className="text-emerald-400 text-xs font-mono">📅 {new Date(p.scheduled_for).toLocaleString()}</p>
+                          <p className="text-white/35 text-[10px] mt-0.5">
+                            {new Date(p.scheduled_for) > new Date() 
+                              ? `in ${Math.round((new Date(p.scheduled_for).getTime() - Date.now()) / 60000)} min`
+                              : "(due now — will publish next cron run)"}
+                          </p>
+                        </div>
+                        <button onClick={() => unschedule(p)} className="bg-white/[0.04] hover:bg-white/[0.08] text-white/55 border border-white/[0.08] text-[11px] px-2.5 py-1.5 rounded">
+                          ✕ Unschedule
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <label className="text-white/45 text-[10px] font-mono uppercase whitespace-nowrap">Schedule:</label>
+                        <input
+                          type="datetime-local"
+                          onChange={(e) => e.target.value && schedule(p, e.target.value)}
+                          className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-2 py-1.5 text-white text-xs focus:border-brand-500 outline-none"
+                          min={new Date(Date.now() + 60000).toISOString().slice(0, 16)}
+                        />
+                        <span className="text-white/30 text-[10px]">or publish now ↓</span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {p.status === "approved" && p.platform === "pinterest" && (
                   <div className="flex items-center gap-2">
                     <label className="text-white/45 text-[10px] font-mono uppercase">Board:</label>

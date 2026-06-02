@@ -15,11 +15,13 @@ export async function GET(req: NextRequest) {
   // Delete approved-but-not-published drafts older than 1 day (stale)
   const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
+  // Delete approved posts older than 1 day, BUT keep ones scheduled for the future
   const { data: stale, error: sErr } = await supabase
     .from("social_posts")
     .delete()
     .eq("status", "approved")
     .lt("created_at", oneDayAgo)
+    .or("scheduled_for.is.null,scheduled_for.lt." + new Date().toISOString())
     .select("id");
 
   if (sErr) return Response.json({ error: sErr.message }, { status: 500 });

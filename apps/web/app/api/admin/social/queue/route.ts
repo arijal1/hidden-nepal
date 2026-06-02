@@ -17,9 +17,16 @@ export async function GET(req: NextRequest) {
   let query = supabase
     .from("social_posts")
     .select("*")
-    .eq("status", status)
     .order("created_at", { ascending: false })
     .limit(200);
+
+  // Special filter: "scheduled" → approved posts with future scheduled_for
+  if (status === "scheduled") {
+    query = query.eq("status", "approved").not("scheduled_for", "is", null);
+  } else {
+    query = query.eq("status", status);
+  }
+
   if (platform) query = query.eq("platform", platform);
 
   const { data, error } = await query;
