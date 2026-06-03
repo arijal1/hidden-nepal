@@ -30,7 +30,7 @@ const QUICK_ACTIONS = [
   { label: "Content", items: [
     { name: "Destinations", href: "/admin/destinations", desc: "Browse, edit, delete" },
     { name: "Treks", href: "/admin/destinations", desc: "Manage trek listings" },
-    { name: "Adventures", href: "/adventures", desc: "View adventures (admin DB only)" },
+    { name: "Adventures", href: "/admin/adventures", desc: "Manage adventure entries, pricing, operators" },
     { name: "Hidden Gems", href: "/admin/gems", desc: "Community submissions" },
   ]},
   { label: "Discovery", items: [
@@ -69,7 +69,7 @@ export default async function AdminLandingPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
         <StatTile label="Destinations" value={o.destinations} href="/admin/destinations" />
         <StatTile label="Treks" value={o.treks} href="/admin/trek-routes" />
-        <StatTile label="Adventures" value={o.adventures} href="/adventures" />
+        <StatTile label="Adventures" value={o.adventures} href="/admin/adventures" />
         <StatTile label="Operators" value={o.operators} href="/admin/operators" />
         <StatTile label="Inquiries" value={o.inquiriesTotal} href="/admin/inquiries" />
         <StatTile label="New leads" value={o.inquiriesNew} href="/admin/inquiries?status=new" highlight={o.inquiriesNew > 0} />
