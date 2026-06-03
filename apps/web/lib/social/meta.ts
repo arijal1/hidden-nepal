@@ -165,9 +165,8 @@ export async function postToInstagramCarousel(opts: {
     throw new Error(`IG carousel needs 2-10 slides (got ${opts.imageUrls.length})`);
   }
 
-  // Step 1: Create child media containers (one per slide)
-  const childIds: string[] = [];
-  for (const imgUrl of opts.imageUrls) {
+  // Step 1: Create child media containers in PARALLEL (much faster than sequential)
+  const childResults = await Promise.all(opts.imageUrls.map(async (imgUrl) => {
     const safeUrl = imgUrl.startsWith("https://hideoutnepal.com") || imgUrl.startsWith(SITE_URL)
       ? imgUrl
       : igSafeImageUrl(imgUrl);
@@ -180,13 +179,13 @@ export async function postToInstagramCarousel(opts: {
     const r = await fetch(containerUrl, { method: "POST", body });
     if (!r.ok) {
       const errBody = await r.text();
-      console.error("[IG carousel child error]", errBody);
       throw new Error(`IG carousel child create failed: ${errBody}`);
     }
     const data = await r.json();
     if (!data.id) throw new Error(`No id from child container: ${JSON.stringify(data)}`);
-    childIds.push(data.id);
-  }
+    return data.id as string;
+  }));
+  const childIds = childResults;
 
   // Step 2: Create the carousel container with all children
   const carouselUrl = `${API_BASE}/${igId()}/media`;

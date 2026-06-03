@@ -5,7 +5,7 @@ import { createPin } from "@/lib/social/pinterest";
 import { postToFacebookPage, postToInstagramFeed, postToInstagramStory, postToInstagramCarousel } from "@/lib/social/meta";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   const { sessionClaims } = await auth();
