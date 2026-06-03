@@ -292,6 +292,22 @@ function QueueTab() {
     }
   }
 
+  async function refreshEngagement() {
+    setPublishMsg("Refreshing engagement metrics...");
+    try {
+      const r = await fetch("/api/admin/social/refresh-engagement", { method: "POST" });
+      const data = await r.json();
+      if (data.success) {
+        setPublishMsg(`✓ Refreshed ${data.refreshed} posts (${data.errors} errors)`);
+        load();
+      } else {
+        setPublishMsg(`✗ ${data.error}`);
+      }
+    } catch (e: any) {
+      setPublishMsg(`✗ ${e.message}`);
+    }
+  }
+
   async function unschedule(post: any) {
     const r = await fetch("/api/admin/social/queue", {
       method: "PATCH",
@@ -356,9 +372,14 @@ function QueueTab() {
   return (
     <div>
       <div className="flex items-center gap-2 mb-4 flex-wrap">
-        {["draft", "approved", "published", "rejected", "failed"].map(s => (
-          <button key={s} onClick={() => setStatusFilter(s)} className={`text-xs px-3 py-1 rounded capitalize ${statusFilter === s ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>{s}</button>
+        {["draft", "approved", "scheduled", "published", "rejected", "failed"].map(s => (
+          <button key={s} onClick={() => setStatusFilter(s)} className={`text-xs px-3 py-1 rounded capitalize ${statusFilter === s ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>{s === "scheduled" ? "📅 scheduled" : s}</button>
         ))}
+        {statusFilter === "published" && (
+          <button onClick={refreshEngagement} className="text-xs px-3 py-1 rounded bg-purple-500/15 text-purple-400 hover:bg-purple-500/25 border border-purple-500/30">
+            📊 Refresh engagement
+          </button>
+        )}
         <button onClick={load} className="ml-auto text-brand-400 hover:text-brand-300 text-xs font-mono">↻ Reload</button>
       </div>
       {publishMsg && (
@@ -499,6 +520,29 @@ function QueueTab() {
                         {busy === p.id + "_story" ? "Publishing…" : "○ Publish to Story"}
                       </button>
                     </>
+                  )}
+                  {p.status === "published" && p.engagement_data?.latest && (
+                    <div className="w-full bg-white/[0.02] border border-white/[0.06] rounded p-3 mb-2 flex items-center gap-4 text-xs font-mono">
+                      <span className="text-white/40 uppercase tracking-wider">Engagement</span>
+                      {typeof p.engagement_data.latest.likes === "number" && (
+                        <span className="text-white/75">❤ {p.engagement_data.latest.likes.toLocaleString()}</span>
+                      )}
+                      {typeof p.engagement_data.latest.comments === "number" && (
+                        <span className="text-white/75">💬 {p.engagement_data.latest.comments.toLocaleString()}</span>
+                      )}
+                      {typeof p.engagement_data.latest.shares === "number" && p.engagement_data.latest.shares > 0 && (
+                        <span className="text-white/75">↗ {p.engagement_data.latest.shares.toLocaleString()}</span>
+                      )}
+                      {typeof p.engagement_data.latest.saved === "number" && p.engagement_data.latest.saved > 0 && (
+                        <span className="text-white/75">🔖 {p.engagement_data.latest.saved.toLocaleString()}</span>
+                      )}
+                      {typeof p.engagement_data.latest.reach === "number" && p.engagement_data.latest.reach > 0 && (
+                        <span className="text-white/55">👁 {p.engagement_data.latest.reach.toLocaleString()}</span>
+                      )}
+                      <span className="ml-auto text-white/30 text-[10px]">
+                        as of {new Date(p.engagement_data.latest.fetched_at).toLocaleString()}
+                      </span>
+                    </div>
                   )}
                   {p.status === "published" && p.platform_post_url && (
                     <a href={p.platform_post_url} target="_blank" rel="noopener noreferrer" className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-sm font-medium px-4 py-2 rounded">
