@@ -150,7 +150,7 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const resp = await client.messages.create({
     model: "claude-haiku-4-5-20251001",
-    max_tokens: 1500,
+    max_tokens: 3000,
     messages: [{ role: "user", content: prompt }],
   });
 
@@ -163,10 +163,15 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
   if (jsonStart < 0 || jsonEnd < 0) throw new Error("No JSON in response");
   const parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1));
 
+  // Pick best variant (default to first if AI gives bad index)
+  const variants = Array.isArray(parsed.variants) && parsed.variants.length > 0 ? parsed.variants : [parsed];
+  const bestIdx = typeof parsed.bestIndex === "number" && parsed.bestIndex < variants.length ? parsed.bestIndex : 0;
+  const winner = variants[bestIdx] ?? variants[0];
+
   return {
-    title: parsed.title ?? input.entityName,
-    caption: parsed.caption ?? "",
-    hashtags: Array.isArray(parsed.hashtags) ? parsed.hashtags : [],
+    title: winner.title ?? input.entityName,
+    caption: winner.caption ?? "",
+    hashtags: Array.isArray(winner.hashtags) ? winner.hashtags : [],
     subreddit: parsed.subreddit,
     fbGroupSuggestion: parsed.fbGroupSuggestion,
     imageAspectRatio: spec.aspect,
