@@ -54,13 +54,15 @@ export async function POST(req: NextRequest) {
         link: post.link_url,
         imageUrl: post.image_url,
       });
+      // For FB photo posts, result.post_id is the proper "pageid_postid" feed identifier — use it for engagement queries
+      const fbPostId = result.post_id ?? result.id;
       await supabase.from("social_posts").update({
         status: "published",
         published_at: new Date().toISOString(),
-        platform_post_id: result.id,
+        platform_post_id: fbPostId,
         platform_post_url: result.url,
       }).eq("id", postId);
-      return Response.json({ success: true, platform: "facebook", postId: result.id, postUrl: result.url });
+      return Response.json({ success: true, platform: "facebook", postId: fbPostId, postUrl: result.url });
     }
 
     if (post.platform === "instagram") {

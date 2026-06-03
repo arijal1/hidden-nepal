@@ -25,7 +25,7 @@ export async function fetchFacebookEngagement(postId: string): Promise<Engagemen
   const fetched_at = new Date().toISOString();
   try {
     // Basic reactions/comments/shares via post object
-    const fields = "likes.summary(true).limit(0),comments.summary(true).limit(0),shares,reactions.summary(true).limit(0)";
+    const fields = "likes.summary(true).limit(0),comments.summary(true).limit(0),reactions.summary(true).limit(0)";
     const r = await fetch(`${API_BASE}/${postId}?fields=${fields}&access_token=${token()}`);
     if (!r.ok) {
       const errText = await r.text();
@@ -37,7 +37,7 @@ export async function fetchFacebookEngagement(postId: string): Promise<Engagemen
       fetched_at,
       likes: data.reactions?.summary?.total_count ?? data.likes?.summary?.total_count ?? 0,
       comments: data.comments?.summary?.total_count ?? 0,
-      shares: data.shares?.count ?? 0,
+      shares: typeof data.shares?.count === "number" ? data.shares.count : undefined,
     };
   } catch (e: any) {
     return { fetched_at, error: e.message?.slice(0, 200) };

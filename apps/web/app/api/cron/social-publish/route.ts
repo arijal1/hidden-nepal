@@ -39,10 +39,11 @@ export async function GET(req: NextRequest) {
           link: post.link_url,
           imageUrl: post.image_url,
         });
+        const fbPostId = result.post_id ?? result.id;
         await supabase.from("social_posts").update({
           status: "published",
           published_at: new Date().toISOString(),
-          platform_post_id: result.id,
+          platform_post_id: fbPostId,
           platform_post_url: result.url,
         }).eq("id", post.id);
         results.push({ id: post.id, platform: post.platform, status: "published", url: result.url });
