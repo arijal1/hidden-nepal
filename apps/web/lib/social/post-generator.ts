@@ -177,3 +177,110 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
     visualSubtitle: parsed.visualSubtitle ?? "",
   };
 }
+
+// ─── CAROUSEL GENERATION ──────────────────────────────
+
+export type CarouselSlide = {
+  visualType: "quote" | "stat" | "fact" | "alert";
+  hook: string;        // Main text on the card
+  subtitle: string;    // Supporting detail
+  imageUrl?: string;   // Branded card URL (filled in after build)
+};
+
+export type GeneratedCarousel = {
+  caption: string;         // Single caption for the whole post
+  hashtags: string[];
+  slides: CarouselSlide[]; // 5-7 slides
+  linkUrl: string;
+  template: string;
+  templateName: string;
+};
+
+export async function generateCarousel(input: Omit<GeneratorInput, "platform">): Promise<GeneratedCarousel> {
+  const linkUrl = `${SITE_URL}/${input.entityType === "destination" ? "destinations" : input.entityType + "s"}/${input.entitySlug}?utm_source=instagram&utm_medium=carousel&utm_campaign=organic`;
+
+  const context = [
+    `Name: ${input.entityName}`,
+    input.entityTagline && `Tagline: ${input.entityTagline}`,
+    input.entityDescription && `Description: ${input.entityDescription.slice(0, 1500)}`,
+    input.category && `Category: ${input.category}`,
+    input.province && `Province: ${input.province}, Nepal`,
+    input.elevation_m && `Elevation: ${input.elevation_m}m`,
+  ].filter(Boolean).join("\n");
+
+  // Pick template
+  let template: ContentTemplate;
+  if (input.templateId) {
+    template = getTemplateById(input.templateId) ?? pickTemplate({
+      entity: input.entity ?? {},
+      entityType: input.entityType,
+      recentlyUsedIds: input.recentlyUsedTemplateIds ?? [],
+    });
+  } else {
+    template = pickTemplate({
+      entity: input.entity ?? {},
+      entityType: input.entityType,
+      recentlyUsedIds: input.recentlyUsedTemplateIds ?? [],
+    });
+  }
+
+  const prompt = `You are creating an INSTAGRAM CAROUSEL (5-slide swipeable post) for Hideout Nepal, an editorial travel platform.
+
+Place:
+${context}
+
+CONTENT TEMPLATE: "${template.name}"
+- Voice: ${template.voice}
+- Hook approach: ${template.hook}
+
+A carousel works as a SEQUENCE that holds attention slide-to-slide. Structure:
+- Slide 1: HOOK — punchy attention-grabber that makes them swipe
+- Slide 2: CONTEXT — broader frame, why this matters
+- Slide 3: SPECIFIC INSIGHT — concrete detail/fact
+- Slide 4: PRACTICAL TIP — actionable info
+- Slide 5: CALL TO ACTION — invite to learn more / save the post
+
+Each slide needs:
+- "hook": 10-18 words, the main statement on the slide (no period at end ok)
+- "subtitle": 5-15 words, supporting context (optional)
+- "visualType": one of "quote" | "stat" | "fact" | "alert" — pick what visually fits the slide content
+
+Also write ONE caption (300-800 chars) for the whole carousel + 20 hashtags.
+
+Output ONLY valid JSON (no markdown, no commentary):
+{
+  "caption": "...",
+  "hashtags": ["...", "..."],
+  "slides": [
+    {"visualType": "alert", "hook": "...", "subtitle": "..."},
+    {"visualType": "quote", "hook": "...", "subtitle": "..."},
+    {"visualType": "fact", "hook": "...", "subtitle": "..."},
+    {"visualType": "stat", "hook": "...", "subtitle": "..."},
+    {"visualType": "quote", "hook": "...", "subtitle": "..."}
+  ]
+}`;
+
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const resp = await client.messages.create({
+    model: "claude-haiku-4-5-20251001",
+    max_tokens: 2500,
+    messages: [{ role: "user", content: prompt }],
+  });
+
+  const textBlock = resp.content.find((b) => b.type === "text");
+  const text = (textBlock as any)?.text ?? "";
+  const jsonStart = text.indexOf("{");
+  const jsonEnd = text.lastIndexOf("}");
+  if (jsonStart < 0 || jsonEnd < 0) throw new Error("No JSON in carousel response");
+  const parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1));
+
+  return {
+    caption: parsed.caption ?? "",
+    hashtags: Array.isArray(parsed.hashtags) ? parsed.hashtags : [],
+    slides: Array.isArray(parsed.slides) ? parsed.slides.slice(0, 10) : [],
+    linkUrl,
+    template: template.id,
+    templateName: template.name,
+  };
+}
+

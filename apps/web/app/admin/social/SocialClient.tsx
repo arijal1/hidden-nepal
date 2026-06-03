@@ -68,6 +68,7 @@ function GenerateTab({ entities }: { entities: any }) {
   const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["pinterest", "instagram", "reddit"]));
   const [templateId, setTemplateId] = useState<string>("");
   const [useRawImage, setUseRawImage] = useState(false);
+  const [asCarousel, setAsCarousel] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -94,6 +95,7 @@ function GenerateTab({ entities }: { entities: any }) {
           platforms: Array.from(selectedPlatforms),
           templateId: templateId || undefined,
           useRawImage,
+          asCarousel,
         }),
       });
       const data = await r.json();
@@ -224,6 +226,25 @@ function GenerateTab({ entities }: { entities: any }) {
               📷 Raw photo<span className="block text-[10px] mt-0.5 opacity-60">Just the destination photo</span>
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Carousel toggle — only for Instagram */}
+      {selectedEntity && selectedPlatforms.has("instagram") && (
+        <div>
+          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Instagram format</p>
+          <label className="flex items-center gap-3 p-3 rounded-md bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:bg-white/[0.06]">
+            <input
+              type="checkbox"
+              checked={asCarousel}
+              onChange={(e) => setAsCarousel(e.target.checked)}
+              className="accent-brand-500 w-4 h-4"
+            />
+            <div className="flex-1">
+              <div className="text-white text-sm">📑 Generate as Carousel (5 slides)</div>
+              <div className="text-white/40 text-[11px] mt-0.5">Multi-slide swipeable post. Higher engagement on IG. Each slide is a different angle on the destination.</div>
+            </div>
+          </label>
         </div>
       )}
 
@@ -408,6 +429,11 @@ function QueueTab() {
                     {p.template && (
                       <span className="bg-purple-500/15 text-purple-400 text-[10px] px-2 py-0.5 rounded font-mono uppercase tracking-wider">
                         {p.template.replace(/_/g, " ")}
+                      </span>
+                    )}
+                    {p.is_carousel && (
+                      <span className="bg-pink-500/15 text-pink-400 text-[10px] px-2 py-0.5 rounded font-mono uppercase tracking-wider">
+                        📑 carousel · {p.carousel_slides?.length ?? 0} slides
                       </span>
                     )}
                   </div>

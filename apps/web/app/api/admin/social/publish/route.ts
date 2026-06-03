@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { createPin } from "@/lib/social/pinterest";
-import { postToFacebookPage, postToInstagramFeed, postToInstagramStory } from "@/lib/social/meta";
+import { postToFacebookPage, postToInstagramFeed, postToInstagramStory, postToInstagramCarousel } from "@/lib/social/meta";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -66,6 +66,20 @@ export async function POST(req: NextRequest) {
     }
 
     if (post.platform === "instagram") {
+      // CAROUSEL path
+      if (post.is_carousel && Array.isArray(post.carousel_slides) && post.carousel_slides.length >= 2) {
+        const hashtagText = (post.hashtags ?? []).map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ");
+        const caption = `${post.caption ?? ""}\n\n${hashtagText}`.trim();
+        const imageUrls = post.carousel_slides.map((s: any) => s.imageUrl).filter(Boolean);
+        const result = await postToInstagramCarousel({ imageUrls, caption });
+        await supabase.from("social_posts").update({
+          status: "published",
+          published_at: new Date().toISOString(),
+          platform_post_id: result.id,
+          platform_post_url: result.permalink ?? null,
+        }).eq("id", postId);
+        return Response.json({ success: true, platform: "instagram_carousel", postId: result.id, postUrl: result.permalink });
+      }
       if (!post.image_url) return Response.json({ error: "Instagram requires an image_url" }, { status: 400 });
 
       if (asStory) {

@@ -155,3 +155,79 @@ export async function postToInstagramStory(opts: {
 
   return { id: published.id };
 }
+
+// ─── INSTAGRAM CAROUSEL ───────────────────────────────
+export async function postToInstagramCarousel(opts: {
+  imageUrls: string[];  // 2-10 image URLs
+  caption: string;
+}): Promise<IgPostResult> {
+  if (opts.imageUrls.length < 2 || opts.imageUrls.length > 10) {
+    throw new Error(`IG carousel needs 2-10 slides (got ${opts.imageUrls.length})`);
+  }
+
+  // Step 1: Create child media containers (one per slide)
+  const childIds: string[] = [];
+  for (const imgUrl of opts.imageUrls) {
+    const safeUrl = imgUrl.startsWith("https://hideoutnepal.com") || imgUrl.startsWith(SITE_URL)
+      ? imgUrl
+      : igSafeImageUrl(imgUrl);
+    const containerUrl = `${API_BASE}/${igId()}/media`;
+    const body = new URLSearchParams({
+      image_url: safeUrl,
+      is_carousel_item: "true",
+      access_token: token(),
+    });
+    const r = await fetch(containerUrl, { method: "POST", body });
+    if (!r.ok) {
+      const errBody = await r.text();
+      console.error("[IG carousel child error]", errBody);
+      throw new Error(`IG carousel child create failed: ${errBody}`);
+    }
+    const data = await r.json();
+    if (!data.id) throw new Error(`No id from child container: ${JSON.stringify(data)}`);
+    childIds.push(data.id);
+  }
+
+  // Step 2: Create the carousel container with all children
+  const carouselUrl = `${API_BASE}/${igId()}/media`;
+  const carouselBody = new URLSearchParams({
+    media_type: "CAROUSEL",
+    children: childIds.join(","),
+    caption: opts.caption,
+    access_token: token(),
+  });
+  const cr = await fetch(carouselUrl, { method: "POST", body: carouselBody });
+  if (!cr.ok) {
+    const errBody = await cr.text();
+    console.error("[IG carousel container error]", errBody);
+    throw new Error(`IG carousel container failed: ${errBody}`);
+  }
+  const container = await cr.json();
+
+  // Step 3: Publish the carousel
+  const publishUrl = `${API_BASE}/${igId()}/media_publish`;
+  const publishBody = new URLSearchParams({
+    creation_id: container.id,
+    access_token: token(),
+  });
+  const pr = await fetch(publishUrl, { method: "POST", body: publishBody });
+  if (!pr.ok) {
+    const errBody = await pr.text();
+    console.error("[IG carousel publish error]", errBody);
+    throw new Error(`IG carousel publish failed: ${errBody}`);
+  }
+  const published = await pr.json();
+
+  // Get permalink
+  let permalink: string | undefined;
+  try {
+    const linkRes = await fetch(`${API_BASE}/${published.id}?fields=permalink&access_token=${token()}`);
+    if (linkRes.ok) {
+      const lj = await linkRes.json();
+      permalink = lj.permalink;
+    }
+  } catch {}
+
+  return { id: published.id, permalink };
+}
+

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
-import { generatePost, type GeneratorInput } from "@/lib/social/post-generator";
+import { generatePost, generateCarousel, type GeneratorInput } from "@/lib/social/post-generator";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
   if (role !== "admin") return Response.json({ error: "Forbidden" }, { status: 403 });
 
   try {
-    const { entityType, entityId, platforms, templateId, useRawImage } = await req.json();
+    const { entityType, entityId, platforms, templateId, useRawImage, asCarousel } = await req.json();
     if (!entityType || !entityId || !Array.isArray(platforms) || platforms.length === 0) {
       return Response.json({ error: "entityType, entityId, and platforms[] required" }, { status: 400 });
     }
@@ -100,6 +100,45 @@ export async function POST(req: NextRequest) {
     // Generate for each platform in parallel
     const results = await Promise.allSettled(
       platforms.map(async (platform: string) => {
+        // CAROUSEL path: only for instagram, generates multi-slide content
+        if (platform === "instagram" && asCarousel) {
+          const carousel = await generateCarousel({
+            entityType: entityType as any,
+            entitySlug: entity.slug,
+            entityName: entity.name,
+            entityTagline: entity.tagline,
+            entityDescription: entity.description,
+            category: entity.category,
+            province: entity.province,
+            elevation_m: entity.elevation_m,
+            coverImageUrl: entity.cover_image_url,
+            entity,
+            templateId,
+            recentlyUsedTemplateIds,
+          });
+
+          // Build branded card URL for each slide
+          const slidesWithImages = carousel.slides.map((slide) => ({
+            ...slide,
+            imageUrl: `${SITE_URL}/api/og/social-v2?` + new URLSearchParams({
+              type: slide.visualType,
+              text: slide.hook,
+              subtitle: slide.subtitle ?? "",
+              destination: entity.name,
+              province: entity.province ?? "",
+              image: entity.cover_image_url ?? "",
+            }).toString(),
+          }));
+
+          return {
+            platform: "instagram",
+            carousel: {
+              ...carousel,
+              slides: slidesWithImages,
+            },
+          };
+        }
+
         const input: GeneratorInput = {
           entityType: entityType as any,
           entitySlug: entity.slug,
@@ -125,7 +164,31 @@ export async function POST(req: NextRequest) {
     const errors: any[] = [];
     for (const r of results) {
       if (r.status === "fulfilled") {
-        const { platform, post } = r.value;
+        const { platform, post, carousel } = r.value as any;
+
+        // CAROUSEL: insert with is_carousel + slides
+        if (carousel) {
+          rows.push({
+            entity_type: entityType,
+            entity_id: entityId,
+            entity_slug: entity.slug,
+            entity_name: entity.name,
+            platform: "instagram",
+            title: carousel.slides[0]?.hook ?? entity.name,
+            caption: carousel.caption,
+            hashtags: carousel.hashtags,
+            image_url: carousel.slides[0]?.imageUrl,
+            image_aspect_ratio: "1:1",
+            link_url: carousel.linkUrl,
+            generated_by: "claude-haiku-4-5",
+            status: "draft",
+            template: carousel.template,
+            is_carousel: true,
+            carousel_slides: carousel.slides,
+          });
+          continue;
+        }
+
         rows.push({
           entity_type: entityType,
           entity_id: entityId,
