@@ -10,9 +10,11 @@ export type HotelsNearbyProps = {
   longitude?: number | null;
   searchQuery?: string;        // fallback if no coords
   bgImage?: string;
+  title?: string;            // override default "Where to stay near X"
+  subtitle?: string;         // override default subtitle
 };
 
-export function HotelsNearby({ contentType, contentId, contentSlug, contentName, latitude, longitude, searchQuery, bgImage }: HotelsNearbyProps) {
+export function HotelsNearby({ contentType, contentId, contentSlug, contentName, latitude, longitude, searchQuery, bgImage, title, subtitle }: HotelsNearbyProps) {
   // Build URL — null if no coords + no search query, or env var missing
   const url = buildAffiliateUrl({
     partnerId: "booking",
@@ -36,8 +38,8 @@ export function HotelsNearby({ contentType, contentId, contentSlug, contentName,
       contentId={contentId}
       contentSlug={contentSlug}
       label={label}
-      title={`Where to stay near ${contentName}`}
-      subtitle="Compare guesthouses, hotels, and lodges"
+      title={title ?? `Where to stay near ${contentName}`}
+      subtitle={subtitle ?? "Compare guesthouses, hotels, and lodges"}
       bgImage={bgImage}
       description="Browse real-time prices and availability. Filter by guest reviews, distance, and amenities."
       ctaText="Find stays"

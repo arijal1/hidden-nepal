@@ -127,6 +127,8 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
             contentName="Kathmandu Valley"
             latitude={27.7172}
             longitude={85.3240}
+            title="Places to stay in Kathmandu Valley"
+            subtitle="Hotels, guesthouses, and homestays for festival visitors"
           />
         </AnimatedSection>
 

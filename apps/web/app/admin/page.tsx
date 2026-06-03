@@ -29,8 +29,9 @@ async function getOverview() {
 const QUICK_ACTIONS = [
   { label: "Content", items: [
     { name: "Destinations", href: "/admin/destinations", desc: "Browse, edit, delete" },
-    { name: "Treks", href: "/admin/destinations", desc: "Manage trek listings" },
+    { name: "Treks", href: "/admin/treks", desc: "Manage trek listings" },
     { name: "Adventures", href: "/admin/adventures", desc: "Manage adventure entries, pricing, operators" },
+    { name: "Festivals", href: "/admin/festivals", desc: "Edit festival pages, dates, cultural content" },
     { name: "Hidden Gems", href: "/admin/gems", desc: "Community submissions" },
   ]},
   { label: "Discovery", items: [

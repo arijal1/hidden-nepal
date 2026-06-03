@@ -169,9 +169,11 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
                 <HotelsNearby
                   contentType="adventure"
                   contentSlug={festival.slug}
-                  contentName={`${festival.name} (${loc.name})`}
+                  contentName={loc.name}
                   latitude={loc.lat}
                   longitude={loc.lng}
+                  title={`Places to stay in ${loc.name}`}
+                  subtitle="Hotels, guesthouses, and homestays for festival visitors"
                 />
               </AnimatedSection>
             );
