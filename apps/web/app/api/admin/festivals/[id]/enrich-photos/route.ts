@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import { findWikipediaPhotos } from "@/lib/discovery/photo-enrichment";
 
 export const runtime = "nodejs";
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const { id } = await params;
   const supabase = createAdminClient();
-  const { data: f, error } = await supabase.from("festivals").select("id, name, name_nepali, cover_image_url, gallery_urls").eq("id", id).single();
+  const { data: f, error } = await supabase.from("festivals").select("id, slug, name, name_nepali, cover_image_url, gallery_urls").eq("id", id).single();
   if (error || !f) return Response.json({ error: "Festival not found" }, { status: 404 });
 
   try {
@@ -44,6 +45,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
     const { error: uErr } = await supabase.from("festivals").update(updates).eq("id", id);
     if (uErr) return Response.json({ error: uErr.message }, { status: 500 });
+
+    try {
+      if (f.slug) revalidatePath(`/festivals/${f.slug}`);
+    } catch {}
 
     return Response.json({ success: true, added: newPhotos.length + (updates.cover_image_url ? 1 : 0) });
   } catch (e: any) {

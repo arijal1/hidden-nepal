@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 
 export const runtime = "nodejs";
 
@@ -15,8 +16,19 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params;
   const body = await req.json();
   const supabase = createAdminClient();
+
+  // Fetch slug for cache invalidation
+  const { data: existing } = await supabase.from("festivals").select("slug").eq("id", id).single();
+
   const { error } = await supabase.from("festivals").update({ ...body, updated_at: new Date().toISOString() }).eq("id", id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
+
+  // Invalidate ISR cache for public pages
+  try {
+    if (existing?.slug) revalidatePath(`/festivals/${existing.slug}`);
+    revalidatePath("/festivals");
+  } catch {}
+
   return Response.json({ success: true });
 }
 

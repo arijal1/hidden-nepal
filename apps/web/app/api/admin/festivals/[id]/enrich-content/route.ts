@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import Anthropic from "@anthropic-ai/sdk";
 
 export const runtime = "nodejs";
@@ -83,6 +84,12 @@ Output ONLY valid JSON (no markdown, no commentary):
 
     const { error: uErr } = await supabase.from("festivals").update(updates).eq("id", id);
     if (uErr) return Response.json({ error: uErr.message }, { status: 500 });
+
+    // Invalidate ISR cache
+    try {
+      if (f.slug) revalidatePath(`/festivals/${f.slug}`);
+      revalidatePath("/festivals");
+    } catch {}
 
     return Response.json({ success: true, updatedFields: Object.keys(updates), generated: parsed });
   } catch (e: any) {
