@@ -101,18 +101,26 @@ export async function POST(req: NextRequest) {
       return Response.json({ error: "No eligible entities after scoring", scored: scored.slice(0, 5) }, { status: 400 });
     }
 
-    // 6. Build schedule slots
+    // 6. Build schedule slots (2 per day: IG morning + FB evening)
     const slots = buildScheduleSlots({ daysAhead });
 
-    // 7. Build the plan: pair each top pick with a slot
-    const plan = topPicks.slice(0, slots.length).map((pick, i) => ({
-      entity: pick.entity,
-      entityType: pick.entityType,
-      score: Math.round(pick.score),
-      reasons: pick.reasons,
-      platform: slots[i].platform,
-      scheduledFor: slots[i].date.toISOString(),
-    }));
+    // 7. Build the plan: each entity gets BOTH IG and FB slots on the same day
+    // topPicks is sized to daysAhead, each pick uses 2 slots (one per platform)
+    const plan: any[] = [];
+    for (let day = 0; day < daysAhead && day < topPicks.length; day++) {
+      const pick = topPicks[day];
+      const daySlots = slots.filter(s => s.dayIndex === day);
+      for (const slot of daySlots) {
+        plan.push({
+          entity: pick.entity,
+          entityType: pick.entityType,
+          score: Math.round(pick.score),
+          reasons: pick.reasons,
+          platform: slot.platform,
+          scheduledFor: slot.date.toISOString(),
+        });
+      }
+    }
 
     // 8. If dry run, return plan without creating posts
     if (dryRun) {
