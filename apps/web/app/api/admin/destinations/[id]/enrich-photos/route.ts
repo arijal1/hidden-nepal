@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import { enrichDestinationPhotos } from "@/lib/discovery/photo-enrichment";
 
 export const runtime = "nodejs";
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   // Load destination
   const { data: dest, error: dErr } = await supabase
     .from("destinations")
-    .select("id, name, province, gallery_urls, cover_image_url")
+    .select("id, slug, name, province, gallery_urls, cover_image_url")
     .eq("id", id)
     .single();
   if (dErr || !dest) return Response.json({ error: "Destination not found" }, { status: 404 });

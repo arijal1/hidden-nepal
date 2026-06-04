@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import { getWikipediaArticle, getWikipediaFullText, getWikivoyageArticle } from "@/lib/content/wikipedia";
 
 export const runtime = "nodejs";
@@ -99,6 +100,10 @@ Be accurate. If specific information isn't available, write generally about the 
     const { error: upErr } = await supabase.from("destinations").update(updates).eq("id", id);
     if (upErr) return Response.json({ error: upErr.message }, { status: 500 });
 
+    try {
+      if (dest.slug) revalidatePath(`/destinations/${dest.slug}`);
+      revalidatePath("/destinations");
+    } catch {}
     return Response.json({ success: true, filled: Object.keys(updates) });
   } catch (err: any) {
     return Response.json({ error: err.message ?? "AI error" }, { status: 500 });

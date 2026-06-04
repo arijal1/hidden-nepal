@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import { findWikipediaPhotos } from "@/lib/discovery/photo-enrichment";
 
 export const runtime = "nodejs";
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const { data: adv, error } = await supabase
     .from("adventures")
-    .select("id, name, location_name, cover_image_url, gallery_urls")
+    .select("id, slug, name, location_name, cover_image_url, gallery_urls")
     .eq("id", id)
     .single();
   if (error || !adv) return Response.json({ error: "Adventure not found" }, { status: 404 });
@@ -47,6 +48,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
     const { error: uErr } = await supabase.from("adventures").update(updates).eq("id", id);
     if (uErr) return Response.json({ error: uErr.message }, { status: 500 });
+
+    try {
+      if (adv.slug) revalidatePath(`/adventures/${adv.slug}`);
+    } catch {}
 
     return Response.json({ success: true, added: newPhotos.length + (updates.cover_image_url ? 1 : 0) });
   } catch (e: any) {
