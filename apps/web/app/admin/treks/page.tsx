@@ -1,15 +1,22 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { difficultyConfig } from "@/lib/utils/formatters";
+import { SearchBar } from "@/components/admin/SearchBar";
 import type { TrekDifficulty } from "@/types";
 
-export default async function AdminTreksPage() {
+export default async function AdminTreksPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string }>;
+}) {
+  const sp = await searchParams;
   const supabase = createAdminClient();
-  const { data: treks, count } = await supabase
+  let q = supabase
     .from("treks")
     .select("id, slug, name, difficulty, duration_days, max_elevation_m, is_published, permit_required, updated_at", { count: "exact" })
     .order("updated_at", { ascending: false });
-
+  if (sp.search) q = q.or(`name.ilike.%${sp.search}%,slug.ilike.%${sp.search}%`);
+  const { data: treks, count } = await q;
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
@@ -21,6 +28,7 @@ export default async function AdminTreksPage() {
           + Add Trek
         </Link>
       </div>
+      <SearchBar placeholder="Search treks by name or slug..." />
 
       <div className="glass-card overflow-hidden">
         <table className="w-full text-sm">

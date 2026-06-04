@@ -17,6 +17,7 @@ async function getDestinations(page = 1, filter?: string, search?: string) {
   if (filter === "published") query = query.eq("is_published", true);
   if (filter === "unpublished") query = query.eq("is_published", false);
   if (filter === "gems") query = query.eq("is_hidden_gem", true);
+  if (search) query = query.or(`name.ilike.%${search}%,slug.ilike.%${search}%`);
 
   return query;
 }
@@ -41,6 +42,7 @@ export default async function AdminDestinationsPage({
           + Add Destination
         </Link>
       </div>
+      <SearchBar placeholder="Search destinations by name or slug..." />
 
       {/* Filters */}
       <div className="flex gap-2 mb-6">
