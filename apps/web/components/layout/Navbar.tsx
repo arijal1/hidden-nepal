@@ -102,7 +102,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
             placeholder="Search destinations, treks, hidden gems..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-white placeholder:text-white/25 text-lg outline-none font-body py-1"
+            className="flex-1 bg-transparent text-white placeholder:text-white/55 text-lg outline-none font-body py-1"
           />
           <button type="button" onClick={onClose} className="text-white/30 hover:text-white/60 transition-colors text-sm">ESC</button>
         </div>
@@ -111,7 +111,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
           <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-base font-medium">Search for "{query}" →</button>
         ) : (
           <div className="space-y-1">
-            <p className="text-white/25 text-xs font-mono tracking-wider uppercase mb-2">
+            <p className="text-white/50 text-xs font-mono tracking-wider uppercase mb-2">
               Popular
             </p>
             {["Rara Lake", "EBC Trek", "Upper Mustang", "Annapurna Circuit"].map((item) => (
