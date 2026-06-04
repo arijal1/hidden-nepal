@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { SearchBar } from "@/components/admin/SearchBar";
 
-async function getDestinations(page = 1, filter?: string) {
+async function getDestinations(page = 1, filter?: string, search?: string) {
   const supabase = createAdminClient();
   const pageSize = 20;
   const offset = (page - 1) * pageSize;
@@ -23,11 +24,11 @@ async function getDestinations(page = 1, filter?: string) {
 export default async function AdminDestinationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; filter?: string }>;
+  searchParams: Promise<{ page?: string; filter?: string; search?: string }>;
 }) {
   const sp = await searchParams;
   const page = parseInt(sp.page ?? "1");
-  const { data, count } = await getDestinations(page, sp.filter);
+  const { data, count } = await getDestinations(page, sp.filter, sp.search);
 
   return (
     <div>

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { SearchBar } from "@/components/admin/SearchBar";
 
-async function getAdventures(page = 1, filter?: string) {
+async function getAdventures(page = 1, filter?: string, search?: string) {
   const supabase = createAdminClient();
   const pageSize = 20;
   const offset = (page - 1) * pageSize;
@@ -15,17 +16,18 @@ async function getAdventures(page = 1, filter?: string) {
   if (filter === "unpublished") query = query.eq("is_published", false);
   if (filter === "featured") query = query.eq("is_featured", true);
   if (filter === "signature") query = query.eq("is_signature", true);
+  if (search) query = query.or(`name.ilike.%${search}%,slug.ilike.%${search}%`);
   return query;
 }
 
 export default async function AdminAdventuresPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; filter?: string }>;
+  searchParams: Promise<{ page?: string; filter?: string; search?: string }>;
 }) {
   const sp = await searchParams;
   const page = parseInt(sp.page ?? "1");
-  const { data, count } = await getAdventures(page, sp.filter);
+  const { data, count } = await getAdventures(page, sp.filter, sp.search);
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
@@ -37,6 +39,7 @@ export default async function AdminAdventuresPage({
           + Add Adventure
         </Link>
       </div>
+      <SearchBar placeholder="Search adventures by name or slug..." />
       {/* Filters */}
       <div className="flex gap-2 mb-6">
         {[

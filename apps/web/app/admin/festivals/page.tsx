@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { SearchBar } from "@/components/admin/SearchBar";
 
-async function getFestivals(page = 1, filter?: string) {
+async function getFestivals(page = 1, filter?: string, search?: string) {
   const supabase = createAdminClient();
   const pageSize = 30;
   const offset = (page - 1) * pageSize;
@@ -16,17 +17,18 @@ async function getFestivals(page = 1, filter?: string) {
   if (filter === "unpublished") query = query.eq("is_published", false);
   if (filter === "jatras") query = query.eq("is_jatra", true);
   if (filter === "no_image") query = query.is("cover_image_url", null);
+  if (search) query = query.or(`name.ilike.%${search}%,slug.ilike.%${search}%,name_nepali.ilike.%${search}%`);
   return query;
 }
 
 export default async function AdminFestivalsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; filter?: string }>;
+  searchParams: Promise<{ page?: string; filter?: string; search?: string }>;
 }) {
   const sp = await searchParams;
   const page = parseInt(sp.page ?? "1");
-  const { data, count } = await getFestivals(page, sp.filter);
+  const { data, count } = await getFestivals(page, sp.filter, sp.search);
 
   return (
     <div>
@@ -39,6 +41,8 @@ export default async function AdminFestivalsPage({
           + Add Festival
         </Link>
       </div>
+
+      <SearchBar placeholder="Search festivals by name (English or Nepali) or slug..." />
 
       <div className="flex gap-2 mb-6">
         {[
