@@ -32,7 +32,7 @@ export function AboutThisPage({
   ];
   const allSources = sources.length > 0 ? sources : defaultSources;
 
-  const reportUrl = `mailto:hello@anuprijal.com?subject=${encodeURIComponent(`Correction needed: ${contentName}`)}&body=${encodeURIComponent(`Page: /${contentType === "destination" ? "destinations" : contentType + "s"}/${contentSlug}\n\nIssue:\n`)}`;
+  const reportUrl = `mailto:hello@hideoutnepal.com?subject=${encodeURIComponent(`Correction needed: ${contentName}`)}&body=${encodeURIComponent(`Page: /${contentType === "destination" ? "destinations" : contentType + "s"}/${contentSlug}\n\nIssue:\n`)}`;
 
   async function copyLink() {
     try {

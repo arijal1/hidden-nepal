@@ -77,7 +77,7 @@ export default function AboutPage() {
           <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-4">Images & copyright</h2>
           <div className="space-y-4 text-white/75 leading-relaxed">
             <p>We use only <strong className="text-white">Creative Commons-licensed</strong> photography from Wikimedia Commons, Unsplash (CC0 / Unsplash License), and contributors who explicitly grant us rights.</p>
-            <p>If you believe an image on this site is used incorrectly or without proper attribution, please email <a href="mailto:hello@anuprijal.com" className="text-brand-400 hover:underline">hello@anuprijal.com</a> and we'll remove or correct it within 24 hours.</p>
+            <p>If you believe an image on this site is used incorrectly or without proper attribution, please email <a href="mailto:hello@hideoutnepal.com" className="text-brand-400 hover:underline">hello@hideoutnepal.com</a> and we'll remove or correct it within 24 hours.</p>
           </div>
         </AnimatedSection>
 
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <div className="space-y-3 text-white/75 leading-relaxed text-sm">
             <p>We collect minimal data. When you create an account, we store your email and name via Clerk (our authentication provider). When you submit an inquiry for an adventure, we store the details you provide so we can respond and forward you to the appropriate operator.</p>
             <p>We use anonymous analytics to understand which pages are popular. We do not sell your data, run ad networks, or share your information with third parties beyond the operators you explicitly ask to be connected with.</p>
-            <p>Email <a href="mailto:hello@anuprijal.com" className="text-brand-400 hover:underline">hello@anuprijal.com</a> to request data deletion at any time.</p>
+            <p>Email <a href="mailto:hello@hideoutnepal.com" className="text-brand-400 hover:underline">hello@hideoutnepal.com</a> to request data deletion at any time.</p>
           </div>
         </AnimatedSection>
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
           <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-4">Get in touch</h2>
           <div className="space-y-3 text-white/75 leading-relaxed">
             <p>Corrections, suggestions, partnership inquiries, complaints — all welcome.</p>
-            <p>Email <a href="mailto:hello@anuprijal.com" className="text-brand-400 hover:underline">hello@anuprijal.com</a></p>
+            <p>Email <a href="mailto:hello@hideoutnepal.com" className="text-brand-400 hover:underline">hello@hideoutnepal.com</a></p>
           </div>
         </AnimatedSection>
 
