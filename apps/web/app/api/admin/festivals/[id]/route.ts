@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { notifyContentChange } from "@/lib/seo/notify-search-engines";
 
 export const runtime = "nodejs";
 
@@ -23,9 +24,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { error } = await supabase.from("festivals").update({ ...body, updated_at: new Date().toISOString() }).eq("id", id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
-  // Invalidate ISR cache for public pages
+  // Invalidate ISR cache + notify search engines
   try {
-    if (existing?.slug) revalidatePath(`/festivals/${existing.slug}`);
+    if (existing?.slug) {
+      revalidatePath(`/festivals/${existing.slug}`);
+      revalidatePath("/sitemap.xml");
+      const published = body.is_published;
+      if (published) notifyContentChange({ type: "festival", slug: existing.slug }).catch(() => null);
+    }
     revalidatePath("/festivals");
   } catch {}
 

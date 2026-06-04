@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
+import { notifyContentChange } from "@/lib/seo/notify-search-engines";
 
 export const runtime = "nodejs";
 
@@ -15,8 +17,23 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params;
   const body = await req.json();
   const supabase = createAdminClient();
+
+  const { data: existing } = await supabase.from("treks").select("slug, is_published").eq("id", id).single();
+
   const { error } = await supabase.from("treks").update({ ...body, updated_at: new Date().toISOString() }).eq("id", id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
+
+  try {
+    const slug = body.slug ?? existing?.slug;
+    const published = body.is_published ?? existing?.is_published;
+    if (slug) {
+      revalidatePath(`/treks/${slug}`);
+      revalidatePath("/treks");
+      revalidatePath("/sitemap.xml");
+      if (published) notifyContentChange({ type: "trek", slug }).catch(() => null);
+    }
+  } catch {}
+
   return Response.json({ success: true });
 }
 
