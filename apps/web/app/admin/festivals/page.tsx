@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { SearchBar } from "@/components/admin/SearchBar";
+import { BulkSelectionProvider, BulkCheckbox, BulkSelectAll } from "@/components/admin/BulkSelectionTable";
 
 async function getFestivals(page = 1, filter?: string, search?: string) {
   const supabase = createAdminClient();
@@ -29,8 +30,10 @@ export default async function AdminFestivalsPage({
   const sp = await searchParams;
   const page = parseInt(sp.page ?? "1");
   const { data, count } = await getFestivals(page, sp.filter, sp.search);
+  const allIds = (data ?? []).map((f: any) => f.id);
 
   return (
+    <BulkSelectionProvider resource="festivals" allIds={allIds}>
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -70,14 +73,15 @@ export default async function AdminFestivalsPage({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">
-              {["", "Name", "Type", "Date", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h}</th>
+              {["__bulk__", "", "Name", "Type", "Date", "Status", ""].map((h) => (
+                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.05]">
             {(data ?? []).map((f: any) => (
               <tr key={f.id} className="hover:bg-white/[0.02] transition-colors">
+                <td className="px-4 py-3 w-10"><BulkCheckbox id={f.id} /></td>
                 <td className="px-4 py-2 w-14">
                   {f.cover_image_url ? (
                     <img src={f.cover_image_url} alt="" className="w-10 h-10 object-cover rounded" />
@@ -135,5 +139,6 @@ export default async function AdminFestivalsPage({
         </div>
       )}
     </div>
+    </BulkSelectionProvider>
   );
 }

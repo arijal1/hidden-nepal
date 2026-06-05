@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { SearchBar } from "@/components/admin/SearchBar";
+import { BulkSelectionProvider, BulkCheckbox, BulkSelectAll } from "@/components/admin/BulkSelectionTable";
 
 async function getAdventures(page = 1, filter?: string, search?: string) {
   const supabase = createAdminClient();
@@ -28,7 +29,9 @@ export default async function AdminAdventuresPage({
   const sp = await searchParams;
   const page = parseInt(sp.page ?? "1");
   const { data, count } = await getAdventures(page, sp.filter, sp.search);
+  const allIds = (data ?? []).map((a: any) => a.id);
   return (
+    <BulkSelectionProvider resource="adventures" allIds={allIds}>
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -67,14 +70,15 @@ export default async function AdminAdventuresPage({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">
-              {["Name", "Type", "Province", "Difficulty", "Price From", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h}</th>
+              {["__bulk__", "Name", "Type", "Province", "Difficulty", "Price From", "Status", ""].map((h) => (
+                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.05]">
             {(data ?? []).map((adv: any) => (
               <tr key={adv.id} className="hover:bg-white/[0.02] transition-colors">
+                <td className="px-4 py-3 w-10"><BulkCheckbox id={adv.id} /></td>
                 <td className="px-4 py-3">
                   <div>
                     <p className="text-white/80 font-medium">{adv.name}</p>
@@ -125,5 +129,6 @@ export default async function AdminAdventuresPage({
         </div>
       )}
     </div>
+    </BulkSelectionProvider>
   );
 }

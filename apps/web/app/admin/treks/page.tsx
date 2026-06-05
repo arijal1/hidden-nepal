@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { difficultyConfig } from "@/lib/utils/formatters";
 import { SearchBar } from "@/components/admin/SearchBar";
+import { BulkSelectionProvider, BulkCheckbox, BulkSelectAll } from "@/components/admin/BulkSelectionTable";
 import type { TrekDifficulty } from "@/types";
 
 export default async function AdminTreksPage({
@@ -17,7 +18,9 @@ export default async function AdminTreksPage({
     .order("updated_at", { ascending: false });
   if (sp.search) q = q.or(`name.ilike.%${sp.search}%,slug.ilike.%${sp.search}%`);
   const { data: treks, count } = await q;
+  const allIds = (treks ?? []).map((t: any) => t.id);
   return (
+    <BulkSelectionProvider resource="treks" allIds={allIds}>
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -34,8 +37,8 @@ export default async function AdminTreksPage({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">
-              {["Name", "Difficulty", "Duration", "Max Elev", "Permit", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h}</th>
+              {["__bulk__", "Name", "Difficulty", "Duration", "Max Elev", "Permit", "Status", ""].map((h) => (
+                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
@@ -44,6 +47,7 @@ export default async function AdminTreksPage({
               const cfg = difficultyConfig[trek.difficulty as TrekDifficulty] ?? difficultyConfig.moderate;
               return (
                 <tr key={trek.id} className="hover:bg-white/[0.02] transition-colors">
+                <td className="px-4 py-3 w-10"><BulkCheckbox id={trek.id} /></td>
                   <td className="px-4 py-3">
                     <p className="text-white/80 font-medium">{trek.name}</p>
                     <p className="text-white/25 text-xs font-mono">{trek.slug}</p>
@@ -83,5 +87,6 @@ export default async function AdminTreksPage({
         </table>
       </div>
     </div>
+    </BulkSelectionProvider>
   );
 }
