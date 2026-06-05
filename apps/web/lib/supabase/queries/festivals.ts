@@ -139,3 +139,74 @@ export async function getUpcomingFestivals(limit = 6): Promise<Festival[]> {
     .limit(limit);
   return (data ?? []).map(transformRow);
 }
+
+// ─── LIVE STATUS HELPERS ───────────────────────────────
+
+export type FestivalStatus = {
+  state: "live" | "starting_soon" | "upcoming" | "ended_recently" | "past";
+  daysUntilStart?: number;
+  daysUntilEnd?: number;
+  daysSinceEnded?: number;
+};
+
+/** Compute live status for a festival based on today's date */
+export function getFestivalStatus(f: Pick<Festival, "startDate" | "endDate">, today: Date = new Date()): FestivalStatus {
+  const todayDate = new Date(today.toISOString().slice(0, 10));
+
+  if (!f.startDate) return { state: "past" };
+  const start = new Date(f.startDate);
+  const end = f.endDate ? new Date(f.endDate) : start;
+
+  const dayMs = 1000 * 60 * 60 * 24;
+  const daysUntilStart = Math.round((start.getTime() - todayDate.getTime()) / dayMs);
+  const daysUntilEnd = Math.round((end.getTime() - todayDate.getTime()) / dayMs);
+
+  if (todayDate >= start && todayDate <= end) {
+    return { state: "live", daysUntilEnd };
+  }
+  if (daysUntilStart > 0 && daysUntilStart <= 7) {
+    return { state: "starting_soon", daysUntilStart };
+  }
+  if (daysUntilStart > 7 && daysUntilStart <= 30) {
+    return { state: "upcoming", daysUntilStart };
+  }
+  if (daysUntilStart < 0 && daysUntilEnd < 0) {
+    const daysSinceEnded = Math.abs(daysUntilEnd);
+    if (daysSinceEnded <= 7) return { state: "ended_recently", daysSinceEnded };
+  }
+  return { state: "past" };
+}
+
+/** Festivals currently happening (start_date <= today AND end_date >= today) */
+export async function getCurrentFestivals(): Promise<Festival[]> {
+  const supabase = createAdminClient();
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await supabase
+    .from("festivals")
+    .select("*")
+    .eq("is_published", true)
+    .lte("start_date", today)
+    .gte("end_date", today)
+    .order("importance_rank", { ascending: true, nullsFirst: false });
+  return (data ?? []).map(transformRow);
+}
+
+/** Festivals happening now OR starting within `days` days */
+export async function getFestivalsThisWeek(days: number = 7): Promise<Festival[]> {
+  const supabase = createAdminClient();
+  const today = new Date();
+  const todayStr = today.toISOString().slice(0, 10);
+  const future = new Date(today);
+  future.setDate(future.getDate() + days);
+  const futureStr = future.toISOString().slice(0, 10);
+
+  // Either: end_date >= today (still running) OR start_date between today and future (starting soon)
+  const { data } = await supabase
+    .from("festivals")
+    .select("*")
+    .eq("is_published", true)
+    .or(`and(start_date.lte.${todayStr},end_date.gte.${todayStr}),and(start_date.gte.${todayStr},start_date.lte.${futureStr})`)
+    .order("start_date");
+  return (data ?? []).map(transformRow);
+}
+

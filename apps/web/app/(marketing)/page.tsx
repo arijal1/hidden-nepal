@@ -5,6 +5,7 @@ import { getDestinations, getHiddenGems } from "@/lib/supabase/queries/destinati
 import { getTreks, getTrekCount } from "@/lib/supabase/queries/treks";
 import { HeroSection } from "@/components/home/HeroSection";
 import { StatsBanner } from "@/components/home/StatsBanner";
+import { FestivalsHappeningNow } from "@/components/home/FestivalsHappeningNow";
 import { DestinationsGrid } from "@/components/home/DestinationsGrid";
 import { GemsSection } from "@/components/home/GemsSection";
 import { TrekkingSection } from "@/components/home/TrekkingSection";
@@ -50,6 +51,7 @@ export default async function HomePage() {
       <main className="bg-base-950">
         <HeroSection destinationCount={destinationCount} trekCount={trekCount} />
         <StatsBanner />
+        <Suspense fallback={null}><FestivalsHappeningNow /></Suspense>
         <VisualJourney frames={visualFrames} />
         <DestinationsGrid destinations={destinations} totalCount={destinationCount} />
         <GemsSection gems={gems} />
