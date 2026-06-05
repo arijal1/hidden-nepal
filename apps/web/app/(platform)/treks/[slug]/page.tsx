@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { getRelatedTreks } from "@/lib/related/find-related";
+import { RelatedContent } from "@/components/shared/RelatedContent";
 import { getTrekBySlug, getAllTrekSlugs } from "@/lib/supabase/queries/treks";
 import { getTrekMetadata } from "@/lib/seo/metadata";
 import { trekSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -31,6 +33,7 @@ export const revalidate = 3600;
 export default async function TrekDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const trek = await getTrekBySlug((await params).slug);
   if (!trek) notFound();
+  const related = await getRelatedTreks(trek.id, { difficulty: trek.difficulty, limit: 4 });
   // DB waypoints override hardcoded
   const dbWaypoints = (trek as any).routeWaypoints;
   const trekRoute = (Array.isArray(dbWaypoints) && dbWaypoints.length > 0)
@@ -237,6 +240,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
             updatedAt={(trek as any).updatedAt}
           />
         </div>
+      <RelatedContent items={related} title="Similar treks you might enjoy" />
       </main>
     </>
   );

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getRelatedFestivals } from "@/lib/related/find-related";
+import { RelatedContent } from "@/components/shared/RelatedContent";
 import { notFound } from "next/navigation";
 import { getFestivalBySlug, getFestivalSlugs, getFestivalsBySeason, getKathmanduValleyFestivals } from "@/lib/supabase/queries/festivals";
 import { SeasonView, SEASON_INFO } from "@/components/festivals/SeasonView";
@@ -69,5 +71,13 @@ export default async function FestivalSlugPage({ params }: { params: Promise<{ s
   // Individual festival
   const festival = await getFestivalBySlug(slug);
   if (!festival) notFound();
-  return <FestivalDetail festival={festival} />;
+  const related = await getRelatedFestivals(festival.id, { season: festival.season, festivalType: festival.festivalType, limit: 4 });
+  return (
+    <>
+      <FestivalDetail festival={festival} />
+      <div className="px-5 pb-16 max-w-5xl mx-auto">
+        <RelatedContent items={related} title="Festivals you might also explore" />
+      </div>
+    </>
+  );
 }

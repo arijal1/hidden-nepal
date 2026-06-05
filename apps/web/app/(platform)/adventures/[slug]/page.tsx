@@ -1,3 +1,5 @@
+import { getRelatedAdventures } from "@/lib/related/find-related";
+import { RelatedContent } from "@/components/shared/RelatedContent";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -31,6 +33,7 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
   const { slug } = await params;
   const adv = await getAdventure(slug);
   if (!adv) notFound();
+  const related = await getRelatedAdventures(adv.id, { type: adv.type, province: adv.province, limit: 4 });
 
   return (
     <div className="min-h-screen bg-base-950">
@@ -221,6 +224,7 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
           bgImage={adv.cover_image_url}
         />
 
+        <RelatedContent items={related} title="Similar adventures" />
         <AboutThisPage
           contentType="adventure"
           contentName={adv.name}

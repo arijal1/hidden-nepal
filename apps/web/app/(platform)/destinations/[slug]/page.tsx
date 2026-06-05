@@ -3,6 +3,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getDestinationBySlug, getAllDestinationSlugs } from "@/lib/supabase/queries/destinations";
+import { getRelatedDestinations } from "@/lib/related/find-related";
+import { RelatedContent } from "@/components/shared/RelatedContent";
 import { getDestinationMetadata } from "@/lib/seo/metadata";
 import { destinationSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { DestinationHero } from "@/components/destinations/DestinationHero";
@@ -48,6 +50,7 @@ export default async function DestinationPage({
   if (!destination) notFound();
 
   const inSeason = isBestSeason((destination as any).best_season ?? destination.bestSeason);
+  const related = await getRelatedDestinations(destination.id, { province: destination.province, category: destination.category, limit: 4 });
 
   return (
     <>
@@ -282,6 +285,7 @@ export default async function DestinationPage({
             contentSlug={destination.slug}
             updatedAt={(destination as any).updatedAt}
           />
+          <RelatedContent items={related} title="Other destinations you might like" />
         </div>
       </main>
     </>
