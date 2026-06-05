@@ -377,7 +377,7 @@ export interface PaginatedResponse<T> {
 export interface MapMarkerData {
   id: string;
   coordinates: Coordinates;
-  type: "destination" | "trek" | "gem" | "safety";
+  type: "destination" | "trek" | "gem" | "safety" | "adventure" | "festival";
   label: string;
   slug: string;
   coverImageUrl?: string;

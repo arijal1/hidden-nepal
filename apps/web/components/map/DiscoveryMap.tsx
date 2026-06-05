@@ -20,6 +20,7 @@ const CATEGORIES = [
   { value: "city", label: "Cities", icon: "🌆" },
   { value: "cultural", label: "Cultural", icon: "🛕" },
   { value: "viewpoint", label: "Viewpoints", icon: "🏔️" },
+  { value: "adventure", label: "Adventures", icon: "🪂" },
 ];
 
 export function DiscoveryMap({
@@ -143,6 +144,11 @@ export function DiscoveryMap({
               "hidden_gem", "#f4a261",
               "lake", "#90e0ef",
               "trek", "#52b788",
+              "adventure", "#c084fc",
+              "festival", "#fb7185",
+              "city", "#fbbf24",
+              "cultural", "#a78bfa",
+              "viewpoint", "#60a5fa",
               "#52b788",
             ],
             "circle-radius": [
@@ -376,7 +382,11 @@ function buildPopupHTML(props: any): string {
     hidden_gem: "#f4a261",
     lake: "#90e0ef",
     trek: "#52b788",
-    city: "#f4a261",
+    city: "#fbbf24",
+    cultural: "#a78bfa",
+    viewpoint: "#60a5fa",
+    adventure: "#c084fc",
+    festival: "#fb7185",
     default: "#52b788",
   };
   const color = typeColors[props.markerType] ?? typeColors.default;

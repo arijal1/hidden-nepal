@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFeaturedDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
+import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { DiscoveryMap } from "@/components/map/DiscoveryMap";
 import type { MapMarkerData } from "@/types";
@@ -13,9 +14,10 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function ExplorePage() {
-  const [destinations, gems] = await Promise.all([
+  const [destinations, gems, adventures] = await Promise.all([
     getFeaturedDestinations(100),
     getHiddenGems(50),
+    getAdventures({ limit: 50 }),
   ]);
 
   const destMarkers: MapMarkerData[] = destinations.map((d) => ({
@@ -38,7 +40,18 @@ export default async function ExplorePage() {
       coverImageUrl: g.cover_image_url,
     }));
 
-  const allMarkers = [...destMarkers, ...gemMarkers];
+  const advMarkers: MapMarkerData[] = adventures
+    .filter((a: any) => a.coordinates)
+    .map((a: any) => ({
+      id: a.id,
+      coordinates: a.coordinates,
+      type: "adventure" as const,
+      label: a.name,
+      slug: a.slug,
+      coverImageUrl: a.coverImageUrl ?? a.cover_image_url,
+    }));
+
+  const allMarkers = [...destMarkers, ...gemMarkers, ...advMarkers];
 
   return (
     <div className="min-h-screen bg-base-950">
