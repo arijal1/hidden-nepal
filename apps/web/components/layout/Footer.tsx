@@ -141,16 +141,7 @@ export function Footer() {
             <Link href="/sitemap.xml" className="text-white/20 text-xs hover:text-white/50 transition-colors">
               Sitemap
             </Link>
-            <div className="flex gap-1 ml-2">
-              {["🇳🇵", "EN", "नेपाली"].map((item, i) => (
-                <button
-                  key={i}
-                  className="px-2.5 py-1 bg-white/[0.04] border border-white/[0.07] rounded-md text-white/30 text-[11px] font-mono hover:text-white/60 transition-colors"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+
           </div>
         </div>
       </div>
