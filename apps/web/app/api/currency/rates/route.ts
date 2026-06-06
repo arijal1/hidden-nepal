@@ -2,7 +2,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { fetchAllRates } from "@/lib/currency/fetch-rates";
 
 export const runtime = "nodejs";
-export const revalidate = 3600; // 1 hour HTTP cache
+export const dynamic = "force-dynamic";
 
 const STALE_AFTER_MS = 24 * 60 * 60 * 1000; // 24h
 
