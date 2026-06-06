@@ -3,6 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { z } from "zod";
 
+
+export const maxDuration = 60;
+
 const Schema = z.object({
   name: z.string().min(2),
   nameNepali: z.string().optional(),
@@ -36,7 +39,7 @@ export async function POST(req: NextRequest) {
     const data = Schema.parse(body);
     const supabase = createAdminClient();
 
-    const { error } = await supabase.from("destinations").insert({
+    const { data: inserted, error } = await supabase.from("destinations").insert({
       name: data.name,
       name_nepali: data.nameNepali || null,
       tagline: data.tagline || null,
@@ -56,7 +59,7 @@ export async function POST(req: NextRequest) {
       tags: data.tags ? data.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
       seo_title: data.seoTitle || null,
       seo_description: data.seoDescription || null,
-    });
+    }).select("id, slug, name").single();
 
     if (error) {
       if (error.code === "23505") {
@@ -65,7 +68,17 @@ export async function POST(req: NextRequest) {
       throw error;
     }
 
-    return NextResponse.json({ success: true });
+    // Fire-and-forget auto-enrichment (Wikipedia photos + AI content)
+    if (inserted?.id) {
+      const base = req.nextUrl.origin;
+      const cookie = req.headers.get("cookie") ?? "";
+      Promise.allSettled([
+        fetch(`${base}/api/admin/destinations/${inserted.id}/enrich-photos`, { method: "POST", headers: { cookie } }),
+        fetch(`${base}/api/admin/destinations/${inserted.id}/enrich-content`, { method: "POST", headers: { cookie } }),
+      ]).catch(() => null);
+    }
+
+    return NextResponse.json({ success: true, id: inserted?.id, slug: inserted?.slug });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid data", details: err.errors }, { status: 400 });

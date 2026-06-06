@@ -39,7 +39,13 @@ export default function NewDestinationPage() {
         body: JSON.stringify({ ...form, isPublished: publish, slug: slugify(form.name) }),
       });
       if (!res.ok) throw new Error();
-      router.push("/admin/destinations");
+      const data = await res.json();
+      if (data.id) {
+        // Redirect to edit page so admin can see the auto-enriching content fill in
+        router.push(`/admin/destinations/${data.id}/edit?auto_enrich=true`);
+      } else {
+        router.push("/admin/destinations");
+      }
     } catch {
       setError("Failed to save. Please try again.");
     } finally {
