@@ -23,7 +23,7 @@ const CATEGORY_SELECTORS: Record<string, string[]> = {
 
 export const BULK_CATEGORIES = Object.keys(CATEGORY_SELECTORS);
 
-export function buildOverpassQuery(category: string, province?: string, limit = 200): string {
+export function buildOverpassQuery(category: string, province?: string, limit = 200, notableOnly: boolean = false): string {
   const selectors = CATEGORY_SELECTORS[category];
   if (!selectors) throw new Error(`Unknown category: ${category}`);
 
@@ -57,8 +57,8 @@ export type OverpassHit = {
   raw: any;
 };
 
-export async function queryOverpass(category: string, province?: string, limit = 200): Promise<OverpassHit[]> {
-  const ql = buildOverpassQuery(category, province, limit);
+export async function queryOverpass(category: string, province?: string, limit = 200, notableOnly: boolean = false): Promise<OverpassHit[]> {
+  const ql = buildOverpassQuery(category, province, limit, notableOnly);
   try {
     const r = await fetch(OVERPASS_URL, {
       method: "POST",

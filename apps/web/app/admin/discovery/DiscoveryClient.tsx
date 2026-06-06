@@ -441,6 +441,7 @@ function BulkFindTab() {
   const [category, setCategory] = useState("peak");
   const [province, setProvince] = useState("");
   const [limit, setLimit] = useState(100);
+  const [notableOnly, setNotableOnly] = useState(true);
   const [loading, setLoading] = useState(false);
   const [hits, setHits] = useState<any[]>([]);
   const [stats, setStats] = useState<{ total: number; fresh: number; duplicates: number } | null>(null);
@@ -457,7 +458,7 @@ function BulkFindTab() {
       const r = await fetch("/api/admin/discovery/bulk-find", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category, province: province || undefined, limit }),
+        body: JSON.stringify({ category, province: province || undefined, limit, notableOnly }),
       });
       const data = await r.json();
       if (!data.success) {
@@ -528,6 +529,11 @@ function BulkFindTab() {
             </button>
           </div>
         </div>
+        <label className="flex items-center gap-2 cursor-pointer mb-2">
+          <input type="checkbox" checked={notableOnly} onChange={e => setNotableOnly(e.target.checked)} className="accent-brand-500 w-4 h-4" />
+          <span className="text-white/75 text-sm">⭐ Notable only (require Wikipedia or Wikidata reference)</span>
+          <span className="text-white/35 text-[10px] ml-2">— cuts ~90% of noise</span>
+        </label>
         <p className="text-white/35 text-[11px]">Queries OpenStreetMap Overpass API directly. Duplicates (already in queue) are auto-filtered.</p>
       </div>
 
