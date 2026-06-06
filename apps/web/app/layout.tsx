@@ -3,6 +3,7 @@ import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { WhatsAppFloating } from "@/components/inquiry/WhatsAppFloating";
 import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
 import { Toaster } from "sonner";
 import "@/styles/globals.css";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -156,6 +157,7 @@ export default function RootLayout({
       </head>
       <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1419" }}>
         <ClerkProvider>
+          <CurrencyProvider>
           {children}
           <WhatsAppFloating />
           <Toaster
@@ -169,6 +171,7 @@ export default function RootLayout({
               },
             }}
           />
+          </CurrencyProvider>
         </ClerkProvider>
       </body>
     </html>

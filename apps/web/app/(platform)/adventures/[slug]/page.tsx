@@ -1,5 +1,6 @@
 import { getRelatedAdventures } from "@/lib/related/find-related";
 import { RelatedContent } from "@/components/shared/RelatedContent";
+import { Price } from "@/components/shared/Price";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -158,9 +159,9 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
               {adv.priceFrom && (
                 <div className="mb-5">
                   <p className="text-white/45 text-[10px] font-mono uppercase tracking-widest mb-1">From</p>
-                  <p className="font-display text-white text-4xl leading-none">${adv.priceFrom}<span className="text-white/40 text-base font-mono ml-2">{adv.currency}</span></p>
+                  <p className="font-display text-white text-4xl leading-none"><Price amount={adv.priceFrom} from={adv.currency ?? "USD"} showCode /></p>
                   {adv.priceTo && adv.priceTo > adv.priceFrom && (
-                    <p className="text-white/45 text-sm mt-1">up to ${adv.priceTo}</p>
+                    <p className="text-white/45 text-sm mt-1">up to <Price amount={adv.priceTo} from={adv.currency ?? "USD"} /></p>
                   )}
                   {adv.priceNote && <p className="text-white/45 text-xs mt-2">{adv.priceNote}</p>}
                 </div>

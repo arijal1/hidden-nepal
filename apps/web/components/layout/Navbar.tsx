@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SignedIn, SignedOut, UserButton, SignInButton } from "@clerk/nextjs";
+import { CurrencySelector } from "@/components/shared/CurrencySelector";
 import { cn } from "@/lib/utils/formatters";
 import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, FileText, ShieldAlert, type LucideIcon } from "lucide-react";
 

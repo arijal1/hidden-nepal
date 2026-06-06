@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Price } from "@/components/shared/Price";
 import Image from "next/image";
 import Link from "next/link";
 import { getAdventures } from "@/lib/supabase/queries/adventures";
@@ -81,7 +82,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
                       <p className="text-white/45 text-xs font-mono mb-3">{adv.locationName}</p>
                       {adv.tagline && <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">{adv.tagline}</p>}
                       <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-                        <div>{adv.priceFrom && <><p className="text-white/40 text-[10px] font-mono uppercase">From</p><p className="text-white font-semibold">${adv.priceFrom}</p></>}</div>
+                        <div>{adv.priceFrom && <><p className="text-white/40 text-[10px] font-mono uppercase">From</p><p className="text-white font-semibold"><Price amount={adv.priceFrom} from={adv.currency ?? "USD"} /></p></>}</div>
                         <div className="text-right">{adv.durationLabel && <p className="text-white/40 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}{adv.difficulty && <p className="text-white/60 text-xs capitalize">{adv.difficulty}</p>}</div>
                       </div>
                     </div>
