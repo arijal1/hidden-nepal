@@ -16,10 +16,28 @@ export async function fetchFromFrankfurter(): Promise<{ rates: Rates; source: st
   const r = await fetch(url, { next: { revalidate: 0 } });
   if (!r.ok) throw new Error(`Frankfurter API failed: ${r.status}`);
   const data = await r.json();
-
-  // Frankfurter returns: { amount: 1, base: "USD", date: "2026-06-03", rates: { EUR: 0.93, ... } }
   const rates: Rates = { USD: 1, ...data.rates };
   return { rates, source: `Frankfurter (ECB) ${data.date}` };
+}
+
+/**
+ * Fetch from open.er-api.com (free, no API key required, includes NPR + 160 currencies).
+ * Updates daily. Better coverage than Frankfurter but ECB is more authoritative for European rates.
+ */
+export async function fetchFromOpenER(): Promise<{ rates: Rates; source: string }> {
+  const url = `https://open.er-api.com/v6/latest/USD`;
+  const r = await fetch(url, { next: { revalidate: 0 } });
+  if (!r.ok) throw new Error(`OpenER failed: ${r.status}`);
+  const data = await r.json();
+  if (data.result !== "success") throw new Error("OpenER returned non-success");
+
+  // Filter to our supported currencies only
+  const filtered: Rates = { USD: 1 };
+  for (const c of SUPPORTED) {
+    if (data.rates[c]) filtered[c] = data.rates[c];
+  }
+  const date = data.time_last_update_utc ? new Date(data.time_last_update_utc).toISOString().slice(0, 10) : "today";
+  return { rates: filtered, source: `open.er-api.com ${date}` };
 }
 
 /**
@@ -51,18 +69,40 @@ export async function fetchNprFromNRB(): Promise<{ npr: number; source: string }
  * Combined fetch: Frankfurter for international + NRB for NPR (overrides if available)
  */
 export async function fetchAllRates(): Promise<{ rates: Rates; source: string }> {
-  const frankfurter = await fetchFromFrankfurter();
-  const nrb = await fetchNprFromNRB();
+  // Try Frankfurter (ECB) first — most authoritative for European/major currencies
+  let primary: { rates: Rates; source: string };
+  try {
+    primary = await fetchFromFrankfurter();
+  } catch {
+    primary = await fetchFromOpenER();
+  }
 
-  // If NRB gave us a more authoritative NPR rate, use it
+  // OpenER fills in NPR + any other gaps
+  let openER: { rates: Rates; source: string } | null = null;
+  try {
+    openER = await fetchFromOpenER();
+  } catch {}
+
+  // Merge: primary takes precedence, OpenER fills gaps (esp. NPR)
+  const merged: Rates = { ...primary.rates };
+  if (openER) {
+    for (const [c, rate] of Object.entries(openER.rates)) {
+      if (!merged[c]) merged[c] = rate;
+    }
+  }
+
+  // Try NRB last for the most official NPR rate (overrides if available)
+  const nrb = await fetchNprFromNRB();
   if (nrb && nrb.npr > 0) {
+    merged.NPR = nrb.npr;
     return {
-      rates: { ...frankfurter.rates, NPR: nrb.npr },
-      source: `${frankfurter.source} + ${nrb.source}`,
+      rates: merged,
+      source: `${primary.source} + ${nrb.source}`,
     };
   }
 
-  return frankfurter;
+  const sources = openER ? `${primary.source} + ${openER.source}` : primary.source;
+  return { rates: merged, source: sources };
 }
 
 export const CURRENCY_SYMBOLS: Record<string, string> = {
