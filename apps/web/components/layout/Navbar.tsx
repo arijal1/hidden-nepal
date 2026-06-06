@@ -413,6 +413,7 @@ export function Navbar() {
               </Link>
             </SignedIn>
 
+            <CurrencySelector variant="compact" />
             {/* Auth */}
             <SignedIn>
               <UserButton
