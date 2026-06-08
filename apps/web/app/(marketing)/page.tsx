@@ -50,7 +50,7 @@ export default async function HomePage() {
       />
       <main className="bg-base-950">
         <HeroSection destinationCount={destinationCount} trekCount={trekCount} />
-        <StatsBanner />
+        <StatsBanner destinationCount={destinationCount} trekCount={trekCount} />
         <Suspense fallback={null}><FestivalsHappeningNow /></Suspense>
         <VisualJourney frames={visualFrames} />
         <DestinationsGrid destinations={destinations} totalCount={destinationCount} />

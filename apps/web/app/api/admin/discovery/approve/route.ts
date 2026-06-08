@@ -22,6 +22,8 @@ function mapCategory(raw?: string | null): string {
   return "hidden_gem";
 }
 
+import { resolveProvince } from "@/lib/discovery/province-resolver";
+
 const VALID_PROVINCES = ["Koshi","Madhesh","Bagmati","Gandaki","Lumbini","Karnali","Sudurpashchim"];
 function normalizeProvince(raw?: string | null): string {
   if (!raw) return "Bagmati"; // safest default — admin can change
@@ -59,6 +61,15 @@ export async function POST(req: NextRequest) {
 
     if (merged.entity_type === "destination") {
       promotedTable = "destinations";
+
+      // Auto-resolve province from coordinates if not explicitly set
+      const lat = edits?.latitude ?? merged.latitude;
+      const lng = edits?.longitude ?? merged.longitude;
+      let resolvedProvince = normalizeProvince(edits?.province ?? merged.province);
+      if ((!edits?.province && !merged.province) && lat && lng) {
+        resolvedProvince = await resolveProvince(lat, lng);
+      }
+
       const { data, error } = await supabase
         .from("destinations")
         .insert({
@@ -67,7 +78,7 @@ export async function POST(req: NextRequest) {
           name_nepali: merged.name_nepali ?? null,
           tagline: merged.description_short ?? merged.description?.slice(0, 200) ?? null,
           description: merged.description,
-          province: normalizeProvince(edits?.province ?? merged.province),
+          province: resolvedProvince,
           category: mapCategory(edits?.category ?? merged.category),
           elevation_m: merged.elevation_m ?? null,
           coordinates: (edits?.latitude && edits?.longitude)
@@ -89,7 +100,7 @@ export async function POST(req: NextRequest) {
       try {
         const enriched = await enrichDestinationContent({
           name: merged.name,
-          province: normalizeProvince(edits?.province ?? merged.province),
+          province: resolvedProvince,
           category: mapCategory(edits?.category ?? merged.category),
           elevation_m: merged.elevation_m,
           existingDescription: merged.description,
