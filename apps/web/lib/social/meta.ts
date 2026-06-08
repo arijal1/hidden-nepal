@@ -77,6 +77,30 @@ export async function postToFacebookPage(opts: {
   };
 }
 
+/**
+ * Poll IG container until it's FINISHED processing.
+ * IG needs to fetch and process the image_url before publish. If we call /media_publish too soon,
+ * we get error code 9007: "Media is not ready for publishing".
+ */
+async function waitForIgContainerReady(containerId: string, maxAttempts: number = 15, intervalMs: number = 2000): Promise<void> {
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      const r = await fetch(`${API_BASE}/${containerId}?fields=status_code&access_token=${token()}`);
+      if (r.ok) {
+        const { status_code } = await r.json();
+        if (status_code === "FINISHED") return;
+        if (status_code === "ERROR" || status_code === "EXPIRED") {
+          throw new Error(`IG container status: ${status_code}`);
+        }
+      }
+    } catch (e) {
+      // Continue polling on transient errors
+    }
+    await new Promise((res) => setTimeout(res, intervalMs));
+  }
+  throw new Error(`IG container did not reach FINISHED state after ${maxAttempts * intervalMs / 1000}s`);
+}
+
 // ─── INSTAGRAM FEED ───────────────────────────────────
 export type IgPostResult = { id: string; permalink?: string };
 
