@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getRelatedTreks } from "@/lib/related/find-related";
 import { RelatedContent } from "@/components/shared/RelatedContent";
+import { InsuranceCTA } from "@/components/affiliate/InsuranceCTA";
 import { getTrekBySlug, getAllTrekSlugs } from "@/lib/supabase/queries/treks";
 import { getTrekMetadata } from "@/lib/seo/metadata";
 import { trekSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -218,6 +219,9 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                 <Link href={`/plan?trek=${trek.slug}`} className="btn-primary w-full flex items-center justify-center gap-2 py-4 rounded-xl text-sm">
                   ✦ Plan This Trek
                 </Link>
+              </AnimatedSection>
+              <AnimatedSection delay={0.18}>
+                <InsuranceCTA variant="compact" />
               </AnimatedSection>
             </aside>
           </div>
