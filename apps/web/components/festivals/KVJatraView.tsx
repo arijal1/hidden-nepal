@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
+import { TripEssentials } from "@/components/affiliates/TripEssentials";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 
 const CITIES = [
@@ -119,16 +119,16 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
           </div>
         </AnimatedSection>
 
-        {/* Affiliate: Hotels in the Valley */}
+        {/* Affiliate zone */}
         <AnimatedSection>
-          <HotelsNearby
+          <TripEssentials
             contentType="destination"
             contentSlug="kathmandu-valley-jatra"
             contentName="Kathmandu Valley"
             latitude={27.7172}
             longitude={85.3240}
-            title="Places to stay in Kathmandu Valley"
-            subtitle="Hotels, guesthouses, and homestays for festival visitors"
+            title="Plan your Kathmandu Valley jatra"
+            subtitle="Sort lodging and insurance before festival days"
           />
         </AnimatedSection>
 

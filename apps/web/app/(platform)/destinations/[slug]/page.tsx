@@ -18,7 +18,7 @@ import { SaveButton } from "@/components/destinations/SaveButton";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
-import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
+import { TripEssentials } from "@/components/affiliates/TripEssentials";
 
 export const revalidate = 3600;
 
@@ -267,14 +267,13 @@ export default async function DestinationPage({
             </AnimatedSection>
           )}
           <AnimatedSection>
-            <HotelsNearby
+            <TripEssentials
               contentType="destination"
               contentId={destination.id}
               contentSlug={destination.slug}
               contentName={destination.name}
               latitude={destination.coordinates?.lat}
               longitude={destination.coordinates?.lng}
-              bgImage={destination.coverImageUrl}
             />
           </AnimatedSection>
 
