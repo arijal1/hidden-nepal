@@ -98,6 +98,7 @@ const config: Config = {
         body: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-dm-mono)", "Courier New", "monospace"],
         nepali: ["var(--font-mukta)", "sans-serif"],
+        bricolage: ["var(--font-bricolage)", "system-ui", "sans-serif"],
       },
 
       fontSize: {

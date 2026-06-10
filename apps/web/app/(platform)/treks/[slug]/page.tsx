@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { getRelatedTreks } from "@/lib/related/find-related";
 import { RelatedContent } from "@/components/shared/RelatedContent";
-import { InsuranceCTA } from "@/components/affiliate/InsuranceCTA";
 import { getTrekBySlug, getAllTrekSlugs } from "@/lib/supabase/queries/treks";
 import { getTrekMetadata } from "@/lib/seo/metadata";
 import { trekSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 import { TrekRouteMap } from "@/components/treks/TrekRouteMap";
 import { getTrekRoute } from "@/lib/content/trek-routes";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
-import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
+import { TripEssentials } from "@/components/affiliates/TripEssentials";
 
 export const revalidate = 3600;
 
@@ -220,20 +219,17 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   ✦ Plan This Trek
                 </Link>
               </AnimatedSection>
-              <AnimatedSection delay={0.18}>
-                <InsuranceCTA variant="compact" />
-              </AnimatedSection>
             </aside>
           </div>
 
           <AnimatedSection>
-            <HotelsNearby
+            <TripEssentials
               contentType="trek"
               contentId={trek.id}
               contentSlug={trek.slug}
               contentName={trek.name}
-              searchQuery={`${trek.name} Nepal`}
-              bgImage={trek.coverImageUrl}
+              latitude={(trek as any).latitude}
+              longitude={(trek as any).longitude}
             />
           </AnimatedSection>
 

@@ -1,6 +1,5 @@
 import { getRelatedAdventures } from "@/lib/related/find-related";
 import { RelatedContent } from "@/components/shared/RelatedContent";
-import { InsuranceCTA } from "@/components/affiliate/InsuranceCTA";
 import { Price } from "@/components/shared/Price";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -10,7 +9,7 @@ import { InquiryForm } from "@/components/adventures/InquiryForm";
 import { WhatsAppButton } from "@/components/inquiry/WhatsAppButton";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { AboutThisPage } from "@/components/shared/AboutThisPage";
-import { HotelsNearby } from "@/components/affiliates/HotelsNearby";
+import { TripEssentials } from "@/components/affiliates/TripEssentials";
 
 export const revalidate = 1800;
 
@@ -214,17 +213,16 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
                 {adv.operatorPhone && <p className="text-white/55 text-sm mt-1">{adv.operatorPhone}</p>}
               </div>
             )}
-            <InsuranceCTA variant="compact" />
           </aside>
         </div>
 
-        <HotelsNearby
+        <TripEssentials
           contentType="adventure"
           contentId={adv.id}
           contentSlug={adv.slug}
           contentName={adv.name}
-          searchQuery={`${adv.name} Nepal`}
-          bgImage={adv.cover_image_url}
+          latitude={(adv as any).latitude}
+          longitude={(adv as any).longitude}
         />
 
         <RelatedContent items={related} title="Similar adventures" />

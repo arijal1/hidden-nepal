@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { WhatsAppFloating } from "@/components/inquiry/WhatsAppFloating";
-import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta, Bricolage_Grotesque } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
 import { Toaster } from "sonner";
@@ -24,6 +24,13 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   display: "swap",
   preload: true,
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const dmMono = DM_Mono({
@@ -138,7 +145,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${dmSans.variable} ${dmMono.variable} ${mukta.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${bricolage.variable} ${dmMono.variable} ${mukta.variable}`}
     >
       <head>
         {/* Preconnect to external origins */}
