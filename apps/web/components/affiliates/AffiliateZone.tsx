@@ -133,6 +133,7 @@ export function NotebookEntry({ kicker, title, description, ctaText, ctaUrl, par
           <p className="text-stone-600 text-sm leading-relaxed mb-3">{description}</p>
 
           {/* CTA */}
+          <a
           
             href={ctaUrl}
             target="_blank"
