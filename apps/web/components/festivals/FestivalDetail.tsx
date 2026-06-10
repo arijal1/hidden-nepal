@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { TripEssentials } from "@/components/affiliates/TripEssentials";
+import { HotelsCard } from "@/components/affiliates/HotelsCard";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 import { festivalSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
 
@@ -166,14 +166,14 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
             const loc = resolveBookingLocation(festival);
             return (
               <AnimatedSection>
-                <TripEssentials
+                <HotelsCard
                   contentType="destination"
                   contentSlug={festival.slug}
                   contentName={loc.name}
                   latitude={loc.lat}
                   longitude={loc.lng}
-                  title={`Plan your visit to ${loc.name}`}
-                  subtitle={`Two things to sort before joining the ${festival.name} festivities`}
+                  title={`Places to stay in ${loc.name}`}
+                  subtitle="Hotels, guesthouses, and homestays for festival visitors"
                 />
               </AnimatedSection>
             );
