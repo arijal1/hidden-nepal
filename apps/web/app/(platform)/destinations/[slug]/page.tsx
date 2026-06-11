@@ -18,6 +18,7 @@ import { SaveButton } from "@/components/destinations/SaveButton";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
 import { HotelsCard } from "@/components/affiliates/HotelsCard";
+import { PinItButton } from "@/components/social/PinItButton";
 
 export const revalidate = 3600;
 
