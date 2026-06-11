@@ -63,12 +63,23 @@ export function AffiliateZone({
         {/* Body — affiliate cards stack */}
         <div className="relative px-6 md:px-8 py-6 space-y-4">{children}</div>
 
-        {/* Footer disclosure */}
-        <footer className="relative px-6 md:px-8 py-4 border-t border-amber-900/10 bg-amber-900/[0.03]">
-          <p className="text-stone-600 text-[11px] leading-snug">
-            <span className="font-bold text-stone-700">A note from us:</span> When you book through these links, Hideout Nepal earns a small commission — at no extra cost to you. It helps keep the site free of intrusive ads and funds the curated content you read here.
-          </p>
-        </footer>
+        {/* Disclosure tooltip in corner */}
+        <div className="absolute bottom-3 right-4 group/disc z-10">
+          <button
+            type="button"
+            className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-600 hover:text-stone-800 transition-colors"
+            aria-label="Affiliate disclosure"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </button>
+          <span className="invisible opacity-0 group-hover/disc:visible group-hover/disc:opacity-100 focus-within:visible focus-within:opacity-100 absolute bottom-full right-0 mb-2 w-72 p-2.5 bg-stone-900 text-stone-100 rounded-md text-[11px] leading-snug shadow-xl transition-opacity">
+            When you book through these links, Hideout Nepal earns a small commission at no extra cost to you. It helps keep the site free of intrusive ads and funds the curated content you read here.
+          </span>
+        </div>
       </div>
     </section>
   );
