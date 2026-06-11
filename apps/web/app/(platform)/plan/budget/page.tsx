@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { BudgetCalculator } from "./BudgetCalculator";
 import { createClient } from "@/lib/supabase/server";
 
@@ -115,12 +114,6 @@ export default async function BudgetPage() {
             <p>• <strong className="text-white">Don't haggle</strong> at restaurants. Do haggle at souvenir shops and taxis (without meters). Start at 60% of asking price.</p>
           </div>
         </AnimatedSection>
-
-        <AboutThisPage
-          contentType="destination"
-          contentName="Nepal trip budget"
-          contentSlug="budget"
-        />
       </div>
     </div>
   );

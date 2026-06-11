@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 import { TrekRouteMap } from "@/components/treks/TrekRouteMap";
 import { getTrekRoute } from "@/lib/content/trek-routes";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
 
 export const revalidate = 3600;
@@ -232,13 +231,6 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               longitude={(trek as any).longitude}
             />
           </AnimatedSection>
-
-          <AboutThisPage
-            contentType="trek"
-            contentName={trek.name}
-            contentSlug={trek.slug}
-            updatedAt={(trek as any).updatedAt}
-          />
         </div>
       <RelatedContent items={related} title="Similar treks you might enjoy" />
       </main>

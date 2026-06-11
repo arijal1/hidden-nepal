@@ -17,7 +17,6 @@ import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { SaveButton } from "@/components/destinations/SaveButton";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { HotelsCard } from "@/components/affiliates/HotelsCard";
 
 export const revalidate = 3600;
@@ -276,14 +275,6 @@ export default async function DestinationPage({
               longitude={destination.coordinates?.lng}
             />
           </AnimatedSection>
-
-
-          <AboutThisPage
-            contentType="destination"
-            contentName={destination.name}
-            contentSlug={destination.slug}
-            updatedAt={(destination as any).updatedAt}
-          />
           <RelatedContent items={related} title="Other destinations you might like" />
         </div>
       </main>

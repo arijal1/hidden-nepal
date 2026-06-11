@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { PackingChecklist } from "./PackingChecklist";
 
 export const metadata: Metadata = {
@@ -163,12 +162,6 @@ export default function PackingPage() {
             <PackingChecklist storageKey={key} title={list.title} icon={list.icon} items={list.items} />
           </AnimatedSection>
         ))}
-
-        <AboutThisPage
-          contentType="destination"
-          contentName="Nepal packing list"
-          contentSlug="packing"
-        />
       </div>
     </div>
   );

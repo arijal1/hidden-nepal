@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { Plane, MapPin, FileText, Clock, AlertTriangle, Globe, CreditCard, Camera } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -324,17 +323,6 @@ export default function VisaPage() {
             </a>
           </div>
         </AnimatedSection>
-
-        <AboutThisPage
-          contentType="destination"
-          contentName="Nepal visa & entry"
-          contentSlug="visa"
-          sources={[
-            { name: "Department of Immigration Nepal", url: "https://nepaliport.immigration.gov.np" },
-            { name: "Ministry of Foreign Affairs Nepal", url: "https://www.mofa.gov.np" },
-            { name: "Nepal Tourism Board", url: "https://www.ntb.gov.np" },
-          ]}
-        />
       </div>
     </div>
   );

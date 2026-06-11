@@ -8,7 +8,6 @@ import { getAdventure } from "@/lib/supabase/queries/adventures";
 import { InquiryForm } from "@/components/adventures/InquiryForm";
 import { WhatsAppButton } from "@/components/inquiry/WhatsAppButton";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
-import { AboutThisPage } from "@/components/shared/AboutThisPage";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
 
 export const revalidate = 1800;
@@ -226,11 +225,6 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
         />
 
         <RelatedContent items={related} title="Similar adventures" />
-        <AboutThisPage
-          contentType="adventure"
-          contentName={adv.name}
-          contentSlug={adv.slug}
-        />
       </div>
     </div>
   );
