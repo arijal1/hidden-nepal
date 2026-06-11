@@ -87,7 +87,7 @@ export default async function ProfilePage() {
               <Link href="/plan" className="text-brand-400 text-xs">+ Create new</Link>
             </div>
             {itineraries.length === 0 ? (
-              <EmptyState icon="✦" text="No itineraries yet" sub="Generate your first AI-powered Nepal journey" />
+              <EmptyState icon="✦" text="No itineraries yet" sub="Plan your first Nepal trip" />
             ) : (
               <div className="space-y-3">
                 {itineraries.map((it: any) => (

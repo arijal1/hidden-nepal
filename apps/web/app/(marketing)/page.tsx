@@ -23,7 +23,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
-  description: "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
+  description: "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
 };
 
 export default async function HomePage() {

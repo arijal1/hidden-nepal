@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     template: "%s | Hideout Nepal",
   },
   description:
-    "The ultimate digital companion for exploring Nepal. Discover hidden gems, plan AI-powered itineraries, explore trekking routes, and navigate Nepal like a local.",
+    "Your trusted travel partner for exploring Nepal. Discover hidden gems, curated itineraries, trekking routes, festivals, and everything you need to plan a memorable trip.",
   keywords: [
     "Nepal travel guide",
     "hidden places in Nepal",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     siteName: "Hideout Nepal",
     title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     description:
-      "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
+      "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
     images: [
       {
         url: "/og-home.jpg",
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     creator: "@hiddennepal",
     title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     description:
-      "AI-powered travel companion for Nepal. Hidden gems, trekking routes, itinerary planning.",
+      "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
     images: ["/og-home.jpg"],
   },
   robots: {
