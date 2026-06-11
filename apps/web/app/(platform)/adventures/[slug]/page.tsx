@@ -9,6 +9,7 @@ import { InquiryForm } from "@/components/adventures/InquiryForm";
 import { WhatsAppButton } from "@/components/inquiry/WhatsAppButton";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
+import { PinItButton } from "@/components/social/PinItButton";
 
 export const revalidate = 1800;
 
@@ -64,6 +65,13 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
               {adv.name}
             </h1>
             <p className="text-white/65 text-sm">{adv.locationName} · {adv.province}</p>
+            <div className="mt-4">
+              <PinItButton
+                media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(adv.name)}&subtitle=${encodeURIComponent("Adventure in Nepal")}&image=${encodeURIComponent(adv.cover_image_url ?? "")}`}
+                description={`${adv.name} in ${adv.locationName}, Nepal. Save for trip planning.`}
+                size="sm"
+              />
+            </div>
           </div>
         </div>
       </section>

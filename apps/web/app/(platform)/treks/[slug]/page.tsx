@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 import { TrekRouteMap } from "@/components/treks/TrekRouteMap";
 import { getTrekRoute } from "@/lib/content/trek-routes";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
+import { PinItButton } from "@/components/social/PinItButton";
 
 export const revalidate = 3600;
 
@@ -73,7 +74,14 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               {cfg.label}
             </div>
             <h1 className="text-display-xl text-white mb-3">{trek.name}</h1>
-            <div className="flex flex-wrap gap-6 text-sm font-mono">
+            <div className="mb-4">
+              <PinItButton
+                media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(trek.name)}&subtitle=${encodeURIComponent("Trek in Nepal")}&image=${encodeURIComponent(trek.coverImageUrl ?? "")}`}
+                description={`${trek.name} — ${trek.durationDays}-day trek in Nepal. Plan, pack, and pin for later.`}
+                size="sm"
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-6 text-sm font-mono">
               <span className="text-white/50">📅 {trek.durationDays} days</span>
               <span className="text-white/50">↑ {trek.maxElevationM?.toLocaleString("en-US")}m max</span>
               <span className="text-white/50">📏 {trek.distanceKm}km</span>

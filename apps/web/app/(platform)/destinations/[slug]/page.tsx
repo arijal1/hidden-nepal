@@ -89,6 +89,11 @@ export default async function DestinationPage({
               )}
               <StatItem icon="⭐" label="Rating" value={`${destination.avgRating} (${destination.reviewCount} reviews)`} />
               <StatItem icon="📍" label="Province" value={destination.province} />
+              <PinItButton
+                media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(destination.name)}&subtitle=${encodeURIComponent(destination.province + ", Nepal")}&image=${encodeURIComponent(destination.coverImageUrl ?? "")}`}
+                description={`${destination.name} in ${destination.province}, Nepal. Save for trip planning.`}
+                size="sm"
+              />
               {inSeason && (
                 <span className="ml-auto flex items-center gap-2 text-brand-400 text-sm font-medium">
                   <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse-slow" />
