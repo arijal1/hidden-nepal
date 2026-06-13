@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
     submenu: [
       { label: "All Destinations", href: "/destinations", description: "Browse every place in Nepal", icon: Compass },
       { label: "Hidden Gems", href: "/hidden-gems", description: "Places even locals keep secret", icon: Sparkles },
+      { label: "Travel Guides", href: "/guides", description: "Long-form guides: trek routes, festivals, hidden gems", icon: FileText },
       { label: "By Province", href: "/explore/provinces", description: "Filter by Nepal's 7 provinces", icon: MapIcon },
       { label: "Near Me", href: "/nearby", description: "Destinations close to your location", icon: MapPin },
     ],

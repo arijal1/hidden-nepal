@@ -4,17 +4,19 @@ import { getAllDestinationsForSitemap } from "@/lib/supabase/queries/destination
 import { getAllTreksForSitemap } from "@/lib/supabase/queries/treks";
 import { getAllAdventuresForSitemap } from "@/lib/supabase/queries/adventures";
 import { getAllFestivals } from "@/lib/supabase/queries/festivals";
+import { getAllPublishedGuides } from "@/lib/supabase/queries/guides";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 
 export const revalidate = 86400; // 24 hours
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [destinations, treks, adventures, festivals] = await Promise.all([
+  const [destinations, treks, adventures, festivals, guides] = await Promise.all([
     getAllDestinationsForSitemap(),
     getAllTreksForSitemap(),
     getAllAdventuresForSitemap(),
     getAllFestivals(),
+    getAllPublishedGuides(),
   ]);
 
   const now = new Date();
@@ -28,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/adventures`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/festivals`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/hidden-gems`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/spiritual`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/safety`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/community`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
@@ -78,11 +81,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
+  const guidePages: MetadataRoute.Sitemap = guides.map((g) => ({
+    url: `${SITE_URL}/guides/${g.slug}`,
+    lastModified: g.updated_at ? new Date(g.updated_at) : now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   return [
     ...staticPages,
     ...destinationPages,
     ...trekPages,
     ...adventurePages,
     ...festivalPages,
+    ...guidePages,
   ];
 }
