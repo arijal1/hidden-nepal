@@ -97,8 +97,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@hiddennepal",
-    creator: "@hiddennepal",
     title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
     description:
       "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
