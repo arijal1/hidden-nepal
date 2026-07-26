@@ -128,7 +128,7 @@ export function Footer() {
       <div className="border-t border-white/[0.05]">
         <div className="container max-w-[1200px] mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/20 text-sm text-center sm:text-left">
-            © 2025 Hideout Nepal. Made with ♥ in Kathmandu.
+            © 2026 Hideout Nepal. Made with ♥ in Kathmandu.
           </p>
 
           <div className="flex items-center gap-4">
