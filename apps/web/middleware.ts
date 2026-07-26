@@ -6,7 +6,7 @@ import type { NextRequest } from "next/server";
 
 // Routes that require authentication
 const isProtectedRoute = createRouteMatcher([
-  "/plan(.*)",          // AI planner — save itinerary requires auth
+  // /plan is public — sign-in gate is applied inline at the "save itinerary" action
   "/community/submit(.*)",
   "/profile(.*)",
   "/saved(.*)",
