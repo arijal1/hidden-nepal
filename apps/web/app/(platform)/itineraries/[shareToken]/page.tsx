@@ -15,12 +15,33 @@ async function getItinerary(shareToken: string) {
   return data;
 }
 
+import { buildCoverOgUrl } from "@/lib/seo/og-image";
+
 export async function generateMetadata({ params }: { params: Promise<{ shareToken: string }> }): Promise<Metadata> {
   const itinerary = await getItinerary((await params).shareToken);
   if (!itinerary) return {};
+  const title = itinerary.title ?? `${itinerary.days}-Day Nepal Itinerary`;
+  const description = `A ${itinerary.days}-day ${itinerary.travel_style} Nepal itinerary generated with Hideout Nepal AI Planner.`;
+  const ogImage = buildCoverOgUrl({
+    kicker: "Nepal Itinerary",
+    title,
+    meta: `${itinerary.days} Days · ${itinerary.travel_style}`,
+  });
   return {
-    title: itinerary.title ?? `${itinerary.days}-Day Nepal Itinerary`,
-    description: `A ${itinerary.days}-day ${itinerary.travel_style} Nepal itinerary generated with Hideout Nepal AI Planner.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 

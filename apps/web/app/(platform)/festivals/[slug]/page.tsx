@@ -20,24 +20,36 @@ export async function generateStaticParams() {
   ];
 }
 
+import { buildCoverOgUrl } from "@/lib/seo/og-image";
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
 
   // Season meta
   if (SEASON_SLUGS.includes(slug)) {
     const info = SEASON_INFO[slug];
+    const title = `${info.label} Festivals in Nepal — ${info.months}`;
+    const description = info.description.slice(0, 155);
+    const ogImage = buildCoverOgUrl({ kicker: "Festival Calendar", title, meta: info.months });
     return {
-      title: `${info.label} Festivals in Nepal — ${info.months}`,
-      description: info.description.slice(0, 155),
+      title,
+      description,
+      openGraph: { title, description, images: [{ url: ogImage, width: 1200, height: 630 }] },
+      twitter: { card: "summary_large_image", title, description, images: [ogImage] },
       alternates: { canonical: `https://hideoutnepal.com/festivals/${slug}` },
     };
   }
 
   // KV Jatra meta
   if (slug === "kathmandu-valley-jatra") {
+    const title = "Kathmandu Valley Jatras & Festivals — Complete Guide";
+    const description = "Every major jatra and festival in Kathmandu, Patan, Bhaktapur, and Kirtipur. Living Goddess processions, chariot festivals, masked dances, and Newar traditions.";
+    const ogImage = buildCoverOgUrl({ kicker: "Festival Guide", title: "Kathmandu Valley Jatras", meta: "Kathmandu, Patan, Bhaktapur & Kirtipur" });
     return {
-      title: "Kathmandu Valley Jatras & Festivals — Complete Guide",
-      description: "Every major jatra and festival in Kathmandu, Patan, Bhaktapur, and Kirtipur. Living Goddess processions, chariot festivals, masked dances, and Newar traditions.",
+      title,
+      description,
+      openGraph: { title, description, images: [{ url: ogImage, width: 1200, height: 630 }] },
+      twitter: { card: "summary_large_image", title, description, images: [ogImage] },
       alternates: { canonical: "https://hideoutnepal.com/festivals/kathmandu-valley-jatra" },
     };
   }
@@ -45,10 +57,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Individual festival meta
   const festival = await getFestivalBySlug(slug);
   if (!festival) return { title: "Festival not found — Hideout Nepal" };
+  const title = festival.seoTitle ?? `${festival.name} — ${festival.primaryRegion ?? "Nepal"} Festival Guide`;
+  const description = festival.seoDescription ?? festival.description ?? festival.tagline ?? `${festival.name} festival guide`;
+  const ogImage = buildCoverOgUrl({
+    kicker: "Festival",
+    title: festival.name,
+    meta: festival.primaryRegion ? `${festival.primaryRegion}, Nepal` : "Nepal",
+    subtitle: festival.tagline,
+    imageUrl: (festival as any).coverImageUrl,
+  });
 
   return {
-    title: festival.seoTitle ?? `${festival.name} — ${festival.primaryRegion ?? "Nepal"} Festival Guide`,
-    description: festival.seoDescription ?? festival.description ?? festival.tagline ?? `${festival.name} festival guide`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
     alternates: { canonical: `https://hideoutnepal.com/festivals/${slug}` },
   };
 }

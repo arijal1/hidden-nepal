@@ -13,14 +13,36 @@ import { PinItButton } from "@/components/social/PinItButton";
 
 export const revalidate = 1800;
 
+import { buildCoverOgUrl } from "@/lib/seo/og-image";
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const adv = await getAdventure(slug);
   if (!adv) return { title: "Adventure not found" };
+  const title = adv.seoTitle ?? `${adv.name} — Hideout Nepal`;
+  const description = adv.seoDescription ?? adv.tagline ?? `${adv.name} adventure experience in Nepal.`;
+  const ogImage = buildCoverOgUrl({
+    kicker: "Adventure",
+    title: adv.name,
+    meta: adv.province ? `${adv.province}, Nepal` : "Nepal",
+    subtitle: adv.tagline,
+    imageUrl: adv.coverImageUrl,
+  });
   return {
-    title: adv.seoTitle ?? `${adv.name} — Hideout Nepal`,
-    description: adv.seoDescription ?? adv.tagline,
-    openGraph: { images: adv.coverImageUrl ? [adv.coverImageUrl] : [] },
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 
