@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import sharp from "sharp";
+import sharp, { type Sharp, type OverlayOptions } from "sharp";
 import TextToSVG from "text-to-svg";
 import path from "path";
 import fs from "fs";
@@ -117,7 +117,7 @@ export async function GET(req: NextRequest) {
     const hasImage = Boolean(imageUrl);
     const svg = buildSvg({ kicker, title, meta, subtitle, hasImage });
 
-    let base: sharp.Sharp;
+    let base: Sharp;
     if (imageUrl) {
       const r = await fetch(imageUrl);
       if (r.ok) {
@@ -130,7 +130,7 @@ export async function GET(req: NextRequest) {
       base = sharp({ create: { width: W, height: H, channels: 3, background: BG } });
     }
 
-    const compositeLayers: sharp.OverlayOptions[] = [{ input: Buffer.from(svg), top: 0, left: 0 }];
+    const compositeLayers: OverlayOptions[] = [{ input: Buffer.from(svg), top: 0, left: 0 }];
 
     const logo = getLogoBuffer();
     if (logo) {
