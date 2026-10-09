@@ -27,6 +27,7 @@ import { TrekRouteMap } from "@/components/treks/TrekRouteMap";
 import { getTrekRoute } from "@/lib/content/trek-routes";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
 import { PinItButton } from "@/components/social/PinItButton";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 export const revalidate = 3600;
 
@@ -44,9 +45,9 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trekSchema(trek)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(trekSchema(trek)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify(breadcrumbSchema([
+        __html: safeJsonLd(breadcrumbSchema([
           { name: "Home", url: "https://hideoutnepal.com" },
           { name: "Treks", url: "https://hideoutnepal.com/treks" },
           { name: trek.name, url: `https://hideoutnepal.com/treks/${trek.slug}` },

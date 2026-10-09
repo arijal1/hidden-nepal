@@ -13,6 +13,7 @@ import {
   LOCATION_ENRICHMENT_SYSTEM,
   buildEnrichmentPrompt,
 } from "@/lib/ai/prompts/location";
+import { requireAdmin } from "@/lib/security/require-admin";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -29,6 +30,8 @@ const InputSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
   try {
     const body = await req.json();
     const input = InputSchema.parse(body);

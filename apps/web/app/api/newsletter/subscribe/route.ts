@@ -2,10 +2,13 @@ import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email/sendWelcomeEmail";
 import crypto from "crypto";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "newsletter", 5, 3600000);
+  if (limited) return limited;
   try {
     const body = await req.json();
     const { email, name, source, website } = body;

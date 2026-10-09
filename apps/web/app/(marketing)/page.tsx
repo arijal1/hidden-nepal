@@ -18,6 +18,7 @@ import {
   SafetyBanner,
   HomeCTA,
 } from "@/components/home/PlannerTeaser";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 export const revalidate = 3600;
 
@@ -46,7 +47,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema()) }}
       />
       <main className="bg-base-950">
         <HeroSection destinationCount={destinationCount} trekCount={trekCount} />

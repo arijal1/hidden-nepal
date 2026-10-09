@@ -15,6 +15,8 @@ const isProtectedRoute = createRouteMatcher([
 
 // Admin-only routes
 const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
+// Admin APIs (cron/* uses its own CRON_SECRET and is intentionally excluded)
+const isAdminApi = createRouteMatcher(["/api/admin(.*)"]);
 
 export default clerkMiddleware(async (auth, req: NextRequest) => {
   // Protect authenticated routes
@@ -32,6 +34,13 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
       signInUrl.searchParams.set("redirect_url", req.url);
       return NextResponse.redirect(signInUrl);
     }
+  }
+
+  if (isAdminApi(req)) {
+    const { userId, sessionClaims } = await auth();
+    if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+    if (role !== "admin") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   return NextResponse.next();

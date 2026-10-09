@@ -19,6 +19,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, isBestSeason } from "@/lib/utils/formatters";
 import { HotelsCard } from "@/components/affiliates/HotelsCard";
 import { PinItButton } from "@/components/social/PinItButton";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 export const revalidate = 3600;
 
@@ -58,13 +59,13 @@ export default async function DestinationPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(destinationSchema(destination)),
+          __html: safeJsonLd(destinationSchema(destination)),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: safeJsonLd(
             breadcrumbSchema([
               { name: "Home", url: "https://hideoutnepal.com" },
               { name: "Destinations", url: "https://hideoutnepal.com/destinations" },

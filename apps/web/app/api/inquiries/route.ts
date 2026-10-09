@@ -2,10 +2,13 @@ import { NextRequest } from "next/server";
 import { createInquiry } from "@/lib/supabase/queries/adventures";
 import { createAdminClient } from "@/lib/supabase/server";
 import { sendInquiryNotification } from "@/lib/email/sendInquiryNotification";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "inquiries", 5, 3600000);
+  if (limited) return limited;
   try {
     const body = await req.json();
     if (!body.name || !body.email || !body.inquiryType) {

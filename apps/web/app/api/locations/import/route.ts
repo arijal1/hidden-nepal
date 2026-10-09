@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils/formatters";
 import { z } from "zod";
+import { requireAdmin } from "@/lib/security/require-admin";
 
 export const runtime = "nodejs";
 
@@ -35,6 +36,8 @@ const Schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
   try {
     const body = await req.json();
     const data = Schema.parse(body);

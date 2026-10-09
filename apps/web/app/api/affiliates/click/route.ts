@@ -1,10 +1,13 @@
 import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import crypto from "crypto";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "aff-click", 60, 60000);
+  if (limited) return limited;
   try {
     const body = await req.json();
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";

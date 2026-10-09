@@ -7,6 +7,7 @@ import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
 import { Toaster } from "sonner";
 import "@/styles/globals.css";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 // ─── Font Configuration ────────────────────────────────
 const cormorant = Cormorant_Garamond({
@@ -157,8 +158,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
         {/* Site-wide structured data */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationSchema()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema()) }} />
       </head>
       <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1419" }}>
         <ClerkProvider>

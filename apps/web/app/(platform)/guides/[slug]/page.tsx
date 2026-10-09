@@ -6,6 +6,7 @@ import { GuideHero } from "@/components/guides/GuideHero";
 import { GuideItem } from "@/components/guides/GuideItem";
 import { GuideMarkdown } from "@/components/guides/GuideMarkdown";
 import { GuideCard } from "@/components/guides/GuideCard";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 export const revalidate = 3600;
 
@@ -120,8 +121,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <main className="min-h-screen bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
 
       <GuideHero
         title={guide.title}
