@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/plan/budget" },
   title: "Nepal Trip Budget Calculator",
   description: "Estimate the cost of your Nepal trip — accommodation, permits, food, transport, guides. Real prices from local research.",
 };

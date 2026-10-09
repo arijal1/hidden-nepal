@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/explore/provinces" },
   title: "Explore by Province",
   description: "Discover Nepal by its 7 provinces — from the eastern Himalayas of Koshi to the remote west of Sudurpashchim.",
 };

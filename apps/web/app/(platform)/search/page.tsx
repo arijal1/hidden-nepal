@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 import { SearchBox } from "@/components/shared/SearchBox";
 
-export const metadata: Metadata = { title: "Search Nepal" };
+export const metadata: Metadata = { title: "Search Nepal", robots: { index: false, follow: true } };
 
 async function search(query: string) {
   if (!query || query.trim().length < 2) return { destinations: [], treks: [], gems: [] };

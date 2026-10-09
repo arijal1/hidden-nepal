@@ -5,7 +5,7 @@ import { GuideCard } from "@/components/guides/GuideCard";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Nepal Travel Guides — Hideout Nepal",
+  title: "Nepal Travel Guides",
   description: "In-depth travel guides for Nepal: hidden gems, trekking routes, festivals, and trip planning. Written for travelers who want more than the tourist trail.",
   alternates: { canonical: "https://hideoutnepal.com/guides" },
   openGraph: {

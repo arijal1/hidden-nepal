@@ -5,6 +5,7 @@ import { getDestinations } from "@/lib/supabase/queries/destinations";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/spiritual" },
   title: "Spiritual & Cultural Nepal — Temples, Monasteries, Pilgrimages",
   description: "Sacred temples, ancient monasteries, and pilgrimage sites across Nepal. Hindu, Buddhist, Newari, and indigenous traditions in one of the world's most religiously diverse countries.",
 };

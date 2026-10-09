@@ -7,6 +7,7 @@ import { GuideItem } from "@/components/guides/GuideItem";
 import { GuideMarkdown } from "@/components/guides/GuideMarkdown";
 import { GuideCard } from "@/components/guides/GuideCard";
 import { safeJsonLd } from "@/lib/security/json-ld";
+import { stripBrand } from "@/lib/seo/title";
 
 export const revalidate = 3600;
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = await getGuideBySlug(slug);
   if (!guide) return { title: "Guide not found" };
   const url = "https://hideoutnepal.com/guides/" + guide.slug;
-  const title = guide.seo_title || guide.title + " — Hideout Nepal";
+  const title = stripBrand(guide.seo_title || guide.title);
   const description = guide.seo_description || guide.subtitle || "Read our in-depth guide: " + guide.title;
   return {
     title,

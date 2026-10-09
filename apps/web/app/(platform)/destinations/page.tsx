@@ -6,6 +6,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import type { DestinationCategory, Province, SearchFilters } from "@/types";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/destinations" },
   title: "Destinations — All of Nepal, by Province",
   description: "Every destination across Nepal's 7 provinces. Hidden lakes, ancient villages, mountain viewpoints, sacred temples.",
 };

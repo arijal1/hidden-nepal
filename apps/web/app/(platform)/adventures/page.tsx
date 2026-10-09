@@ -6,6 +6,7 @@ import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/adventures" },
   title: "Adventures in Nepal — Rafting, Paragliding, Bungee & More",
   description: "Curated adrenaline experiences: world-class rafting, paragliding over Phewa Lake, the world's 2nd-highest bungee, mountain biking, jungle safaris, and helicopter tours.",
 };

@@ -3,6 +3,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { PackingChecklist } from "./PackingChecklist";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/plan/packing" },
   title: "Nepal Packing Lists",
   description: "What to pack for Nepal — categorized by trip type. General travel, trekking, adventure sports, and seasonal essentials.",
 };

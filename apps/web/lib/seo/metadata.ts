@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import type { Destination, Trek } from "@/types";
 import { buildCoverOgUrl } from "@/lib/seo/og-image";
+import { stripBrand } from "@/lib/seo/title";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 const SITE_NAME = "Hideout Nepal";
@@ -10,7 +11,7 @@ const SITE_NAME = "Hideout Nepal";
 // ─── Destination Page Metadata ────────────────────────
 
 export function getDestinationMetadata(destination: Destination): Metadata {
-  const title = destination.seoTitle ?? `${destination.name} — ${SITE_NAME}`;
+  const title = stripBrand(destination.seoTitle ?? `${destination.name} Travel Guide`);
   const description =
     destination.seoDescription ??
     `Discover ${destination.name} in ${destination.province}, Nepal. ${destination.tagline}. Travel tips, how to reach, best time to visit, and hidden gems.`;
@@ -56,7 +57,7 @@ export function getDestinationMetadata(destination: Destination): Metadata {
 // ─── Trek Page Metadata ───────────────────────────────
 
 export function getTrekMetadata(trek: Trek): Metadata {
-  const title = `${trek.name} Trek Guide — Nepal | ${SITE_NAME}`;
+  const title = `${trek.name} Trek Guide — Nepal`;
   const description = `Complete guide to the ${trek.name} trek in Nepal. ${trek.durationDays}-day ${trek.difficulty} trek reaching ${trek.maxElevationM}m. Permits, itinerary, tips, and more.`;
 
   const ogImage = buildCoverOgUrl({

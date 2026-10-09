@@ -23,7 +23,8 @@ import { safeJsonLd } from "@/lib/security/json-ld";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
+  title: { absolute: "Hideout Nepal — Discover Nepal's Best-Kept Secrets" },
+  alternates: { canonical: "/" },
   description: "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
 };
 

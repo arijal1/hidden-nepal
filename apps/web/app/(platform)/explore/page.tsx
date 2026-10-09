@@ -7,6 +7,7 @@ import { DiscoveryMap } from "@/components/map/DiscoveryMap";
 import type { MapMarkerData } from "@/types";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/explore" },
   title: "Explore Nepal — Interactive Map",
   description: "Discover Nepal on an interactive 3D map. Click any marker to explore destinations, hidden gems, and trekking routes.",
 };
