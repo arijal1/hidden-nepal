@@ -5,6 +5,7 @@ import { alertConfig } from "@/lib/utils/formatters";
 import type { AlertSeverity } from "@/types";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/safety" },
   title: "Safety Alerts — Nepal Travel",
   description: "Live safety alerts, road conditions, weather advisories, and travel warnings for Nepal.",
 };

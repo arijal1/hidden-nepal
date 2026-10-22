@@ -6,6 +6,8 @@ import { GuideHero } from "@/components/guides/GuideHero";
 import { GuideItem } from "@/components/guides/GuideItem";
 import { GuideMarkdown } from "@/components/guides/GuideMarkdown";
 import { GuideCard } from "@/components/guides/GuideCard";
+import { safeJsonLd } from "@/lib/security/json-ld";
+import { stripBrand } from "@/lib/seo/title";
 
 export const revalidate = 3600;
 
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = await getGuideBySlug(slug);
   if (!guide) return { title: "Guide not found" };
   const url = "https://hideoutnepal.com/guides/" + guide.slug;
-  const title = guide.seo_title || guide.title + " — Hideout Nepal";
+  const title = stripBrand(guide.seo_title || guide.title);
   const description = guide.seo_description || guide.subtitle || "Read our in-depth guide: " + guide.title;
   return {
     title,
@@ -120,8 +122,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <main className="min-h-screen bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
 
       <GuideHero
         title={guide.title}

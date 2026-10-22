@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { createAdminClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Unsubscribe — Hideout Nepal",
+  title: "Unsubscribe",
   robots: { index: false, follow: false },
 };
 

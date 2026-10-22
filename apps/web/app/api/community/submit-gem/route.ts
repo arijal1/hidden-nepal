@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { z } from "zod";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 const Schema = z.object({
   title: z.string().min(3).max(120),
@@ -16,6 +17,8 @@ const Schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "submit-gem", 5, 3600000);
+  if (limited) return limited;
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: "Sign in to submit a gem" }, { status: 401 });

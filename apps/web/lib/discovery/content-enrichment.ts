@@ -61,7 +61,7 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
   return {
     tagline: parsed.tagline ?? "",
     description: parsed.description ?? "",
-    seoTitle: parsed.seoTitle ?? `${opts.name} - Hideout Nepal`,
+    seoTitle: parsed.seoTitle ?? `${opts.name} Travel Guide`,
     seoDescription: parsed.seoDescription ?? "",
     highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
   };

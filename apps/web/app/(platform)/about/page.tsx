@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About — How we curate, where data comes from",
   description: "Hideout Nepal is a curated travel platform. Here's how content is researched, where images come from, and our disclaimers.",
 };

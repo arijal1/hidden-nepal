@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { notifyContentChange } from "@/lib/seo/notify-search-engines";
+import { stripProtected } from "@/lib/security/fields";
 
 export const runtime = "nodejs";
 
@@ -20,7 +21,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   const { data: existing } = await supabase.from("treks").select("slug, is_published").eq("id", id).single();
 
-  const { error } = await supabase.from("treks").update({ ...body, updated_at: new Date().toISOString() }).eq("id", id);
+  const { error } = await supabase.from("treks").update({ ...stripProtected(body), updated_at: new Date().toISOString() }).eq("id", id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
   try {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NearbyClient } from "@/components/map/NearbyClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/nearby" },
   title: "Destinations Near Me — Nepal",
   description: "Find Nepal destinations near your current location using GPS.",
 };

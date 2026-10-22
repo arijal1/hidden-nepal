@@ -5,6 +5,7 @@ import { checkRateLimit, logUsage } from "@/lib/ai/rate-limit";
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -18,6 +19,8 @@ const Schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "ai-reco", 20, 600000);
+  if (limited) return limited;
   const { userId } = await auth();
   if (!userId) {
     return new Response(JSON.stringify({ error: "Sign in required" }), { status: 401 });

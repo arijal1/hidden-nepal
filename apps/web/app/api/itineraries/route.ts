@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 const Schema = z.object({
   title: z.string().optional(),
@@ -15,6 +16,8 @@ const Schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "itineraries", 20, 3600000);
+  if (limited) return limited;
   const { userId } = await auth();
 
   try {

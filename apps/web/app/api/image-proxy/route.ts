@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import sharp from "sharp";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -13,6 +14,8 @@ const ALLOWED_HOSTS = [
 ];
 
 export async function GET(req: NextRequest) {
+  const limited = rateLimit(req, "img-proxy", 120, 60000);
+  if (limited) return limited;
   const url = new URL(req.url);
   const src = url.searchParams.get("url");
   const w = parseInt(url.searchParams.get("w") ?? "1080");

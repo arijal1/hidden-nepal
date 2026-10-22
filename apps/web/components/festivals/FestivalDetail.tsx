@@ -3,6 +3,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { HotelsCard } from "@/components/affiliates/HotelsCard";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 import { festivalSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 // Resolve festival location to coords for Booking.com search
 // Generic regions ("Nationwide") default to Kathmandu — primary travel hub
@@ -45,9 +46,9 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
   return (
     <>
       {/* Schema.org JSON-LD: Festival + Breadcrumb + FAQ */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(festivalSchema(festival)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(festivalSchema(festival)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify(breadcrumbSchema([
+        __html: safeJsonLd(breadcrumbSchema([
           { name: "Home", url: "https://hideoutnepal.com" },
           { name: "Festivals", url: "https://hideoutnepal.com/festivals" },
           { name: festival.name, url: `https://hideoutnepal.com/festivals/${festival.slug}` },
@@ -55,7 +56,7 @@ export function FestivalDetail({ festival }: { festival: Festival }) {
       }} />
       {festival.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema(festival.faqs.map((f: any) => ({ question: f.q, answer: f.a }))))
+          __html: safeJsonLd(faqSchema(festival.faqs.map((f: any) => ({ question: f.q, answer: f.a }))))
         }} />
       )}
 

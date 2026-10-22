@@ -1,6 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { pickFields } from "@/lib/security/fields";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { sessionClaims } = await auth();
@@ -10,7 +11,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 
   try {
-    const updates = await req.json();
+    const updates = pickFields(await req.json(), ["is_published", "is_verified"]);
+    if (Object.keys(updates).length === 0) return NextResponse.json({ error: "No valid fields" }, { status: 400 });
     const supabase = createAdminClient();
     const { error } = await supabase.from("hidden_gems").update(updates).eq("id", (await params).id);
     if (error) throw error;

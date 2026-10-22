@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 const Schema = z.object({
   rating: z.number().min(1).max(5),
@@ -14,6 +15,8 @@ const Schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "review", 10, 3600000);
+  if (limited) return limited;
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });

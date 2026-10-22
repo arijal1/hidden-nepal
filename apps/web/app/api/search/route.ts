@@ -3,10 +3,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import type { SearchResult } from "@/types";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
+  const limited = rateLimit(req, "search", 60, 60000);
+  if (limited) return limited;
   const { searchParams } = new URL(req.url);
   const query = searchParams.get("q")?.trim();
   const type = searchParams.get("type"); // destinations | treks | gems | all

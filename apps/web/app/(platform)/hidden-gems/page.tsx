@@ -4,6 +4,7 @@ import { getHiddenGems } from "@/lib/supabase/queries/destinations";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hidden-gems" },
   title: "Hidden Gems — Secret Places in Nepal",
   description: "Nepal's best-kept secrets, sourced and verified by locals. Places even seasoned travelers never find.",
 };

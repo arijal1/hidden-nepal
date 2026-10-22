@@ -7,6 +7,7 @@ import { difficultyConfig } from "@/lib/utils/formatters";
 import type { TrekDifficulty } from "@/types";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/treks" },
   title: "Trekking Routes in Nepal",
   description: "Complete guide to Nepal's best trekking routes. EBC, Annapurna Circuit, Manaslu, and dozens more. Permits, elevation profiles, difficulty ratings.",
 };

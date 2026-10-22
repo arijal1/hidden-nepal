@@ -14,12 +14,13 @@ import { PinItButton } from "@/components/social/PinItButton";
 export const revalidate = 1800;
 
 import { buildCoverOgUrl } from "@/lib/seo/og-image";
+import { stripBrand } from "@/lib/seo/title";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const adv = await getAdventure(slug);
   if (!adv) return { title: "Adventure not found" };
-  const title = adv.seoTitle ?? `${adv.name} — Hideout Nepal`;
+  const title = stripBrand(adv.seoTitle ?? `${adv.name} — Nepal Adventure`);
   const description = adv.seoDescription ?? adv.tagline ?? `${adv.name} adventure experience in Nepal.`;
   const ogImage = buildCoverOgUrl({
     kicker: "Adventure",

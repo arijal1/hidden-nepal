@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import type { ItineraryInput } from "@/types";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -154,6 +155,8 @@ IMPORTANT INSTRUCTIONS:
 // ─── Route Handler ────────────────────────────────────
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "ai-itinerary", 5, 600000);
+  if (limited) return limited;
   const { userId } = await auth();
   if (!userId) {
     return new Response(JSON.stringify({ error: "Sign in required" }), { status: 401 });

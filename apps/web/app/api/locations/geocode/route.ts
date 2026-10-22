@@ -3,10 +3,13 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { geocodeLocation } from "@/lib/mapbox/geocoding";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
+  const limited = rateLimit(req, "geocode", 30, 60000);
+  if (limited) return limited;
   const { searchParams } = new URL(req.url);
   const query = searchParams.get("q")?.trim();
 

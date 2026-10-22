@@ -4,6 +4,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { Plane, MapPin, FileText, Clock, AlertTriangle, Globe, CreditCard, Camera } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/visa" },
   title: "Visa & Entry — How to enter Nepal",
   description: "Tourist visa requirements, fees, entry points, and how to come to Nepal by air or land. Information for every nationality.",
 };
