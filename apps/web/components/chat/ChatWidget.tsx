@@ -151,6 +151,9 @@ export function ChatWidget() {
     }
   }
 
+  const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content));
+  const moreChips = chipsFor(pathname).filter((c) => !asked.has(c)).slice(0, 6);
+  const lastIsAnswer = messages.length > 0 && !busy && messages[messages.length - 1].role === "assistant" && !!messages[messages.length - 1].content;
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content;
   const query = input.trim() || lastUser || "";
   const waUrl = buildWhatsAppUrl(
@@ -186,6 +189,11 @@ export function ChatWidget() {
               <p className="text-white/40 text-xs">Instant answers from our guides</p>
             </div>
             <div className="flex items-center gap-1">
+              {messages.length > 0 && (
+                <button onClick={() => setMessages([])} className="text-xs px-2.5 py-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/[0.06]">
+                  Menu
+                </button>
+              )}
               <a
                 href={waUrl}
                 target="_blank"
@@ -243,6 +251,28 @@ export function ChatWidget() {
                 </div>
               </div>
             ))}
+            {lastIsAnswer && (
+              <div className="pt-1 space-y-2">
+                <p className="text-[11px] uppercase tracking-wide text-white/30">Anything else?</p>
+                <div className="flex flex-wrap gap-2">
+                  {moreChips.map((c) => (
+                    <button
+                      key={c}
+                      onClick={() => send(c)}
+                      className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/70 hover:text-white hover:bg-white/[0.07] transition-colors"
+                    >
+                      {c}
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => setMessages([])}
+                    className="text-xs px-3 py-1.5 rounded-full border border-brand-400/40 text-brand-400 hover:bg-brand-400/10 transition-colors"
+                  >
+                    ← Main menu
+                  </button>
+                </div>
+              </div>
+            )}
             <div ref={endRef} />
           </div>
 

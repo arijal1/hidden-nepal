@@ -69,6 +69,30 @@ type Intent = { test: RegExp; reply: (entries: Entry[]) => string };
 
 const INTENTS: Intent[] = [
   {
+    test: /^\s*(hi+|hello+|hey+|hiya|yo|namaste|namaskar|good\s*(morning|afternoon|evening|day)|greetings|sup|howdy)\b[\s!.,]*$/,
+    reply: () => `Namaste! Welcome to Hideout Nepal. I can help you find destinations, treks, adventures and festivals. Pick a topic below or type a place name.`,
+  },
+  {
+    test: /\b(how are you|how r u|how's it going|whats up|what's up)\b/,
+    reply: () => `Doing well, thanks for asking! Ready to help you explore Nepal. What are you looking for?`,
+  },
+  {
+    test: /\b(who are you|what are you|your name|are you (a )?(bot|human|real|ai))\b/,
+    reply: () => `I'm the Hideout Nepal guide bot. I answer from our destination, trek, adventure and festival pages, and I can pass your question to the team on WhatsApp.`,
+  },
+  {
+    test: /\b(what can you do|help|options|menu|topics)\b/,
+    reply: () => `I can help with destinations, treks, adventures, festivals, hidden gems, visa info, budgets, packing and trip planning. Pick a topic below or type a place name like "Pokhara".`,
+  },
+  {
+    test: /\b(thanks|thank you|thx|ty|cheers|appreciate|dhanyabad)\b/,
+    reply: () => `You're welcome! Anything else you'd like to explore?`,
+  },
+  {
+    test: /^\s*(bye|goodbye|see you|cya|good night|take care|that'?s all|ok(ay)?|cool|great|nice|awesome)[\s!.,]*$/,
+    reply: () => `Great! Enjoy planning your Nepal trip. I'm here if you need anything else.`,
+  },
+  {
     test: /\b(visa|passport|entry requirement|immigration)\b/,
     reply: () => `Visa rules and fees change, so check the current requirements on our [Visa guide](/visa) and confirm with the Department of Immigration before you travel.\n\n${WA}`,
   },
@@ -111,6 +135,7 @@ function pickType(q: string): Entry["type"] | null {
 
 async function answer(question: string, page: string | undefined): Promise<string> {
   const q = question.toLowerCase();
+  if (q.length < 45) for (const i of INTENTS.slice(0, 6)) if (i.test.test(q)) return i.reply([]);
   let entries: Entry[] = [];
   try {
     entries = await getEntries();
