@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
+import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
 
 // ─── Data ─────────────────────────────────────────────
 
@@ -81,6 +82,13 @@ export function Footer() {
               The premium digital companion for discovering Nepal's hidden side.
               Built by travelers, for travelers.
             </p>
+
+            <a
+              href={`tel:${CONTACT_PHONE_E164}`}
+              className="inline-block text-white/45 hover:text-white/80 text-sm font-mono mb-4 transition-colors"
+            >
+              {CONTACT_PHONE_DISPLAY}
+            </a>
 
             {/* Socials */}
             <div className="flex gap-2 flex-wrap">

@@ -1,5 +1,6 @@
 // lib/seo/schema.ts — Structured data generators for SEO
 import type { Destination, Trek, Review } from "@/types";
+import { CONTACT_PHONE_E164 } from "@/lib/contact";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
@@ -14,6 +15,13 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/hideout-logo.png`,
     sameAs: [],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: CONTACT_PHONE_E164,
+      contactType: "customer service",
+      areaServed: "Worldwide",
+      availableLanguage: ["English", "Nepali"],
+    },
     description: "Curated travel discovery platform for Nepal — destinations, treks, adventures, festivals, and trip planning.",
   };
 }
