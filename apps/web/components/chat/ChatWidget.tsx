@@ -152,9 +152,10 @@ export function ChatWidget() {
   }
 
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content;
+  const query = input.trim() || lastUser || "";
   const waUrl = buildWhatsAppUrl(
-    lastUser
-      ? `Hi Hideout Nepal! I was chatting on the website: "${lastUser.slice(0, 200)}". Can you help me further?`
+    query
+      ? `Hi Hideout Nepal! I have a question from your website: "${query.slice(0, 500)}"`
       : "Hi Hideout Nepal! I'd like more info about traveling in Nepal."
   );
 
@@ -191,7 +192,7 @@ export function ChatWidget() {
                 rel="noopener noreferrer"
                 className="text-xs px-2.5 py-1.5 rounded-lg border border-emerald-400/30 text-emerald-400 hover:bg-emerald-400/10"
               >
-                WhatsApp a human
+                Message team
               </a>
               <button onClick={() => setOpen(false)} aria-label="Close chat" className="w-8 h-8 rounded-lg text-white/50 hover:text-white hover:bg-white/[0.06]">
                 ✕
@@ -245,6 +246,14 @@ export function ChatWidget() {
             <div ref={endRef} />
           </div>
 
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-3 mb-2 flex items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 py-2 text-sm text-emerald-300 hover:bg-emerald-400/20"
+          >
+            Send {query ? "this question" : "a message"} to the Hideout team on WhatsApp
+          </a>
           <form
             onSubmit={(e) => {
               e.preventDefault();
