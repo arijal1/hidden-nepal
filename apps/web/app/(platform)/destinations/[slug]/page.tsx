@@ -278,6 +278,7 @@ export default async function DestinationPage({
               contentId={destination.id}
               contentSlug={destination.slug}
               contentName={destination.name}
+              imageUrl={destination.coverImageUrl}
               latitude={destination.coordinates?.lat}
               longitude={destination.coordinates?.lng}
             />
