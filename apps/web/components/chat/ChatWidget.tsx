@@ -182,7 +182,7 @@ export function ChatWidget() {
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-base-950/60">
             <div>
               <p className="text-white text-sm font-medium">Hideout Nepal assistant</p>
-              <p className="text-white/40 text-xs">Instant answers about Nepal travel</p>
+              <p className="text-white/40 text-xs">Instant answers from our guides</p>
             </div>
             <div className="flex items-center gap-1">
               <a
@@ -277,7 +277,7 @@ export function ChatWidget() {
               </button>
             )}
           </form>
-          <p className="px-4 pb-2 text-[10px] text-white/25 bg-base-950/60">AI answers can be wrong. Confirm visas, permits and prices before you travel.</p>
+          <p className="px-4 pb-2 text-[10px] text-white/25 bg-base-950/60">Answers come from Hideout Nepal guides. Confirm visas, permits and prices before you travel.</p>
         </div>
       )}
     </>
