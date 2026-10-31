@@ -200,6 +200,7 @@ export async function getAllAdventuresForSitemap(): Promise<{ slug: string; upda
   const { data } = await supabase
     .from("adventures")
     .select("slug, updated_at")
+    .eq("is_published", true)
     .order("updated_at", { ascending: false });
   return data ?? [];
 }
