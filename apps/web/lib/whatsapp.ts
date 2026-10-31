@@ -1,5 +1,7 @@
 // WhatsApp click-to-chat helper
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "61416203633";
+import { CONTACT_PHONE_DIGITS } from "@/lib/contact";
+
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? CONTACT_PHONE_DIGITS;
 
 export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);
