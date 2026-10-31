@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
-import { WhatsAppFloating } from "@/components/inquiry/WhatsAppFloating";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta, Bricolage_Grotesque } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
@@ -162,7 +162,7 @@ export default function RootLayout({
         <ClerkProvider>
           <CurrencyProvider>
           {children}
-          <WhatsAppFloating />
+          <ChatWidget />
           <Toaster
             theme="dark"
             toastOptions={{
