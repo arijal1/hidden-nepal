@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com"
   ),
   title: {
-    default: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
+    default: "Nepal Travel Guide: Hidden Gems, Treks & Festivals | Hideout Nepal",
     template: "%s | Hideout Nepal",
   },
   description:
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://hideoutnepal.com",
     siteName: "Hideout Nepal",
-    title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
+    title: "Nepal Travel Guide: Hidden Gems, Treks & Festivals | Hideout Nepal",
     description:
       "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
     images: [
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hideout Nepal — Discover Nepal's Best-Kept Secrets",
+    title: "Nepal Travel Guide: Hidden Gems, Treks & Festivals | Hideout Nepal",
     description:
       "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
     images: ["/og-home.jpg"],
