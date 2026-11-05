@@ -54,6 +54,16 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // Duplicate / renamed destination pages -> canonical page (permanent 301)
+    return [
+      { source: "/destinations/dubar-square-patan", destination: "/destinations/patan-durbar-square", permanent: true },
+      { source: "/destinations/pumdikot", destination: "/destinations/pumdikot-shiva-statue", permanent: true },
+      { source: "/destinations/bardia-national-park", destination: "/destinations/bardiya-national-park", permanent: true },
+      { source: "/destinations/janakpur", destination: "/destinations/janakpurdham", permanent: true },
+      { source: "/destinations/bhaktapur", destination: "/destinations/bhaktapur-durbar-square", permanent: true },
+    ];
+  },
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,

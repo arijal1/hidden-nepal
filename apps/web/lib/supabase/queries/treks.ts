@@ -86,6 +86,7 @@ export async function getAllTreksForSitemap(): Promise<{ slug: string; updated_a
   const { data } = await supabase
     .from("treks")
     .select("slug, updated_at")
+    .eq("is_published", true)
     .order("updated_at", { ascending: false });
   return data ?? [];
 }

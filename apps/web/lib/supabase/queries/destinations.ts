@@ -213,6 +213,7 @@ export async function getAllDestinationsForSitemap(): Promise<{ slug: string; up
   const { data } = await supabase
     .from("destinations")
     .select("slug, updated_at")
+    .eq("is_published", true)
     .order("updated_at", { ascending: false });
   return data ?? [];
 }
