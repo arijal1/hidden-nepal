@@ -2,6 +2,7 @@
 import type { Destination, Trek, Review } from "@/types";
 import { CONTACT_PHONE_E164 } from "@/lib/contact";
 import type { Festival } from "@/lib/supabase/queries/festivals";
+import { buildCoverOgUrl } from "@/lib/seo/og-image";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 const BRAND_NAME = "Hideout Nepal";
@@ -114,6 +115,11 @@ export function trekSchema(trek: Trek) {
 
 // ─── Festival (Event schema) ──────────────────────────
 export function festivalSchema(festival: Festival) {
+  const url = `${SITE_URL}/festivals/${festival.slug}`;
+  const region = festival.primaryRegion ?? "Nepal";
+  const image = festival.coverImageUrl
+    ? festival.coverImageUrl
+    : `${buildCoverOgUrl({ kicker: "Festival", title: festival.name, subtitle: region })}`;
   return {
     "@context": "https://schema.org",
     "@type": "Festival",
@@ -122,8 +128,8 @@ export function festivalSchema(festival: Festival) {
     description: festival.description,
     startDate: festival.startDate,
     endDate: festival.endDate ?? festival.startDate,
-    url: `${SITE_URL}/festivals/${festival.slug}`,
-    image: festival.coverImageUrl ?? undefined,
+    url,
+    image: [image],
     location: {
       "@type": "Place",
       name: festival.primaryRegion ?? "Nepal",
@@ -132,6 +138,17 @@ export function festivalSchema(festival: Festival) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     organizer: { "@type": "Organization", name: BRAND_NAME, url: SITE_URL },
+    performer: { "@type": "PerformingGroup", name: `Local communities and ritual performers, ${region}` },
+    // Public festival, free to watch. Some events may charge for seats or guided tours.
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      url,
+      price: "0",
+      priceCurrency: "NPR",
+      availability: "https://schema.org/InStock",
+      validFrom: festival.startDate,
+    },
   };
 }
 
