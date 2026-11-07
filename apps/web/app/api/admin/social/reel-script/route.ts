@@ -6,11 +6,11 @@ import { generateReelScript } from "@/lib/social/reel-script";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-// POST { slug, pillar? } -> reel script grounded in the destination's own data
+// POST { slug, pillar?, voice? (default false = text-led, no voiceover) } -> reel script grounded in the destination's own data
 export async function POST(req: NextRequest) {
   const denied = await requireAdmin();
   if (denied) return denied;
-  let body: { slug?: string; pillar?: string };
+  let body: { slug?: string; pillar?: string; voice?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -30,7 +30,8 @@ export async function POST(req: NextRequest) {
   try {
     const script = await generateReelScript(
       { slug: data.slug, name: data.name, tagline: data.tagline, description: data.description, province: data.province, bestSeason: data.best_season },
-      body.pillar as any
+      body.pillar as any,
+      body.voice === true
     );
     return NextResponse.json({ slug: data.slug, script });
   } catch (e: any) {

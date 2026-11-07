@@ -23,11 +23,16 @@ export type ReelScript = {
 
 const PILLARS = ["hidden_in_plain_sight", "local_vs_tourist", "trek_reality", "nostalgia", "festival_in_30s", "best_time_quick"] as const;
 
-export async function generateReelScript(src: ReelSource, pillar?: (typeof PILLARS)[number]): Promise<ReelScript> {
+/** voice=false (default): text-led Reel, the story is carried by on-screen text and music. voice=true: adds spoken lines for a voiceover recording. */
+export async function generateReelScript(src: ReelSource, pillar?: (typeof PILLARS)[number], voice = false): Promise<ReelScript> {
   const chosen = pillar ?? PILLARS[0];
+  const mode = voice
+    ? "VOICEOVER MODE: write short spoken lines (max 14 words each), one per shot, plus on-screen text (max 6 words)."
+    : "TEXT-LED MODE: there is no voiceover. Return voiceover as an empty array. The story is told by on-screen text (max 10 words per shot) that reads well on its own, with captions-style pacing and music.";
   const prompt = `You write short-form video scripts (Instagram Reels / TikTok) for Hideout Nepal, voiced by a Nepali storyteller who speaks like a local friend: warm, direct, specific, never salesy.
 
 PILLAR: ${chosen}
+${mode}
 PLACE DATA (the ONLY facts you may use):
 Name: ${src.name}
 Province: ${src.province ?? "unknown"}
@@ -38,7 +43,6 @@ Description: ${(src.description ?? "").slice(0, 2500)}
 RULES
 - Length 20-30 seconds total, 5-7 shots, each shot 3-5 seconds.
 - First line is a pattern-interrupt hook under 9 words (a question, a surprising contrast, or a bold claim you can back with the data).
-- Spoken lines must be short (max 14 words) and conversational.
 - Use ONLY facts present in PLACE DATA. Never invent prices, distances, altitudes, dates, permit rules or opening hours. If you lack a fact, speak about feeling and experience instead.
 - Do not state the province unless it appears in PLACE DATA.
 - Each shot has a photoQuery (what to search on Wikimedia Commons, include the place name) and onScreenText (max 6 words).
