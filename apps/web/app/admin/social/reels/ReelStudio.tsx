@@ -7,6 +7,7 @@ type Script = {
   shots: { photoQuery: string; onScreenText: string; seconds: number }[];
   cta: string; caption: string; hashtags: string[]; factsUsed: string[];
 };
+type Diag = { files: number; noInfo: number; badMime: number; tooSmall: number; licenseRejected: number; licensesSeen: string[]; queries: string[] };
 type Photo = { title: string; url: string; width: number; height: number; pageUrl: string; license: string; credit: string; shareAlike: boolean };
 
 export function ReelStudio({ destinations }: { destinations: { slug: string; name: string }[] }) {
@@ -17,6 +18,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState<Record<number, boolean>>({});
+  const [diags, setDiags] = useState<Record<number, Diag>>({});
   const [shotErr, setShotErr] = useState<Record<number, string>>({});
 
   async function generate() {
@@ -42,6 +44,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       try { j = JSON.parse(text); } catch { /* not JSON, e.g. a redirect or HTML error page */ }
       if (!r.ok || !j) throw new Error(j?.error ?? `Request failed (${r.status}). ${r.status === 401 || r.status === 403 ? "Please sign in as admin." : ""}`);
       setPhotos((p) => ({ ...p, [i]: j.photos }));
+      if (j.diag) setDiags((d) => ({ ...d, [i]: j.diag }));
     } catch (e) {
       setShotErr((m) => ({ ...m, [i]: (e as Error).message }));
     } finally {
@@ -89,7 +92,11 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 {shotErr[i] && <p className="mt-2 text-xs text-red-400">{shotErr[i]}</p>}
                 {photos[i] && (
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {photos[i].length === 0 && <p className="col-span-full text-xs text-white/40">No licence-safe photos found. Try a broader search.</p>}
+                    {photos[i].length === 0 && (
+                      <p className="col-span-full text-xs text-white/50">
+                        No usable photos. {diags[i] ? `Commons returned ${diags[i].files} files: ${diags[i].tooSmall} too small, ${diags[i].licenseRejected} rejected for licence${diags[i].licensesSeen.length ? ` (${diags[i].licensesSeen.join(" | ")})` : ""}, ${diags[i].badMime} wrong type, ${diags[i].noInfo} without data.` : ""}
+                      </p>
+                    )}
                     {photos[i].map((p) => (
                       <a key={p.url} href={p.pageUrl} target="_blank" rel="noopener noreferrer" className="block">
                         {/* eslint-disable-next-line @next/next/no-img-element */}

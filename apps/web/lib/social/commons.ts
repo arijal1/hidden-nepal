@@ -11,6 +11,8 @@ const ALLOWED: { test: RegExp; code: string; needsCredit: boolean; shareAlike: b
   { test: /^cc[- ]by[- ]sa[- ]\d/i, code: "CC BY-SA", needsCredit: true, shareAlike: true },
 ];
 
+export type CommonsDiag = { files: number; noInfo: number; badMime: number; tooSmall: number; licenseRejected: number; licensesSeen: string[]; queries: string[] };
+
 export type CommonsPhoto = {
   title: string;
   url: string; // high-resolution rendering (up to ~2000px wide)
@@ -27,13 +29,20 @@ export type CommonsPhoto = {
 const strip = (s: string | undefined) =>
   (s ?? "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
-function classify(license: string) {
-  return ALLOWED.find((a) => a.test.test(license.trim())) ?? null;
+function classify(...labels: string[]) {
+  for (const raw of labels) {
+    const l = raw.trim().replace(/_/g, " ");
+    if (!l) continue;
+    const hit = ALLOWED.find((a) => a.test.test(l));
+    if (hit) return hit;
+  }
+  return null;
 }
 
 async function searchOnce(
   query: string,
-  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {}
+  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {},
+  diag?: CommonsDiag
 ): Promise<CommonsPhoto[]> {
   const limit = Math.min(opts.limit ?? 12, 30);
   const minWidth = opts.minWidth ?? 1600;
@@ -58,14 +67,19 @@ async function searchOnce(
   const pages: any[] = Object.values(json?.query?.pages ?? {});
 
   const out: (CommonsPhoto & { rank: number })[] = [];
+  if (diag) { diag.files += pages.length; diag.queries.push(`${query} (>=${minWidth}px)`); }
   for (const p of pages) {
     const info = p.imageinfo?.[0];
-    if (!info || !/^image\/(jpeg|png|webp)$/.test(info.mime ?? "")) continue;
-    if ((info.width ?? 0) < minWidth) continue;
+    if (!info) { if (diag) diag.noInfo++; continue; }
+    if (!/^image\/(jpeg|png|webp)$/.test(info.mime ?? "")) { if (diag) diag.badMime++; continue; }
+    if ((info.width ?? 0) < minWidth) { if (diag) diag.tooSmall++; continue; }
     const meta = info.extmetadata ?? {};
-    const license = strip(meta.LicenseShortName?.value);
-    const cls = classify(license);
-    if (!cls) continue;
+    const license = strip(meta.LicenseShortName?.value) || strip(meta.License?.value) || strip(meta.UsageTerms?.value);
+    const cls = classify(strip(meta.LicenseShortName?.value), strip(meta.License?.value), strip(meta.UsageTerms?.value));
+    if (!cls) {
+      if (diag) { diag.licenseRejected++; if (diag.licensesSeen.length < 8 && !diag.licensesSeen.includes(license)) diag.licensesSeen.push(license || "(none)"); }
+      continue;
+    }
     const author = strip(meta.Artist?.value) || "Unknown author";
     const credit = cls.needsCredit
       ? `Photo: ${author} / Wikimedia Commons, ${license}`
@@ -94,7 +108,8 @@ async function searchOnce(
  */
 export async function searchCommonsPhotos(
   query: string,
-  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {}
+  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {},
+  diag?: CommonsDiag
 ): Promise<CommonsPhoto[]> {
   const words = query.replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
   const attempts = Array.from(
@@ -104,7 +119,7 @@ export async function searchCommonsPhotos(
   for (const minWidth of [opts.minWidth ?? 1600, 1200]) {
     for (const q of attempts) {
       try {
-        const r = await searchOnce(q, { ...opts, minWidth });
+        const r = await searchOnce(q, { ...opts, minWidth }, diag);
         if (r.length >= 3) return r;
         if (r.length > 0 && q === attempts[attempts.length - 1] && minWidth === 1200) return r;
       } catch (e) {
