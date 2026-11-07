@@ -1,0 +1,89 @@
+// Wikimedia Commons photo finder with licence filtering and ready-made credit lines.
+// Only licences that allow commercial reuse with attribution are returned.
+
+const API = "https://commons.wikimedia.org/w/api.php";
+const UA = "HideoutNepalBot/1.0 (https://hideoutnepal.com)";
+
+// Order = preference. CC-BY-SA needs credit and a licence note; share-alike may apply to edited versions.
+const ALLOWED: { test: RegExp; code: string; needsCredit: boolean; shareAlike: boolean }[] = [
+  { test: /^(cc0|cc-zero|public domain|pd\b)/i, code: "CC0/PD", needsCredit: false, shareAlike: false },
+  { test: /^cc[- ]by[- ]\d/i, code: "CC BY", needsCredit: true, shareAlike: false },
+  { test: /^cc[- ]by[- ]sa[- ]\d/i, code: "CC BY-SA", needsCredit: true, shareAlike: true },
+];
+
+export type CommonsPhoto = {
+  title: string;
+  url: string; // high-resolution rendering (up to ~2000px wide)
+  width: number;
+  height: number;
+  pageUrl: string;
+  author: string;
+  license: string;
+  licenseCode: string;
+  shareAlike: boolean;
+  credit: string; // ready to paste in a caption or end card
+};
+
+const strip = (s: string | undefined) =>
+  (s ?? "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+function classify(license: string) {
+  return ALLOWED.find((a) => a.test.test(license.trim())) ?? null;
+}
+
+export async function searchCommonsPhotos(
+  query: string,
+  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {}
+): Promise<CommonsPhoto[]> {
+  const limit = Math.min(opts.limit ?? 12, 30);
+  const minWidth = opts.minWidth ?? 1600;
+  const thumb = Math.min(opts.maxWidth ?? 2000, 2400);
+
+  const params = new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrnamespace: "6",
+    gsrsearch: `${query} filetype:bitmap`,
+    gsrlimit: String(Math.min(limit * 4, 50)), // over-fetch, many fail the licence/size filter
+    prop: "imageinfo",
+    iiprop: "url|size|extmetadata|mime",
+    iiurlwidth: String(thumb),
+    format: "json",
+    origin: "*",
+  });
+
+  const res = await fetch(`${API}?${params}`, { headers: { "User-Agent": UA }, next: { revalidate: 86400 } });
+  if (!res.ok) throw new Error(`Commons API ${res.status}`);
+  const json = (await res.json()) as any;
+  const pages: any[] = Object.values(json?.query?.pages ?? {});
+
+  const out: (CommonsPhoto & { rank: number })[] = [];
+  for (const p of pages) {
+    const info = p.imageinfo?.[0];
+    if (!info || !/^image\/(jpeg|png|webp)$/.test(info.mime ?? "")) continue;
+    if ((info.width ?? 0) < minWidth) continue;
+    const meta = info.extmetadata ?? {};
+    const license = strip(meta.LicenseShortName?.value);
+    const cls = classify(license);
+    if (!cls) continue;
+    const author = strip(meta.Artist?.value) || "Unknown author";
+    const credit = cls.needsCredit
+      ? `Photo: ${author} / Wikimedia Commons, ${license}`
+      : `Photo: ${author} / Wikimedia Commons`;
+    out.push({
+      title: String(p.title ?? "").replace(/^File:/, ""),
+      url: info.thumburl ?? info.url,
+      width: info.thumbwidth ?? info.width,
+      height: info.thumbheight ?? info.height,
+      pageUrl: info.descriptionurl,
+      author,
+      license,
+      licenseCode: cls.code,
+      shareAlike: cls.shareAlike,
+      credit,
+      rank: ALLOWED.indexOf(cls),
+    });
+  }
+  out.sort((a, b) => a.rank - b.rank);
+  return out.slice(0, limit).map(({ rank, ...rest }) => rest);
+}
