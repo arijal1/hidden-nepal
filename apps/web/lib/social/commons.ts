@@ -31,7 +31,7 @@ function classify(license: string) {
   return ALLOWED.find((a) => a.test.test(license.trim())) ?? null;
 }
 
-export async function searchCommonsPhotos(
+async function searchOnce(
   query: string,
   opts: { limit?: number; minWidth?: number; maxWidth?: number } = {}
 ): Promise<CommonsPhoto[]> {
@@ -86,4 +86,32 @@ export async function searchCommonsPhotos(
   }
   out.sort((a, b) => a.rank - b.rank);
   return out.slice(0, limit).map(({ rank, ...rest }) => rest);
+}
+
+/**
+ * Long, specific queries often match nothing on Commons (every word must match).
+ * Try the full query, then shorter versions, and relax the size floor if needed.
+ */
+export async function searchCommonsPhotos(
+  query: string,
+  opts: { limit?: number; minWidth?: number; maxWidth?: number } = {}
+): Promise<CommonsPhoto[]> {
+  const words = query.replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+  const attempts = Array.from(
+    new Set([words.join(" "), words.slice(0, 4).join(" "), words.slice(0, 3).join(" "), words.slice(0, 2).join(" ")].filter(Boolean))
+  );
+  let lastError: unknown;
+  for (const minWidth of [opts.minWidth ?? 1600, 1200]) {
+    for (const q of attempts) {
+      try {
+        const r = await searchOnce(q, { ...opts, minWidth });
+        if (r.length >= 3) return r;
+        if (r.length > 0 && q === attempts[attempts.length - 1] && minWidth === 1200) return r;
+      } catch (e) {
+        lastError = e;
+      }
+    }
+  }
+  if (lastError) throw lastError;
+  return [];
 }

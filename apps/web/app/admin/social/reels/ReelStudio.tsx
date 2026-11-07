@@ -16,6 +16,8 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [photos, setPhotos] = useState<Record<number, Photo[]>>({});
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [loading, setLoading] = useState<Record<number, boolean>>({});
+  const [shotErr, setShotErr] = useState<Record<number, string>>({});
 
   async function generate() {
     setBusy(true); setErr(""); setScript(null); setPhotos({});
@@ -31,13 +33,20 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   }
 
   async function findPhotos(i: number, q: string) {
-    setErr("");
+    setLoading((l) => ({ ...l, [i]: true }));
+    setShotErr((e) => ({ ...e, [i]: "" }));
     try {
       const r = await fetch(`/api/admin/social/photos?q=${encodeURIComponent(q)}`);
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error ?? "Photo search failed");
+      const text = await r.text();
+      let j: any = null;
+      try { j = JSON.parse(text); } catch { /* not JSON, e.g. a redirect or HTML error page */ }
+      if (!r.ok || !j) throw new Error(j?.error ?? `Request failed (${r.status}). ${r.status === 401 || r.status === 403 ? "Please sign in as admin." : ""}`);
       setPhotos((p) => ({ ...p, [i]: j.photos }));
-    } catch (e) { setErr((e as Error).message); }
+    } catch (e) {
+      setShotErr((m) => ({ ...m, [i]: (e as Error).message }));
+    } finally {
+      setLoading((l) => ({ ...l, [i]: false }));
+    }
   }
 
   return (
@@ -72,11 +81,12 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
               <div key={i} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold">Shot {i + 1} <span className="font-normal text-white/40">· {s.seconds}s</span></p>
-                  <button onClick={() => findPhotos(i, s.photoQuery)} className="rounded-lg border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">Find photos</button>
+                  <button onClick={() => findPhotos(i, s.photoQuery)} className="rounded-lg border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">{loading[i] ? "Searching…" : "Find photos"}</button>
                 </div>
                 <p className="mt-1 text-lg">&ldquo;{s.onScreenText}&rdquo;</p>
                 {script.voiceover[i] && <p className="text-sm italic text-white/60">🎙 {script.voiceover[i]}</p>}
                 <p className="text-xs text-white/40">Search: {s.photoQuery}</p>
+                {shotErr[i] && <p className="mt-2 text-xs text-red-400">{shotErr[i]}</p>}
                 {photos[i] && (
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {photos[i].length === 0 && <p className="col-span-full text-xs text-white/40">No licence-safe photos found. Try a broader search.</p>}
