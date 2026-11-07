@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: "Dashboard",      href: "/admin",              icon: "" },
   { label: "Discovery",         href: "/admin/discovery", icon: "🔍" },
   { label: "Social",            href: "/admin/social",    icon: "📣" },
+  { label: "Reel Studio",       href: "/admin/social/reels", icon: "🎬" },
   { label: "Discovery History", href: "/admin/discovery-history", icon: "📚" },
   { label: "Inquiries",       href: "/admin/inquiries",     icon: "📨" },
   { label: "Operators",       href: "/admin/operators",     icon: "🤝" },
