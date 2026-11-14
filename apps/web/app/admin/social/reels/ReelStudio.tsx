@@ -305,7 +305,8 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                   <button onClick={publishReel} disabled={publishing || video.ext !== "mp4" || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Working…" : "Publish Reel now"}</button>
                   <span className="mx-2 text-xs text-white/40">or</span>
                   <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="rounded border border-white/15 bg-base-900 px-2 py-1 text-xs" />
-                  <button onClick={scheduleReel} disabled={publishing || video.ext !== "mp4" || !allowed || !when} className="ml-2 rounded border border-white/20 px-3 py-2 text-xs hover:bg-white/[0.06] disabled:opacity-50">Schedule</button>
+                  <button onClick={scheduleReel} disabled={publishing || video.ext !== "mp4" || !allowed || !when} title={video.ext !== "mp4" ? "Needs an MP4 render" : !allowed ? "Run the fact-check first" : !when ? "Pick a date and time" : ""} className="ml-2 rounded border border-white/20 px-3 py-2 text-xs hover:bg-white/[0.06] disabled:opacity-50">Schedule</button>
+                  {(video.ext !== "mp4" || !allowed || !when) && <p className="mt-1 text-xs text-amber-400">{video.ext !== "mp4" ? "Publish and Schedule need an MP4: this browser rendered WebM, so use desktop Chrome." : !allowed ? "Publish and Schedule are locked until the fact-check above passes (or you tick the override)." : "Pick a date and time to enable Schedule."}</p>}
                   {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{m}</p>)}
                 </div>
               </div>
