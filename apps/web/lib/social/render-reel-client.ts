@@ -18,10 +18,17 @@ function pickMime(): { mime: string; ext: "mp4" | "webm" } {
   throw new Error("This browser can't record video. Use Chrome.");
 }
 
+// Load via <img crossOrigin> (allowed by img-src) rather than fetch (blocked by connect-src).
 async function loadBitmap(url: string): Promise<ImageBitmap> {
-  const r = await fetch(url, { mode: "cors" });
-  if (!r.ok) throw new Error(`Photo failed to load (${r.status})`);
-  return createImageBitmap(await r.blob());
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.decoding = "async";
+  await new Promise<void>((res, rej) => {
+    img.onload = () => res();
+    img.onerror = () => rej(new Error("Photo failed to load: " + url.slice(0, 80)));
+    img.src = url;
+  });
+  return createImageBitmap(img);
 }
 
 function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
