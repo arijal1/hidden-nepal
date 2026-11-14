@@ -79,6 +79,16 @@ export default async function DestinationPage({
 
         {/* ── Hero ─────────────────────────────────────────── */}
         <DestinationHero destination={destination} />
+        {(destination as any).coverImageCredit && (
+          <p className="container max-w-[1200px] mx-auto px-5 pt-2 text-[11px] text-white/35">
+            Cover photo:{" "}
+            {(destination as any).coverImageSourceUrl ? (
+              <a href={(destination as any).coverImageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60">
+                {(destination as any).coverImageCredit}
+              </a>
+            ) : (destination as any).coverImageCredit}
+          </p>
+        )}
 
         {/* ── Content ──────────────────────────────────────── */}
         <div className="container max-w-[1200px] mx-auto px-5 pb-24">
