@@ -43,16 +43,6 @@ export const TEMPLATES: ContentTemplate[] = [
     bestFor: ["destination", "festival"],
   },
   {
-    id: "best_time",
-    name: "Best Time To Visit",
-    description: "Seasonal/weather-focused practical guide",
-    voice: "Practical, advisory, traveler-to-traveler",
-    hook: "Lead with month or season recommendation",
-    structure: "When to go → why this season → what to avoid → bonus tip",
-    requirements: {},
-    bestFor: ["destination", "trek"],
-  },
-  {
     id: "photo_story",
     name: "Photo Story",
     description: "Image-led storytelling, atmospheric and visual",
@@ -61,16 +51,6 @@ export const TEMPLATES: ContentTemplate[] = [
     structure: "Vivid moment → broader context → invitation to imagine being there",
     requirements: {},
     bestFor: ["destination", "trek", "adventure"],
-  },
-  {
-    id: "cost_reality",
-    name: "Cost Reality",
-    description: "Transparent practical pricing and logistics",
-    voice: "Honest, no-fluff, money-savvy",
-    hook: "Lead with the actual cost number",
-    structure: "Cost → what it includes → cheaper alternatives → when worth premium",
-    requirements: { needsTransportRoutes: true },
-    bestFor: ["destination", "trek"],
   },
   {
     id: "top_highlights",
@@ -91,16 +71,6 @@ export const TEMPLATES: ContentTemplate[] = [
     structure: "Local hook → personal observation → practical insider tip → invitation",
     requirements: {},
     bestFor: ["destination", "festival"],
-  },
-  {
-    id: "altitude_challenge",
-    name: "Altitude Challenge",
-    description: "For high-elevation destinations — focuses on the physical experience",
-    voice: "Respectful of the challenge, motivational, real about difficulty",
-    hook: "Lead with the elevation number",
-    structure: "Altitude → what your body feels → how to prepare → why it's worth it",
-    requirements: { needsElevation: true },
-    bestFor: ["destination", "trek"],
   },
 ];
 
