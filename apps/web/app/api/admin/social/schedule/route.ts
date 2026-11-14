@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   if (!b || typeof b.slug !== "string" || typeof b.caption !== "string" || !Array.isArray(b.platforms)) return NextResponse.json({ error: "slug, caption, platforms required" }, { status: 400 });
   const when = new Date(b.when);
   if (isNaN(+when) || +when < Date.now() + 60_000) return NextResponse.json({ error: "Pick a time in the future" }, { status: 400 });
-  const platforms = b.platforms.filter((p: string) => p === "instagram" || p === "facebook");
+  const platforms = b.platforms.filter((p: string) => p === "instagram" || p === "facebook" || (p === "tiktok" && b.type === "reel"));
   if (!platforms.length) return NextResponse.json({ error: "Pick a platform" }, { status: 400 });
 
   let extra: Record<string, unknown>;
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   } else if (b.type === "reel") {
     const v = b.reel?.videoUrl;
     if (typeof v !== "string" || !/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/reels\//.test(v)) return NextResponse.json({ error: "Upload the Reel first" }, { status: 400 });
-    extra = { image_url: v, template: typeof b.reel.series === "string" && b.reel.series ? b.reel.series.slice(0, 40) : "reel_studio", engagement_data: { kind: "reel", videoUrl: v, firstComment: String(b.reel.firstComment ?? "").slice(0, 2000), shareToFeed: b.reel.shareToFeed !== false } };
+    extra = { image_url: v, template: typeof b.reel.series === "string" && b.reel.series ? b.reel.series.slice(0, 40) : "reel_studio", engagement_data: { kind: "reel", videoUrl: v, firstComment: String(b.reel.firstComment ?? "").slice(0, 2000), shareToFeed: b.reel.shareToFeed !== false, tiktokMode: b.reel.tiktokMode === "direct" ? "direct" : "inbox" } };
   } else return NextResponse.json({ error: "type must be carousel or reel" }, { status: 400 });
 
   const db = createAdminClient();

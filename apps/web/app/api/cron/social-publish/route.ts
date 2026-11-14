@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { postToFacebookPage, postToInstagramFeed, postToInstagramStory, postToInstagramCarousel, postToFacebookAlbum, igReelStart, igContainerStatus, igPublishContainer, igComment, postFacebookReel } from "@/lib/social/meta";
+import { tiktokPublishVideo } from "@/lib/social/tiktok";
 import { carouselUrls } from "@/lib/social/carousel-urls";
 
 export const runtime = "nodejs";
@@ -42,6 +43,13 @@ export async function GET(req: NextRequest) {
         const url = "permalink" in r ? r.permalink : (r as { url: string }).url;
         await supabase.from("social_posts").update({ status: "published", published_at: new Date().toISOString(), platform_post_id: r.id, platform_post_url: url ?? null }).eq("id", post.id);
         results.push({ id: post.id, platform: post.platform, status: "published", kind: "carousel", url });
+        continue;
+      }
+      if (post.platform === "tiktok" && post.engagement_data?.kind === "reel") {
+        const ed = post.engagement_data;
+        const r = await tiktokPublishVideo({ videoUrl: ed.videoUrl, caption: post.caption ?? "", mode: ed.tiktokMode === "direct" ? "direct" : "inbox" });
+        await supabase.from("social_posts").update({ status: "published", published_at: new Date().toISOString(), platform_post_id: r.publishId, engagement_data: { ...ed, posted_as: "reel", tiktok_privacy: r.privacy } }).eq("id", post.id);
+        results.push({ id: post.id, platform: "tiktok", status: "published", kind: "reel" });
         continue;
       }
       if (post.engagement_data?.kind === "reel") {

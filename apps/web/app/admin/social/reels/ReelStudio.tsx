@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { renderReel } from "@/lib/social/render-reel-client";
 import { createClient } from "@/lib/supabase/client";
 import { FactCheckPanel } from "@/components/admin/FactCheckPanel";
@@ -33,7 +33,15 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [musicCredit, setMusicCredit] = useState("");
   const [captionBody, setCaptionBody] = useState("");
   const [tags, setTags] = useState<string[]>([]);
-  const [plats, setPlats] = useState({ instagram: true, facebook: true });
+  const [plats, setPlats] = useState({ instagram: true, facebook: true, tiktok: false });
+  const [ttMode, setTtMode] = useState<"inbox" | "direct">("inbox");
+  const [tt, setTt] = useState<{ configured: boolean; connected: boolean } | null>(null);
+  const [ttNote, setTtNote] = useState("");
+  useEffect(() => {
+    fetch("/api/admin/tiktok/status").then((r) => r.json()).then(setTt).catch(() => {});
+    const q = new URLSearchParams(window.location.search).get("tiktok");
+    if (q) setTtNote(q === "connected" ? "✓ TikTok connected" : `TikTok: ${q}`);
+  }, []);
   const [shareToFeed, setShareToFeed] = useState(true);
   const [linkComment, setLinkComment] = useState(true);
   const [pubLog, setPubLog] = useState<string[]>([]);
@@ -79,6 +87,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
     if (!video || video.ext !== "mp4") return;
     const platforms = (Object.keys(plats) as (keyof typeof plats)[]).filter((k) => plats[k]);
     if (!platforms.length) { setPubLog(["Pick a platform"]); return; }
+    const metaPlatforms = platforms.filter((p) => p !== "tiktok");
     if (!window.confirm(`Publish this Reel now to ${platforms.join(" + ")}? It goes live immediately.`)) return;
     setPublishing(true); setPubLog(["Uploading video…"]);
     const say = (m: string) => setPubLog((l) => [...l, m]);
@@ -87,7 +96,13 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       const { error } = await createClient().storage.from("reels").uploadToSignedUrl(up.path, up.token, video.blob, { contentType: "video/mp4" });
       if (error) throw new Error("Upload failed: " + error.message);
       say("✓ Uploaded. Sending to Meta…");
-      const st = await jpost("/api/admin/social/publish-reel", { action: "start", slug, series: script?.pillar, videoUrl: up.publicUrl, caption: finalCaption, platforms, shareToFeed });
+      const st = await jpost("/api/admin/social/publish-reel", { action: "start", slug, series: script?.pillar, videoUrl: up.publicUrl, caption: finalCaption, platforms: metaPlatforms, shareToFeed });
+      if (plats.tiktok) {
+        try {
+          const t = await jpost("/api/admin/social/tiktok-publish", { slug, videoUrl: up.publicUrl, caption: finalCaption, mode: ttMode, series: script?.pillar });
+          say(t.mode === "inbox" ? "✓ TikTok: sent to your TikTok inbox. Open TikTok, add trending audio and post." : `✓ TikTok: submitted${t.privacy === "SELF_ONLY" ? " (private until the app is audited)" : ""}.`);
+        } catch (e) { say(`✗ TikTok: ${(e as Error).message}`); }
+      }
       if (st.fb) say(st.fb.ok ? `✓ Facebook: ${st.fb.url}` : `✗ Facebook: ${st.fb.error}`);
       if (st.igContainerId) {
         say("Instagram is processing the video (usually 30–90 s)…");
@@ -111,7 +126,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       const { error } = await createClient().storage.from("reels").uploadToSignedUrl(up.path, up.token, video.blob, { contentType: "video/mp4" });
       if (error) throw new Error("Upload failed: " + error.message);
       const j = await jpost("/api/admin/social/schedule", { type: "reel", slug, caption: finalCaption, platforms, when: new Date(when).toISOString(),
-        reel: { videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "", shareToFeed, series: script?.pillar } });
+        reel: { videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "", shareToFeed, series: script?.pillar, tiktokMode: ttMode } });
       setPubLog([`✓ Scheduled for ${new Date(j.scheduled_for).toLocaleString()} (see Calendar)`]);
     } catch (e) { setPubLog([`✗ ${(e as Error).message}`]); } finally { setPublishing(false); }
   }
@@ -270,10 +285,20 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                     </div>
                   </div>
                   <FactCheckPanel slug={slug} onChange={setAllowed} texts={[script.hook, ...script.shots.map((x) => x.onScreenText), captionBody]} />
+                  <p className="text-xs text-white/50">
+                    {tt && !tt.configured ? "TikTok: add TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET in Vercel to enable." : tt?.connected ? "TikTok connected." : <a href="/api/admin/tiktok/connect" className="underline text-brand-400">Connect TikTok</a>} {ttNote}
+                  </p>
                   <details className="text-xs text-white/50"><summary className="cursor-pointer">Final caption preview</summary><pre className="mt-1 whitespace-pre-wrap">{finalCaption}</pre></details>
                   <div className="flex flex-wrap items-center gap-4 text-xs">
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.facebook} onChange={(e) => setPlats({ ...plats, facebook: e.target.checked })} /> Facebook</label>
+                    <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.tiktok} disabled={!tt?.connected} onChange={(e) => setPlats({ ...plats, tiktok: e.target.checked })} /> TikTok</label>
+                    {plats.tiktok && (
+                      <select value={ttMode} onChange={(e) => setTtMode(e.target.value as "inbox" | "direct")} className="rounded border border-white/15 bg-base-900 px-1 py-0.5">
+                        <option value="inbox">Send to TikTok inbox (add trending audio, post in app)</option>
+                        <option value="direct">Direct post (private until app audited)</option>
+                      </select>
+                    )}
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={shareToFeed} onChange={(e) => setShareToFeed(e.target.checked)} /> Also show on Instagram feed</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={linkComment} onChange={(e) => setLinkComment(e.target.checked)} /> Post trip link as first comment</label>
                   </div>
