@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { renderReel } from "@/lib/social/render-reel-client";
 import { createClient } from "@/lib/supabase/client";
+import { FactCheckPanel } from "@/components/admin/FactCheckPanel";
 
 type Script = {
   pillar: string; hook: string; voiceover: string[];
@@ -37,9 +38,10 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [linkComment, setLinkComment] = useState(true);
   const [pubLog, setPubLog] = useState<string[]>([]);
   const [publishing, setPublishing] = useState(false);
+  const [allowed, setAllowed] = useState(false);
 
   async function generate() {
-    setBusy(true); setErr(""); setScript(null); setPhotos({}); setChosen({}); setVideo(null);
+    setBusy(true); setErr(""); setScript(null); setPhotos({}); setChosen({}); setVideo(null); setAllowed(false);
     try {
       const r = await fetch("/api/admin/social/reel-script", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -252,6 +254,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                       ))}
                     </div>
                   </div>
+                  <FactCheckPanel slug={slug} onChange={setAllowed} texts={[script.hook, ...script.shots.map((x) => x.onScreenText), captionBody]} />
                   <details className="text-xs text-white/50"><summary className="cursor-pointer">Final caption preview</summary><pre className="mt-1 whitespace-pre-wrap">{finalCaption}</pre></details>
                   <div className="flex flex-wrap items-center gap-4 text-xs">
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
@@ -259,7 +262,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={shareToFeed} onChange={(e) => setShareToFeed(e.target.checked)} /> Also show on Instagram feed</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={linkComment} onChange={(e) => setLinkComment(e.target.checked)} /> Post trip link as first comment</label>
                   </div>
-                  <button onClick={publishReel} disabled={publishing || video.ext !== "mp4"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Publishing…" : "Publish Reel now"}</button>
+                  <button onClick={publishReel} disabled={publishing || video.ext !== "mp4" || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Publishing…" : "Publish Reel now"}</button>
                   {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{m}</p>)}
                 </div>
               </div>
