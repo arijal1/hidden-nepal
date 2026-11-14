@@ -21,7 +21,7 @@ export type ReelScript = {
   factsUsed: string[]; // facts copied from the source text, for review
 };
 
-const PILLARS = ["hidden_in_plain_sight", "local_vs_tourist", "trek_reality", "nostalgia", "festival_in_30s", "best_time_quick"] as const;
+const PILLARS = ["hidden_in_plain_sight", "local_vs_tourist", "trek_reality", "nostalgia", "festival_in_30s", "best_time_quick", "before_you_go"] as const;
 
 /** voice=false (default): text-led Reel, the story is carried by on-screen text and music. voice=true: adds spoken lines for a voiceover recording. */
 export async function generateReelScript(src: ReelSource, pillar?: (typeof PILLARS)[number], voice = false): Promise<ReelScript> {
@@ -31,7 +31,7 @@ export async function generateReelScript(src: ReelSource, pillar?: (typeof PILLA
     : "TEXT-LED MODE: there is no voiceover. Return voiceover as an empty array. The story is told by on-screen text (max 10 words per shot) that reads well on its own, with captions-style pacing and music.";
   const prompt = `You write short-form video scripts (Instagram Reels / TikTok) for Hideout Nepal, voiced by a Nepali storyteller who speaks like a local friend: warm, direct, specific, never salesy.
 
-PILLAR: ${chosen}
+PILLAR: ${chosen}${chosen === "before_you_go" ? " (practical things to know before visiting: what to expect, best season, how it feels. Facts only from PLACE DATA)" : ""}
 ${mode}
 PLACE DATA (the ONLY facts you may use):
 Name: ${src.name}
