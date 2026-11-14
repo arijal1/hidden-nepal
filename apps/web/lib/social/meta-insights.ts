@@ -15,6 +15,7 @@ export type EngagementSnapshot = {
   shares?: number;
   reach?: number;
   impressions?: number;
+  views?: number;
   saved?: number;
   engagement?: number;
   error?: string;
@@ -57,23 +58,20 @@ export async function fetchInstagramEngagement(mediaId: string): Promise<Engagem
     }
     const basic = await r1.json();
 
-    // Try insights (reach, impressions, saved) — may fail for older posts
-    let reach: number | undefined;
-    let impressions: number | undefined;
-    let saved: number | undefined;
-    try {
-      const insightsFields = "reach,impressions,saved";
-      const r2 = await fetch(`${API_BASE}/${mediaId}/insights?metric=${insightsFields}&access_token=${token()}`);
-      if (r2.ok) {
-        const insights = await r2.json();
-        for (const item of insights.data ?? []) {
-          const val = item.values?.[0]?.value;
-          if (item.name === "reach") reach = val;
-          if (item.name === "impressions") impressions = val;
-          if (item.name === "saved") saved = val;
-        }
-      }
-    } catch {}
+    // Insights: request each metric separately so one unsupported metric (e.g. deprecated "impressions") can't drop the rest.
+    const metrics = ["reach", "saved", "shares", "views", "total_interactions"];
+    const got: Record<string, number> = {};
+    await Promise.all(metrics.map(async (m) => {
+      try {
+        const r2 = await fetch(`${API_BASE}/${mediaId}/insights?metric=${m}&access_token=${token()}`);
+        if (!r2.ok) return;
+        const v = (await r2.json()).data?.[0]?.values?.[0]?.value;
+        if (typeof v === "number") got[m] = v;
+      } catch {}
+    }));
+    const reach = got.reach, saved = got.saved, views = got.views;
+    const impressions: number | undefined = undefined;
+    const shares = got.shares;
 
     return {
       fetched_at,
@@ -81,6 +79,8 @@ export async function fetchInstagramEngagement(mediaId: string): Promise<Engagem
       comments: basic.comments_count ?? 0,
       reach,
       impressions,
+      views,
+      shares,
       saved,
     };
   } catch (e: any) {

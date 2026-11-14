@@ -86,13 +86,13 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       const { error } = await createClient().storage.from("reels").uploadToSignedUrl(up.path, up.token, video.blob, { contentType: "video/mp4" });
       if (error) throw new Error("Upload failed: " + error.message);
       say("✓ Uploaded. Sending to Meta…");
-      const st = await jpost("/api/admin/social/publish-reel", { action: "start", slug, videoUrl: up.publicUrl, caption: finalCaption, platforms, shareToFeed });
+      const st = await jpost("/api/admin/social/publish-reel", { action: "start", slug, series: script?.pillar, videoUrl: up.publicUrl, caption: finalCaption, platforms, shareToFeed });
       if (st.fb) say(st.fb.ok ? `✓ Facebook: ${st.fb.url}` : `✗ Facebook: ${st.fb.error}`);
       if (st.igContainerId) {
         say("Instagram is processing the video (usually 30–90 s)…");
         for (let i = 0; i < 45; i++) {
           await new Promise((r) => setTimeout(r, 4000));
-          const s2 = await jpost("/api/admin/social/publish-reel", { action: "ig-status", slug, igContainerId: st.igContainerId, caption: finalCaption, videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "" });
+          const s2 = await jpost("/api/admin/social/publish-reel", { action: "ig-status", slug, series: script?.pillar, igContainerId: st.igContainerId, caption: finalCaption, videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "" });
           if (s2.error) { say(`✗ Instagram: ${s2.error}`); break; }
           if (s2.published) { say(`✓ Instagram: ${s2.url ?? "published"}`); if (s2.commentErr) say(`(first comment failed: ${s2.commentErr})`); break; }
           if (i === 44) say("Instagram is still processing. Check the account in a few minutes; it may still publish.");
