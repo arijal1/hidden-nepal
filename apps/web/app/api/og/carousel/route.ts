@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
     let base = sharp({ create: { width: W, height: H, channels: 3, background: BG } });
     if (kind === "slide" && image) {
       let host = ""; try { host = new URL(image).hostname; } catch {}
-      if (host === "upload.wikimedia.org") {
+      if (/(^|\.)wikimedia\.org$/.test(host)) {
         const r = await fetch(image, { headers: { "User-Agent": "HideoutNepalBot/1.0 (https://hideoutnepal.com)" } });
         if (r.ok) base = sharp(Buffer.from(await r.arrayBuffer())).resize(W, H, { fit: "cover", position: sharp.strategy.attention });
       }
