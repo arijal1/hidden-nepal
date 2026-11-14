@@ -34,6 +34,19 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   }
 
+  const [coverMsg, setCoverMsg] = useState<Record<string, string>>({});
+  async function useCover(p: Photo) {
+    setCoverMsg((m) => ({ ...m, [p.url]: "Saving…" }));
+    try {
+      const r = await fetch("/api/admin/social/use-cover", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, url: p.url, credit: p.credit, pageUrl: p.pageUrl }),
+      });
+      const j = await r.json();
+      setCoverMsg((m) => ({ ...m, [p.url]: r.ok ? "✓ Set as cover" : j.error ?? "Failed" }));
+    } catch { setCoverMsg((m) => ({ ...m, [p.url]: "Failed" })); }
+  }
+
   async function findPhotos(i: number, q: string) {
     setLoading((l) => ({ ...l, [i]: true }));
     setShotErr((e) => ({ ...e, [i]: "" }));
@@ -98,12 +111,17 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                       </p>
                     )}
                     {photos[i].map((p) => (
-                      <a key={p.url} href={p.pageUrl} target="_blank" rel="noopener noreferrer" className="block">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.url} alt={p.title} loading="lazy" className="h-28 w-full rounded-lg object-cover" />
-                        <p className="mt-1 text-[10px] leading-tight text-white/50">{p.license}{p.shareAlike ? " · share-alike" : ""}</p>
-                        <p className="text-[10px] leading-tight text-white/35">{p.credit}</p>
-                      </a>
+                      <div key={p.url}>
+                        <a href={p.pageUrl} target="_blank" rel="noopener noreferrer" className="block">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={p.url} alt={p.title} loading="lazy" className="h-28 w-full rounded-lg object-cover" />
+                          <p className="mt-1 text-[10px] leading-tight text-white/50">{p.license}{p.shareAlike ? " · share-alike" : ""}</p>
+                          <p className="text-[10px] leading-tight text-white/35">{p.credit}</p>
+                        </a>
+                        <button onClick={() => useCover(p)} className="mt-1 rounded border border-white/15 px-2 py-0.5 text-[10px] hover:bg-white/[0.06]">
+                          {coverMsg[p.url] ?? "Use as cover"}
+                        </button>
+                      </div>
                     ))}
                   </div>
                 )}
