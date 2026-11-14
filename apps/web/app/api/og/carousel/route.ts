@@ -67,7 +67,6 @@ export async function GET(req: NextRequest) {
         <rect x="80" y="${top - 40}" width="90" height="6" fill="${ACCENT}"/>
         ${hl.map((l, i) => txt(l, 80, top + i * lh, size, "#ffffff")).join("")}
         ${bl.map((l, i) => txt(l, 80, top + hl.length * lh + 30 + i * 50, 36, "rgba(255,255,255,0.82)")).join("")}
-        ${txt(`${n}/${total}`, W - 190, 70, 30, "rgba(255,255,255,0.8)")}
         ${txt(first ? "SWIPE →" : "HIDEOUT NEPAL", 80, H - 90, 26, ACCENT)}
       </svg>`;
     }
