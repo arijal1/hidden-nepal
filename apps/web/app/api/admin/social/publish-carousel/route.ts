@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/security/require-admin";
 import { createAdminClient } from "@/lib/supabase/server";
 import { postToFacebookAlbum, postToInstagramCarousel } from "@/lib/social/meta";
+import { carouselUrls } from "@/lib/social/carousel-urls";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -33,11 +34,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const total = slides.length + (credits.length ? 1 : 0);
-  const urls = slides.map((s, i) =>
-    `${SITE}/api/og/carousel?kind=slide&n=${i + 1}&total=${total}&h=${encodeURIComponent(s.headline)}&b=${encodeURIComponent(s.body ?? "")}${s.image ? `&image=${encodeURIComponent(s.image)}` : ""}`
-  );
-  if (credits.length) urls.push(`${SITE}/api/og/carousel?kind=credits&credits=${encodeURIComponent(credits.join("|"))}`);
+  const urls = carouselUrls(slides, credits);
 
   const db = createAdminClient();
   const { data: dest } = await db.from("destinations").select("id,name").eq("slug", b.slug).maybeSingle();

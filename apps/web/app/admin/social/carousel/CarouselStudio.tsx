@@ -21,6 +21,7 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
   const [plats, setPlats] = useState<{ instagram: boolean; facebook: boolean }>({ instagram: true, facebook: true });
   const [posting, setPosting] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const [when, setWhen] = useState("");
   const [postMsg, setPostMsg] = useState<string[]>([]);
 
   async function api(url: string, init?: RequestInit) {
@@ -68,6 +69,20 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
         }),
       });
       setPostMsg(Object.entries(j.results as Record<string, { ok: boolean; url?: string; error?: string }>).map(([k, v]) => v.ok ? `✓ ${k}: ${v.url ?? "published"}` : `✗ ${k}: ${v.error}`));
+    } catch (e) { setPostMsg([(e as Error).message]); } finally { setPosting(false); }
+  }
+
+  async function schedule() {
+    if (!script || !when) { setPostMsg(["Pick a date and time"]); return; }
+    const platforms = (Object.keys(plats) as (keyof typeof plats)[]).filter((k) => plats[k]);
+    setPosting(true); setPostMsg([]);
+    try {
+      const j = await api("/api/admin/social/schedule", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "carousel", slug, caption: fullCaption, platforms, when: new Date(when).toISOString(),
+          carousel: { credits, slides: script.slides.map((sl, i) => ({ headline: sl.headline, body: sl.body, image: chosen[i]?.url })) } }),
+      });
+      setPostMsg([`✓ Scheduled for ${new Date(j.scheduled_for).toLocaleString()} (see Calendar)`]);
     } catch (e) { setPostMsg([(e as Error).message]); } finally { setPosting(false); }
   }
 
@@ -130,7 +145,9 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
             <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-3">
               <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
               <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={plats.facebook} onChange={(e) => setPlats({ ...plats, facebook: e.target.checked })} /> Facebook</label>
-              <button onClick={publish} disabled={posting || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-1.5 text-xs font-medium hover:bg-emerald-600 disabled:opacity-50">{posting ? "Publishing…" : "Publish now"}</button>
+              <button onClick={publish} disabled={posting || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-1.5 text-xs font-medium hover:bg-emerald-600 disabled:opacity-50">{posting ? "Working…" : "Publish now"}</button>
+              <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="rounded border border-white/15 bg-base-900 px-2 py-1 text-xs" />
+              <button onClick={schedule} disabled={posting || !allowed || !when} className="rounded border border-white/20 px-3 py-1.5 text-xs hover:bg-white/[0.06] disabled:opacity-50">Schedule</button>
             </div>
             {postMsg.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : "text-red-400"}`}>{m}</p>)}
             <p className="text-xs text-white/40">Or post manually: slides in order, then the credits slide last. Put the link in the first comment, not the caption.</p>

@@ -39,6 +39,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [pubLog, setPubLog] = useState<string[]>([]);
   const [publishing, setPublishing] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const [when, setWhen] = useState("");
 
   async function generate() {
     setBusy(true); setErr(""); setScript(null); setPhotos({}); setChosen({}); setVideo(null); setAllowed(false);
@@ -99,6 +100,20 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
         }
       }
     } catch (e) { say(`✗ ${(e as Error).message}`); } finally { setPublishing(false); }
+  }
+
+  async function scheduleReel() {
+    if (!video || video.ext !== "mp4" || !when) { setPubLog(["Render an MP4 and pick a date/time"]); return; }
+    const platforms = (Object.keys(plats) as (keyof typeof plats)[]).filter((k) => plats[k]);
+    setPublishing(true); setPubLog(["Uploading video…"]);
+    try {
+      const up = await jpost("/api/admin/social/reel-upload-url", {});
+      const { error } = await createClient().storage.from("reels").uploadToSignedUrl(up.path, up.token, video.blob, { contentType: "video/mp4" });
+      if (error) throw new Error("Upload failed: " + error.message);
+      const j = await jpost("/api/admin/social/schedule", { type: "reel", slug, caption: finalCaption, platforms, when: new Date(when).toISOString(),
+        reel: { videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "", shareToFeed, series: script?.pillar } });
+      setPubLog([`✓ Scheduled for ${new Date(j.scheduled_for).toLocaleString()} (see Calendar)`]);
+    } catch (e) { setPubLog([`✗ ${(e as Error).message}`]); } finally { setPublishing(false); }
   }
 
   async function render() {
@@ -262,7 +277,10 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={shareToFeed} onChange={(e) => setShareToFeed(e.target.checked)} /> Also show on Instagram feed</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={linkComment} onChange={(e) => setLinkComment(e.target.checked)} /> Post trip link as first comment</label>
                   </div>
-                  <button onClick={publishReel} disabled={publishing || video.ext !== "mp4" || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Publishing…" : "Publish Reel now"}</button>
+                  <button onClick={publishReel} disabled={publishing || video.ext !== "mp4" || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Working…" : "Publish Reel now"}</button>
+                  <span className="mx-2 text-xs text-white/40">or</span>
+                  <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="rounded border border-white/15 bg-base-900 px-2 py-1 text-xs" />
+                  <button onClick={scheduleReel} disabled={publishing || video.ext !== "mp4" || !allowed || !when} className="ml-2 rounded border border-white/20 px-3 py-2 text-xs hover:bg-white/[0.06] disabled:opacity-50">Schedule</button>
                   {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{m}</p>)}
                 </div>
               </div>
