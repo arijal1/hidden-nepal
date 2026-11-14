@@ -5,10 +5,10 @@ import { tiktokConfigured, tiktokConnection, tiktokKeyHint } from "@/lib/social/
 export const metadata = { title: "Social connections — Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-export default async function ConnectionsPage({ searchParams }: { searchParams: Promise<{ tiktok?: string }> }) {
+export default async function ConnectionsPage({ searchParams }: { searchParams: Promise<{ tiktok?: string; seo?: string }> }) {
   const { sessionClaims } = await auth();
   if ((sessionClaims?.metadata as { role?: string })?.role !== "admin") redirect("/");
-  const { tiktok } = await searchParams;
+  const { tiktok, seo } = await searchParams;
   const tt = tiktokConfigured() ? await tiktokConnection() : null;
   const meta = [
     ["Facebook Page", !!(process.env.FACEBOOK_PAGE_ACCESS_TOKEN && process.env.FACEBOOK_PAGE_ID)],
@@ -32,6 +32,11 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
           {tiktokConfigured() && <a href="/api/admin/tiktok/connect" className="rounded bg-emerald-500 px-3 py-1.5 text-xs font-medium hover:bg-emerald-600">{tt?.connected ? "Reconnect" : "Connect TikTok"}</a>}
         </div>
       </section>
+      {seo && <p className="text-sm text-emerald-400">Search engines: {seo}</p>}
+      <form method="post" action="/api/admin/seo/resubmit" className="flex items-center justify-between rounded-lg border border-white/10 p-3 text-sm">
+        <p>Refresh destination pages and notify Bing/Yandex (IndexNow) after bulk content edits.</p>
+        <button className="rounded bg-emerald-500 px-3 py-1.5 text-xs font-medium hover:bg-emerald-600">Resubmit pages</button>
+      </form>
       {tiktokConfigured() && <p className="text-xs text-white/50">Client key in use: {tiktokKeyHint()} (production keys start "aw", sandbox keys start "sb")</p>}
       <p className="text-xs text-white/40">TikTok requires a one-time login by the account owner; after that, posting and token refresh run on the server.</p>
     </div>
