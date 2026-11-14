@@ -27,6 +27,9 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [progress, setProgress] = useState(0);
   const [video, setVideo] = useState<{ url: string; ext: string; seconds: number; blob: Blob } | null>(null);
   const [renderErr, setRenderErr] = useState("");
+  const [musicFile, setMusicFile] = useState<File | null>(null);
+  const [musicVol, setMusicVol] = useState(0.6);
+  const [musicCredit, setMusicCredit] = useState("");
   const [captionBody, setCaptionBody] = useState("");
   const [tags, setTags] = useState<string[]>([]);
   const [plats, setPlats] = useState({ instagram: true, facebook: true });
@@ -59,7 +62,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   ];
   const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
   const creditLine = "Photos: Wikimedia Commons (credits in the last frame)";
-  const finalCaption = `${captionBody.trim()}\n\n${creditLine}\n\n${tags.join(" ")}`.trim();
+  const finalCaption = `${captionBody.trim()}\n\n${creditLine}${musicCredit.trim() ? `\nMusic: ${musicCredit.trim()}` : ""}\n\n${tags.join(" ")}`.trim();
   const firstComment = `Plan your trip to ${placeName}: https://hideoutnepal.com/destinations/${slug}?utm_source=instagram&utm_medium=reel&utm_campaign=organic`;
 
   async function jpost(url: string, body: unknown) {
@@ -103,7 +106,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       const shots = script.shots.map((sh, i) => ({ text: i === 0 ? script.hook : sh.onScreenText, seconds: sh.seconds, imageUrl: chosen[i]?.url }));
       if (shots.some((x) => !x.imageUrl)) throw new Error("Every shot needs a photo. Use Find photos on the shots marked 'no photo'.");
       const credits = Object.values(chosen).filter((p, i, a) => a.findIndex((x) => x.url === p.url) === i).map((p) => p.credit);
-      const r = await renderReel({ shots: shots as { text: string; seconds: number; imageUrl: string }[], credits, onProgress: setProgress });
+      const r = await renderReel({ shots: shots as { text: string; seconds: number; imageUrl: string }[], credits, onProgress: setProgress, music: musicFile ? { file: musicFile, volume: musicVol } : undefined });
       setVideo({ url: URL.createObjectURL(r.blob), ext: r.ext, seconds: r.seconds, blob: r.blob });
       setCaptionBody(script.caption); setTags(script.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)));
     } catch (e) { setRenderErr((e as Error).message); } finally { setRendering(false); }
@@ -212,6 +215,17 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
           </div>
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <label className="flex items-center gap-2">🎵 Music (optional, royalty-free only)
+                <input type="file" accept="audio/*" onChange={(e) => setMusicFile(e.target.files?.[0] ?? null)} />
+              </label>
+              {musicFile && (
+                <>
+                  <label className="flex items-center gap-2">Volume <input type="range" min={0.1} max={1} step={0.05} value={musicVol} onChange={(e) => setMusicVol(parseFloat(e.target.value))} /></label>
+                  <input value={musicCredit} onChange={(e) => setMusicCredit(e.target.value)} placeholder="Music credit (e.g. Track by Artist, licence)" className="w-72 rounded border border-white/15 bg-base-900 px-2 py-1" />
+                </>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-3">
               <button onClick={render} disabled={rendering} className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">
                 {rendering ? `Rendering… ${Math.round(progress * 100)}%` : "Render Reel (MP4)"}
@@ -225,7 +239,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 <video src={video.url} controls className="max-h-[480px] rounded-lg" />
                 <a href={video.url} download={`reel-${slug}.${video.ext}`} className="inline-block rounded border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">Download .{video.ext} ({Math.round(video.seconds)}s)</a>
                 {video.ext !== "mp4" && <p className="text-xs text-amber-400">This browser produced WebM. Instagram needs MP4, so render in Chrome.</p>}
-                <p className="text-xs text-white/40">Silent by design: add trending audio in the app instead if you want it, then skip Publish here.</p>
+                <p className="text-xs text-white/40">{musicFile ? "Music is mixed in. Check the licence allows social media use." : "No music selected: the Reel is silent. Pick a royalty-free track above, or post from the app to use trending audio."}</p>
 
                 <div className="space-y-3 border-t border-white/10 pt-3">
                   <p className="text-xs uppercase tracking-widest text-brand-400">Publish</p>

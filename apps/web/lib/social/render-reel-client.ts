@@ -2,13 +2,14 @@
 // Runs entirely in the admin's browser, so no server video infrastructure is needed.
 
 export type ReelShot = { text: string; seconds: number; imageUrl: string };
-export type RenderOpts = { shots: ReelShot[]; credits: string[]; onProgress?: (p: number) => void };
+export type RenderOpts = { shots: ReelShot[]; credits: string[]; onProgress?: (p: number) => void; music?: { file: Blob; volume: number } };
 export type RenderResult = { blob: Blob; mime: string; ext: "mp4" | "webm"; seconds: number };
 
 const W = 1080, H = 1920, FPS = 30, FADE = 0.35, END_CARD_S = 2.5;
 
-function pickMime(): { mime: string; ext: "mp4" | "webm" } {
+function pickMime(withAudio: boolean): { mime: string; ext: "mp4" | "webm" } {
   const cands: [string, "mp4" | "webm"][] = [
+    ...(withAudio ? ([["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "mp4"], ["video/webm;codecs=vp9,opus", "webm"]] as [string, "mp4" | "webm"][]) : []),
     ["video/mp4;codecs=avc1.42E01E", "mp4"],
     ["video/mp4", "mp4"],
     ["video/webm;codecs=vp9", "webm"],
@@ -79,9 +80,9 @@ function drawEnd(ctx: CanvasRenderingContext2D, credits: string[]) {
   for (const c of credits.slice(0, 6)) for (const l of wrapLines(ctx, c, W - 160).slice(0, 2)) { ctx.fillText(l, 80, y); y += 38; }
 }
 
-export async function renderReel({ shots, credits, onProgress }: RenderOpts): Promise<RenderResult> {
+export async function renderReel({ shots, credits, onProgress, music }: RenderOpts): Promise<RenderResult> {
   if (!shots.length) throw new Error("No shots");
-  const { mime, ext } = pickMime();
+  const { mime, ext } = pickMime(!!music);
   const imgs = await Promise.all(shots.map((s) => loadBitmap(s.imageUrl)));
   const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d")!;
@@ -91,11 +92,33 @@ export async function renderReel({ shots, credits, onProgress }: RenderOpts): Pr
   const full = total + END_CARD_S;
 
   const stream = canvas.captureStream(FPS);
+  let audioCtx: AudioContext | null = null;
+  let src: AudioBufferSourceNode | null = null;
+  if (music) {
+    audioCtx = new AudioContext();
+    await audioCtx.resume();
+    let buf: AudioBuffer;
+    try { buf = await audioCtx.decodeAudioData(await music.file.arrayBuffer()); }
+    catch { throw new Error("Couldn't read that audio file. Use an MP3, M4A or WAV."); }
+    const dest = audioCtx.createMediaStreamDestination();
+    const gain = audioCtx.createGain();
+    const vol = Math.max(0, Math.min(1, music.volume));
+    const t = audioCtx.currentTime;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.6);
+    gain.gain.setValueAtTime(vol, t + Math.max(0.6, full - 1.8));
+    gain.gain.linearRampToValueAtTime(0, t + full);
+    src = audioCtx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    src.connect(gain); gain.connect(dest);
+    dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+  }
   const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
   const chunks: BlobPart[] = [];
   rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   const done = new Promise<void>((res) => { rec.onstop = () => res(); });
   rec.start(500);
+  src?.start();
 
   const t0 = performance.now();
   await new Promise<void>((resolve) => {
@@ -117,7 +140,7 @@ export async function renderReel({ shots, credits, onProgress }: RenderOpts): Pr
     };
     frame();
   });
-  rec.stop(); await done;
+  src?.stop(); rec.stop(); await done; await audioCtx?.close();
   imgs.forEach((b) => b.close());
   return { blob: new Blob(chunks, { type: mime.split(";")[0] }), mime, ext, seconds: full };
 }
