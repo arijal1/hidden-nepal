@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     if (typeof s.headline !== "string") return NextResponse.json({ error: "Bad slide" }, { status: 400 });
     if (s.image) {
       let h = ""; try { h = new URL(s.image).hostname; } catch {}
-      if (h !== "upload.wikimedia.org") return NextResponse.json({ error: "Only Wikimedia photos allowed" }, { status: 400 });
+      if (!/(^|\.)wikimedia\.org$/.test(h)) return NextResponse.json({ error: `Only Wikimedia photos allowed (got host "${h || "invalid URL"}")` }, { status: 400 });
     }
   }
 
