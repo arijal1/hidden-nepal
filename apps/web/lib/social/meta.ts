@@ -210,6 +210,8 @@ export async function postToInstagramCarousel(opts: {
     return data.id as string;
   }));
   const childIds = childResults;
+  // Each child must finish processing before the carousel container can reference it
+  await Promise.all(childIds.map((id) => waitForIgContainerReady(id)));
 
   // Step 2: Create the carousel container with all children
   const carouselUrl = `${API_BASE}/${igId()}/media`;
@@ -226,6 +228,7 @@ export async function postToInstagramCarousel(opts: {
     throw new Error(`IG carousel container failed: ${errBody}`);
   }
   const container = await cr.json();
+  await waitForIgContainerReady(container.id);
 
   // Step 3: Publish the carousel
   const publishUrl = `${API_BASE}/${igId()}/media_publish`;
@@ -254,3 +257,22 @@ export async function postToInstagramCarousel(opts: {
   return { id: published.id, permalink };
 }
 
+
+// ─── FACEBOOK MULTI-PHOTO POST ────────────────────────
+export async function postToFacebookAlbum(opts: { imageUrls: string[]; message: string }): Promise<FbPostResult> {
+  if (opts.imageUrls.length < 2 || opts.imageUrls.length > 10) throw new Error(`FB multi-photo needs 2-10 images (got ${opts.imageUrls.length})`);
+  const ids = await Promise.all(opts.imageUrls.map(async (u) => {
+    const r = await fetch(`${API_BASE}/${pageId()}/photos`, {
+      method: "POST",
+      body: new URLSearchParams({ url: u, published: "false", access_token: token() }),
+    });
+    if (!r.ok) throw new Error(`FB photo upload failed: ${await r.text()}`);
+    return (await r.json()).id as string;
+  }));
+  const body = new URLSearchParams({ message: opts.message, access_token: token() });
+  ids.forEach((id, i) => body.set(`attached_media[${i}]`, JSON.stringify({ media_fbid: id })));
+  const r = await fetch(`${API_BASE}/${pageId()}/feed`, { method: "POST", body });
+  if (!r.ok) throw new Error(`FB album post failed: ${await r.text()}`);
+  const data = await r.json();
+  return { id: data.id, post_id: data.id, url: `https://www.facebook.com/${data.id}` };
+}

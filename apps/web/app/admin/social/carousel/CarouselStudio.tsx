@@ -17,6 +17,9 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState("");
+  const [plats, setPlats] = useState<{ instagram: boolean; facebook: boolean }>({ instagram: true, facebook: true });
+  const [posting, setPosting] = useState(false);
+  const [postMsg, setPostMsg] = useState<string[]>([]);
 
   async function api(url: string, init?: RequestInit) {
     const r = await fetch(url, init);
@@ -47,6 +50,24 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
   const credits = Object.values(chosen).filter((p, i, a) => a.findIndex((x) => x.url === p.url) === i).map((p) => p.credit);
   const creditsUrl = `/api/og/carousel?kind=credits&credits=${encodeURIComponent(credits.join("|"))}`;
   const fullCaption = script ? `${script.caption}\n\nPhotos: Wikimedia Commons (see last slide)\n\n${script.hashtags.join(" ")}` : "";
+
+  async function publish() {
+    if (!script) return;
+    const platforms = (Object.keys(plats) as (keyof typeof plats)[]).filter((k) => plats[k]);
+    if (!platforms.length) { setPostMsg(["Pick a platform"]); return; }
+    if (!window.confirm(`Publish this carousel now to ${platforms.join(" + ")}? It goes live immediately.`)) return;
+    setPosting(true); setPostMsg([]);
+    try {
+      const j = await api("/api/admin/social/publish-carousel", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug, caption: fullCaption, platforms, credits,
+          slides: script.slides.map((sl, i) => ({ headline: sl.headline, body: sl.body, image: chosen[i]?.url })),
+        }),
+      });
+      setPostMsg(Object.entries(j.results as Record<string, { ok: boolean; url?: string; error?: string }>).map(([k, v]) => v.ok ? `✓ ${k}: ${v.url ?? "published"}` : `✗ ${k}: ${v.error}`));
+    } catch (e) { setPostMsg([(e as Error).message]); } finally { setPosting(false); }
+  }
 
   function copy(label: string, text: string) {
     navigator.clipboard?.writeText(text).then(() => { setCopied(label); setTimeout(() => setCopied(""), 1500); });
@@ -103,7 +124,13 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
           <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
             <p className="whitespace-pre-wrap">{fullCaption}</p>
             <button onClick={() => copy("caption", fullCaption)} className="rounded border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">{copied === "caption" ? "Copied" : "Copy caption"}</button>
-            <p className="text-xs text-white/40">Post the slides in order, then the credits slide last. Put the link in the first comment, not the caption.</p>
+            <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-3">
+              <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
+              <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={plats.facebook} onChange={(e) => setPlats({ ...plats, facebook: e.target.checked })} /> Facebook</label>
+              <button onClick={publish} disabled={posting} className="rounded bg-emerald-500 px-4 py-1.5 text-xs font-medium hover:bg-emerald-600 disabled:opacity-50">{posting ? "Publishing…" : "Publish now"}</button>
+            </div>
+            {postMsg.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : "text-red-400"}`}>{m}</p>)}
+            <p className="text-xs text-white/40">Or post manually: slides in order, then the credits slide last. Put the link in the first comment, not the caption.</p>
           </div>
 
           <details className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
