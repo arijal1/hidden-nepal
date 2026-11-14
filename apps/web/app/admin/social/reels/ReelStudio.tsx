@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { renderReel } from "@/lib/social/render-reel-client";
 
 type Script = {
   pillar: string; hook: string; voiceover: string[];
@@ -20,9 +21,14 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [diags, setDiags] = useState<Record<number, Diag>>({});
   const [shotErr, setShotErr] = useState<Record<number, string>>({});
+  const [chosen, setChosen] = useState<Record<number, Photo>>({});
+  const [rendering, setRendering] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [video, setVideo] = useState<{ url: string; ext: string; seconds: number } | null>(null);
+  const [renderErr, setRenderErr] = useState("");
 
   async function generate() {
-    setBusy(true); setErr(""); setScript(null); setPhotos({});
+    setBusy(true); setErr(""); setScript(null); setPhotos({}); setChosen({}); setVideo(null);
     try {
       const r = await fetch("/api/admin/social/reel-script", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -31,7 +37,21 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? "Failed");
       setScript(j.script);
+      // Auto-pick a licence-safe photo for every shot so the Reel can be rendered straight away.
+      (j.script.shots as { photoQuery: string }[]).forEach((sh, i) => { void findPhotos(i, sh.photoQuery, true); });
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  }
+
+  async function render() {
+    if (!script) return;
+    setRendering(true); setRenderErr(""); setProgress(0); setVideo(null);
+    try {
+      const shots = script.shots.map((sh, i) => ({ text: i === 0 ? script.hook : sh.onScreenText, seconds: sh.seconds, imageUrl: chosen[i]?.url }));
+      if (shots.some((x) => !x.imageUrl)) throw new Error("Every shot needs a photo. Use Find photos on the shots marked 'no photo'.");
+      const credits = Object.values(chosen).filter((p, i, a) => a.findIndex((x) => x.url === p.url) === i).map((p) => p.credit);
+      const r = await renderReel({ shots: shots as { text: string; seconds: number; imageUrl: string }[], credits, onProgress: setProgress });
+      setVideo({ url: URL.createObjectURL(r.blob), ext: r.ext, seconds: r.seconds });
+    } catch (e) { setRenderErr((e as Error).message); } finally { setRendering(false); }
   }
 
   const [coverMsg, setCoverMsg] = useState<Record<string, string>>({});
@@ -47,7 +67,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
     } catch { setCoverMsg((m) => ({ ...m, [p.url]: "Failed" })); }
   }
 
-  async function findPhotos(i: number, q: string) {
+  async function findPhotos(i: number, q: string, auto = false) {
     setLoading((l) => ({ ...l, [i]: true }));
     setShotErr((e) => ({ ...e, [i]: "" }));
     try {
@@ -57,6 +77,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       try { j = JSON.parse(text); } catch { /* not JSON, e.g. a redirect or HTML error page */ }
       if (!r.ok || !j) throw new Error(j?.error ?? `Request failed (${r.status}). ${r.status === 401 || r.status === 403 ? "Please sign in as admin." : ""}`);
       setPhotos((p) => ({ ...p, [i]: j.photos }));
+      if (auto && j.photos[0]) setChosen((c) => ({ ...c, [i]: j.photos[0] }));
       if (j.diag) setDiags((d) => ({ ...d, [i]: j.diag }));
     } catch (e) {
       setShotErr((m) => ({ ...m, [i]: (e as Error).message }));
@@ -103,6 +124,12 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 {script.voiceover[i] && <p className="text-sm italic text-white/60">🎙 {script.voiceover[i]}</p>}
                 <p className="text-xs text-white/40">Search: {s.photoQuery}</p>
                 {shotErr[i] && <p className="mt-2 text-xs text-red-400">{shotErr[i]}</p>}
+                <p className="mt-1 text-xs">
+                  {chosen[i] ? <span className="text-emerald-400">✓ photo picked</span> : <span className="text-amber-400">no photo</span>}
+                  {(photos[i]?.length ?? 0) > 1 && (
+                    <button onClick={() => { const l = photos[i]; const k = l.findIndex((x) => x.url === chosen[i]?.url); setChosen((c) => ({ ...c, [i]: l[(k + 1) % l.length] })); }} className="ml-3 underline text-white/60">Next photo</button>
+                  )}
+                </p>
                 {photos[i] && (
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {photos[i].length === 0 && (
@@ -127,6 +154,25 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 )}
               </div>
             ))}
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3">
+              <button onClick={render} disabled={rendering} className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">
+                {rendering ? `Rendering… ${Math.round(progress * 100)}%` : "Render Reel (MP4)"}
+              </button>
+              <span className="text-xs text-white/40">Keep this tab open and in front while it renders (about as long as the video). Use Chrome.</span>
+            </div>
+            {renderErr && <p className="text-xs text-red-400">{renderErr}</p>}
+            {video && (
+              <div className="space-y-2">
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <video src={video.url} controls className="max-h-[480px] rounded-lg" />
+                <a href={video.url} download={`reel-${slug}.${video.ext}`} className="inline-block rounded border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">Download .{video.ext} ({Math.round(video.seconds)}s)</a>
+                {video.ext !== "mp4" && <p className="text-xs text-amber-400">This browser produced WebM. Instagram needs MP4, so render in Chrome.</p>}
+                <p className="text-xs text-white/40">Silent by design: add trending audio in the Instagram/Facebook app when you post.</p>
+              </div>
+            )}
           </div>
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-2 text-sm">
