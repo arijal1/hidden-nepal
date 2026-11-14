@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { renderReel } from "@/lib/social/render-reel-client";
+import { createClient } from "@/lib/supabase/client";
 
 type Script = {
   pillar: string; hook: string; voiceover: string[];
@@ -24,8 +25,15 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
   const [chosen, setChosen] = useState<Record<number, Photo>>({});
   const [rendering, setRendering] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [video, setVideo] = useState<{ url: string; ext: string; seconds: number } | null>(null);
+  const [video, setVideo] = useState<{ url: string; ext: string; seconds: number; blob: Blob } | null>(null);
   const [renderErr, setRenderErr] = useState("");
+  const [captionBody, setCaptionBody] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
+  const [plats, setPlats] = useState({ instagram: true, facebook: true });
+  const [shareToFeed, setShareToFeed] = useState(true);
+  const [linkComment, setLinkComment] = useState(true);
+  const [pubLog, setPubLog] = useState<string[]>([]);
+  const [publishing, setPublishing] = useState(false);
 
   async function generate() {
     setBusy(true); setErr(""); setScript(null); setPhotos({}); setChosen({}); setVideo(null);
@@ -42,6 +50,52 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   }
 
+  const placeName = destinations.find((d) => d.slug === slug)?.name ?? "";
+  const compact = placeName.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+  const SUGGESTED = [
+    ...(compact ? [`#${compact}`, `#${compact}nepal`] : []),
+    "#nepal", "#visitnepal", "#nepaltravel", "#travelnepal", "#explorenepal", "#incrediblenepal", "#nepaltourism",
+    "#himalayas", "#hiddengems", "#offthebeatenpath", "#traveltok", "#reelsnepal", "#nepalreels", "#naturephotography", "#wanderlust",
+  ];
+  const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+  const creditLine = "Photos: Wikimedia Commons (credits in the last frame)";
+  const finalCaption = `${captionBody.trim()}\n\n${creditLine}\n\n${tags.join(" ")}`.trim();
+  const firstComment = `Plan your trip to ${placeName}: https://hideoutnepal.com/destinations/${slug}?utm_source=instagram&utm_medium=reel&utm_campaign=organic`;
+
+  async function jpost(url: string, body: unknown) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch {}
+    if (!r.ok || !j) throw new Error(j?.error ?? `Request failed (${r.status})`);
+    return j;
+  }
+
+  async function publishReel() {
+    if (!video || video.ext !== "mp4") return;
+    const platforms = (Object.keys(plats) as (keyof typeof plats)[]).filter((k) => plats[k]);
+    if (!platforms.length) { setPubLog(["Pick a platform"]); return; }
+    if (!window.confirm(`Publish this Reel now to ${platforms.join(" + ")}? It goes live immediately.`)) return;
+    setPublishing(true); setPubLog(["Uploading video…"]);
+    const say = (m: string) => setPubLog((l) => [...l, m]);
+    try {
+      const up = await jpost("/api/admin/social/reel-upload-url", {});
+      const { error } = await createClient().storage.from("reels").uploadToSignedUrl(up.path, up.token, video.blob, { contentType: "video/mp4" });
+      if (error) throw new Error("Upload failed: " + error.message);
+      say("✓ Uploaded. Sending to Meta…");
+      const st = await jpost("/api/admin/social/publish-reel", { action: "start", slug, videoUrl: up.publicUrl, caption: finalCaption, platforms, shareToFeed });
+      if (st.fb) say(st.fb.ok ? `✓ Facebook: ${st.fb.url}` : `✗ Facebook: ${st.fb.error}`);
+      if (st.igContainerId) {
+        say("Instagram is processing the video (usually 30–90 s)…");
+        for (let i = 0; i < 45; i++) {
+          await new Promise((r) => setTimeout(r, 4000));
+          const s2 = await jpost("/api/admin/social/publish-reel", { action: "ig-status", slug, igContainerId: st.igContainerId, caption: finalCaption, videoUrl: up.publicUrl, firstComment: linkComment ? firstComment : "" });
+          if (s2.error) { say(`✗ Instagram: ${s2.error}`); break; }
+          if (s2.published) { say(`✓ Instagram: ${s2.url ?? "published"}`); if (s2.commentErr) say(`(first comment failed: ${s2.commentErr})`); break; }
+          if (i === 44) say("Instagram is still processing. Check the account in a few minutes; it may still publish.");
+        }
+      }
+    } catch (e) { say(`✗ ${(e as Error).message}`); } finally { setPublishing(false); }
+  }
+
   async function render() {
     if (!script) return;
     setRendering(true); setRenderErr(""); setProgress(0); setVideo(null);
@@ -50,7 +104,8 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
       if (shots.some((x) => !x.imageUrl)) throw new Error("Every shot needs a photo. Use Find photos on the shots marked 'no photo'.");
       const credits = Object.values(chosen).filter((p, i, a) => a.findIndex((x) => x.url === p.url) === i).map((p) => p.credit);
       const r = await renderReel({ shots: shots as { text: string; seconds: number; imageUrl: string }[], credits, onProgress: setProgress });
-      setVideo({ url: URL.createObjectURL(r.blob), ext: r.ext, seconds: r.seconds });
+      setVideo({ url: URL.createObjectURL(r.blob), ext: r.ext, seconds: r.seconds, blob: r.blob });
+      setCaptionBody(script.caption); setTags(script.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)));
     } catch (e) { setRenderErr((e as Error).message); } finally { setRendering(false); }
   }
 
@@ -170,7 +225,29 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 <video src={video.url} controls className="max-h-[480px] rounded-lg" />
                 <a href={video.url} download={`reel-${slug}.${video.ext}`} className="inline-block rounded border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">Download .{video.ext} ({Math.round(video.seconds)}s)</a>
                 {video.ext !== "mp4" && <p className="text-xs text-amber-400">This browser produced WebM. Instagram needs MP4, so render in Chrome.</p>}
-                <p className="text-xs text-white/40">Silent by design: add trending audio in the Instagram/Facebook app when you post.</p>
+                <p className="text-xs text-white/40">Silent by design: add trending audio in the app instead if you want it, then skip Publish here.</p>
+
+                <div className="space-y-3 border-t border-white/10 pt-3">
+                  <p className="text-xs uppercase tracking-widest text-brand-400">Publish</p>
+                  <textarea value={captionBody} onChange={(e) => setCaptionBody(e.target.value)} rows={3} className="w-full rounded-lg border border-white/15 bg-base-900 p-2 text-sm" placeholder="Caption" />
+                  <div>
+                    <p className="mb-1 text-xs text-white/50">Hashtags ({tags.length}). 5–10 targeted tags work best; Instagram allows up to 30.</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {Array.from(new Set([...tags, ...SUGGESTED])).map((t) => (
+                        <button key={t} onClick={() => toggleTag(t)} className={`rounded-full border px-2 py-0.5 text-xs ${tags.includes(t) ? "border-emerald-500 bg-emerald-500/20 text-emerald-300" : "border-white/15 text-white/50 hover:bg-white/[0.06]"}`}>{t}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <details className="text-xs text-white/50"><summary className="cursor-pointer">Final caption preview</summary><pre className="mt-1 whitespace-pre-wrap">{finalCaption}</pre></details>
+                  <div className="flex flex-wrap items-center gap-4 text-xs">
+                    <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
+                    <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.facebook} onChange={(e) => setPlats({ ...plats, facebook: e.target.checked })} /> Facebook</label>
+                    <label className="flex items-center gap-1.5"><input type="checkbox" checked={shareToFeed} onChange={(e) => setShareToFeed(e.target.checked)} /> Also show on Instagram feed</label>
+                    <label className="flex items-center gap-1.5"><input type="checkbox" checked={linkComment} onChange={(e) => setLinkComment(e.target.checked)} /> Post trip link as first comment</label>
+                  </div>
+                  <button onClick={publishReel} disabled={publishing || video.ext !== "mp4"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Publishing…" : "Publish Reel now"}</button>
+                  {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{m}</p>)}
+                </div>
               </div>
             )}
           </div>

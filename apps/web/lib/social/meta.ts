@@ -276,3 +276,78 @@ export async function postToFacebookAlbum(opts: { imageUrls: string[]; message: 
   const data = await r.json();
   return { id: data.id, post_id: data.id, url: `https://www.facebook.com/${data.id}` };
 }
+
+// ─── REELS ────────────────────────────────────────────
+/** Step 1: create the IG Reel container (video is fetched and processed by Instagram asynchronously). */
+export async function igReelStart(opts: { videoUrl: string; caption: string; shareToFeed?: boolean }): Promise<string> {
+  const r = await fetch(`${API_BASE}/${igId()}/media`, {
+    method: "POST",
+    body: new URLSearchParams({
+      media_type: "REELS",
+      video_url: opts.videoUrl,
+      caption: opts.caption,
+      share_to_feed: String(opts.shareToFeed !== false),
+      access_token: token(),
+    }),
+  });
+  if (!r.ok) throw new Error(`IG Reel container failed: ${await r.text()}`);
+  return (await r.json()).id as string;
+}
+
+export async function igContainerStatus(id: string): Promise<{ status: string; detail?: string }> {
+  const r = await fetch(`${API_BASE}/${id}?fields=status_code,status&access_token=${token()}`);
+  if (!r.ok) throw new Error(`IG status failed: ${await r.text()}`);
+  const j = await r.json();
+  return { status: j.status_code as string, detail: j.status as string | undefined };
+}
+
+/** Step 2: publish a FINISHED container. Returns media id + permalink. */
+export async function igPublishContainer(id: string): Promise<IgPostResult> {
+  const pr = await fetch(`${API_BASE}/${igId()}/media_publish`, {
+    method: "POST",
+    body: new URLSearchParams({ creation_id: id, access_token: token() }),
+  });
+  if (!pr.ok) throw new Error(`IG publish failed: ${await pr.text()}`);
+  const published = await pr.json();
+  let permalink: string | undefined;
+  try {
+    const lr = await fetch(`${API_BASE}/${published.id}?fields=permalink&access_token=${token()}`);
+    if (lr.ok) permalink = (await lr.json()).permalink;
+  } catch {}
+  return { id: published.id, permalink };
+}
+
+export async function igComment(mediaId: string, message: string): Promise<void> {
+  const r = await fetch(`${API_BASE}/${mediaId}/comments`, {
+    method: "POST",
+    body: new URLSearchParams({ message, access_token: token() }),
+  });
+  if (!r.ok) throw new Error(`IG comment failed: ${await r.text()}`);
+}
+
+/** Facebook Page Reel: start -> hosted-file upload -> finish (published). */
+export async function postFacebookReel(opts: { videoUrl: string; description: string }): Promise<FbPostResult> {
+  const startR = await fetch(`${API_BASE}/${pageId()}/video_reels`, {
+    method: "POST",
+    body: new URLSearchParams({ upload_phase: "start", access_token: token() }),
+  });
+  if (!startR.ok) throw new Error(`FB Reel start failed: ${await startR.text()}`);
+  const { video_id, upload_url } = await startR.json();
+  const up = await fetch(upload_url, {
+    method: "POST",
+    headers: { Authorization: `OAuth ${token()}`, file_url: opts.videoUrl },
+  });
+  if (!up.ok) throw new Error(`FB Reel upload failed: ${await up.text()}`);
+  const fin = await fetch(`${API_BASE}/${pageId()}/video_reels`, {
+    method: "POST",
+    body: new URLSearchParams({
+      upload_phase: "finish",
+      video_id,
+      video_state: "PUBLISHED",
+      description: opts.description,
+      access_token: token(),
+    }),
+  });
+  if (!fin.ok) throw new Error(`FB Reel finish failed: ${await fin.text()}`);
+  return { id: video_id, post_id: video_id, url: `https://www.facebook.com/reel/${video_id}` };
+}
