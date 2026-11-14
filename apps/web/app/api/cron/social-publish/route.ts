@@ -8,9 +8,10 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function GET(req: NextRequest) {
-  // Vercel Cron auth
+  // Vercel Cron sends CRON_SECRET; the GitHub Actions scheduler sends SCHEDULER_SECRET.
   const authHeader = req.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  const ok = [process.env.CRON_SECRET, process.env.SCHEDULER_SECRET].some((k) => !!k && authHeader === `Bearer ${k}`);
+  if (!ok) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
