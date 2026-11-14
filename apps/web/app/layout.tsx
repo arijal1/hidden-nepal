@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { ChatWidget } from "@/components/chat/ChatWidget";
-import { Cormorant_Garamond, DM_Sans, DM_Mono, Mukta, Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
 import { Toaster } from "sonner";
@@ -10,42 +10,53 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import { safeJsonLd } from "@/lib/security/json-ld";
 
 // ─── Font Configuration ────────────────────────────────
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+// Self-hosted (app/fonts) so builds never depend on fetching Google Fonts.
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-300-italic.woff2", weight: "300", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-600-italic.woff2", weight: "600", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   preload: true,
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/dm-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/dm-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
   preload: true,
 });
 
-const bricolage = Bricolage_Grotesque({
+const bricolage = localFont({
+  src: [
+    { path: "./fonts/bricolage-grotesque-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/bricolage-grotesque-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/bricolage-grotesque-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/bricolage-grotesque-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/bricolage-grotesque-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-bricolage",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const dmMono = localFont({
+  src: [
+    { path: "./fonts/dm-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-dm-mono",
-  display: "swap",
-  preload: false,
-});
-
-const mukta = Mukta({
-  subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mukta",
   display: "swap",
   preload: false,
 });
@@ -141,7 +152,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${dmSans.variable} ${bricolage.variable} ${dmMono.variable} ${mukta.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${bricolage.variable} ${dmMono.variable}`}
     >
       <head>
         {/* Preconnect to external origins */}
