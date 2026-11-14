@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
-import { postToFacebookPage, postToInstagramFeed, postToInstagramStory } from "@/lib/social/meta";
+import { postToFacebookPage, postToInstagramFeed, postToInstagramStory, postToInstagramCarousel, postToFacebookAlbum, igReelStart, igContainerStatus, igPublishContainer, igComment, postFacebookReel } from "@/lib/social/meta";
+import { carouselUrls } from "@/lib/social/carousel-urls";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -33,6 +34,39 @@ export async function GET(req: NextRequest) {
 
   for (const post of dueposts) {
     try {
+      if (post.is_carousel && post.carousel_slides?.slides) {
+        const urls = carouselUrls(post.carousel_slides.slides, post.carousel_slides.credits ?? []);
+        const r = post.platform === "instagram"
+          ? await postToInstagramCarousel({ imageUrls: urls, caption: post.caption ?? "" })
+          : await postToFacebookAlbum({ imageUrls: urls, message: post.caption ?? "" });
+        const url = "permalink" in r ? r.permalink : (r as { url: string }).url;
+        await supabase.from("social_posts").update({ status: "published", published_at: new Date().toISOString(), platform_post_id: r.id, platform_post_url: url ?? null }).eq("id", post.id);
+        results.push({ id: post.id, platform: post.platform, status: "published", kind: "carousel", url });
+        continue;
+      }
+      if (post.engagement_data?.kind === "reel") {
+        const ed = post.engagement_data;
+        let id: string, url: string | undefined;
+        if (post.platform === "facebook") {
+          const r = await postFacebookReel({ videoUrl: ed.videoUrl, description: post.caption ?? "" });
+          id = r.id; url = r.url;
+        } else {
+          const container = await igReelStart({ videoUrl: ed.videoUrl, caption: post.caption ?? "", shareToFeed: ed.shareToFeed !== false });
+          let status = "IN_PROGRESS";
+          for (let i = 0; i < 12 && status !== "FINISHED"; i++) {
+            await new Promise((r) => setTimeout(r, 4000));
+            status = (await igContainerStatus(container)).status;
+            if (status === "ERROR" || status === "EXPIRED") throw new Error("Instagram rejected the video (" + status + ")");
+          }
+          if (status !== "FINISHED") throw new Error("Instagram still processing after 48s");
+          const r = await igPublishContainer(container);
+          id = r.id; url = r.permalink;
+          if (ed.firstComment) { try { await igComment(r.id, ed.firstComment); } catch {} }
+        }
+        await supabase.from("social_posts").update({ status: "published", published_at: new Date().toISOString(), platform_post_id: id, platform_post_url: url ?? null, engagement_data: { ...ed, posted_as: "reel" } }).eq("id", post.id);
+        results.push({ id: post.id, platform: post.platform, status: "published", kind: "reel", url });
+        continue;
+      }
       if (post.platform === "facebook") {
         const result = await postToFacebookPage({
           message: `${post.title ? post.title + "\n\n" : ""}${post.caption ?? ""}`.trim(),
