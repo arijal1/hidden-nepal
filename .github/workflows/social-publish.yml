@@ -1,6 +1,6 @@
 # Posts scheduled social posts close to their scheduled time.
 # Vercel Hobby crons only run once a day, so this pings the same endpoint every 15 minutes.
-# Requires the repo secret CRON_SECRET (same value as CRON_SECRET in Vercel).
+# Requires the repo secret SCHEDULER_SECRET (same value as SCHEDULER_SECRET in Vercel).
 name: social-publish
 on:
   schedule:
@@ -12,9 +12,9 @@ jobs:
     steps:
       - name: Call publish endpoint
         env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SCHEDULER_SECRET: ${{ secrets.SCHEDULER_SECRET }}
         run: |
-          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET repo secret not set"; exit 1; fi
-          code=$(curl -sS -o out.txt -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" https://hideoutnepal.com/api/cron/social-publish)
+          if [ -z "$SCHEDULER_SECRET" ]; then echo "SCHEDULER_SECRET repo secret not set"; exit 1; fi
+          code=$(curl -sS -o out.txt -w "%{http_code}" -H "Authorization: Bearer $SCHEDULER_SECRET" https://hideoutnepal.com/api/cron/social-publish)
           cat out.txt; echo
           [ "$code" = "200" ]
