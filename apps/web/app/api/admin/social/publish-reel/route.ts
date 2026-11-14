@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       entity_type: "destination", entity_id: dest.id, entity_slug: b.slug, entity_name: dest.name,
       platform, title: `Reel: ${dest.name}`, caption, image_url: videoUrl, link_url: `${SITE}/destinations/${b.slug}`,
       status: "published", published_at: new Date().toISOString(), platform_post_id: id, platform_post_url: url ?? null,
-      template: "reel_studio", generated_by: "reel-studio", engagement_data: { posted_as: "reel" },
+      template: typeof b.series === "string" && b.series ? b.series.slice(0, 40) : "reel_studio", generated_by: "reel-studio", engagement_data: { posted_as: "reel" },
     });
 
   try {

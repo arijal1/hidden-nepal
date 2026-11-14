@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
         entity_type: "destination", entity_id: dest.id, entity_slug: b.slug, entity_name: dest.name,
         platform, title: slides[0].headline, caption: b.caption, image_url: urls[0], link_url: link,
         status: "published", published_at: new Date().toISOString(), platform_post_id: r.id, platform_post_url: url ?? null,
-        is_carousel: true, carousel_slides: slides, template: "carousel_studio", generated_by: "carousel-studio",
+        is_carousel: true, carousel_slides: slides, template: "carousel", generated_by: "carousel-studio",
       });
     } catch (e: any) {
       results[platform] = { ok: false, error: String(e.message ?? e).slice(0, 400) };
