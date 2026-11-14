@@ -6,8 +6,10 @@ const SITE = "https://hideoutnepal.com";
 export const TIKTOK_REDIRECT = `${SITE}/api/admin/tiktok/callback`;
 export const TIKTOK_SCOPES = process.env.TIKTOK_SCOPES ?? "user.info.basic,video.upload,video.publish";
 
-const key = () => { const k = process.env.TIKTOK_CLIENT_KEY; if (!k) throw new Error("TIKTOK_CLIENT_KEY not configured"); return k; };
-const secret = () => { const k = process.env.TIKTOK_CLIENT_SECRET; if (!k) throw new Error("TIKTOK_CLIENT_SECRET not configured"); return k; };
+const clean = (v?: string) => (v ?? "").trim().replace(/^["']|["']$/g, "").trim();
+export const tiktokKeyHint = () => { const k = clean(process.env.TIKTOK_CLIENT_KEY); return k ? `${k.slice(0, 2)}…${k.slice(-3)} (${k.length} chars${k.length !== (process.env.TIKTOK_CLIENT_KEY ?? "").length ? ", had stray spaces/quotes - now trimmed" : ""})` : "empty"; };
+const key = () => { const k = clean(process.env.TIKTOK_CLIENT_KEY); if (!k) throw new Error("TIKTOK_CLIENT_KEY not configured"); return k; };
+const secret = () => { const k = clean(process.env.TIKTOK_CLIENT_SECRET); if (!k) throw new Error("TIKTOK_CLIENT_SECRET not configured"); return k; };
 export const tiktokConfigured = () => !!(process.env.TIKTOK_CLIENT_KEY && process.env.TIKTOK_CLIENT_SECRET);
 
 export function tiktokAuthUrl(state: string): string {

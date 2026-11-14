@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { tiktokConfigured, tiktokConnection } from "@/lib/social/tiktok";
+import { tiktokConfigured, tiktokConnection, tiktokKeyHint } from "@/lib/social/tiktok";
 
 export const metadata = { title: "Social connections — Admin", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -32,6 +32,7 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
           {tiktokConfigured() && <a href="/api/admin/tiktok/connect" className="rounded bg-emerald-500 px-3 py-1.5 text-xs font-medium hover:bg-emerald-600">{tt?.connected ? "Reconnect" : "Connect TikTok"}</a>}
         </div>
       </section>
+      {tiktokConfigured() && <p className="text-xs text-white/50">Client key in use: {tiktokKeyHint()} (production keys start "aw", sandbox keys start "sb")</p>}
       <p className="text-xs text-white/40">TikTok requires a one-time login by the account owner; after that, posting and token refresh run on the server.</p>
     </div>
   );
