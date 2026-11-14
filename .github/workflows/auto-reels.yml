@@ -1,0 +1,44 @@
+name: auto-reels
+on:
+  schedule:
+    - cron: "30 20 * * 0" # Sunday 20:30 UTC = Monday morning in Nepal and Australia
+  workflow_dispatch:
+    inputs:
+      lookahead_days:
+        description: "Days ahead to prepare Reels for"
+        default: "8"
+      only_slug:
+        description: "Only this destination slug (optional)"
+        default: ""
+      dry_run:
+        description: "Render and fact-check only, post nothing (1 = yes)"
+        default: ""
+concurrency: auto-reels
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install runner deps
+        run: npm i --no-save --no-package-lock --workspaces=false --ignore-scripts tsx @supabase/supabase-js @anthropic-ai/sdk
+      - name: Check secrets
+        env:
+          A: ${{ secrets.ANTHROPIC_API_KEY }}
+          S: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          U: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+        run: |
+          for n in A S U; do [ -n "${!n}" ] || { echo "::error::Missing GitHub secret (ANTHROPIC_API_KEY, SUPABASE_SERVICE_ROLE_KEY or NEXT_PUBLIC_SUPABASE_URL)"; exit 1; }; done
+      - name: Build and queue Reels
+        working-directory: apps/web
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          LOOKAHEAD_DAYS: ${{ github.event.inputs.lookahead_days || '8' }}
+          ONLY_SLUG: ${{ github.event.inputs.only_slug }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: ../../node_modules/.bin/tsx scripts/auto-reels/run.ts

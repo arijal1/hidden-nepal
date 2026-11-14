@@ -1,0 +1,14 @@
+[
+  { "date": "2026-11-18", "slug": "rara-lake", "pillar": "hidden_in_plain_sight", "slot": "M" },
+  { "date": "2026-11-20", "slug": "tilicho-lake", "pillar": "before_you_go", "slot": "M" },
+  { "date": "2026-11-22", "slug": "annapurna-base-camp", "pillar": "trek_reality", "slot": "M" },
+  { "date": "2026-11-25", "slug": "phoksundo-lake", "pillar": "hidden_in_plain_sight", "slot": "E" },
+  { "date": "2026-11-27", "slug": "bhaktapur-durbar-square", "pillar": "festival_in_30s", "slot": "E" },
+  { "date": "2026-11-29", "slug": "swayambhunath", "pillar": "nostalgia", "slot": "E" },
+  { "date": "2026-12-02", "slug": "khaptad-national-park", "pillar": "hidden_in_plain_sight", "slot": "M", "tiktok": true },
+  { "date": "2026-12-04", "slug": "annapurna-conservation-area", "pillar": "before_you_go", "slot": "M", "tiktok": true },
+  { "date": "2026-12-06", "slug": "kalingchok", "pillar": "hidden_in_plain_sight", "slot": "M", "tiktok": true },
+  { "date": "2026-12-09", "slug": "panch-pokhari", "pillar": "hidden_in_plain_sight", "slot": "E", "tiktok": true },
+  { "date": "2026-12-11", "slug": "manang", "pillar": "before_you_go", "slot": "E", "tiktok": true },
+  { "date": "2026-12-13", "slug": "janakpurdham", "pillar": "nostalgia", "slot": "E", "tiktok": true }
+]
