@@ -116,7 +116,7 @@ export async function generatePost(input: GeneratorInput): Promise<GeneratedPost
   // Pick template
   let template = input.templateId ? (getTemplateById(input.templateId) ?? pickTemplate({ entity: input.entity ?? {}, entityType: input.entityType, recentlyUsedIds: input.recentlyUsedTemplateIds ?? [] })) : pickTemplate({ entity: input.entity ?? {}, entityType: input.entityType, recentlyUsedIds: input.recentlyUsedTemplateIds ?? [] });
 
-  const prompt = `You are writing social media content for Hideout Nepal, an independent travel discovery platform for Nepal that curates editorial guides to destinations, treks, and cultural experiences. Brand voice: thoughtful, knowledgeable, no clickbait, no hype, treats readers as intelligent travelers.
+  const prompt = `You are writing social media content for Hideout Nepal, an independent travel discovery platform for Nepal that curates editorial guides to destinations, treks, and cultural experiences. Brand voice: thoughtful, knowledgeable, no clickbait, no hype, treats readers as intelligent travelers. FACT RULES (strict): use ONLY facts present in the data provided below. Never invent or estimate prices, costs, distances, elevations, dates, hours, or province/district names. If a number is not in the data, leave it out. Never write 'best time' or cost claims unless the data states them. Hook in the first line, no filler, no 'Planning a trip to'. 
 
 You're creating a ${input.platform.toUpperCase()} post about this place:
 ${context}
@@ -229,7 +229,7 @@ export async function generateCarousel(input: Omit<GeneratorInput, "platform">):
     });
   }
 
-  const prompt = `You are creating an INSTAGRAM CAROUSEL (5-slide swipeable post) for Hideout Nepal, an editorial travel platform.
+  const prompt = `You are creating an INSTAGRAM CAROUSEL (5-slide swipeable post) for Hideout Nepal, an editorial travel platform. FACT RULES (strict): use ONLY facts present in the data provided below. Never invent or estimate prices, costs, distances, elevations, dates, hours, or province/district names. If a number is not in the data, leave it out. Never write 'best time' or cost claims unless the data states them. Hook in the first line, no filler, no 'Planning a trip to'. 
 
 Place:
 ${context}

@@ -20,12 +20,9 @@ const SITE_URL = "https://hideoutnepal.com";
 const TEMPLATE_TO_VISUAL: Record<string, "quote" | "stat" | "fact" | "alert"> = {
   hidden_gem: "alert",
   did_you_know: "fact",
-  best_time: "quote",
   photo_story: "quote",
-  cost_reality: "stat",
   top_highlights: "quote",
   local_insider: "quote",
-  altitude_challenge: "stat",
 };
 
 function buildOgImageUrl(opts: {

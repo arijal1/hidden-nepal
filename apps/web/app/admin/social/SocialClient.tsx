@@ -3,29 +3,22 @@
 import { useState, useEffect } from "react";
 
 const PLATFORMS = [
-  { id: "pinterest", label: "Pinterest", icon: "📌", color: "text-red-400" },
   { id: "instagram", label: "Instagram", icon: "◉", color: "text-pink-400" },
-  { id: "reddit", label: "Reddit", icon: "▼", color: "text-orange-400" },
   { id: "facebook", label: "Facebook", icon: "f", color: "text-blue-400" },
-  { id: "youtube_shorts", label: "YT Shorts", icon: "▶", color: "text-red-500" },
   { id: "tiktok", label: "TikTok", icon: "♪", color: "text-violet-400" },
-  { id: "x", label: "X", icon: "✕", color: "text-white/60" },
 ];
 
 const TEMPLATES_UI = [
   { id: "", label: "🎲 Auto-pick (rotate)", desc: "System picks template based on entity + recent variety" },
   { id: "hidden_gem", label: "💎 Hidden Gem Alert", desc: "Insider voice, contrarian, for under-the-radar spots" },
   { id: "did_you_know", label: "❓ Did You Know?", desc: "Surprising fact-led, educational" },
-  { id: "best_time", label: "🗓 Best Time To Visit", desc: "Seasonal practical guide" },
   { id: "photo_story", label: "📸 Photo Story", desc: "Vivid, atmospheric, image-led storytelling" },
-  { id: "cost_reality", label: "💵 Cost Reality", desc: "Practical transparent pricing" },
   { id: "top_highlights", label: "⚡ Quick Highlights", desc: "Scannable listicle of key reasons" },
   { id: "local_insider", label: "🗣 Local Insider", desc: "First-person voice as if local" },
-  { id: "altitude_challenge", label: "⛰ Altitude Challenge", desc: "Physical experience focus" },
 ];
 
 export function SocialClient({ entities }: { entities: any }) {
-  const [tab, setTab] = useState<"generate" | "queue" | "agent">("generate");
+  const [tab, setTab] = useState<"generate" | "queue">("generate");
 
   return (
     <div className="min-h-screen bg-base-950 px-5 py-10">
@@ -33,14 +26,13 @@ export function SocialClient({ entities }: { entities: any }) {
         <header className="mb-8">
           <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2">Admin</p>
           <h1 className="text-white font-display text-3xl md:text-4xl">Social Dashboard</h1>
-          <p className="text-white/55 text-sm mt-2">AI-generate platform-specific posts. Review, edit, approve.</p>
+          <p className="text-white/55 text-sm mt-2">Draft, review, approve. Nothing posts without your approval. Reels and carousels: use Reel Studio.</p>
         </header>
 
         <div className="flex gap-1 border-b border-white/[0.08] mb-6">
           {[
             { id: "generate", label: "Generate" },
             { id: "queue", label: "Review Queue" },
-            { id: "agent", label: "🤖 Auto-Plan" },
           ].map(t => (
             <button
               key={t.id}
@@ -56,7 +48,6 @@ export function SocialClient({ entities }: { entities: any }) {
 
         {tab === "generate" && <GenerateTab entities={entities} />}
         {tab === "queue" && <QueueTab />}
-        {tab === "agent" && <AgentTab />}
       </div>
     </div>
   );
@@ -65,7 +56,7 @@ export function SocialClient({ entities }: { entities: any }) {
 function GenerateTab({ entities }: { entities: any }) {
   const [entityType, setEntityType] = useState<"destination" | "trek" | "adventure" | "festival">("destination");
   const [selectedEntity, setSelectedEntity] = useState<any>(null);
-  const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["pinterest", "instagram", "reddit"]));
+  const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set(["instagram", "facebook"]));
   const [templateId, setTemplateId] = useState<string>("");
   const [useRawImage, setUseRawImage] = useState(false);
   const [asCarousel, setAsCarousel] = useState(false);
@@ -275,15 +266,9 @@ function QueueTab() {
   const [filter, setFilter] = useState<string>("draft");
   const [editing, setEditing] = useState<Record<string, any>>({});
   const [busy, setBusy] = useState<string | null>(null);
-  const [boards, setBoards] = useState<any[]>([]);
-  const [boardChoice, setBoardChoice] = useState<Record<string, string>>({});
   const [publishMsg, setPublishMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/admin/social/pinterest/boards")
-      .then(r => r.json())
-      .then(d => { if (d.success) setBoards(d.boards); })
-      .catch(() => {});
   }, []);
 
   const [statusFilter, setStatusFilter] = useState<string>("draft");
@@ -343,18 +328,13 @@ function QueueTab() {
   }
 
   async function publish(post: any, asStory: boolean = false) {
-    const boardId = boardChoice[post.id];
-    if (post.platform === "pinterest" && !boardId) {
-      setPublishMsg(`✗ Select a board for "${post.title}" first`);
-      return;
-    }
     setBusy(post.id + (asStory ? "_story" : ""));
     setPublishMsg(null);
     try {
       const r = await fetch("/api/admin/social/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ postId: post.id, boardId, asStory }),
+        body: JSON.stringify({ postId: post.id, asStory }),
       });
       const data = await r.json();
       if (data.success) {
@@ -503,19 +483,6 @@ function QueueTab() {
                     )}
                   </div>
                 )}
-                {p.status === "approved" && p.platform === "pinterest" && (
-                  <div className="flex items-center gap-2">
-                    <label className="text-white/45 text-[10px] font-mono uppercase">Board:</label>
-                    <select
-                      value={boardChoice[p.id] ?? ""}
-                      onChange={e => setBoardChoice({ ...boardChoice, [p.id]: e.target.value })}
-                      className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-xs focus:border-brand-500 outline-none"
-                    >
-                      <option value="">— pick a board —</option>
-                      {boards.map((b: any) => <option key={b.id} value={b.id}>{b.name}</option>)}
-                    </select>
-                  </div>
-                )}
                 <div className="flex gap-2 flex-wrap">
                   {p.status === "draft" && (
                     <>
@@ -526,11 +493,6 @@ function QueueTab() {
                         ✗ Reject
                       </button>
                     </>
-                  )}
-                  {p.status === "approved" && p.platform === "pinterest" && (
-                    <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
-                      {busy === p.id ? "Publishing…" : "📌 Publish to Pinterest"}
-                    </button>
                   )}
                   {p.status === "approved" && p.platform === "facebook" && (
                     <button onClick={() => publish(p)} disabled={busy === p.id} className="bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded disabled:opacity-50">
@@ -590,134 +552,3 @@ function QueueTab() {
     </div>
   );
 }
-
-function AgentTab() {
-  const [busy, setBusy] = useState<"plan" | "execute" | null>(null);
-  const [daysAhead, setDaysAhead] = useState(7);
-  const [preview, setPreview] = useState<any[] | null>(null);
-  const [result, setResult] = useState<any | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  async function runAgent(dryRun: boolean) {
-    setBusy(dryRun ? "plan" : "execute");
-    setError(null);
-    setResult(null);
-    if (dryRun) setPreview(null);
-    try {
-      const r = await fetch("/api/admin/agent/plan-week", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ daysAhead, dryRun }),
-      });
-      const data = await r.json();
-      if (data.success) {
-        if (dryRun) setPreview(data.plan);
-        else setResult(data);
-      } else {
-        setError(data.error ?? "Failed");
-      }
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  return (
-    <div className="space-y-6 max-w-4xl">
-      <div className="glass-card p-6 space-y-4">
-        <div>
-          <h2 className="text-white font-display text-2xl mb-2">Autonomous Content Agent</h2>
-          <p className="text-white/55 text-sm">
-            Scans your destinations, scores them by featured/hidden-gem/season/recency, picks top entries, generates branded posts, and schedules across the week. Alternates IG and FB by day, prime hours (Nepal time).
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <label className="text-white/65 text-sm">Plan ahead:</label>
-          <select
-            value={daysAhead}
-            onChange={(e) => setDaysAhead(parseInt(e.target.value))}
-            className="bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-sm focus:border-brand-500 outline-none"
-          >
-            <option value={3}>3 days</option>
-            <option value={5}>5 days</option>
-            <option value={7}>7 days (1 week)</option>
-            <option value={14}>14 days (2 weeks)</option>
-          </select>
-        </div>
-
-        <div className="flex items-center gap-3 pt-2 border-t border-white/[0.06]">
-          <button
-            onClick={() => runAgent(true)}
-            disabled={!!busy}
-            className="bg-white/[0.04] hover:bg-white/[0.08] text-white/75 border border-white/[0.12] text-sm font-medium px-5 py-2.5 rounded-md disabled:opacity-50"
-          >
-            {busy === "plan" ? "Planning…" : "🔍 Preview plan"}
-          </button>
-          <button
-            onClick={() => runAgent(false)}
-            disabled={!!busy}
-            className="bg-brand-500 hover:bg-brand-600 text-white font-medium px-6 py-2.5 rounded-md disabled:opacity-50"
-          >
-            {busy === "execute" ? `Generating ${daysAhead} posts…` : `🚀 Plan & Schedule ${daysAhead} days`}
-          </button>
-        </div>
-
-        {error && (
-          <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-sm px-4 py-3 rounded">
-            ✗ {error}
-          </div>
-        )}
-      </div>
-
-      {/* Preview results */}
-      {preview && (
-        <div className="space-y-2">
-          <h3 className="text-white/70 text-sm font-mono uppercase tracking-wider">Proposed plan ({preview.length} posts)</h3>
-          <div className="space-y-2">
-            {preview.map((p: any, i: number) => (
-              <div key={i} className="bg-base-900 border border-white/[0.08] rounded-lg p-4 flex items-center gap-4">
-                <div className="text-white/35 text-xs font-mono w-8">{(i + 1).toString().padStart(2, "0")}</div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={p.platform === "instagram" ? "text-pink-400" : "text-blue-400"}>{p.platform === "instagram" ? "◉" : "f"}</span>
-                    <span className="text-white font-medium text-sm">{p.name}</span>
-                    <span className="text-white/35 text-xs">· {p.province}</span>
-                    <span className="bg-purple-500/15 text-purple-400 text-[10px] px-2 py-0.5 rounded font-mono ml-auto">score {p.score}</span>
-                  </div>
-                  <p className="text-white/45 text-[11px] mt-1">{p.reasons.join(" · ")}</p>
-                  <p className="text-emerald-400 text-xs font-mono mt-1.5">📅 {new Date(p.scheduledFor).toLocaleString()}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Execution results */}
-      {result && (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-5 space-y-3">
-          <h3 className="text-emerald-400 font-medium">✓ Planned {result.planned}/{result.total} posts</h3>
-          <div className="space-y-1">
-            {result.results.map((r: any, i: number) => (
-              <div key={i} className={`text-xs font-mono flex items-center gap-2 ${r.status === "scheduled" ? "text-white/65" : "text-red-400"}`}>
-                <span>{r.status === "scheduled" ? "✓" : "✗"}</span>
-                <span>{r.name}</span>
-                <span className="text-white/35">·</span>
-                <span>{r.platform}</span>
-                {r.template && <span className="text-purple-400">· {r.template}</span>}
-                {r.scheduledFor && <span className="text-white/35 ml-auto">{new Date(r.scheduledFor).toLocaleString()}</span>}
-                {r.error && <span className="text-red-400">{r.error}</span>}
-              </div>
-            ))}
-          </div>
-          <p className="text-white/45 text-xs pt-2 border-t border-white/[0.06]">
-            Posts are auto-approved and scheduled. Cron will publish them at their scheduled times. View in Review Queue → Scheduled filter.
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
