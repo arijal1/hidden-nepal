@@ -62,14 +62,21 @@ export async function GET(req: NextRequest) {
           const r = await postFacebookReel({ videoUrl: ed.videoUrl, description: post.caption ?? "" });
           id = r.id; url = r.url;
         } else {
-          const container = await igReelStart({ videoUrl: ed.videoUrl, caption: post.caption ?? "", shareToFeed: ed.shareToFeed !== false });
+          // Instagram can take minutes to process a Reel: resume the same container on the next run instead of failing.
+          const container: string = ed.igContainer ?? (await igReelStart({ videoUrl: ed.videoUrl, caption: post.caption ?? "", shareToFeed: ed.shareToFeed !== false }));
+          const startedAt: number = ed.igStartedAt ?? Date.now();
           let status = "IN_PROGRESS";
-          for (let i = 0; i < 12 && status !== "FINISHED"; i++) {
+          for (let i = 0; i < 10 && status !== "FINISHED"; i++) {
             await new Promise((r) => setTimeout(r, 4000));
             status = (await igContainerStatus(container)).status;
             if (status === "ERROR" || status === "EXPIRED") throw new Error("Instagram rejected the video (" + status + ")");
           }
-          if (status !== "FINISHED") throw new Error("Instagram still processing after 48s");
+          if (status !== "FINISHED") {
+            if (Date.now() - startedAt > 30 * 60_000) throw new Error("Instagram still processing after 30 min");
+            await supabase.from("social_posts").update({ engagement_data: { ...ed, igContainer: container, igStartedAt: startedAt } }).eq("id", post.id);
+            results.push({ id: post.id, platform: "instagram", status: "processing" });
+            continue;
+          }
           const r = await igPublishContainer(container);
           id = r.id; url = r.permalink;
           if (ed.firstComment) { try { await igComment(r.id, ed.firstComment); } catch {} }
@@ -125,7 +132,7 @@ export async function GET(req: NextRequest) {
       console.error(`[social-publish] failed for ${post.id}:`, e.message);
       await supabase.from("social_posts").update({
         status: "failed",
-        engagement_data: { error: e.message?.slice(0, 500) },
+        engagement_data: { ...(post.engagement_data ?? {}), error: e.message?.slice(0, 500) },
       }).eq("id", post.id);
       results.push({ id: post.id, platform: post.platform, status: "failed", error: e.message });
     }
