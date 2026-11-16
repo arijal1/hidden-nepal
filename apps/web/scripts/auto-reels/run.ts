@@ -53,11 +53,12 @@ async function gatherPhotos(script: ReelScript, name: string, dir: string) {
 
 async function hold(e: Entry, dest: { id: string; name: string }, reason: string) {
   if (process.env.DRY_RUN) { log(`- DRY HELD **${dest.name}** (${e.date}): ${reason}`); return; }
-  await db.from("social_posts").insert({
+  const held = await db.from("social_posts").insert({
     entity_type: "destination", entity_id: dest.id, entity_slug: e.slug, entity_name: dest.name, platform: "instagram",
     title: `Reel: ${dest.name}`, status: "pending", rejection_reason: reason.slice(0, 900), generated_by: "auto-reels",
     scheduled_for: new Date(`${e.date}T${SLOT_TIME[e.slot]}`).toISOString(), template: "auto_reel", engagement_data: { kind: "reel", held: true },
   });
+  if (held.error) throw new Error(`Could not save held item: ${held.error.message}`);
   log(`- HELD **${dest.name}** (${e.date}): ${reason}`);
 }
 
@@ -115,6 +116,13 @@ async function processEntry(e: Entry) {
 }
 
 async function main() {
+  const jwt = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
+  let role = "";
+  try { role = JSON.parse(Buffer.from(jwt.split(".")[1], "base64url").toString()).role; } catch {}
+  if (role !== "service_role" && !jwt.startsWith("sb_secret_")) {
+    log(`## Auto-Reels stopped\nThe SUPABASE_SERVICE_ROLE_KEY GitHub secret is not a service_role key (it looks like "${role || "unknown"}"). Use the service_role / secret key from Supabase → Project Settings → API.`);
+    process.exit(1);
+  }
   const cal: Entry[] = JSON.parse(readFileSync(new URL("./calendar.json", import.meta.url), "utf8"));
   const days = Number(process.env.LOOKAHEAD_DAYS ?? 8);
   const now = Date.now();
