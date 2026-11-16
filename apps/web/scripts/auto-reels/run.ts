@@ -12,7 +12,8 @@ import { searchCommonsPhotos, type CommonsPhoto } from "../../lib/social/commons
 import { factCheck } from "../../lib/social/fact-check";
 import { renderReel } from "./render";
 
-type Entry = { date: string; slug: string; pillar: any; slot: "M" | "E"; tiktok?: boolean };
+type Entry = { date: string; slug: string; pillar: any; slot: "M" | "E"; tiktok?: boolean; when?: string };
+const whenOf = (e: Entry) => new Date(e.when ?? `${e.date}T${SLOT_TIME[e.slot]}`);
 const SITE = "https://hideoutnepal.com";
 const UA = "HideoutNepalBot/1.0 (https://hideoutnepal.com)";
 const SLOT_TIME = { M: "02:15:00Z", E: "13:45:00Z" } as const;
@@ -56,14 +57,14 @@ async function hold(e: Entry, dest: { id: string; name: string }, reason: string
   const held = await db.from("social_posts").insert({
     entity_type: "destination", entity_id: dest.id, entity_slug: e.slug, entity_name: dest.name, platform: "instagram",
     title: `Reel: ${dest.name}`, status: "pending", rejection_reason: reason.slice(0, 900), generated_by: "auto-reels",
-    scheduled_for: new Date(`${e.date}T${SLOT_TIME[e.slot]}`).toISOString(), template: "auto_reel", engagement_data: { kind: "reel", held: true },
+    scheduled_for: whenOf(e).toISOString(), template: "auto_reel", engagement_data: { kind: "reel", held: true },
   });
   if (held.error) throw new Error(`Could not save held item: ${held.error.message}`);
   log(`- HELD **${dest.name}** (${e.date}): ${reason}`);
 }
 
 async function processEntry(e: Entry) {
-  const when = new Date(`${e.date}T${SLOT_TIME[e.slot]}`);
+  const when = whenOf(e);
   const key = when.toISOString();
   const { data: dest } = await db.from("destinations").select("id,name,slug,tagline,description,province,best_season").eq("slug", e.slug).maybeSingle();
   if (!dest) { log(`- SKIP ${e.slug}: destination not found`); return; }
@@ -127,7 +128,7 @@ async function main() {
   const days = Number(process.env.LOOKAHEAD_DAYS ?? 8);
   const now = Date.now();
   const todo = cal.filter((e) => {
-    const t = +new Date(`${e.date}T${SLOT_TIME[e.slot]}`);
+    const t = +whenOf(e);
     return t > now + 3600_000 && t < now + days * 86400_000 && (!process.env.ONLY_SLUG || e.slug === process.env.ONLY_SLUG);
   });
   log(`## Auto-Reels run\n${todo.length} Reel(s) in the next ${days} days`);
