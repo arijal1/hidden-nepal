@@ -52,6 +52,7 @@ async function gatherPhotos(script: ReelScript, name: string, dir: string) {
 }
 
 async function hold(e: Entry, dest: { id: string; name: string }, reason: string) {
+  if (process.env.DRY_RUN) { log(`- DRY HELD **${dest.name}** (${e.date}): ${reason}`); return; }
   await db.from("social_posts").insert({
     entity_type: "destination", entity_id: dest.id, entity_slug: e.slug, entity_name: dest.name, platform: "instagram",
     title: `Reel: ${dest.name}`, status: "pending", rejection_reason: reason.slice(0, 900), generated_by: "auto-reels",
