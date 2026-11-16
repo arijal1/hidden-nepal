@@ -24,7 +24,10 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Install runner deps
-        run: npm i --no-save --no-package-lock --workspaces=false --ignore-scripts tsx @supabase/supabase-js @anthropic-ai/sdk
+        run: |
+          mkdir -p /tmp/runner && cd /tmp/runner && npm init -y >/dev/null
+          npm i --ignore-scripts tsx @supabase/supabase-js @anthropic-ai/sdk
+          ln -s /tmp/runner/node_modules "$GITHUB_WORKSPACE/apps/web/node_modules"
       - name: Check secrets
         env:
           A: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -41,4 +44,4 @@ jobs:
           LOOKAHEAD_DAYS: ${{ github.event.inputs.lookahead_days || '8' }}
           ONLY_SLUG: ${{ github.event.inputs.only_slug }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
-        run: ../../node_modules/.bin/tsx scripts/auto-reels/run.ts
+        run: node_modules/.bin/tsx scripts/auto-reels/run.ts
