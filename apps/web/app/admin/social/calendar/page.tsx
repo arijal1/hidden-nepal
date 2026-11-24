@@ -15,7 +15,7 @@ export default async function CalendarPage() {
   const [q, d, h] = await Promise.all([
     db.from("social_posts").select("id,platform,title,status,scheduled_for,published_at,platform_post_url,caption").eq("status", "approved").not("scheduled_for", "is", null).order("scheduled_for"),
     db.from("social_posts").select("id,platform,title,status,scheduled_for,published_at,platform_post_url,caption").in("status", ["published", "failed"]).order("published_at", { ascending: false, nullsFirst: false }).limit(15),
-    db.from("social_posts").select("id,platform,title,scheduled_for,rejection_reason").eq("status", "pending").eq("generated_by", "auto-reels").order("scheduled_for"),
+    db.from("social_posts").select("id,platform,title,scheduled_for,rejection_reason").eq("status", "draft").eq("generated_by", "auto-reels").order("scheduled_for"),
   ]);
   const held = (h.data ?? []) as { id: string; title: string | null; scheduled_for: string | null; rejection_reason: string | null }[];
   const queued = (q.data ?? []) as P[], recent = (d.data ?? []) as P[];

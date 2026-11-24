@@ -1,6 +1,6 @@
 // Auto-Reels: for each calendar entry inside the look-ahead window, write the script, find licensed photos,
 // render an MP4, fact-check, upload to the `reels` bucket and queue social_posts rows (status approved).
-// Anything that fails the fact-check or lacks photos is saved as status "pending" with the reason, never posted.
+// Anything that fails the fact-check or lacks photos is saved as status "draft" with the reason, never posted.
 //
 // env: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY
 //      LOOKAHEAD_DAYS (default 8), ONLY_SLUG (optional), DRY_RUN=1 (render + check, don't upload/insert)
@@ -56,7 +56,7 @@ async function hold(e: Entry, dest: { id: string; name: string }, reason: string
   if (process.env.DRY_RUN) { log(`- DRY HELD **${dest.name}** (${e.date}): ${reason}`); return; }
   const held = await db.from("social_posts").insert({
     entity_type: "destination", entity_id: dest.id, entity_slug: e.slug, entity_name: dest.name, platform: "instagram",
-    title: `Reel: ${dest.name}`, status: "pending", rejection_reason: reason.slice(0, 900), generated_by: "auto-reels",
+    title: `Reel: ${dest.name}`, status: "draft", rejection_reason: reason.slice(0, 900), generated_by: "auto-reels",
     scheduled_for: whenOf(e).toISOString(), template: "auto_reel", engagement_data: { kind: "reel", held: true },
   });
   if (held.error) throw new Error(`Could not save held item: ${held.error.message}`);
@@ -71,11 +71,11 @@ async function processEntry(e: Entry) {
 
   const { data: existing } = await db.from("social_posts").select("id,status").eq("entity_slug", e.slug).eq("generated_by", "auto-reels").eq("scheduled_for", key);
   if (existing?.some((r) => r.status === "approved" || r.status === "published")) { log(`- ok ${dest.name} (${e.date}): already queued`); return; }
-  if (existing?.length && !process.env.DRY_RUN) await db.from("social_posts").delete().in("id", existing.map((r) => r.id)).eq("status", "pending");
+  if (existing?.length && !process.env.DRY_RUN) await db.from("social_posts").delete().in("id", existing.map((r) => r.id)).in("status", ["draft"]);
 
   const src = { name: dest.name, tagline: dest.tagline, description: dest.description, province: dest.province, bestSeason: Array.isArray(dest.best_season) ? dest.best_season : dest.best_season ? [String(dest.best_season)] : [], slug: e.slug };
   let script: ReelScript | null = null, lastReason = "";
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const s = await generateReelScript(src, e.pillar, false);
       const texts = [s.hook, ...s.shots.map((x) => x.onScreenText), s.cta, s.caption];
