@@ -4,43 +4,50 @@
   "slug": "gosaikunda",
   "pillar": "hidden_in_plain_sight",
   "slot": "E",
-  "when": "2026-11-17T08:00:00Z"
+  "when": "2026-11-17T08:00:00Z",
+  "tiktok": true
  },
  {
   "date": "2026-11-18",
   "slug": "rara-lake",
   "pillar": "hidden_in_plain_sight",
-  "slot": "M"
+  "slot": "M",
+  "tiktok": true
  },
  {
   "date": "2026-11-20",
   "slug": "tilicho-lake",
   "pillar": "before_you_go",
-  "slot": "M"
+  "slot": "M",
+  "tiktok": true
  },
  {
   "date": "2026-11-22",
   "slug": "annapurna-base-camp",
   "pillar": "trek_reality",
-  "slot": "M"
+  "slot": "M",
+  "tiktok": true
  },
  {
   "date": "2026-11-25",
   "slug": "phoksundo-lake",
   "pillar": "before_you_go",
-  "slot": "E"
+  "slot": "E",
+  "tiktok": true
  },
  {
   "date": "2026-11-27",
   "slug": "bhaktapur-durbar-square",
   "pillar": "festival_in_30s",
-  "slot": "E"
+  "slot": "E",
+  "tiktok": true
  },
  {
   "date": "2026-11-29",
   "slug": "swayambhunath",
   "pillar": "nostalgia",
-  "slot": "E"
+  "slot": "E",
+  "tiktok": true
  },
  {
   "date": "2026-12-02",
