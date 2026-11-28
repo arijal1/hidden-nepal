@@ -65,7 +65,7 @@ export function renderReel(dir: string, shots: RenderShot[], credits: string[], 
   }
   filter = filter.replace(/;$/, "");
   ff([...inputs, "-f", "lavfi", "-t", len.toFixed(2), "-i", "anullsrc=r=44100:cl=stereo", "-filter_complex", filter,
-    "-map", "[v]", "-map", `${segs.length}:a`, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-r", String(FPS),
+    "-map", "[v]", "-map", `${segs.length}:a`, "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-pix_fmt", "yuv420p", "-r", String(FPS),
     "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out]);
   return len;
 }

@@ -116,6 +116,31 @@ async function processEntry(e: Entry) {
   log(`- QUEUED **${dest.name}** for ${key} on ${platforms.join(", ")}`);
 }
 
+// Free storage: delete rendered videos whose posts are all finished (published/failed/rejected) and older than KEEP_DAYS.
+async function cleanup() {
+  const keep = Number(process.env.KEEP_DAYS ?? 7);
+  const bucket = db.storage.from("reels");
+  const { data: live } = await db.from("social_posts").select("image_url,engagement_data,status").in("status", ["approved", "scheduled", "draft"]);
+  const inUse = new Set((live ?? []).flatMap((r: any) => [r.image_url, r.engagement_data?.videoUrl].filter(Boolean)));
+  const base = bucket.getPublicUrl("").data.publicUrl;
+  const walk = async (prefix: string): Promise<{ path: string; created: string }[]> => {
+    const { data } = await bucket.list(prefix, { limit: 1000 });
+    const out: { path: string; created: string }[] = [];
+    for (const f of data ?? []) {
+      const path = prefix ? `${prefix}/${f.name}` : f.name;
+      if (!f.id) out.push(...(await walk(path)));
+      else out.push({ path, created: f.created_at ?? "" });
+    }
+    return out;
+  };
+  const old = (await walk("")).filter((f) => f.created && Date.now() - +new Date(f.created) > keep * 86400_000 && ![...inUse].some((u) => String(u).endsWith(f.path)));
+  if (!old.length) { log("Cleanup: nothing to delete"); return; }
+  if (process.env.DRY_RUN) { log(`Cleanup (dry): would delete ${old.length} file(s)`); return; }
+  const res = await bucket.remove(old.map((f) => f.path));
+  log(`Cleanup: deleted ${res.data?.length ?? 0} old video(s) from storage${res.error ? " (error: " + res.error.message + ")" : ""}`);
+  void base;
+}
+
 async function main() {
   const jwt = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
   let role = "";
@@ -131,6 +156,7 @@ async function main() {
     const t = +whenOf(e);
     return t > now + 3600_000 && t < now + days * 86400_000 && (!process.env.ONLY_SLUG || e.slug === process.env.ONLY_SLUG);
   });
+  await cleanup().catch((e) => log(`Cleanup skipped: ${(e as Error).message}`));
   log(`## Auto-Reels run\n${todo.length} Reel(s) in the next ${days} days`);
   for (const e of todo) {
     try { await processEntry(e); } catch (err) { log(`- ERROR ${e.slug}: ${(err as Error).message}`); }
