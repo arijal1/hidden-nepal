@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
-import { ChatWidget } from "@/components/chat/ChatWidget";
+import { ChatWidgetLazy } from "@/components/chat/ChatWidgetLazy";
 import localFont from "next/font/local";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/lib/currency/CurrencyContext";
 import { Toaster } from "sonner";
 import "@/styles/globals.css";
-import "mapbox-gl/dist/mapbox-gl.css";
 import { safeJsonLd } from "@/lib/security/json-ld";
 
 // ─── Font Configuration ────────────────────────────────
@@ -157,14 +156,8 @@ export default function RootLayout({
       <head>
         {/* Preconnect to external origins */}
         <meta name="p:domain_verify" content="6abdb5e062d302fda8e3a58f1e5c5cfe" />
-        <link rel="preconnect" href="https://api.mapbox.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Mapbox GL CSS */}
-        <link
-          href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css"
-          rel="stylesheet"
-        />
         {/* Site-wide structured data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationSchema()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema()) }} />
@@ -173,7 +166,7 @@ export default function RootLayout({
         <ClerkProvider>
           <CurrencyProvider>
           {children}
-          <ChatWidget />
+          <ChatWidgetLazy />
           <Toaster
             theme="dark"
             toastOptions={{

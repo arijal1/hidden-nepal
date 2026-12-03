@@ -1,3 +1,4 @@
+import "mapbox-gl/dist/mapbox-gl.css";
 // components/destinations/DestinationMap.tsx
 
 "use client";
