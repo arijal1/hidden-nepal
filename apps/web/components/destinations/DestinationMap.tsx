@@ -1,6 +1,7 @@
 // components/destinations/DestinationMap.tsx
 
 "use client";
+import "mapbox-gl/dist/mapbox-gl.css";
 
 import { useEffect, useRef, useState } from "react";
 import type { Coordinates } from "@/types";

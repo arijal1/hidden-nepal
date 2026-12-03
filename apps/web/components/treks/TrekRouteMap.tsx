@@ -1,4 +1,5 @@
 "use client";
+import "mapbox-gl/dist/mapbox-gl.css";
 
 import { useEffect, useRef, useState } from "react";
 import type { TrekRoute } from "@/lib/content/trek-routes";
