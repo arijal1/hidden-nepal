@@ -3,7 +3,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 
-export const runtime = "edge";
 export const revalidate = 900; // 15 min cache
 
 export async function GET() {

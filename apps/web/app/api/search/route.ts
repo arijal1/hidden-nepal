@@ -5,7 +5,6 @@ import { createAdminClient } from "@/lib/supabase/server";
 import type { SearchResult } from "@/types";
 import { rateLimit } from "@/lib/security/rate-limit";
 
-export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
   const limited = rateLimit(req, "search", 60, 60000);

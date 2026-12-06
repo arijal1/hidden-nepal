@@ -4,7 +4,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDestinations } from "@/lib/supabase/queries/destinations";
 import type { SearchFilters } from "@/types";
 
-export const runtime = "edge";
 export const revalidate = 300; // 5 min cache
 
 export async function GET(req: NextRequest) {

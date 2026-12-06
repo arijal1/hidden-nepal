@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getNearbyDestinations } from "@/lib/supabase/queries/destinations";
 
-export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);

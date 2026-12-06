@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
 
 // Pinterest's preferred ratio is 2:3 — taller pins get more visibility
 const SIZE = { width: 1000, height: 1500 };

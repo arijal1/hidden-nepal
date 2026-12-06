@@ -5,7 +5,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { geocodeLocation } from "@/lib/mapbox/geocoding";
 import { rateLimit } from "@/lib/security/rate-limit";
 
-export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
   const limited = rateLimit(req, "geocode", 30, 60000);

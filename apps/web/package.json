@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .next dist"
+    "clean": "rm -rf .next dist",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
@@ -53,6 +55,7 @@
   },
   "devDependencies": {
     "@hidden-nepal/config": "workspace:*",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/mapbox-gl": "^3.4.1",
     "@types/node": "^22.19.19",
     "@types/react": "^19.2.14",
@@ -61,6 +64,7 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.9.3",
+    "wrangler": "^4.171.0",
     "ws": "^8.21.0"
   }
 }
