@@ -1,0 +1,19 @@
+services:
+  web:
+    image: ghcr.io/arijal1/hidden-nepal-web:latest
+    restart: unless-stopped
+    env_file: .env
+    mem_limit: 900m
+    labels: ["com.centurylinklabs.watchtower.enable=true"]
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on: [web]
+  updater:
+    image: containrrr/watchtower
+    restart: unless-stopped
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    command: --label-enable --interval 300 --cleanup
