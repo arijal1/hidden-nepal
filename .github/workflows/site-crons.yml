@@ -1,0 +1,29 @@
+name: site-crons
+# Replaces the Vercel cron jobs. Needs the GitHub secret CRON_SECRET (same value as on the server).
+on:
+  schedule:
+    - cron: "0 17 * * *"   # exchange rates, daily
+    - cron: "0 20 * * *"   # social engagement, daily
+    - cron: "0 22 1 * *"   # pricing refresh, monthly
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the right endpoint for this schedule
+        env:
+          S: ${{ secrets.CRON_SECRET }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          [ -n "$S" ] || { echo "::error::CRON_SECRET secret not set"; exit 1; }
+          case "$CRON" in
+            "0 17 * * *") paths="refresh-exchange-rates" ;;
+            "0 20 * * *") paths="social-engagement-fetch" ;;
+            "0 22 1 * *") paths="pricing-refresh" ;;
+            *) paths="refresh-exchange-rates social-engagement-fetch" ;;
+          esac
+          for p in $paths; do
+            code=$(curl -s -o /tmp/o -w "%{http_code}" -H "Authorization: Bearer $S" "https://hideoutnepal.com/api/cron/$p")
+            echo "$p -> $code"; head -c 300 /tmp/o; echo
+            [ "$code" = 200 ] || exit 1
+          done
