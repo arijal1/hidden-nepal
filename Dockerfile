@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.10
 # Hideout Nepal web app (Next.js) - built by GitHub Actions, run on the Oracle server.
 FROM node:22-bookworm-slim AS build
 RUN corepack enable && corepack prepare pnpm@9.14.0 --activate
@@ -20,7 +21,9 @@ ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
     NEXT_PUBLIC_SAFETYWING_REF=$NEXT_PUBLIC_SAFETYWING_REF \
     NEXT_PUBLIC_WHATSAPP_NUMBER=$NEXT_PUBLIC_WHATSAPP_NUMBER \
     NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=4096
-RUN pnpm --filter @hidden-nepal/web build
+# Server key is only mounted for this step (never stored in the image): pages are pre-rendered from the database.
+RUN --mount=type=secret,id=SUPABASE_SERVICE_ROLE_KEY,env=SUPABASE_SERVICE_ROLE_KEY \
+    pnpm --filter @hidden-nepal/web build
 
 FROM node:22-bookworm-slim
 RUN corepack enable && corepack prepare pnpm@9.14.0 --activate
