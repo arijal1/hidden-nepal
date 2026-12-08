@@ -28,6 +28,8 @@ jobs:
           tags: ghcr.io/arijal1/hidden-nepal-web:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          secrets: |
+            SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           build-args: |
             NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
             NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
