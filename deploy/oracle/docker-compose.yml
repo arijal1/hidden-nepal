@@ -3,7 +3,7 @@ services:
     image: ghcr.io/arijal1/hidden-nepal-web:latest
     restart: unless-stopped
     env_file: .env
-    mem_limit: 900m
+    mem_limit: 3g
     labels: ["com.centurylinklabs.watchtower.enable=true"]
   tunnel:
     image: cloudflare/cloudflared:latest
