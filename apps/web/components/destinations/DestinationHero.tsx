@@ -46,13 +46,13 @@ export function DestinationHero({ destination }: { destination: Destination }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex items-center gap-2 text-white/40 text-xs font-mono tracking-wider uppercase mb-6"
+            className="flex items-center gap-2 text-white/75 text-xs font-semibold tracking-[0.12em] uppercase mb-6"
           >
-            <a href="/" className="hover:text-white/70 transition-colors">Home</a>
+            <a href="/" className="hover:text-white transition-colors">Home</a>
             <span>/</span>
-            <a href="/destinations" className="hover:text-white/70 transition-colors">Destinations</a>
+            <a href="/destinations" className="hover:text-white transition-colors">Destinations</a>
             <span>/</span>
-            <span className="text-white/70">{destination.name}</span>
+            <span className="text-white">{destination.name}</span>
           </motion.nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
@@ -67,11 +67,11 @@ export function DestinationHero({ destination }: { destination: Destination }) {
                 {destination.isHiddenGem && (
                   <span className="gem-badge">✦ Hidden Gem</span>
                 )}
-                <span className="text-white/40 text-xs font-mono tracking-wider uppercase border border-white/10 rounded-full px-3 py-1">
+                <span className="text-white/85 text-xs font-semibold tracking-[0.1em] uppercase border border-white/35 rounded-sm px-3 py-1">
                   {destination.category.replace("_", " ")}
                 </span>
                 {destination.province && (
-                  <span className="text-white/40 text-xs font-mono tracking-wider uppercase border border-white/10 rounded-full px-3 py-1">
+                  <span className="text-white/85 text-xs font-semibold tracking-[0.1em] uppercase border border-white/35 rounded-sm px-3 py-1">
                     {destination.province}
                   </span>
                 )}
@@ -86,7 +86,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
               >
                 {destination.name}
                 {destination.nameNepali && (
-                  <span className="block text-white/30 font-nepali text-3xl mt-2 font-normal">
+                  <span className="block text-white/70 font-nepali text-3xl mt-2 font-normal">
                     {destination.nameNepali}
                   </span>
                 )}
@@ -97,7 +97,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.35 }}
-                className="text-white/60 text-lg font-light leading-relaxed max-w-xl"
+                className="text-white/90 text-lg leading-relaxed max-w-xl"
               >
                 {destination.tagline}
               </motion.p>
@@ -110,13 +110,19 @@ export function DestinationHero({ destination }: { destination: Destination }) {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="lg:text-right space-y-3"
             >
-              <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full">
+              <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-sm">
                 <span className="text-gold-400">★</span>
                 <span className="text-white font-semibold text-lg">{destination.avgRating}</span>
                 <span className="text-white/40 text-sm">({destination.reviewCount} reviews)</span>
               </div>
+              {destination.elevationM ? (
+                <p className="font-display text-white text-5xl lg:text-6xl tabular-nums leading-none">
+                  {destination.elevationM.toLocaleString("en-US")}
+                  <span className="text-2xl lg:text-3xl text-white/80 ml-1">m</span>
+                </p>
+              ) : null}
               {destination.coordinates && (
-                <p className="text-white/25 text-xs font-mono tracking-wider">
+                <p className="text-white/70 text-xs tracking-wider">
                   {destination.coordinates.lat.toFixed(4)}°N · {destination.coordinates.lng.toFixed(4)}°E
                   {destination.elevationM && ` · ${destination.elevationM.toLocaleString("en-US")}m`}
                 </p>
