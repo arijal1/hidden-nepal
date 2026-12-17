@@ -44,7 +44,7 @@ export function PlannerTeaser() {
               min={300} max={5000} step={100} value={budget}
               displayValue={`$${budget} USD`}
               onChange={setBudget}
-              color="#f4a261"
+              color="#f2b33d"
             />
             <div className="mb-6">
               <p className="text-white/40 text-xs font-mono tracking-widest uppercase mb-3">TRAVEL STYLE</p>
@@ -105,12 +105,12 @@ function Slider({ label, min, max, step = 1, value, displayValue, onChange, colo
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const FESTIVALS = [
-  { name: "Dashain", month: 9, color: "#e76f51" },
-  { name: "Tihar", month: 10, color: "#f4a261" },
+  { name: "Dashain", month: 9, color: "#e0a022" },
+  { name: "Tihar", month: 10, color: "#f2b33d" },
   { name: "Holi", month: 2, color: "#e9c46a" },
   { name: "Indra Jatra", month: 8, color: "#2d6a4f" },
   { name: "Shivaratri", month: 1, color: "#6b4c7d" },
-  { name: "Buddha Jayanti", month: 4, color: "#f4a261" },
+  { name: "Buddha Jayanti", month: 4, color: "#f2b33d" },
 ];
 
 export function FestivalCalendar() {

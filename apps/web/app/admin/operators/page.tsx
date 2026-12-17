@@ -11,7 +11,7 @@ const SPECIALTY_COLORS: Record<string, string> = {
   heli: "#4a6fa5",
   wildlife: "#7d745f",
   kayaking: "#2a5d8f",
-  zipline: "#d97a3a",
+  zipline: "#c8283c",
   canyoning: "#4a7c4e",
   climbing: "#9a8f80",
 };

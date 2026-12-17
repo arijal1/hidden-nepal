@@ -7,22 +7,22 @@
 /* ─── CSS Design Tokens ─────────────────────────────── */
 :root {
   /* Brand */
-  --color-brand-50: #fef3eb;
-  --color-brand-400: #e89968;
-  --color-brand-500: #d97a3a;
-  --color-brand-600: #b8501c;
-  --color-brand-950: #2d1407;
+  --color-brand-50: #fff0f0;
+  --color-brand-400: #ff7b7b;
+  --color-brand-500: #c8283c;
+  --color-brand-600: #b8152a;
+  --color-brand-950: #2a0409;
 
   /* Gold */
-  --color-gold-400: #f4a261;
-  --color-gold-500: #e76f51;
+  --color-gold-400: #f2b33d;
+  --color-gold-500: #e0a022;
 
   /* Sky */
   --color-sky-300: #90e0ef;
 
   /* Base / Background */
-  --color-bg: #0f1419;
-  --color-bg-subtle: #161b22;
+  --color-bg: #0f1217;
+  --color-bg-subtle: #171b22;
   --color-bg-muted: rgba(255,255,255,0.03);
 
   /* Text */
@@ -49,8 +49,8 @@
   --shadow-brand: 0 8px 32px rgba(45,106,79,0.35);
 
   /* Fonts */
-  --font-display: 'Cormorant Garamond', 'Georgia', serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-lora), 'Georgia', serif;
+  --font-body: var(--font-fira), system-ui, sans-serif;
   --font-mono: 'DM Mono', 'Courier New', monospace;
   --font-nepali: 'Mukta', sans-serif;
 
@@ -92,9 +92,9 @@ body {
 /* ─── Typography ─────────────────────────────────────── */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 h5, h6 {
@@ -148,14 +148,14 @@ h5, h6 {
 
   /* Gradient text */
   .text-gradient-brand {
-    background: linear-gradient(135deg, #e89968, #b8501c);
+    background: linear-gradient(135deg, #ff7b7b, #b8152a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, #f4a261, #e76f51);
+    background: linear-gradient(135deg, #f2b33d, #e0a022);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -181,7 +181,7 @@ h5, h6 {
 
   /* Gem badge */
   .gem-badge {
-    background: linear-gradient(135deg, #e76f51, #f4a261);
+    background: linear-gradient(135deg, #e0a022, #f2b33d);
     color: white;
     font-family: var(--font-mono);
     font-size: 9px;
@@ -195,13 +195,13 @@ h5, h6 {
 
   /* Difficulty badges */
   .difficulty-easy    { color: #52b788; border-color: rgba(82,183,136,0.3); background: rgba(82,183,136,0.08); }
-  .difficulty-moderate { color: #f4a261; border-color: rgba(244,162,97,0.3); background: rgba(244,162,97,0.08); }
-  .difficulty-strenuous { color: #e76f51; border-color: rgba(231,111,81,0.3); background: rgba(231,111,81,0.08); }
+  .difficulty-moderate { color: #f2b33d; border-color: rgba(244,162,97,0.3); background: rgba(244,162,97,0.08); }
+  .difficulty-strenuous { color: #e0a022; border-color: rgba(231,111,81,0.3); background: rgba(231,111,81,0.08); }
   .difficulty-extreme { color: #c1121f; border-color: rgba(193,18,31,0.3); background: rgba(193,18,31,0.08); }
 
   /* Button variants */
   .btn-primary {
-    background: linear-gradient(135deg, #b8501c, #e89968);
+    background: linear-gradient(135deg, #b8152a, #ff7b7b);
     color: white;
     font-weight: 600;
     border: none;

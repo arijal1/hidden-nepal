@@ -37,12 +37,12 @@ const FESTIVALS: Festival[] = [
 const SEASON_INFO = {
   spring: { label: "Spring", months: "Mar – May", color: "#52b788" },
   summer: { label: "Monsoon", months: "Jun – Aug", color: "#4a7c4e" },
-  autumn: { label: "Autumn", months: "Sep – Nov", color: "#d97a3a" },
+  autumn: { label: "Autumn", months: "Sep – Nov", color: "#c8283c" },
   winter: { label: "Winter", months: "Dec – Feb", color: "#2a5d8f" },
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  hindu: "#d97a3a",
+  hindu: "#c8283c",
   buddhist: "#e9a829",
   newari: "#c84630",
   tharu: "#4a7c4e",

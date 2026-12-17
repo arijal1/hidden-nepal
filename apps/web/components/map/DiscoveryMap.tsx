@@ -107,7 +107,7 @@ export function DiscoveryMap({
               "step", ["get", "point_count"],
               "#2d6a4f", 5,
               "#52b788", 10,
-              "#f4a261",
+              "#f2b33d",
             ],
             "circle-radius": [
               "step", ["get", "point_count"],
@@ -142,7 +142,7 @@ export function DiscoveryMap({
           paint: {
             "circle-color": [
               "match", ["get", "markerType"],
-              "hidden_gem", "#f4a261",
+              "hidden_gem", "#f2b33d",
               "lake", "#90e0ef",
               "trek", "#52b788",
               "adventure", "#c084fc",
@@ -380,7 +380,7 @@ function buildGeoJSON(markers: MapMarkerData[]) {
 
 function buildPopupHTML(props: any): string {
   const typeColors: Record<string, string> = {
-    hidden_gem: "#f4a261",
+    hidden_gem: "#f2b33d",
     lake: "#90e0ef",
     trek: "#52b788",
     city: "#fbbf24",
@@ -394,7 +394,7 @@ function buildPopupHTML(props: any): string {
   const typeLabel = props.markerType?.replace("_", " ") ?? "destination";
 
   return `
-    <div style="font-family:'DM Sans',system-ui,sans-serif; min-width:240px;">
+    <div style="font-family:var(--font-fira),system-ui,sans-serif; min-width:240px;">
       ${props.coverImageUrl ? `
         <div style="height:120px;overflow:hidden;border-radius:0;">
           <img src="${props.coverImageUrl}" alt="${props.name}" style="width:100%;height:100%;object-fit:cover;" />
@@ -405,7 +405,7 @@ function buildPopupHTML(props: any): string {
           <span style="border:1px solid ${color}50;background:${color}15;color:${color};font-size:9px;font-family:'DM Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;">
             ${typeLabel}
           </span>
-          ${props.markerType === "hidden_gem" ? `<span style="background:linear-gradient(135deg,#e76f51,#f4a261);color:white;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;">✦ Gem</span>` : ""}
+          ${props.markerType === "hidden_gem" ? `<span style="background:linear-gradient(135deg,#e0a022,#f2b33d);color:white;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;">✦ Gem</span>` : ""}
         </div>
         <h3 style="color:white;font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.2;">${props.name}</h3>
         <div style="display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);">

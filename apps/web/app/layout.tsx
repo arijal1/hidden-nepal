@@ -10,44 +10,30 @@ import { safeJsonLd } from "@/lib/security/json-ld";
 
 // ─── Font Configuration ────────────────────────────────
 // Self-hosted (app/fonts) so builds never depend on fetching Google Fonts.
-const cormorant = localFont({
+const lora = localFont({
   src: [
-    { path: "./fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-300-italic.woff2", weight: "300", style: "italic" },
-    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
-    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/lora-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/lora-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/lora-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/lora-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/lora-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/lora-latin-700-italic.woff2", weight: "700", style: "italic" },
   ],
-  variable: "--font-cormorant",
+  variable: "--font-lora",
   display: "swap",
   preload: true,
 });
 
-const dmSans = localFont({
+const firaSans = localFont({
   src: [
-    { path: "./fonts/dm-sans-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/dm-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/dm-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/dm-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fira-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/fira-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/fira-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fira-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-dm-sans",
+  variable: "--font-fira",
   display: "swap",
   preload: true,
-});
-
-const bricolage = localFont({
-  src: [
-    { path: "./fonts/bricolage-grotesque-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-800-normal.woff2", weight: "800", style: "normal" },
-  ],
-  variable: "--font-bricolage",
-  display: "swap",
 });
 
 const dmMono = localFont({
@@ -151,7 +137,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${dmSans.variable} ${bricolage.variable} ${dmMono.variable}`}
+      className={`${lora.variable} ${firaSans.variable} ${dmMono.variable}`}
     >
       <head>
         {/* Preconnect to external origins */}
@@ -162,7 +148,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationSchema()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema()) }} />
       </head>
-      <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1419" }}>
+      <body className="text-warm-cream antialiased" style={{ backgroundColor: "#0f1217" }}>
         <ClerkProvider>
           <CurrencyProvider>
           {children}
