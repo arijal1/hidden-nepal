@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Instagram, Facebook, Phone } from "lucide-react";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
 
@@ -43,23 +44,23 @@ const footerLinks = {
 };
 
 const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/hideoutnepal", icon: "📸" },
-  { label: "Facebook", href: "https://www.facebook.com/share/18wK52N9eC/", icon: "f" },
+  { label: "Instagram", href: "https://www.instagram.com/hideoutnepal", Icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/share/18wK52N9eC/", Icon: Facebook },
 ];
 
 // ─── Footer ───────────────────────────────────────────
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-black/30">
+    <footer className="bg-[#0a0d11] border-t-[3px] border-t-brand-500">
       {/* Newsletter banner */}
       <div className="container max-w-[1200px] mx-auto px-5 pt-16 pb-2">
-        <div className="bg-gradient-to-br from-brand-500/10 to-base-950 border border-white/[0.06] rounded-2xl p-6 md:p-8 mb-2">
+        <div className="bg-[#10294b] border-l-4 border-l-gold-400 rounded-sm p-6 md:p-8 mb-2">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
             <div>
-              <p className="text-brand-400 text-[10px] font-mono uppercase tracking-[0.3em] mb-2">Newsletter</p>
-              <h3 className="text-white font-display text-2xl md:text-3xl mb-2 leading-tight">The Nepal we wanted to read about — in your inbox.</h3>
-              <p className="text-white/55 text-sm leading-relaxed">One thoughtful email a week. Destinations, festivals, practical updates. No spam.</p>
+              <p className="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em] mb-2">Newsletter</p>
+              <h3 className="text-white font-display font-bold text-2xl md:text-3xl mb-2 leading-tight">The Nepal we wanted to read about — in your inbox.</h3>
+              <p className="text-white/85 text-sm leading-relaxed">One thoughtful email a week. Destinations, festivals, practical updates. No spam.</p>
             </div>
             <div className="md:min-w-[320px]">
               <NewsletterSignup source="footer" variant="footer" title="" subtitle="" />
@@ -78,15 +79,16 @@ export function Footer() {
               <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-16 w-auto object-contain" />
             </Link>
 
-            <p className="text-white/35 text-sm leading-relaxed mb-6">
+            <p className="text-white/75 text-sm leading-relaxed mb-6">
               The premium digital companion for discovering Nepal's hidden side.
               Built by travelers, for travelers.
             </p>
 
             <a
               href={`tel:${CONTACT_PHONE_E164}`}
-              className="inline-block text-white/45 hover:text-white/80 text-sm font-mono mb-4 transition-colors"
+              className="inline-flex items-center gap-2 text-white/85 hover:text-white text-sm mb-4 transition-colors"
             >
+              <Phone size={15} strokeWidth={1.75} />
               {CONTACT_PHONE_DISPLAY}
             </a>
 
@@ -99,9 +101,9 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={social.label}
-                  className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white/80 hover:bg-white/[0.09] hover:border-white/20 transition-all duration-200 text-xs"
+                  className="w-9 h-9 rounded-sm border border-white/25 flex items-center justify-center text-white/80 hover:text-white hover:bg-brand-500 hover:border-brand-500 transition-all duration-200"
                 >
-                  {social.icon}
+                  <social.Icon size={17} strokeWidth={1.75} />
                 </a>
               ))}
             </div>
@@ -110,7 +112,7 @@ export function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="text-white/25 text-[10px] font-mono tracking-[0.2em] uppercase mb-4">
+              <h4 className="text-gold-400 text-xs font-semibold tracking-[0.18em] uppercase mb-4 pb-2 border-b border-white/15">
                 {title}
               </h4>
               <ul className="space-y-2.5">
@@ -118,7 +120,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-white/45 text-sm hover:text-white/80 transition-colors duration-200"
+                      className="text-white/80 text-sm hover:text-white hover:underline underline-offset-4 decoration-brand-400 transition-colors duration-200"
                     >
                       {link.label}
                     </Link>
@@ -133,20 +135,20 @@ export function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/[0.05]">
+      <div className="border-t border-white/15">
         <div className="container max-w-[1200px] mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/20 text-sm text-center sm:text-left">
-            © 2026 Hideout Nepal. Made with ♥ in Kathmandu.
+          <p className="text-white/65 text-sm text-center sm:text-left">
+            © 2026 Hideout Nepal. Made in Kathmandu.
           </p>
 
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+            <Link href="/privacy" className="text-white/65 text-xs hover:text-white transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+            <Link href="/terms" className="text-white/65 text-xs hover:text-white transition-colors">
               Terms
             </Link>
-            <Link href="/sitemap.xml" className="text-white/20 text-xs hover:text-white/50 transition-colors">
+            <Link href="/sitemap.xml" className="text-white/65 text-xs hover:text-white transition-colors">
               Sitemap
             </Link>
 

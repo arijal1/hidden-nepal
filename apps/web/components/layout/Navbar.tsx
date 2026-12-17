@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SignedIn, SignedOut, UserButton, SignInButton } from "@clerk/nextjs";
 import { CurrencySelector } from "@/components/shared/CurrencySelector";
 import { cn } from "@/lib/utils/formatters";
-import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, FileText, ShieldAlert, type LucideIcon } from "lucide-react";
+import { Compass, Sparkles, Map as MapIcon, MapPin, Mountain, Zap, HandHeart, Search, FileText, ShieldAlert, Heart, ChevronDown, X, type LucideIcon } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────
 
@@ -95,7 +95,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="absolute top-full right-0 mt-3 w-[420px] max-w-[calc(100vw-2rem)] z-50"
     >
-      <form onSubmit={handleSubmit} className="bg-[#0f1217] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-brand-500/5">
+      <form onSubmit={handleSubmit} className="bg-[#0f1217] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-sm shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-brand-500/5">
         <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/[0.06]">
           <Search size={20} strokeWidth={1.75} className="text-brand-400 shrink-0" />
           <input
@@ -106,25 +106,25 @@ function SearchBar({ onClose }: { onClose: () => void }) {
             onChange={(e) => setQuery(e.target.value)}
             className="flex-1 bg-transparent text-white placeholder:text-white/55 text-lg outline-none font-body py-1"
           />
-          <button type="button" onClick={onClose} className="text-white/30 hover:text-white/60 transition-colors text-sm">ESC</button>
+          <button type="button" onClick={onClose} className="text-white/70 hover:text-white transition-colors text-xs font-semibold tracking-wider">ESC</button>
         </div>
 
         {query.length > 0 ? (
-          <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-base font-medium">Search for "{query}" →</button>
+          <button type="submit" className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-sm text-base font-medium">Search for "{query}" →</button>
         ) : (
           <div className="space-y-1">
-            <p className="text-white/50 text-xs font-mono tracking-wider uppercase mb-2">
+            <p className="text-white/75 text-xs font-semibold tracking-[0.12em] uppercase mb-2">
               Popular
             </p>
             {["Rara Lake", "EBC Trek", "Upper Mustang", "Annapurna Circuit"].map((item) => (
               <Link
                 key={item}
                 href={`/search?q=${encodeURIComponent(item)}`}
-                className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/[0.04] transition-colors"
+                className="flex items-center gap-3 p-2 rounded-sm hover:bg-white/[0.04] transition-colors"
                 onClick={onClose}
               >
-                <span className="text-white/20 text-sm">↗</span>
-                <span className="text-white/60 text-sm">{item}</span>
+                <span className="text-white/60 text-sm">↗</span>
+                <span className="text-white/85 text-sm">{item}</span>
               </Link>
             ))}
           </div>
@@ -143,22 +143,22 @@ function Submenu({ items }: { items: SubItem[] }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-base-950/95 backdrop-blur-2xl border border-white/[0.12] rounded-2xl p-2 shadow-2xl"
+      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-base-950/95 backdrop-blur-2xl border border-white/20 border-t-2 border-t-brand-500 rounded-sm p-2 shadow-2xl"
     >
       {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] transition-all duration-200 group"
+          className="flex items-start gap-3 p-3 rounded-sm hover:bg-white/[0.06] transition-all duration-200 group"
         >
           <span className="mt-0.5 w-6 flex justify-center shrink-0 text-brand-400">
             {(() => { const Icon = item.icon; return <Icon size={18} strokeWidth={1.75} />; })()}
           </span>
           <div>
-            <p className="text-white/80 text-sm font-medium group-hover:text-white transition-colors">
+            <p className="text-white text-sm font-semibold group-hover:text-white transition-colors">
               {item.label}
             </p>
-            <p className="text-white/35 text-xs leading-snug mt-0.5">{item.description}</p>
+            <p className="text-white/70 text-xs leading-snug mt-0.5">{item.description}</p>
           </div>
         </Link>
       ))}
@@ -198,12 +198,12 @@ function MobileMenu({
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-white/[0.07]">
-              <span className="text-white font-display text-lg font-semibold">Menu</span>
+              <span className="text-white font-display text-lg font-bold">Menu</span>
               <button
                 onClick={onClose}
-                className="text-white/40 hover:text-white/80 transition-colors text-xl"
+                className="text-white/80 hover:text-white transition-colors"
               >
-                ✕
+                <X size={20} strokeWidth={2} />
               </button>
             </div>
 
@@ -218,7 +218,7 @@ function MobileMenu({
                 >
                   <Link
                     href={item.href}
-                    className="block p-3 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-all text-base"
+                    className="block p-3 rounded-sm text-white font-semibold uppercase tracking-[0.1em] hover:bg-white/[0.06] transition-all text-sm"
                     onClick={onClose}
                   >
                     {item.label}
@@ -229,7 +229,7 @@ function MobileMenu({
                         <Link
                           key={sub.href}
                           href={sub.href}
-                          className="flex items-center gap-2 p-2 rounded-lg text-white/40 hover:text-white/70 transition-colors text-sm"
+                          className="flex items-center gap-2 p-2 rounded-sm text-white/75 hover:text-white transition-colors text-sm"
                           onClick={onClose}
                         >
                           <span className="shrink-0 text-brand-400">{(() => { const Icon = sub.icon; return <Icon size={14} strokeWidth={1.75} />; })()}</span>
@@ -246,17 +246,17 @@ function MobileMenu({
             <div className="p-4 border-t border-white/[0.07] space-y-3">
               <SignedOut>
                 <SignInButton>
-                  <button className="w-full btn-ghost py-3 text-sm rounded-xl">
+                  <button className="w-full btn-ghost py-3 text-sm rounded-sm">
                     Sign In
                   </button>
                 </SignInButton>
               </SignedOut>
               <Link
                 href="/plan"
-                className="btn-primary w-full text-center block text-sm py-3 rounded-xl"
+                className="btn-primary w-full text-center block font-semibold uppercase tracking-[0.06em] text-sm py-3 rounded-sm"
                 onClick={onClose}
               >
-                ✦ Plan My Trip
+                Plan My Trip
               </Link>
             </div>
           </motion.div>
@@ -324,11 +324,11 @@ export function Navbar() {
     <>
       {/* Prayer flag accent strip */}
       <div className="fixed top-0 left-0 right-0 z-[60] flex h-[3px] pointer-events-none">
-        <div className="flex-1 bg-[#2a5d8f]" />
+        <div className="flex-1 bg-[#3d6aa8]" />
         <div className="flex-1 bg-[#f3f0ea]" />
-        <div className="flex-1 bg-[#c84630]" />
-        <div className="flex-1 bg-[#4a7c4e]" />
-        <div className="flex-1 bg-[#e9a829]" />
+        <div className="flex-1 bg-[#c8283c]" />
+        <div className="flex-1 bg-[#4a8a5a]" />
+        <div className="flex-1 bg-[#f2b33d]" />
       </div>
       <motion.header
         ref={navRef}
@@ -349,7 +349,7 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center lg:ml-auto lg:mr-12">
-            <div className="nav-pill flex items-center gap-1 px-2 py-1.5">
+            <div className="flex items-center gap-1">
               {navItems.map((item) => (
                 <div
                   key={item.href}
@@ -360,10 +360,10 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "px-4 py-2 rounded-full text-sm transition-all duration-200 flex items-center gap-1",
+                      "px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 flex items-center gap-1.5 border-b-2",
                       pathname.startsWith(item.href) && item.href !== "/"
-                        ? "text-white bg-white/10"
-                        : "text-white/55 hover:text-white/90"
+                        ? "text-white border-brand-400"
+                        : "text-white/80 hover:text-white border-transparent hover:border-white/40"
                     )}
                   >
                     {item.label}
@@ -371,9 +371,9 @@ export function Navbar() {
                       <motion.span
                         animate={{ rotate: activeSubmenu === item.label ? 180 : 0 }}
                         transition={{ duration: 0.2 }}
-                        className="text-[10px] opacity-50"
+                        className="flex opacity-70"
                       >
-                        ↓
+                        <ChevronDown size={14} strokeWidth={2} />
                       </motion.span>
                     )}
                   </Link>
@@ -395,21 +395,21 @@ export function Navbar() {
             <button
               onClick={() => setSearchOpen((prev) => !prev)}
               className={cn(
-                "hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm min-w-[140px] transition-all duration-200",
+                "hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-sm border text-sm min-w-[140px] transition-all duration-200",
                 searchOpen
-                  ? "bg-brand-500/10 border-brand-500/40 text-brand-400"
-                  : "bg-white/[0.04] border-white/[0.08] text-white/55 hover:text-white hover:bg-white/[0.07] hover:border-white/15"
+                  ? "bg-brand-500/15 border-brand-400 text-brand-400"
+                  : "bg-white/[0.06] border-white/25 text-white/85 hover:text-white hover:bg-white/10 hover:border-white/50"
               )}
             >
               <Search size={16} strokeWidth={1.75} />
               <span className="flex-1 text-left">Search</span>
-              <span className="text-xs font-mono text-white/30 hidden md:block">⌘K</span>
+              <span className="text-xs text-white/60 hidden md:block">⌘K</span>
             </button>
 
             {/* Saved (signed-in only) */}
             <SignedIn>
-              <Link href="/saved" className="hidden md:flex items-center gap-1.5 text-white/60 hover:text-white text-sm px-3 py-2 transition-colors">
-                <span className="text-base">♡</span>
+              <Link href="/saved" className="hidden md:flex items-center gap-1.5 text-white/85 hover:text-white text-sm font-medium px-3 py-2 transition-colors">
+                <Heart size={16} strokeWidth={1.75} />
                 <span>Saved</span>
               </Link>
             </SignedIn>
@@ -427,7 +427,7 @@ export function Navbar() {
             </SignedIn>
             <SignedOut>
               <SignInButton>
-                <button className="hidden sm:block text-white/50 hover:text-white/80 text-sm transition-colors px-3 py-2">
+                <button className="hidden sm:block text-white/85 hover:text-white text-sm font-medium transition-colors px-3 py-2">
                   Sign in
                 </button>
               </SignInButton>
@@ -436,9 +436,9 @@ export function Navbar() {
             {/* Plan CTA */}
             <Link
               href="/plan"
-              className="btn-primary text-sm px-4 py-2 rounded-xl hidden md:flex items-center gap-2"
+              className="btn-primary text-sm px-4 py-2 rounded-sm hidden md:flex items-center gap-2 font-semibold uppercase tracking-[0.06em]"
             >
-              <span>✦</span>
+              <Sparkles size={15} strokeWidth={1.75} />
               Plan Trip
             </Link>
 
@@ -447,9 +447,9 @@ export function Navbar() {
               className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9"
               onClick={() => setMobileOpen(true)}
             >
-              <span className="w-5 h-0.5 bg-white/60 rounded-full" />
-              <span className="w-5 h-0.5 bg-white/60 rounded-full" />
-              <span className="w-3 h-0.5 bg-white/60 rounded-full self-start" />
+              <span className="w-5 h-0.5 bg-white" />
+              <span className="w-5 h-0.5 bg-white" />
+              <span className="w-3 h-0.5 bg-white self-start" />
             </button>
           </div>
         </div>
