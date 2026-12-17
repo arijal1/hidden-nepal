@@ -328,3 +328,10 @@ h5, h6 {
   body { background: white; color: black; }
   nav, footer, .no-print { display: none !important; }
 }
+
+/* ─── Motion (design stage 2) ─────────────────────────── */
+@keyframes flagWave { 0%,100% { transform: skewY(-4deg); } 50% { transform: skewY(5deg); } }
+.flag-wave { transform-box: view-box; animation: flagWave 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave { animation: none; }
+}

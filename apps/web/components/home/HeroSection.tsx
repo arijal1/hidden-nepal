@@ -30,67 +30,73 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(15,20,25,0.3) 0%, rgba(15,20,25,0.15) 35%, rgba(15,20,25,0.8) 100%)",
+            "linear-gradient(180deg, rgba(15,18,23,0.35) 0%, rgba(15,18,23,0.1) 30%, rgba(15,18,23,0.88) 100%)",
         }}
       />
 
-      {/* Content — centered modern */}
-      <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
-        <div
-          className="max-w-4xl"
-          style={{ animation: "fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.2s both" }}
+      {/* Content */}
+      <div className="relative h-full container flex flex-col justify-end pb-24 lg:pb-28">
+        {/* Prayer flags */}
+        <svg
+          className="absolute right-6 top-28 hidden md:block w-[260px] opacity-90"
+          viewBox="0 0 260 70"
+          aria-hidden="true"
         >
-          {/* Eyebrow tag */}
-          <div className="inline-flex items-center gap-3 mb-8">
-            <div className="h-px w-8 bg-brand-500" />
-            <span className="text-brand-400 text-[11px] font-mono tracking-[0.35em] uppercase">
-              नमस्ते · Welcome
-            </span>
-            <div className="h-px w-8 bg-brand-500" />
-          </div>
+          <path d="M2 14 Q130 44 258 10" stroke="#e8e2d4" strokeWidth="1.5" fill="none" />
+          {["#2b6cb0", "#f4f1ea", "#d7263d", "#2f8f5b", "#f2b33d"].map((c, i) => (
+            <rect
+              key={c}
+              x={20 + i * 46}
+              y={22 + (i === 2 ? 6 : i === 1 || i === 3 ? 3 : 0)}
+              width="34"
+              height="42"
+              fill={c}
+              className="flag-wave"
+              style={{ animationDelay: `${i * 0.3}s`, transformOrigin: `${20 + i * 46}px 20px` }}
+            />
+          ))}
+        </svg>
 
-          {/* Headline — big and confident */}
-          <h1
-            className="font-display text-white leading-[0.95] tracking-[-0.02em] mb-8"
-            style={{ fontSize: "clamp(3rem, 8vw, 6.5rem)" }}
-          >
-            Discover the Nepal<br />
-            <span className="italic text-brand-400 font-normal">few ever see.</span>
-          </h1>
-
-          {/* Punchy subhead */}
-          <p className="text-white/75 text-lg lg:text-xl font-light leading-relaxed max-w-xl mx-auto mb-12">
-            Hidden trails. Sacred lakes. Real Nepal — by locals, for explorers.
+        <div style={{ animation: "fadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.15s both" }}>
+          <p className="text-white/85 text-xs font-semibold tracking-[0.16em] mb-5">
+            HIDEOUT NEPAL · TRAVEL GUIDE
           </p>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap gap-3 items-center justify-center">
-            <Link
-              href="/destinations"
-              className="bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded-md font-medium text-sm tracking-wide transition-all inline-flex items-center gap-3 shadow-lg shadow-brand-500/20"
-            >
-              Begin exploring
-              <span className="text-base">→</span>
-            </Link>
-            <Link
-              href="/plan"
-              className="backdrop-blur-md bg-white/[0.08] border border-white/25 hover:border-white/50 hover:bg-white/[0.15] text-white/90 px-8 py-4 rounded-md font-medium text-sm tracking-wide transition-all"
-            >
-              Plan a trip
-            </Link>
-          </div>
+          <h1
+            className="font-display text-white leading-[0.98] tracking-[-0.02em] max-w-[11em]"
+            style={{ fontSize: "clamp(3rem, 8.4vw, 8rem)" }}
+          >
+            Nepal, off the main trail.
+          </h1>
         </div>
 
-        {/* Stats row — floating bottom */}
-        <div
-          className="absolute bottom-16 left-0 right-0 flex items-center justify-center gap-12 lg:gap-20"
-          style={{ animation: "fadeIn 1s ease-out 1.2s both" }}
+        <form
+          action="/search"
+          method="get"
+          className="mt-8 flex w-full max-w-[640px]"
+          style={{ animation: "fadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.5s both" }}
         >
-          <Stat number={String(destinationCount ?? 48)} label="Destinations" />
-          <div className="h-10 w-px bg-white/15" />
-          <Stat number={String(trekCount ?? 20)} label="Curated Treks" />
-          <div className="h-10 w-px bg-white/15" />
-          <Stat number="7" label="Provinces" />
+          <label htmlFor="hero-q" className="sr-only">Search a lake, trek or festival</label>
+          <input
+            id="hero-q"
+            name="q"
+            type="search"
+            placeholder="Search a lake, trek or festival"
+            className="min-h-[56px] flex-1 min-w-0 bg-white px-5 text-base-950 placeholder:text-base-500 outline-none rounded-l-sm"
+          />
+          <button type="submit" className="min-h-[56px] bg-brand-500 hover:bg-brand-600 text-white px-7 font-semibold rounded-r-sm transition-colors">
+            Search
+          </button>
+        </form>
+
+        <div
+          className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/90"
+          style={{ animation: "fadeIn 1s ease-out 0.9s both" }}
+        >
+          <Link href="/explore" className="font-semibold underline underline-offset-4 decoration-2 hover:text-brand-400">Open the map →</Link>
+          <Link href="/plan" className="font-semibold underline underline-offset-4 decoration-2 hover:text-brand-400">Plan a trip →</Link>
+          <span className="text-sm text-white/65">
+            {destinationCount ?? 48} destinations · {trekCount ?? 20} treks · 7 provinces
+          </span>
         </div>
       </div>
 
@@ -102,16 +108,5 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
         <div className="w-px h-8 bg-gradient-to-b from-white/40 to-transparent animate-pulse" />
       </div>
     </section>
-  );
-}
-
-function Stat({ number, label }: { number: string; label: string }) {
-  return (
-    <div className="text-center">
-      <div className="font-display text-white text-3xl lg:text-4xl">{number}</div>
-      <div className="text-white/45 text-[10px] font-mono tracking-widest uppercase mt-1">
-        {label}
-      </div>
-    </div>
   );
 }
