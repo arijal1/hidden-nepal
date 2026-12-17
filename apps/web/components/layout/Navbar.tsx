@@ -95,7 +95,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="absolute top-full right-0 mt-3 w-[420px] max-w-[calc(100vw-2rem)] z-50"
     >
-      <form onSubmit={handleSubmit} className="bg-[#0f1419] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-brand-500/5">
+      <form onSubmit={handleSubmit} className="bg-[#0f1217] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-brand-500/5">
         <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/[0.06]">
           <Search size={20} strokeWidth={1.75} className="text-brand-400 shrink-0" />
           <input
@@ -325,7 +325,7 @@ export function Navbar() {
       {/* Prayer flag accent strip */}
       <div className="fixed top-0 left-0 right-0 z-[60] flex h-[3px] pointer-events-none">
         <div className="flex-1 bg-[#2a5d8f]" />
-        <div className="flex-1 bg-[#f7f1e5]" />
+        <div className="flex-1 bg-[#f3f0ea]" />
         <div className="flex-1 bg-[#c84630]" />
         <div className="flex-1 bg-[#4a7c4e]" />
         <div className="flex-1 bg-[#e9a829]" />

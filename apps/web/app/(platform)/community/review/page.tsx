@@ -106,7 +106,7 @@ function WriteReviewInner() {
                   onMouseLeave={() => setHoverRating(0)}
                   onClick={() => setRating(star)}
                   className="text-3xl transition-transform hover:scale-110"
-                  style={{ color: star <= (hoverRating || rating) ? "#f4a261" : "rgba(255,255,255,0.15)" }}
+                  style={{ color: star <= (hoverRating || rating) ? "#f2b33d" : "rgba(255,255,255,0.15)" }}
                 >
                   ★
                 </button>

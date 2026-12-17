@@ -62,13 +62,13 @@ export const difficultyConfig: Record<
   },
   moderate: {
     label: "Moderate",
-    color: "#f4a261",
+    color: "#f2b33d",
     bg: "rgba(244,162,97,0.1)",
     border: "rgba(244,162,97,0.25)",
   },
   strenuous: {
     label: "Strenuous",
-    color: "#e76f51",
+    color: "#e0a022",
     bg: "rgba(231,111,81,0.1)",
     border: "rgba(231,111,81,0.25)",
   },
@@ -115,13 +115,13 @@ export const alertConfig: Record<
     icon: "ℹ",
   },
   warning: {
-    color: "#f4a261",
+    color: "#f2b33d",
     bg: "rgba(244,162,97,0.08)",
     border: "rgba(244,162,97,0.2)",
     icon: "⚠",
   },
   critical: {
-    color: "#e76f51",
+    color: "#e0a022",
     bg: "rgba(231,111,81,0.1)",
     border: "rgba(231,111,81,0.3)",
     icon: "🚨",

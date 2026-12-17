@@ -18,25 +18,25 @@ const config: Config = {
       colors: {
         // Brand — Saffron orange (Nepal warmth)
         brand: {
-          50: "#fef3eb",
-          100: "#fce0c8",
-          200: "#f8c195",
-          300: "#f0a065",
-          400: "#e89968",
-          500: "#d97a3a",
-          600: "#b8501c",
-          700: "#963f12",
-          800: "#73310f",
-          900: "#54240b",
-          950: "#2d1407",
+          50: "#fff0f0",
+          100: "#ffdcdc",
+          200: "#ffbcbc",
+          300: "#ff9a9a",
+          400: "#ff7b7b",
+          500: "#c8283c",
+          600: "#b8152a",
+          700: "#8f1020",
+          800: "#6b0c18",
+          900: "#4a0811",
+          950: "#2a0409",
         },
         // Navy — Deep blue (from logo)
         navy: {
-          400: "#4a6fa5",
-          500: "#1e2942",
-          600: "#181f33",
-          700: "#14172a",
-          900: "#0a0e1a",
+          400: "#3d6aa8",
+          500: "#10294b",
+          600: "#0c1f3a",
+          700: "#0a1830",
+          900: "#060d1a",
         },
         // Prayer flag accents
         flag: {
@@ -47,16 +47,16 @@ const config: Config = {
         },
         // Gold — Himalayan warmth
         gold: {
-          50: "#fff8f0",
-          100: "#ffecd9",
-          200: "#ffd4a8",
-          300: "#ffb571",
-          400: "#f4a261",
-          500: "#e76f51",
-          600: "#c44b2b",
-          700: "#a03820",
-          800: "#822e1c",
-          900: "#6b271b",
+          50: "#fffaf0",
+          100: "#fff1d6",
+          200: "#fde3a8",
+          300: "#f9cf6e",
+          400: "#f2b33d",
+          500: "#e0a022",
+          600: "#b97f12",
+          700: "#926210",
+          800: "#6e4a0e",
+          900: "#4e350c",
         },
         // Sky — altitude blue
         sky: {
@@ -73,17 +73,17 @@ const config: Config = {
         },
         // Base
         base: {
-          50: "#f7f1e5",
-          100: "#ece4d3",
-          200: "#d4cab4",
-          300: "#a89e85",
-          400: "#7d745f",
-          500: "#5c5644",
-          600: "#454033",
-          700: "#332f26",
-          800: "#22201c",
-          900: "#161b22",
-          950: "#0f1419",
+          50: "#f3f0ea",
+          100: "#e4e0d8",
+          200: "#c9c5bd",
+          300: "#a3a8b1",
+          400: "#8a909b",
+          500: "#646a75",
+          600: "#2b323d",
+          700: "#232a33",
+          800: "#1c2129",
+          900: "#171b22",
+          950: "#0f1217",
         },
         // Glass system
         glass: {
@@ -94,11 +94,11 @@ const config: Config = {
       },
 
       fontFamily: {
-        display: ["var(--font-cormorant)", "Palatino Linotype", "serif"],
-        body: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-lora)", "Georgia", "serif"],
+        body: ["var(--font-fira)", "system-ui", "sans-serif"],
         mono: ["var(--font-dm-mono)", "Courier New", "monospace"],
         nepali: ["var(--font-mukta)", "sans-serif"],
-        bricolage: ["var(--font-bricolage)", "system-ui", "sans-serif"],
+        bricolage: ["var(--font-fira)", "system-ui", "sans-serif"],
       },
 
       fontSize: {
@@ -113,8 +113,8 @@ const config: Config = {
         "hero-gradient": "linear-gradient(to bottom, rgba(10,15,10,0.2) 0%, rgba(10,15,10,0.1) 40%, rgba(10,15,10,0.75) 80%, rgba(10,15,10,1) 100%)",
         "card-gradient": "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
         "glass-gradient": "linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03))",
-        "brand-gradient": "linear-gradient(135deg, #b8501c, #e89968)",
-        "gold-gradient": "linear-gradient(135deg, #e76f51, #f4a261)",
+        "brand-gradient": "linear-gradient(135deg, #b8152a, #ff7b7b)",
+        "gold-gradient": "linear-gradient(135deg, #e0a022, #f2b33d)",
         "aurora": "radial-gradient(ellipse at 50% 50%, rgba(45,106,79,0.15), transparent 70%)",
       },
 
@@ -166,8 +166,17 @@ const config: Config = {
       },
 
       borderRadius: {
-        "4xl": "2rem",
-        "5xl": "2.5rem",
+        none: "0",
+        sm: "1px",
+        DEFAULT: "2px",
+        md: "2px",
+        lg: "3px",
+        xl: "4px",
+        "2xl": "4px",
+        "3xl": "6px",
+        "4xl": "8px",
+        "5xl": "8px",
+        full: "9999px",
       },
 
       backdropBlur: {

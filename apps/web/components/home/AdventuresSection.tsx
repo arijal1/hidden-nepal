@@ -24,7 +24,7 @@ const TYPE_COLORS: Record<string, string> = {
   wildlife: "#7d745f",
   climbing: "#9a8f80",
   kayaking: "#2a5d8f",
-  zipline: "#d97a3a",
+  zipline: "#c8283c",
   canyoning: "#4a7c4e",
 };
 
@@ -55,7 +55,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
 
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {adventures.map((adv) => {
-            const accent = TYPE_COLORS[adv.type] ?? "#d97a3a";
+            const accent = TYPE_COLORS[adv.type] ?? "#c8283c";
             return (
               <StaggerItem key={adv.id}>
                 <Link

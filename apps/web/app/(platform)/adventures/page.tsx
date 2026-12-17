@@ -27,7 +27,7 @@ const TYPE_LABELS: Record<string, string> = {
 const TYPE_COLORS: Record<string, string> = {
   rafting: "#2a5d8f", paragliding: "#e9a829", bungee: "#c84630",
   mtb: "#4a7c4e", heli: "#4a6fa5", wildlife: "#7d745f",
-  climbing: "#9a8f80", zipline: "#d97a3a",
+  climbing: "#9a8f80", zipline: "#c8283c",
 };
 
 export default async function AdventuresPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
@@ -68,7 +68,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
         ) : (
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {adventures.map(adv => {
-              const accent = TYPE_COLORS[adv.type] ?? "#d97a3a";
+              const accent = TYPE_COLORS[adv.type] ?? "#c8283c";
               return (
                 <StaggerItem key={adv.id}>
                   <Link href={`/adventures/${adv.slug}`} className="group block rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">

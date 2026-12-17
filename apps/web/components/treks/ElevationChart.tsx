@@ -87,7 +87,7 @@ export function ElevationChart({ profile }: ElevationChartProps) {
       // Dot
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#f4a261";
+      ctx.fillStyle = "#f2b33d";
       ctx.fill();
       // Label
       ctx.fillStyle = "rgba(255,255,255,0.5)";

@@ -18,7 +18,7 @@ const PILLARS = [
     nepali: "हिन्दू तीर्थ",
     description: "Pashupatinath, Muktinath, Janakpur — Nepal is home to some of Hinduism's most sacred sites.",
     icon: "ॐ",
-    color: "#d97a3a",
+    color: "#c8283c",
     examples: ["Pashupatinath Temple", "Muktinath", "Janaki Mandir, Janakpur", "Manakamana"],
   },
   {

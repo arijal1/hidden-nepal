@@ -133,7 +133,7 @@ function StepBudget() {
           type="range" min={300} max={6000} step={50} value={input.budgetUsd}
           onChange={(e) => setBudget(+e.target.value)}
           className="w-full h-1.5 rounded-full cursor-pointer accent-gold-400"
-          style={{ background: `linear-gradient(to right, #f4a261 0%, #f4a261 ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) 100%)` }}
+          style={{ background: `linear-gradient(to right, #f2b33d 0%, #f2b33d ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) 100%)` }}
         />
         <p className="text-white/25 text-xs mt-2">Excludes international flights. Per person estimate.</p>
       </div>

@@ -61,7 +61,7 @@ export function TrekRouteMap({ route }: { route: TrekRoute }) {
           type: "line",
           source: "route",
           paint: {
-            "line-color": "#d97a3a",
+            "line-color": "#c8283c",
             "line-width": 4,
             "line-opacity": 0.9,
           },
@@ -72,7 +72,7 @@ export function TrekRouteMap({ route }: { route: TrekRoute }) {
           type: "line",
           source: "route",
           paint: {
-            "line-color": "#d97a3a",
+            "line-color": "#c8283c",
             "line-width": 12,
             "line-opacity": 0.25,
             "line-blur": 4,
@@ -90,10 +90,10 @@ export function TrekRouteMap({ route }: { route: TrekRoute }) {
           el.style.cssText = `
             width: ${isFirst || isLast || isHighlight ? "26px" : "18px"};
             height: ${isFirst || isLast || isHighlight ? "26px" : "18px"};
-            background: ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#d97a3a"};
-            border: 3px solid #0f1419;
+            background: ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
+            border: 3px solid #0f1217;
             border-radius: 50%;
-            box-shadow: 0 0 0 2px ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#d97a3a"};
+            box-shadow: 0 0 0 2px ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
             cursor: pointer;
           `;
 
