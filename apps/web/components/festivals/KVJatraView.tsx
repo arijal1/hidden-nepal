@@ -34,15 +34,15 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
         <div className="absolute inset-0 bg-gradient-to-br from-brand-500/[0.08] via-transparent to-transparent pointer-events-none" />
         <div className="container max-w-[1100px] mx-auto relative">
           <AnimatedSection>
-            <Link href="/festivals" className="text-white/40 hover:text-white text-xs font-mono mb-4 inline-block">← All festivals</Link>
+            <Link href="/festivals" className="text-white/75 hover:text-white text-xs font-semibold tracking-wider uppercase mb-5 inline-block">← All festivals</Link>
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Kathmandu Valley</span>
+              <span className="text-brand-400 text-xs font-semibold tracking-[0.2em] uppercase">Kathmandu Valley</span>
               <div className="h-px w-16 bg-brand-500/60" />
             </div>
-            <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 6.5vw, 5.5rem)" }}>
+            <h1 className="font-display font-bold text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 6.5vw, 5.5rem)" }}>
               The Valley<br /><span className="italic text-brand-400 font-normal">never stops celebrating.</span>
             </h1>
-            <p className="text-white/55 text-base md:text-lg font-light mt-6 leading-relaxed max-w-3xl">
+            <p className="text-white/85 text-base md:text-lg font-light mt-6 leading-relaxed max-w-3xl">
               In a square of land 30 km across — Kathmandu, Patan, Bhaktapur, Kirtipur — sit four ancient kingdoms with their own calendars, chariots, masked dances, and a Living Goddess. More festivals than most countries fit into a single year.
             </p>
           </AnimatedSection>
@@ -52,7 +52,7 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
       <div className="container max-w-[1100px] mx-auto px-5 py-14 space-y-16">
         {/* Cultural overview */}
         <AnimatedSection>
-          <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-5">What you need to know</h2>
+          <h2 className="text-white text-xs font-semibold uppercase tracking-[0.18em] mb-5 pb-3 border-b-2 border-brand-500"><span className="text-brand-400 mr-2">01 ·</span>What you need to know</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <Card title="Newar culture" body="The valley's indigenous Newar people built the festival calendar over centuries — Hindu and Buddhist traditions intertwined into something neither religion has elsewhere." />
             <Card title="The Living Goddess" body="The Kumari is a pre-pubescent girl selected as the living incarnation of the goddess Taleju. She appears publicly during Indra Jatra in a chariot procession." />
@@ -62,29 +62,29 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
 
         {/* By city */}
         <AnimatedSection>
-          <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-5">By city</h2>
+          <h2 className="text-white text-xs font-semibold uppercase tracking-[0.18em] mb-5 pb-3 border-b-2 border-brand-500"><span className="text-brand-400 mr-2">02 ·</span>By city</h2>
           <div className="space-y-6">
             {CITIES.map((city) => {
               const cityFestivals = byCity[city.id];
               if (cityFestivals.length === 0) return null;
               return (
-                <div key={city.id} className="bg-base-900 border border-white/[0.06] rounded-2xl p-6 md:p-8">
+                <div key={city.id} className="bg-base-900 border border-white/20 rounded-sm p-6 md:p-8">
                   <div className="flex items-baseline justify-between mb-4 flex-wrap gap-2">
                     <div>
                       <h3 className="text-white font-display text-3xl">{city.label}</h3>
-                      <p className="text-white/40 text-xs font-mono mt-1">{city.note}</p>
+                      <p className="text-white/75 text-xs mt-1">{city.note}</p>
                     </div>
-                    <span className="text-brand-400 text-xs font-mono">{cityFestivals.length} festivals</span>
+                    <span className="text-brand-400 text-xs font-semibold">{cityFestivals.length} festivals</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {cityFestivals.map((f) => (
-                      <Link key={f.id} href={`/festivals/${f.slug}`} className="flex items-start gap-3 p-3 rounded-lg hover:bg-white/[0.03] transition-all group">
-                        <div className="text-brand-400/60 text-xs font-mono mt-1 whitespace-nowrap">
+                      <Link key={f.id} href={`/festivals/${f.slug}`} className="flex items-start gap-3 p-3 rounded-sm hover:bg-white/[0.03] transition-all group">
+                        <div className="text-brand-400 text-xs font-semibold mt-1 whitespace-nowrap">
                           {f.startDate && new Date(f.startDate).toLocaleDateString("en-US", { month: "short" })}
                         </div>
                         <div className="flex-1">
                           <p className="text-white text-sm font-medium group-hover:text-brand-400 transition-colors">{f.name}</p>
-                          <p className="text-white/50 text-xs leading-relaxed">{f.tagline ?? f.description}</p>
+                          <p className="text-white/85 text-xs leading-relaxed">{f.tagline ?? f.description}</p>
                         </div>
                       </Link>
                     ))}
@@ -97,22 +97,22 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
 
         {/* Annual timeline */}
         <AnimatedSection>
-          <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-5">Annual timeline</h2>
-          <div className="bg-base-900 border border-white/[0.06] rounded-2xl p-6">
+          <h2 className="text-white text-xs font-semibold uppercase tracking-[0.18em] mb-5 pb-3 border-b-2 border-brand-500"><span className="text-brand-400 mr-2">03 ·</span>Annual timeline</h2>
+          <div className="bg-base-900 border border-white/20 rounded-sm p-6">
             <div className="space-y-2">
               {timeline.map((f) => (
-                <Link key={f.id} href={`/festivals/${f.slug}`} className="flex items-start gap-4 p-3 rounded-lg hover:bg-white/[0.03] border-b border-white/[0.03] last:border-0 transition-all group">
-                  <div className="text-brand-400/60 text-xs font-mono mt-1 w-20 whitespace-nowrap">
+                <Link key={f.id} href={`/festivals/${f.slug}`} className="flex items-start gap-4 p-3 rounded-sm hover:bg-white/[0.03] border-b border-white/[0.03] last:border-0 transition-all group">
+                  <div className="text-brand-400 text-xs font-semibold mt-1 w-20 whitespace-nowrap">
                     {f.startDate && new Date(f.startDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <p className="text-white text-sm font-medium group-hover:text-brand-400 transition-colors">{f.name}</p>
-                      {f.isJatra && <span className="text-[9px] text-amber-400 font-mono">JATRA</span>}
+                      {f.isJatra && <span className="text-[10px] text-gold-400 font-semibold">JATRA</span>}
                     </div>
-                    <p className="text-white/50 text-xs">{f.cities.join(" · ")}</p>
+                    <p className="text-white/85 text-xs">{f.cities.join(" · ")}</p>
                   </div>
-                  <span className="text-white/30 text-xs">→</span>
+                  <span className="text-white/85 text-xs">→</span>
                 </Link>
               ))}
             </div>
@@ -134,7 +134,7 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
 
         {/* Best viewing spots / tips */}
         <AnimatedSection>
-          <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-5">Tips for visitors</h2>
+          <h2 className="text-white text-xs font-semibold uppercase tracking-[0.18em] mb-5 pb-3 border-b-2 border-brand-500"><span className="text-brand-400 mr-2">04 ·</span>Tips for visitors</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Card title="When to come" body="Autumn (September–November) is peak festival season — Indra Jatra, Dashain, Tihar back to back. Spring (April) for Bisket Jatra and Seto Machhindranath." />
             <Card title="Where to stay" body="Stay in Patan or Bhaktapur, not just Thamel. You'll wake up to festival processions on your street rather than chasing them across town." />
@@ -149,9 +149,9 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
 
 function Card({ title, body }: { title: string; body: string }) {
   return (
-    <div className="bg-base-900 border border-white/[0.06] rounded-xl p-5">
+    <div className="bg-base-900 border border-white/20 rounded-sm p-5">
       <p className="text-white font-medium mb-2">{title}</p>
-      <p className="text-white/65 text-sm leading-relaxed">{body}</p>
+      <p className="text-white/85 text-sm leading-relaxed">{body}</p>
     </div>
   );
 }
