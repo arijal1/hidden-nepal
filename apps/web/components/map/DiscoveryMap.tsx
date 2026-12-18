@@ -1,9 +1,9 @@
 "use client";
 import "mapbox-gl/dist/mapbox-gl.css";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
+import { LayoutGrid, Droplets, Footprints, Sparkles, Building2, Landmark, Mountain, Compass, Box, Map as MapIcon, RotateCcw, ArrowUpRight, type LucideIcon } from "lucide-react";
 import type { MapMarkerData } from "@/types";
 import { MapSearchBar } from "./MapSearchBar";
 
@@ -13,16 +13,28 @@ interface DiscoveryMapProps {
   showFilters?: boolean;
 }
 
-const CATEGORIES = [
-  { value: "all", label: "All", icon: "◈" },
-  { value: "lake", label: "Lakes", icon: "💧" },
-  { value: "trek", label: "Treks", icon: "🥾" },
-  { value: "hidden_gem", label: "Hidden Gems", icon: "✦" },
-  { value: "city", label: "Cities", icon: "🌆" },
-  { value: "cultural", label: "Cultural", icon: "🛕" },
-  { value: "viewpoint", label: "Viewpoints", icon: "🏔️" },
-  { value: "adventure", label: "Adventures", icon: "🪂" },
+const CATEGORIES: { value: string; label: string; Icon: LucideIcon }[] = [
+  { value: "all", label: "All", Icon: LayoutGrid },
+  { value: "lake", label: "Lakes", Icon: Droplets },
+  { value: "trek", label: "Treks", Icon: Footprints },
+  { value: "hidden_gem", label: "Hidden Gems", Icon: Sparkles },
+  { value: "city", label: "Cities", Icon: Building2 },
+  { value: "cultural", label: "Cultural", Icon: Landmark },
+  { value: "viewpoint", label: "Viewpoints", Icon: Mountain },
+  { value: "adventure", label: "Adventures", Icon: Compass },
 ];
+
+const TYPE_COLORS: Record<string, string> = {
+  hidden_gem: "#f2b33d",
+  lake: "#7dd3fc",
+  trek: "#ff7b7b",
+  adventure: "#c084fc",
+  festival: "#f472b6",
+  city: "#cbd5e1",
+  cultural: "#c4b5fd",
+  viewpoint: "#60a5fa",
+};
+const DEFAULT_COLOR = "#ff7b7b";
 
 export function DiscoveryMap({
   markers,
@@ -32,16 +44,17 @@ export function DiscoveryMap({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const popupRef = useRef<any>(null);
+  const openPopupRef = useRef<((c: [number, number], p: any) => void) | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedMarker, setSelectedMarker] = useState<MapMarkerData | null>(null);
 
   // Filter markers
-  const filtered = markers.filter((m) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "hidden_gem") return m.type === "hidden_gem";
-    return m.type === activeFilter;
-  });
+  const filtered = useMemo(
+    () => markers.filter((m) => activeFilter === "all" || m.type === activeFilter),
+    [markers, activeFilter]
+  );
 
   // Initialize map
   useEffect(() => {
@@ -105,8 +118,8 @@ export function DiscoveryMap({
           paint: {
             "circle-color": [
               "step", ["get", "point_count"],
-              "#2d6a4f", 5,
-              "#52b788", 10,
+              "#c8283c", 5,
+              "#e0602a", 10,
               "#f2b33d",
             ],
             "circle-radius": [
@@ -115,7 +128,7 @@ export function DiscoveryMap({
             ],
             "circle-opacity": 0.85,
             "circle-stroke-width": 2,
-            "circle-stroke-color": "rgba(255,255,255,0.3)",
+            "circle-stroke-color": "rgba(255,255,255,0.7)",
           },
         });
 
@@ -130,7 +143,7 @@ export function DiscoveryMap({
             "text-font": ["DIN Offc Pro Medium", "Arial Unicode MS Bold"],
             "text-size": 13,
           },
-          paint: { "text-color": "#fff" },
+          paint: { "text-color": ["step", ["get", "point_count"], "#fff", 10, "#14161a"] },
         });
 
         // ── Individual markers ───────────────────────
@@ -143,19 +156,19 @@ export function DiscoveryMap({
             "circle-color": [
               "match", ["get", "markerType"],
               "hidden_gem", "#f2b33d",
-              "lake", "#90e0ef",
-              "trek", "#52b788",
+              "lake", "#7dd3fc",
+              "trek", "#ff7b7b",
               "adventure", "#c084fc",
-              "festival", "#fb7185",
-              "city", "#fbbf24",
-              "cultural", "#a78bfa",
+              "festival", "#f472b6",
+              "city", "#cbd5e1",
+              "cultural", "#c4b5fd",
               "viewpoint", "#60a5fa",
-              "#52b788",
+              "#ff7b7b",
             ],
             "circle-radius": [
               "interpolate", ["linear"], ["zoom"],
-              6, 6,
-              12, 10,
+              6, 7,
+              12, 11,
             ],
             "circle-stroke-width": 2,
             "circle-stroke-color": "rgba(255,255,255,0.8)",
@@ -180,8 +193,8 @@ export function DiscoveryMap({
           },
           paint: {
             "text-color": "#fff",
-            "text-halo-color": "rgba(0,0,0,0.7)",
-            "text-halo-width": 1,
+            "text-halo-color": "rgba(15,18,23,0.9)",
+            "text-halo-width": 1.5,
             "text-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 1],
           },
         });
@@ -200,17 +213,9 @@ export function DiscoveryMap({
         });
 
         // ── Individual marker click → popup ──────────
-        map.on("click", "unclustered-point", (e: any) => {
-          const feature = e.features?.[0];
-          if (!feature) return;
-
-          const { coordinates } = feature.geometry;
-          const props = feature.properties;
-
-          // Close existing popup
+        const openPopup = (coordinates: [number, number], props: any) => {
           if (popupRef.current) popupRef.current.remove();
-
-          const popup = new mapboxgl.Popup({
+          popupRef.current = new mapboxgl.Popup({
             offset: 20,
             closeButton: true,
             maxWidth: "300px",
@@ -219,8 +224,14 @@ export function DiscoveryMap({
             .setLngLat(coordinates)
             .setHTML(buildPopupHTML(props))
             .addTo(map);
+        };
+        openPopupRef.current = openPopup;
 
-          popupRef.current = popup;
+        map.on("click", "unclustered-point", (e: any) => {
+          const feature = e.features?.[0];
+          if (!feature) return;
+          openPopup(feature.geometry.coordinates, feature.properties);
+          setActiveId(feature.properties.id);
         });
 
         // ── Cursor changes ───────────────────────────
@@ -249,107 +260,123 @@ export function DiscoveryMap({
     setActiveFilter(cat);
   }, []);
 
+  const focusMarker = useCallback((m: MapMarkerData) => {
+    const map = mapRef.current;
+    if (!map || !m.coordinates) return;
+    setActiveId(m.id);
+    map.flyTo({ center: [m.coordinates.lng, m.coordinates.lat], zoom: 11, pitch: 50, speed: 1.2, essential: true });
+    openPopupRef.current?.([m.coordinates.lng, m.coordinates.lat], {
+      id: m.id, name: m.label, slug: m.slug, markerType: m.type, coverImageUrl: m.coverImageUrl ?? "",
+    });
+  }, []);
+
+  const listItems = filtered.filter((m) => m.coordinates && m.coordinates.lng != null && m.coordinates.lat != null);
+
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-white/[0.07]" style={{ height }}>
-      {/* Loading skeleton */}
-      {!loaded && (
-        <div className="absolute inset-0 skeleton flex items-center justify-center z-10">
-          <div className="text-center">
-            <div className="w-8 h-8 border-2 border-white/20 border-t-brand-400 rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-white/30 text-sm font-mono">Loading map…</p>
-          </div>
+    <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] border-2 border-white/25 rounded-sm overflow-hidden bg-base-950" style={{ ["--map-h" as any]: `${height}px` }}>
+      {/* List panel (synced with filters and map) */}
+      <aside className="order-2 lg:order-1 flex flex-col border-t-2 lg:border-t-0 lg:border-r-2 border-white/25 h-[360px] lg:h-[var(--map-h)]">
+        <div className="px-4 py-3 border-b border-white/20 flex items-baseline justify-between">
+          <p className="text-white text-xs font-semibold uppercase tracking-[0.16em]">{listItems.length} places</p>
+          <p className="text-white/70 text-xs">{activeFilter === "all" ? "All categories" : CATEGORIES.find((c) => c.value === activeFilter)?.label}</p>
         </div>
-      )}
+        <ul className="flex-1 overflow-y-auto divide-y divide-white/10">
+          {listItems.map((m) => {
+            const color = TYPE_COLORS[m.type as string] ?? DEFAULT_COLOR;
+            const on = activeId === m.id;
+            return (
+              <li key={m.id}>
+                <button
+                  onClick={() => focusMarker(m)}
+                  className={`w-full text-left flex items-center gap-3 px-4 py-3 transition-colors ${on ? "bg-white/10 border-l-4 border-brand-400 pl-3" : "hover:bg-white/[0.06] border-l-4 border-transparent pl-3"}`}
+                >
+                  <span className="w-2.5 h-2.5 shrink-0 rounded-full" style={{ background: color }} />
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-white text-sm font-semibold truncate">{m.label}</span>
+                    <span className="block text-white/70 text-xs capitalize">{String(m.type).replace("_", " ")}</span>
+                  </span>
+                  <ArrowUpRight size={16} strokeWidth={1.75} className="text-white/60 shrink-0" />
+                </button>
+              </li>
+            );
+          })}
+          {listItems.length === 0 && <li className="px-4 py-6 text-white/75 text-sm">Nothing in this category yet.</li>}
+        </ul>
+      </aside>
 
-      {/* Map container */}
-      <div ref={mapContainerRef} className="w-full h-full" />
+      {/* Map */}
+      <div className="order-1 lg:order-2 relative h-[460px] lg:h-[var(--map-h)]">
+        {!loaded && (
+          <div className="absolute inset-0 skeleton flex items-center justify-center z-10">
+            <div className="text-center">
+              <div className="w-8 h-8 border-2 border-white/20 border-t-brand-400 rounded-full animate-spin mx-auto mb-3" />
+              <p className="text-white/75 text-sm">Loading map…</p>
+            </div>
+          </div>
+        )}
 
-      {/* Search bar */}
-      <MapSearchBar
-        onSelect={(lat, lng, name) => {
-          if (mapRef.current) {
-            mapRef.current.flyTo({
-              center: [lng, lat],
-              zoom: 11,
-              pitch: 50,
-              speed: 1.2,
-              essential: true,
-            });
-          }
-        }}
-      />
+        <div ref={mapContainerRef} className="w-full h-full" />
 
-      {/* Category filter pills */}
-      {showFilters && (
-        <div className="absolute top-4 left-4 flex gap-2 flex-wrap max-w-[calc(100%-120px)] z-10">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => handleFilter(cat.value)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
-                activeFilter === cat.value
-                  ? "bg-brand-500 text-white border border-brand-400/50"
-                  : "glass-card text-white/55 hover:text-white/80 border-white/[0.1]"
-              }`}
-            >
-              <span>{cat.icon}</span>
-              {cat.label}
+        <MapSearchBar
+          onSelect={(lat, lng) => {
+            mapRef.current?.flyTo({ center: [lng, lat], zoom: 11, pitch: 50, speed: 1.2, essential: true });
+          }}
+        />
+
+        {showFilters && (
+          <div className="absolute top-4 left-4 right-16 z-10 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+            {CATEGORIES.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                onClick={() => { setActiveFilter(value); setActiveId(null); popupRef.current?.remove(); }}
+                className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                  activeFilter === value
+                    ? "bg-brand-500 text-white border border-brand-400"
+                    : "bg-base-950/90 text-white/90 hover:text-white hover:bg-base-900 border border-white/30"
+                }`}
+              >
+                <Icon size={14} strokeWidth={1.9} />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="absolute top-4 right-4 flex flex-col gap-1.5 z-10">
+          {[
+            { t: "3D view", I: Box, f: () => mapRef.current?.easeTo({ pitch: 45, bearing: 0 }) },
+            { t: "Top view", I: MapIcon, f: () => mapRef.current?.easeTo({ pitch: 0, bearing: 0 }) },
+            { t: "Reset", I: RotateCcw, f: () => mapRef.current?.easeTo({ center: [84.124, 28.394], zoom: 6.8, pitch: 45, bearing: 0 }) },
+          ].map(({ t, I, f }) => (
+            <button key={t} onClick={f} title={t} aria-label={t}
+              className="w-9 h-9 flex items-center justify-center rounded-sm bg-base-950/90 border border-white/30 text-white/90 hover:text-white hover:bg-base-900 transition-colors">
+              <I size={17} strokeWidth={1.9} />
             </button>
           ))}
         </div>
-      )}
 
-      {/* Map controls */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
-        <button
-          onClick={() => mapRef.current?.easeTo({ pitch: 45, bearing: 0 })}
-          className="glass-card w-9 h-9 flex items-center justify-center text-white/60 hover:text-white/90 text-xs font-mono transition-colors"
-          title="3D View"
-        >
-          3D
-        </button>
-        <button
-          onClick={() => mapRef.current?.easeTo({ pitch: 0, bearing: 0 })}
-          className="glass-card w-9 h-9 flex items-center justify-center text-white/60 hover:text-white/90 text-xs font-mono transition-colors"
-          title="Top View"
-        >
-          2D
-        </button>
-        <button
-          onClick={() => mapRef.current?.easeTo({ center: [84.124, 28.394], zoom: 6.8, pitch: 45 })}
-          className="glass-card w-9 h-9 flex items-center justify-center text-white/60 hover:text-white/90 text-sm transition-colors"
-          title="Reset"
-        >
-          ⌂
-        </button>
+        <div className="absolute bottom-4 left-4 bg-base-950/90 border border-white/30 rounded-sm px-3 py-2 text-xs font-semibold tracking-wide text-white/90 z-10">
+          {filtered.length} places · tap a marker or pick from the list
+        </div>
+
+        <style>{`
+          .hidden-nepal-popup .mapboxgl-popup-content {
+            background: #171b22 !important;
+            border: 2px solid rgba(255,255,255,0.35) !important;
+            border-top: 4px solid #c8283c !important;
+            border-radius: 2px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7) !important;
+          }
+          .hidden-nepal-popup .mapboxgl-popup-tip { display: none !important; }
+          .hidden-nepal-popup .mapboxgl-popup-close-button {
+            color: #fff !important; font-size: 20px !important; padding: 6px 10px !important; right: 2px !important; top: 2px !important;
+            background: rgba(15,18,23,0.7) !important; border-radius: 2px !important;
+          }
+          .hidden-nepal-popup .mapboxgl-popup-close-button:hover { background: #c8283c !important; }
+        `}</style>
       </div>
-
-      {/* Stats badge */}
-      <div className="absolute bottom-4 left-4 glass-card px-3 py-2 text-xs font-mono text-white/40 z-10">
-        {filtered.length} destinations · Click to explore
-      </div>
-
-      {/* Mapbox popup styles */}
-      <style>{`
-        .hidden-nepal-popup .mapboxgl-popup-content {
-          background: rgba(8,13,8,0.97) !important;
-          backdrop-filter: blur(24px) !important;
-          border: 1px solid rgba(255,255,255,0.12) !important;
-          border-radius: 16px !important;
-          padding: 0 !important;
-          overflow: hidden !important;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.7) !important;
-        }
-        .hidden-nepal-popup .mapboxgl-popup-tip { display: none !important; }
-        .hidden-nepal-popup .mapboxgl-popup-close-button {
-          color: rgba(255,255,255,0.4) !important;
-          font-size: 18px !important;
-          padding: 8px 12px !important;
-          right: 2px !important;
-          top: 2px !important;
-        }
-        .hidden-nepal-popup .mapboxgl-popup-close-button:hover { color: white !important; background: none !important; }
-      `}</style>
     </div>
   );
 }
@@ -379,44 +406,35 @@ function buildGeoJSON(markers: MapMarkerData[]) {
 }
 
 function buildPopupHTML(props: any): string {
-  const typeColors: Record<string, string> = {
-    hidden_gem: "#f2b33d",
-    lake: "#90e0ef",
-    trek: "#52b788",
-    city: "#fbbf24",
-    cultural: "#a78bfa",
-    viewpoint: "#60a5fa",
-    adventure: "#c084fc",
-    festival: "#fb7185",
-    default: "#52b788",
-  };
-  const color = typeColors[props.markerType] ?? typeColors.default;
-  const typeLabel = props.markerType?.replace("_", " ") ?? "destination";
+  const color = TYPE_COLORS[props.markerType] ?? DEFAULT_COLOR;
+  const typeLabel = String(props.markerType ?? "destination").replace("_", " ");
+  const esc = (v: any) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+  const name = esc(props.name);
+  const slug = encodeURIComponent(props.slug ?? "");
 
   return `
-    <div style="font-family:var(--font-fira),system-ui,sans-serif; min-width:240px;">
+    <div style="font-family:var(--font-fira),system-ui,sans-serif; min-width:250px;">
       ${props.coverImageUrl ? `
-        <div style="height:120px;overflow:hidden;border-radius:0;">
-          <img src="${props.coverImageUrl}" alt="${props.name}" style="width:100%;height:100%;object-fit:cover;" />
+        <div style="height:120px;overflow:hidden;">
+          <img src="${esc(props.coverImageUrl)}" alt="${name}" style="width:100%;height:100%;object-fit:cover;" />
         </div>
-      ` : `<div style="height:6px;background:linear-gradient(90deg,${color}cc,${color}30);"></div>`}
+      ` : `<div style="height:6px;background:${color};"></div>`}
       <div style="padding:14px 16px 16px;">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-          <span style="border:1px solid ${color}50;background:${color}15;color:${color};font-size:9px;font-family:'DM Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;">
-            ${typeLabel}
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+          <span style="border:1px solid ${color};color:${color};font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:2px 8px;border-radius:2px;">
+            ${esc(typeLabel)}
           </span>
-          ${props.markerType === "hidden_gem" ? `<span style="background:linear-gradient(135deg,#e0a022,#f2b33d);color:white;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:20px;">✦ Gem</span>` : ""}
         </div>
-        <h3 style="color:white;font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.2;">${props.name}</h3>
-        <div style="display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);">
-          <a href="/destinations/${props.slug}"
-            style="flex:1;padding:8px;border-radius:8px;background:linear-gradient(135deg,#2d6a4f,#52b788);border:none;color:white;font-size:12px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;display:block;">
+        <h3 style="color:#fff;font-family:var(--font-lora),serif;font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.2;">${name}</h3>
+        <div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);">
+          <a href="/destinations/${slug}"
+            style="flex:1;padding:9px;border-radius:2px;background:#c8283c;color:#fff;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-align:center;text-decoration:none;display:block;">
             Explore →
           </a>
-          <button
-            onclick="window.dispatchEvent(new CustomEvent('save-destination', {detail:'${props.slug}'}))"
-            style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;">
-            ♡
+          <button aria-label="Save"
+            onclick="window.dispatchEvent(new CustomEvent('save-destination', {detail:'${slug}'}))"
+            style="padding:8px 11px;border-radius:2px;background:transparent;border:1px solid rgba(255,255,255,0.45);color:#fff;cursor:pointer;display:flex;align-items:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </button>
         </div>
       </div>
