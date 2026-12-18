@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mountain, Wheat, Landmark, Mountain as Peaks, Flower2, Droplets, Trees, MapPin, List } from "lucide-react";
 import { getFeaturedDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
 import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -56,19 +57,19 @@ export default async function ExplorePage() {
 
   return (
     <div className="min-h-screen bg-base-950">
-      <section className="pt-10 pb-6 px-5 border-b border-white/[0.06]">
+      <section className="pt-10 pb-6 px-5 border-b-[3px] border-white/80">
         <div className="container max-w-[1200px] mx-auto">
           <AnimatedSection className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <p className="section-label mb-2">Explore</p>
-              <h1 className="text-display-md text-white">Discover Nepal on the map</h1>
-              <p className="text-white/35 text-sm mt-2 max-w-md">
+              <h1 className="text-display-md font-bold text-white">Discover Nepal on the map</h1>
+              <p className="text-white/80 text-sm mt-2 max-w-md">
                 Click any marker to explore. Clusters expand when you zoom in. Filter by category or province.
               </p>
             </div>
             <div className="flex gap-2">
-              <Link href="/destinations" className="btn-ghost text-sm px-4 py-2.5 rounded-xl">List view</Link>
-              <Link href="/nearby" className="btn-ghost text-sm px-4 py-2.5 rounded-xl">📍 Near me</Link>
+              <Link href="/destinations" className="btn-ghost text-sm px-4 py-2.5 rounded-sm inline-flex items-center gap-2"><List size={16} strokeWidth={1.9} />List view</Link>
+              <Link href="/nearby" className="btn-ghost text-sm px-4 py-2.5 rounded-sm inline-flex items-center gap-2"><MapPin size={16} strokeWidth={1.9} />Near me</Link>
             </div>
           </AnimatedSection>
         </div>
@@ -87,19 +88,19 @@ export default async function ExplorePage() {
           </AnimatedSection>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {[
-              { name:"Koshi", icon:"🏔️", highlight:"Everest" },
-              { name:"Madhesh", icon:"🌾", highlight:"Janakpur" },
-              { name:"Bagmati", icon:"🛕", highlight:"Kathmandu" },
-              { name:"Gandaki", icon:"⛰️", highlight:"Annapurna" },
-              { name:"Lumbini", icon:"☮️", highlight:"Buddha's birthplace" },
-              { name:"Karnali", icon:"💧", highlight:"Rara Lake" },
-              { name:"Sudurpashchim", icon:"🌿", highlight:"Khaptad" },
+              { name:"Koshi", Icon:Mountain, highlight:"Everest" },
+              { name:"Madhesh", Icon:Wheat, highlight:"Janakpur" },
+              { name:"Bagmati", Icon:Landmark, highlight:"Kathmandu" },
+              { name:"Gandaki", Icon:Peaks, highlight:"Annapurna" },
+              { name:"Lumbini", Icon:Flower2, highlight:"Buddha's birthplace" },
+              { name:"Karnali", Icon:Droplets, highlight:"Rara Lake" },
+              { name:"Sudurpashchim", Icon:Trees, highlight:"Khaptad" },
             ].map((prov) => (
               <Link key={prov.name} href={`/destinations?province=${prov.name}`}
                 className="glass-card p-4 text-center hover:-translate-y-1 hover:border-white/15 transition-all duration-300 group">
-                <span className="text-2xl block mb-2">{prov.icon}</span>
-                <p className="text-white/70 text-sm font-medium group-hover:text-white transition-colors">{prov.name}</p>
-                <p className="text-white/25 text-[10px] font-mono mt-0.5">{prov.highlight}</p>
+                <prov.Icon size={26} strokeWidth={1.6} className="mx-auto mb-2 text-brand-400" />
+                <p className="text-white text-sm font-semibold group-hover:text-white transition-colors">{prov.name}</p>
+                <p className="text-white/70 text-xs mt-0.5">{prov.highlight}</p>
               </Link>
             ))}
           </div>
