@@ -40,9 +40,9 @@ export default async function TreksPage({
             <p className="section-label mb-3">Trekking Routes</p>
             <h1 className="text-display-lg text-white mb-2">
               Nepal's trails<br />
-              <em className="italic text-white/35">from valley floor to glacier</em>
+              <em className="italic text-white/65">from valley floor to glacier</em>
             </h1>
-            <p className="text-white/40 text-sm max-w-md mt-3">
+            <p className="text-white/70 text-sm max-w-md mt-3">
               Every major route with elevation profiles, permit info, emergency contacts, and offline maps.
             </p>
           </AnimatedSection>
@@ -55,7 +55,7 @@ export default async function TreksPage({
                 className={`px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
                   active === d.value
                     ? "border-brand-500/50 bg-brand-500/10 text-brand-400"
-                    : "border-white/[0.08] bg-white/[0.03] text-white/50 hover:text-white/80"
+                    : "border-white/[0.08] bg-white/[0.03] text-white/75 hover:text-white/80"
                 }`}
               >
                 {d.label}
@@ -94,7 +94,7 @@ export default async function TreksPage({
                   <div>
                     <p className="text-white/80 text-sm font-medium">{permit.name}</p>
                     <p className="text-brand-400 text-xs font-mono mt-0.5">{permit.cost}</p>
-                    <p className="text-white/35 text-xs mt-1 leading-relaxed">{permit.desc}</p>
+                    <p className="text-white/65 text-xs mt-1 leading-relaxed">{permit.desc}</p>
                   </div>
                 </div>
               ))}
@@ -137,7 +137,7 @@ function TrekCard({ trek }: { trek: any }) {
           <Stat label="Distance" value={`${trek.distanceKm}km`} />
         </div>
         <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/[0.06]">
-          <span className="text-white/30 text-xs font-mono">
+          <span className="text-white/65 text-xs font-mono">
             {trek.permitRequired ? "🎫 Permit required" : "✓ No special permit"}
           </span>
           <span className="text-brand-400 text-sm group-hover:translate-x-1 transition-transform">→</span>
@@ -150,7 +150,7 @@ function TrekCard({ trek }: { trek: any }) {
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div>
-      <p className="text-white/25 text-[9px] font-mono uppercase tracking-wider">{label}</p>
+      <p className="text-white/65 text-[9px] font-mono uppercase tracking-wider">{label}</p>
       <p className="text-white/70 text-sm font-mono mt-0.5">{value}</p>
     </div>
   );

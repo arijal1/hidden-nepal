@@ -9,7 +9,7 @@ const STATUSES = [
   { value: "quoted", label: "Quoted", color: "border-purple-400/40 text-purple-400 hover:bg-purple-400/10" },
   { value: "won", label: "Won 🎉", color: "border-emerald-400/40 text-emerald-400 hover:bg-emerald-400/10" },
   { value: "lost", label: "Lost", color: "border-red-400/40 text-red-400 hover:bg-red-400/10" },
-  { value: "spam", label: "Spam", color: "border-white/20 text-white/40 hover:bg-white/[0.05]" },
+  { value: "spam", label: "Spam", color: "border-white/20 text-white/70 hover:bg-white/[0.05]" },
 ];
 
 export function InquiryStatusActions({ id, currentStatus }: { id: string; currentStatus: string }) {

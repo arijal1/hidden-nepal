@@ -36,7 +36,7 @@ export default async function AdminAdventuresPage({
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Adventures</h1>
-          <p className="text-white/35 text-sm mt-1">{count ?? 0} total</p>
+          <p className="text-white/65 text-sm mt-1">{count ?? 0} total</p>
         </div>
         <Link href="/admin/adventures/new" className="btn-primary text-sm px-5 py-2.5 rounded-xl">
           + Add Adventure
@@ -58,7 +58,7 @@ export default async function AdminAdventuresPage({
             className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
               sp.filter === f.value || (!sp.filter && !f.value)
                 ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-white/[0.08] text-white/40 hover:text-white/70"
+                : "border-white/[0.08] text-white/70 hover:text-white/70"
             }`}
           >
             {f.label}
@@ -71,7 +71,7 @@ export default async function AdminAdventuresPage({
           <thead>
             <tr className="border-b border-white/[0.07]">
               {["__bulk__", "Name", "Type", "Province", "Difficulty", "Price From", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
+                <th key={h} className="text-left px-4 py-3 text-white/65 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
@@ -82,15 +82,15 @@ export default async function AdminAdventuresPage({
                 <td className="px-4 py-3">
                   <div>
                     <p className="text-white/80 font-medium">{adv.name}</p>
-                    <p className="text-white/25 text-xs font-mono">{adv.slug}</p>
+                    <p className="text-white/65 text-xs font-mono">{adv.slug}</p>
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-white/50 text-xs capitalize">{adv.type?.replace("_", " ")}</span>
+                  <span className="text-white/75 text-xs capitalize">{adv.type?.replace("_", " ")}</span>
                   {adv.is_signature && <span className="ml-2 text-[8px] text-purple-400 border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 rounded-full uppercase font-mono">Signature</span>}
                 </td>
-                <td className="px-4 py-3 text-white/40 text-xs">{adv.province ?? "—"}</td>
-                <td className="px-4 py-3 text-white/50 text-xs capitalize">{adv.difficulty ?? "—"}</td>
+                <td className="px-4 py-3 text-white/70 text-xs">{adv.province ?? "—"}</td>
+                <td className="px-4 py-3 text-white/75 text-xs capitalize">{adv.difficulty ?? "—"}</td>
                 <td className="px-4 py-3 text-gold-400 text-xs font-mono">
                   {adv.price_from ? `${adv.currency ?? "USD"} ${adv.price_from}` : "—"}
                 </td>
@@ -98,7 +98,7 @@ export default async function AdminAdventuresPage({
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
                     adv.is_published
                       ? "text-brand-400 border-brand-500/25 bg-brand-500/[0.07]"
-                      : "text-white/30 border-white/10"
+                      : "text-white/65 border-white/10"
                   }`}>
                     {adv.is_published ? "Published" : "Draft"}
                   </span>
@@ -106,7 +106,7 @@ export default async function AdminAdventuresPage({
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex gap-3">
-                    <Link href={`/adventures/${adv.slug}`} target="_blank" className="text-white/25 text-xs hover:text-white/60">View</Link>
+                    <Link href={`/adventures/${adv.slug}`} target="_blank" className="text-white/65 text-xs hover:text-white/60">View</Link>
                     <Link href={`/admin/adventures/${adv.id}/edit`} className="text-brand-400 text-xs hover:text-brand-300">Edit</Link>
                     <DeleteButton id={adv.id} name={adv.name} resource="adventures" />
                   </div>
@@ -122,7 +122,7 @@ export default async function AdminAdventuresPage({
           {page > 1 && (
             <Link href={`/admin/adventures?page=${page - 1}${sp.filter ? `&filter=${sp.filter}` : ""}`} className="btn-ghost px-4 py-2 rounded-lg text-sm">← Prev</Link>
           )}
-          <span className="text-white/30 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 20)}</span>
+          <span className="text-white/65 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 20)}</span>
           {page < Math.ceil((count ?? 0) / 20) && (
             <Link href={`/admin/adventures?page=${page + 1}${sp.filter ? `&filter=${sp.filter}` : ""}`} className="btn-primary px-4 py-2 rounded-lg text-sm">Next →</Link>
           )}

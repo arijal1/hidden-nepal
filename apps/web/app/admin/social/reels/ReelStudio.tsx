@@ -180,7 +180,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
     <div className="max-w-4xl space-y-6 p-6 text-white">
       <div>
         <h1 className="text-2xl font-bold">Reel Studio</h1>
-        <p className="text-sm text-white/50">Generate a 20-30s Reel script from a destination page, then find licence-checked photos for each shot.</p>
+        <p className="text-sm text-white/75">Generate a 20-30s Reel script from a destination page, then find licence-checked photos for each shot.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -207,12 +207,12 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
             {script.shots.map((s, i) => (
               <div key={i} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold">Shot {i + 1} <span className="font-normal text-white/40">· {s.seconds}s</span></p>
+                  <p className="text-sm font-semibold">Shot {i + 1} <span className="font-normal text-white/70">· {s.seconds}s</span></p>
                   <button onClick={() => findPhotos(i, s.photoQuery)} className="rounded-lg border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">{loading[i] ? "Searching…" : "Find photos"}</button>
                 </div>
                 <p className="mt-1 text-lg">&ldquo;{s.onScreenText}&rdquo;</p>
                 {script.voiceover[i] && <p className="text-sm italic text-white/60">🎙 {script.voiceover[i]}</p>}
-                <p className="text-xs text-white/40">Search: {s.photoQuery}</p>
+                <p className="text-xs text-white/70">Search: {s.photoQuery}</p>
                 {shotErr[i] && <p className="mt-2 text-xs text-red-400">{shotErr[i]}</p>}
                 <p className="mt-1 text-xs">
                   {chosen[i] ? <span className="text-emerald-400">✓ photo picked</span> : <span className="text-amber-400">no photo</span>}
@@ -223,7 +223,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 {photos[i] && (
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {photos[i].length === 0 && (
-                      <p className="col-span-full text-xs text-white/50">
+                      <p className="col-span-full text-xs text-white/75">
                         No usable photos. {diags[i] ? `Commons returned ${diags[i].files} files: ${diags[i].tooSmall} too small, ${diags[i].licenseRejected} rejected for licence${diags[i].licensesSeen.length ? ` (${diags[i].licensesSeen.join(" | ")})` : ""}, ${diags[i].badMime} wrong type, ${diags[i].noInfo} without data.` : ""}
                       </p>
                     )}
@@ -232,8 +232,8 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                         <a href={p.pageUrl} target="_blank" rel="noopener noreferrer" className="block">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={p.url} alt={p.title} loading="lazy" className="h-28 w-full rounded-lg object-cover" />
-                          <p className="mt-1 text-[10px] leading-tight text-white/50">{p.license}{p.shareAlike ? " · share-alike" : ""}</p>
-                          <p className="text-[10px] leading-tight text-white/35">{p.credit}</p>
+                          <p className="mt-1 text-[10px] leading-tight text-white/75">{p.license}{p.shareAlike ? " · share-alike" : ""}</p>
+                          <p className="text-[10px] leading-tight text-white/65">{p.credit}</p>
                         </a>
                         <button onClick={() => useCover(p)} className="mt-1 rounded border border-white/15 px-2 py-0.5 text-[10px] hover:bg-white/[0.06]">
                           {coverMsg[p.url] ?? "Use as cover"}
@@ -262,7 +262,7 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
               <button onClick={render} disabled={rendering} className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">
                 {rendering ? `Rendering… ${Math.round(progress * 100)}%` : "Render Reel (MP4)"}
               </button>
-              <span className="text-xs text-white/40">Keep this tab open and in front while it renders (about as long as the video). Use Chrome.</span>
+              <span className="text-xs text-white/70">Keep this tab open and in front while it renders (about as long as the video). Use Chrome.</span>
             </div>
             {renderErr && <p className="text-xs text-red-400">{renderErr}</p>}
             {video && (
@@ -271,24 +271,24 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                 <video src={video.url} controls className="max-h-[480px] rounded-lg" />
                 <a href={video.url} download={`reel-${slug}.${video.ext}`} className="inline-block rounded border border-white/15 px-3 py-1 text-xs hover:bg-white/[0.06]">Download .{video.ext} ({Math.round(video.seconds)}s)</a>
                 {video.ext !== "mp4" && <p className="text-xs text-amber-400">This browser produced WebM. Instagram needs MP4, so render in Chrome.</p>}
-                <p className="text-xs text-white/40">{musicFile ? "Music is mixed in. Check the licence allows social media use." : "No music selected: the Reel is silent. Pick a royalty-free track above, or post from the app to use trending audio."}</p>
+                <p className="text-xs text-white/70">{musicFile ? "Music is mixed in. Check the licence allows social media use." : "No music selected: the Reel is silent. Pick a royalty-free track above, or post from the app to use trending audio."}</p>
 
                 <div className="space-y-3 border-t border-white/10 pt-3">
                   <p className="text-xs uppercase tracking-widest text-brand-400">Publish</p>
                   <textarea value={captionBody} onChange={(e) => setCaptionBody(e.target.value)} rows={3} className="w-full rounded-lg border border-white/15 bg-base-900 p-2 text-sm" placeholder="Caption" />
                   <div>
-                    <p className="mb-1 text-xs text-white/50">Hashtags ({tags.length}). 5–10 targeted tags work best; Instagram allows up to 30.</p>
+                    <p className="mb-1 text-xs text-white/75">Hashtags ({tags.length}). 5–10 targeted tags work best; Instagram allows up to 30.</p>
                     <div className="flex flex-wrap gap-1.5">
                       {Array.from(new Set([...tags, ...SUGGESTED])).map((t) => (
-                        <button key={t} onClick={() => toggleTag(t)} className={`rounded-full border px-2 py-0.5 text-xs ${tags.includes(t) ? "border-emerald-500 bg-emerald-500/20 text-emerald-300" : "border-white/15 text-white/50 hover:bg-white/[0.06]"}`}>{t}</button>
+                        <button key={t} onClick={() => toggleTag(t)} className={`rounded-full border px-2 py-0.5 text-xs ${tags.includes(t) ? "border-emerald-500 bg-emerald-500/20 text-emerald-300" : "border-white/15 text-white/75 hover:bg-white/[0.06]"}`}>{t}</button>
                       ))}
                     </div>
                   </div>
                   <FactCheckPanel slug={slug} onChange={setAllowed} texts={[script.hook, ...script.shots.map((x) => x.onScreenText), captionBody]} />
-                  <p className="text-xs text-white/50">
+                  <p className="text-xs text-white/75">
                     {tt && !tt.configured ? "TikTok: add TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET in Vercel to enable." : tt?.connected ? "TikTok connected." : <a href="/api/admin/tiktok/connect" className="underline text-brand-400">Connect TikTok</a>} {ttNote}
                   </p>
-                  <details className="text-xs text-white/50"><summary className="cursor-pointer">Final caption preview</summary><pre className="mt-1 whitespace-pre-wrap">{finalCaption}</pre></details>
+                  <details className="text-xs text-white/75"><summary className="cursor-pointer">Final caption preview</summary><pre className="mt-1 whitespace-pre-wrap">{finalCaption}</pre></details>
                   <div className="flex flex-wrap items-center gap-4 text-xs">
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.instagram} onChange={(e) => setPlats({ ...plats, instagram: e.target.checked })} /> Instagram</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={plats.facebook} onChange={(e) => setPlats({ ...plats, facebook: e.target.checked })} /> Facebook</label>
@@ -303,19 +303,19 @@ export function ReelStudio({ destinations }: { destinations: { slug: string; nam
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={linkComment} onChange={(e) => setLinkComment(e.target.checked)} /> Post trip link as first comment</label>
                   </div>
                   <button onClick={publishReel} disabled={publishing || video.ext !== "mp4" || !allowed} title={allowed ? "" : "Run the fact-check first"} className="rounded bg-emerald-500 px-4 py-2 text-sm font-medium hover:bg-emerald-600 disabled:opacity-50">{publishing ? "Working…" : "Publish Reel now"}</button>
-                  <span className="mx-2 text-xs text-white/40">or</span>
+                  <span className="mx-2 text-xs text-white/70">or</span>
                   <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="rounded border border-white/15 bg-base-900 px-2 py-1 text-xs" />
                   <button onClick={scheduleReel} disabled={publishing || video.ext !== "mp4" || !allowed || !when} title={video.ext !== "mp4" ? "Needs an MP4 render" : !allowed ? "Run the fact-check first" : !when ? "Pick a date and time" : ""} className="ml-2 rounded border border-white/20 px-3 py-2 text-xs hover:bg-white/[0.06] disabled:opacity-50">Schedule</button>
                   {(video.ext !== "mp4" || !allowed || !when) && <p className="mt-1 text-xs text-amber-400">{video.ext !== "mp4" ? "Publish and Schedule need an MP4: this browser rendered WebM, so use desktop Chrome." : !allowed ? "Publish and Schedule are locked until the fact-check above passes (or you tick the override)." : "Pick a date and time to enable Schedule."}</p>}
-                  {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{m}</p>)}
+                  {pubLog.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : m.startsWith("✗") ? "text-red-400" : "text-white/75"}`}>{m}</p>)}
                 </div>
               </div>
             )}
           </div>
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-2 text-sm">
-            <p><span className="text-white/40">CTA:</span> {script.cta}</p>
-            <p className="whitespace-pre-wrap"><span className="text-white/40">Caption:</span> {script.caption}</p>
+            <p><span className="text-white/70">CTA:</span> {script.cta}</p>
+            <p className="whitespace-pre-wrap"><span className="text-white/70">Caption:</span> {script.caption}</p>
             <p className="text-brand-400">{script.hashtags.join(" ")}</p>
           </div>
 

@@ -24,7 +24,7 @@ export default async function AdminGemsPage({ searchParams }: { searchParams: Pr
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Hidden Gems</h1>
-          <p className="text-white/35 text-sm mt-1">Moderate community submissions</p>
+          <p className="text-white/65 text-sm mt-1">Moderate community submissions</p>
         </div>
       </div>
       <GemModerationClient gems={gems} />

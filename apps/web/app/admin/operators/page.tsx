@@ -45,7 +45,7 @@ export default async function OperatorsAdminPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Operators</h1>
-        <p className="text-white/40 text-sm">Local providers running adventures. Inquiries route here.</p>
+        <p className="text-white/70 text-sm">Local providers running adventures. Inquiries route here.</p>
       </div>
 
       {/* Stats */}
@@ -69,14 +69,14 @@ export default async function OperatorsAdminPage() {
                     {op.is_verified && <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded border border-emerald-400/30 text-emerald-400 bg-emerald-400/10">Verified</span>}
                     {op.is_featured && <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded border border-brand-500/30 text-brand-400 bg-brand-500/10">Featured</span>}
                     {!op.is_active && <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded border border-red-400/30 text-red-400 bg-red-400/10">Inactive</span>}
-                    {op.established_year && <span className="text-white/40 text-xs">est. {op.established_year}</span>}
+                    {op.established_year && <span className="text-white/70 text-xs">est. {op.established_year}</span>}
                   </div>
-                  {op.description && <p className="text-white/55 text-sm leading-relaxed mt-1 line-clamp-2">{op.description}</p>}
+                  {op.description && <p className="text-white/75 text-sm leading-relaxed mt-1 line-clamp-2">{op.description}</p>}
                 </div>
                 <div className="text-right text-xs space-y-1">
-                  <p className="text-white/40">Commission: <span className="text-white">{op.commission_rate}%</span></p>
-                  <p className="text-white/40">Adventures: <span className="text-white">{adventureCount}</span></p>
-                  <p className="text-white/40">Inquiries: <span className="text-white">{inquiryCount}</span></p>
+                  <p className="text-white/70">Commission: <span className="text-white">{op.commission_rate}%</span></p>
+                  <p className="text-white/70">Adventures: <span className="text-white">{adventureCount}</span></p>
+                  <p className="text-white/70">Inquiries: <span className="text-white">{inquiryCount}</span></p>
                 </div>
               </div>
 
@@ -89,7 +89,7 @@ export default async function OperatorsAdminPage() {
                     </span>
                   ))}
                   {op.regions?.length > 0 && (
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.05] text-white/50">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.05] text-white/75">
                       {op.regions.join(", ")}
                     </span>
                   )}
@@ -107,7 +107,7 @@ export default async function OperatorsAdminPage() {
               {/* Adventures */}
               {op.adventures?.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-white/[0.04]">
-                  <p className="text-white/35 text-[10px] font-mono uppercase tracking-widest mb-2">Runs these adventures:</p>
+                  <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest mb-2">Runs these adventures:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {op.adventures.map((a: any) => (
                       <Link key={a.id} href={`/adventures/${a.id}`} className="text-xs text-white/65 hover:text-white border border-white/10 hover:border-white/30 rounded px-2 py-0.5">
@@ -132,7 +132,7 @@ function StatCard({ label, value, accent }: { label: string; value: number; acce
   };
   return (
     <div className="bg-base-900 border border-white/[0.08] rounded-xl p-4">
-      <p className="text-white/35 text-[10px] font-mono uppercase tracking-widest">{label}</p>
+      <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest">{label}</p>
       <p className={`font-display text-3xl mt-1 ${accent ? colors[accent].split(' ')[0] : "text-white"}`}>{value}</p>
     </div>
   );

@@ -28,12 +28,12 @@ export function FactCheckPanel({ slug, texts, onChange }: { slug: string; texts:
       <div className="flex flex-wrap items-center gap-3">
         <button onClick={run} disabled={busy || !texts.some((t) => t.trim())} className="rounded border border-white/20 px-3 py-1 hover:bg-white/[0.06] disabled:opacity-50">{busy ? "Checking…" : "Fact-check against the page"}</button>
         {res && (res.ok ? <span className="text-emerald-400">✓ All claims supported. Publishing unlocked.</span> : <span className="text-amber-400">{bad.length} claim(s) and {res.flaggedTokens.length} number/name(s) need a look.</span>)}
-        {!res && <span className="text-white/40">Required before publishing.</span>}
+        {!res && <span className="text-white/70">Required before publishing.</span>}
       </div>
       {err && <p className="text-red-400">{err}</p>}
       {res && bad.map((c, i) => (
         <p key={i} className={c.status === "contradicted" ? "text-red-400" : "text-amber-400"}>
-          {c.status === "contradicted" ? "✗ Contradicts page" : "? Not on the page"}: “{c.claim}” — <span className="text-white/50">{c.note}</span>
+          {c.status === "contradicted" ? "✗ Contradicts page" : "? Not on the page"}: “{c.claim}” — <span className="text-white/75">{c.note}</span>
         </p>
       ))}
       {res && res.flaggedTokens.length > 0 && <p className="text-amber-400">Numbers/names not found in the page: {res.flaggedTokens.join(", ")}</p>}

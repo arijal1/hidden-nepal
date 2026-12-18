@@ -55,14 +55,14 @@ export default function TrekImportPage() {
     <div className="max-w-3xl mx-auto p-6 space-y-6">
       <div>
         <h1 className="text-display-md text-white mb-2">Trek Import</h1>
-        <p className="text-white/40 text-sm">
+        <p className="text-white/70 text-sm">
           Import 20 curated Nepal treks — famous routes and hidden gems — enriched by Claude AI.
         </p>
       </div>
 
       <div className="rounded-2xl border border-white/[0.08] bg-base-900/40 p-6 space-y-5">
         <div>
-          <label className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2 block">
+          <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2 block">
             Category Filter
           </label>
           <div className="flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export default function TrekImportPage() {
         </button>
 
         {dryRun && <p className="text-yellow-400/80 text-xs">⚠ Dry run — nothing will be saved</p>}
-        <p className="text-white/30 text-xs">
+        <p className="text-white/65 text-xs">
           Cost estimate: ~$0.05 (Claude Sonnet) · Time: ~3-5 minutes for 20 treks
         </p>
       </div>

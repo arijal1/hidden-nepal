@@ -28,7 +28,7 @@ export async function FestivalsHappeningNow() {
               Happening in Nepal
             </p>
             <h2 className="font-display text-white text-3xl sm:text-4xl">Festivals this week</h2>
-            <p className="text-white/45 text-sm mt-2 max-w-xl">Living traditions unfolding right now — the best time to experience Nepal beyond the postcard view.</p>
+            <p className="text-white/70 text-sm mt-2 max-w-xl">Living traditions unfolding right now — the best time to experience Nepal beyond the postcard view.</p>
           </div>
           <Link href="/festivals" className="text-brand-400 hover:text-brand-300 text-sm font-mono">All festivals →</Link>
         </div>
@@ -78,8 +78,8 @@ export async function FestivalsHappeningNow() {
                 {/* Text */}
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <h3 className="text-white font-display text-lg leading-tight">{f.name}</h3>
-                  {f.nameNepali && <p className="text-white/55 text-sm mt-0.5">{f.nameNepali}</p>}
-                  {f.tagline && <p className="text-white/50 text-xs mt-2 line-clamp-2">{f.tagline}</p>}
+                  {f.nameNepali && <p className="text-white/75 text-sm mt-0.5">{f.nameNepali}</p>}
+                  {f.tagline && <p className="text-white/75 text-xs mt-2 line-clamp-2">{f.tagline}</p>}
                 </div>
               </Link>
             );

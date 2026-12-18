@@ -44,7 +44,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
               Adrenaline,<br />
               <span className="italic text-brand-400 font-normal">Himalayan-scale.</span>
             </h2>
-            <p className="text-white/55 text-base font-light mt-5 max-w-md leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 max-w-md leading-relaxed">
               Rafting on glacier-fed rivers. Paragliding over Phewa Lake. Bungee from a 228m bridge. The world's most dramatic adventures, run by Nepal's most experienced operators.
             </p>
           </div>
@@ -85,7 +85,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
                   </div>
                   <div className="p-5">
                     <h3 className="text-white font-display text-xl leading-tight mb-1">{adv.name}</h3>
-                    <p className="text-white/45 text-xs font-mono mb-3">{adv.locationName}</p>
+                    <p className="text-white/70 text-xs font-mono mb-3">{adv.locationName}</p>
                     {adv.tagline && (
                       <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">{adv.tagline}</p>
                     )}
@@ -93,13 +93,13 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
                       <div>
                         {adv.priceFrom && (
                           <>
-                            <p className="text-white/40 text-[10px] font-mono uppercase">From</p>
+                            <p className="text-white/70 text-[10px] font-mono uppercase">From</p>
                             <p className="text-white font-semibold">${adv.priceFrom}</p>
                           </>
                         )}
                       </div>
                       <div className="text-right">
-                        {adv.durationLabel && <p className="text-white/40 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}
+                        {adv.durationLabel && <p className="text-white/70 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}
                         {adv.difficulty && <p className="text-white/60 text-xs capitalize">{adv.difficulty}</p>}
                       </div>
                     </div>

@@ -99,7 +99,7 @@ export default async function DataQualityPage({
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Data Quality</h1>
-        <p className="text-white/40 text-sm">Find and fix entries missing key fields. AI fills using Wikipedia + Wikivoyage context.</p>
+        <p className="text-white/70 text-sm">Find and fix entries missing key fields. AI fills using Wikipedia + Wikivoyage context.</p>
       </div>
 
       {/* Tabs */}
@@ -111,7 +111,7 @@ export default async function DataQualityPage({
             className={`text-xs px-4 py-2 rounded-full border transition-colors ${
               tab === t
                 ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-white/[0.08] text-white/40 hover:text-white/70"
+                : "border-white/[0.08] text-white/70 hover:text-white/70"
             }`}
           >
             {TAB_LABELS[t]}
@@ -122,7 +122,7 @@ export default async function DataQualityPage({
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3 mb-6">
         <div className="glass-card p-4">
-          <p className="text-white/40 text-xs font-mono uppercase">Total</p>
+          <p className="text-white/70 text-xs font-mono uppercase">Total</p>
           <p className="text-white text-2xl font-mono">{totals.total}</p>
         </div>
         <div className="glass-card p-4">
@@ -138,7 +138,7 @@ export default async function DataQualityPage({
       {/* Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="text-white/40 text-xs font-mono uppercase tracking-widest border-b border-white/[0.08]">
+          <thead className="text-white/70 text-xs font-mono uppercase tracking-widest border-b border-white/[0.08]">
             <tr>
               <th className="text-left py-3 px-3">Name</th>
               <th className="text-center py-3 px-2">%</th>
@@ -156,7 +156,7 @@ export default async function DataQualityPage({
                 <tr key={r.id} className="border-b border-white/[0.04] hover:bg-white/[0.02]">
                   <td className="py-3 px-3">
                     <p className="text-white font-medium">{r.name}</p>
-                    <p className="text-white/30 text-xs font-mono">{r.slug}</p>
+                    <p className="text-white/65 text-xs font-mono">{r.slug}</p>
                   </td>
                   <td className={`text-center font-mono font-semibold ${scoreColor}`}>{completeness}%</td>
                   {fields.map((f) => {
@@ -168,7 +168,7 @@ export default async function DataQualityPage({
                   <td className="text-right py-3 px-3">
                     <div className="flex gap-2 justify-end items-center">
                       {completeness < 100 && <EnrichButton id={r.id} name={r.name} resource={tab} />}
-                      <Link href={`/admin/${tab}/${r.id}/edit`} className="text-xs px-3 py-1.5 border border-white/[0.08] text-white/55 hover:text-white/80 hover:bg-white/[0.04] rounded">Edit</Link>
+                      <Link href={`/admin/${tab}/${r.id}/edit`} className="text-xs px-3 py-1.5 border border-white/[0.08] text-white/75 hover:text-white/80 hover:bg-white/[0.04] rounded">Edit</Link>
                     </div>
                   </td>
                 </tr>

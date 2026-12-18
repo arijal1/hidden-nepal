@@ -20,7 +20,7 @@ export default async function AdminAlertsPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Safety Alerts</h1>
-          <p className="text-white/35 text-sm mt-1">Manage live safety information</p>
+          <p className="text-white/65 text-sm mt-1">Manage live safety information</p>
         </div>
         <Link href="/admin/alerts/new" className="btn-primary text-sm px-5 py-2.5 rounded-xl">
           + New Alert
@@ -36,18 +36,18 @@ export default async function AdminAlertsPage() {
                   {alert.severity}
                 </span>
                 {alert.is_active && <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse-slow" />}
-                {!alert.is_active && <span className="text-white/25 text-xs">Inactive</span>}
+                {!alert.is_active && <span className="text-white/65 text-xs">Inactive</span>}
               </div>
               <h3 className="text-white/80 font-medium mb-1">{alert.title}</h3>
-              <p className="text-white/45 text-sm leading-relaxed">{alert.body}</p>
+              <p className="text-white/70 text-sm leading-relaxed">{alert.body}</p>
               {alert.province && (
-                <p className="text-white/25 text-xs font-mono mt-2">📍 {alert.province}</p>
+                <p className="text-white/65 text-xs font-mono mt-2">📍 {alert.province}</p>
               )}
             </div>
             <div className="flex gap-2 shrink-0">
               <Link
                 href={`/admin/alerts/${alert.id}/edit`}
-                className="text-xs px-3 py-1.5 rounded-lg border border-white/10 text-white/40 hover:text-white/70"
+                className="text-xs px-3 py-1.5 rounded-lg border border-white/10 text-white/70 hover:text-white/70"
               >
                 Edit
               </Link>
@@ -55,7 +55,7 @@ export default async function AdminAlertsPage() {
           </div>
         ))}
         {!alerts?.length && (
-          <p className="text-white/25 text-sm text-center py-10">No alerts yet</p>
+          <p className="text-white/65 text-sm text-center py-10">No alerts yet</p>
         )}
       </div>
     </div>

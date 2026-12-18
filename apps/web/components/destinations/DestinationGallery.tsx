@@ -102,7 +102,7 @@ export function DestinationGallery({ images, coverImage, name }: DestinationGall
             </motion.div>
 
             {/* Counter */}
-            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 text-sm font-mono">
+            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 text-sm font-mono">
               {lightboxIndex + 1} / {allImages.length}
             </p>
           </motion.div>

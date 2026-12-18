@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
             Privacy Policy
           </h1>
-          <p className="text-white/45 text-sm font-mono mt-4">Last updated: {LAST_UPDATED}</p>
+          <p className="text-white/70 text-sm font-mono mt-4">Last updated: {LAST_UPDATED}</p>
         </div>
       </section>
 

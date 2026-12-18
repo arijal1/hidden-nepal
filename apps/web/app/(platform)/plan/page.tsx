@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePlannerStore } from "@/stores/plannerStore";
@@ -56,7 +57,7 @@ function StepIndicator({ step, total }: { step: number; total: number }) {
           )}
         </div>
       ))}
-      <span className="ml-2 text-white/30 text-xs font-mono">
+      <span className="ml-2 text-white/65 text-xs font-mono">
         Step {step + 1} of {total}
       </span>
     </div>
@@ -69,16 +70,16 @@ function StepDuration() {
     <div className="space-y-8">
       <div>
         <div className="flex justify-between items-baseline mb-3">
-          <span className="text-white/50 text-sm font-mono uppercase tracking-wider">Trip Duration</span>
+          <span className="text-white/75 text-sm font-mono uppercase tracking-wider">Trip Duration</span>
           <span className="text-brand-400 font-display text-4xl font-medium">{input.days} days</span>
         </div>
         <input
           type="range" min={3} max={30} value={input.days}
           onChange={(e) => setDays(+e.target.value)}
           className="w-full h-1.5 rounded-full cursor-pointer accent-brand-400"
-          style={{ background: `linear-gradient(to right, #52b788 0%, #52b788 ${((input.days - 3) / 27) * 100}%, rgba(255,255,255,0.1) ${((input.days - 3) / 27) * 100}%, rgba(255,255,255,0.1) 100%)` }}
+          style={{ background: `linear-gradient(to right, #ff7b7b 0%, #ff7b7b ${((input.days - 3) / 27) * 100}%, rgba(255,255,255,0.1) ${((input.days - 3) / 27) * 100}%, rgba(255,255,255,0.1) 100%)` }}
         />
-        <div className="flex justify-between text-white/20 text-xs font-mono mt-2">
+        <div className="flex justify-between text-white/65 text-xs font-mono mt-2">
           <span>3 days</span>
           <span>2 weeks</span>
           <span>1 month</span>
@@ -99,12 +100,12 @@ function StepDuration() {
               "p-4 rounded-xl border text-left transition-all duration-200",
               input.days === p.days
                 ? "border-brand-500/50 bg-brand-500/10 text-white"
-                : "border-white/[0.08] bg-white/[0.03] text-white/50 hover:bg-white/[0.06]"
+                : "border-white/[0.08] bg-white/[0.03] text-white/75 hover:bg-white/[0.06]"
             )}
           >
-            <div className="text-xl mb-1">{p.icon}</div>
+            <div className="mb-1 text-brand-400"><EmojiIcon glyph={p.icon} size={22} /></div>
             <div className="text-sm font-medium">{p.label}</div>
-            <div className="text-xs font-mono text-white/30 mt-0.5">{p.days} days</div>
+            <div className="text-xs font-mono text-white/65 mt-0.5">{p.days} days</div>
           </button>
         ))}
       </div>
@@ -126,7 +127,7 @@ function StepBudget() {
     <div className="space-y-8">
       <div>
         <div className="flex justify-between items-baseline mb-3">
-          <span className="text-white/50 text-sm font-mono uppercase tracking-wider">Total Budget (USD)</span>
+          <span className="text-white/75 text-sm font-mono uppercase tracking-wider">Total Budget (USD)</span>
           <span className="text-gold-400 font-display text-4xl font-medium">${input.budgetUsd.toLocaleString("en-US")}</span>
         </div>
         <input
@@ -135,7 +136,7 @@ function StepBudget() {
           className="w-full h-1.5 rounded-full cursor-pointer accent-gold-400"
           style={{ background: `linear-gradient(to right, #f2b33d 0%, #f2b33d ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) ${((input.budgetUsd - 300) / 5700) * 100}%, rgba(255,255,255,0.1) 100%)` }}
         />
-        <p className="text-white/25 text-xs mt-2">Excludes international flights. Per person estimate.</p>
+        <p className="text-white/65 text-xs mt-2">Excludes international flights. Per person estimate.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -147,12 +148,12 @@ function StepBudget() {
               "p-4 rounded-xl border text-left transition-all duration-200",
               input.budgetUsd === p.amount
                 ? "border-gold-400/40 bg-gold-400/[0.08] text-white"
-                : "border-white/[0.08] bg-white/[0.03] text-white/50 hover:bg-white/[0.06]"
+                : "border-white/[0.08] bg-white/[0.03] text-white/75 hover:bg-white/[0.06]"
             )}
           >
             <div className="text-sm font-medium">{p.label}</div>
             <div className="text-xs font-mono text-gold-400/70 mt-0.5">${p.amount.toLocaleString("en-US")} USD</div>
-            <div className="text-xs text-white/30 mt-0.5">{p.desc}</div>
+            <div className="text-xs text-white/65 mt-0.5">{p.desc}</div>
           </button>
         ))}
       </div>
@@ -167,7 +168,7 @@ function StepStyle() {
     <div className="space-y-8">
       {/* Travel style */}
       <div>
-        <p className="text-white/50 text-sm font-mono uppercase tracking-wider mb-4">Travel Style</p>
+        <p className="text-white/75 text-sm font-mono uppercase tracking-wider mb-4">Travel Style</p>
         <div className="grid grid-cols-5 gap-2">
           {TRAVEL_STYLES.map((style) => (
             <button
@@ -180,7 +181,7 @@ function StepStyle() {
                   : "border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06]"
               )}
             >
-              <span className="text-xl">{style.icon}</span>
+              <span className="text-brand-400"><EmojiIcon glyph={style.icon} size={22} /></span>
               <span className={cn("text-xs font-medium", input.travelStyle === style.value ? "text-brand-400" : "text-white/60")}>
                 {style.label}
               </span>
@@ -191,7 +192,7 @@ function StepStyle() {
 
       {/* Trekking level */}
       <div>
-        <p className="text-white/50 text-sm font-mono uppercase tracking-wider mb-4">Trekking Fitness</p>
+        <p className="text-white/75 text-sm font-mono uppercase tracking-wider mb-4">Trekking Fitness</p>
         <div className="grid grid-cols-2 gap-2">
           {TREKKING_LEVELS.map((level) => (
             <button
@@ -207,7 +208,7 @@ function StepStyle() {
               <span className={cn("text-sm font-medium", input.trekkingLevel === level.value ? "text-brand-400" : "text-white/70")}>
                 {level.label}
               </span>
-              <span className="text-xs text-white/30 block mt-0.5">{level.desc}</span>
+              <span className="text-xs text-white/65 block mt-0.5">{level.desc}</span>
             </button>
           ))}
         </div>
@@ -215,8 +216,8 @@ function StepStyle() {
 
       {/* Interests */}
       <div>
-        <p className="text-white/50 text-sm font-mono uppercase tracking-wider mb-4">
-          Interests <span className="text-white/20">(pick any)</span>
+        <p className="text-white/75 text-sm font-mono uppercase tracking-wider mb-4">
+          Interests <span className="text-white/65">(pick any)</span>
         </p>
         <div className="flex flex-wrap gap-2">
           {INTERESTS.map((interest) => {
@@ -229,10 +230,10 @@ function StepStyle() {
                   "flex items-center gap-2 px-3 py-2 rounded-full border text-sm transition-all duration-200",
                   active
                     ? "border-brand-500/50 bg-brand-500/10 text-brand-400"
-                    : "border-white/[0.1] bg-white/[0.03] text-white/50 hover:bg-white/[0.06] hover:text-white/70"
+                    : "border-white/[0.1] bg-white/[0.03] text-white/75 hover:bg-white/[0.06] hover:text-white/70"
                 )}
               >
-                <span>{interest.icon}</span>
+                <EmojiIcon glyph={interest.icon} size={16} />
                 {interest.label}
               </button>
             );
@@ -258,19 +259,19 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
         <div className="flex items-start gap-4">
           <div className={cn(
             "w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold font-mono shrink-0",
-            isActive ? "bg-brand-500 text-white" : "bg-white/[0.07] text-white/50"
+            isActive ? "bg-brand-500 text-white" : "bg-white/[0.07] text-white/75"
           )}>
             {day.day}
           </div>
           <div>
             <p className="text-white/80 font-medium text-sm">{day.location}</p>
-            <p className="text-white/35 text-xs italic mt-0.5">{day.theme}</p>
+            <p className="text-white/65 text-xs italic mt-0.5">{day.theme}</p>
           </div>
         </div>
         <motion.span
           animate={{ rotate: isActive ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className="text-white/20 text-sm shrink-0 mt-1"
+          className="text-white/65 text-sm shrink-0 mt-1"
         >
           ↓
         </motion.span>
@@ -293,7 +294,7 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
                 {day.activities.map((act, i) => (
                   <div key={i} className="flex gap-3">
                     <div className="flex flex-col items-center gap-1 shrink-0">
-                      <span className="text-white/30 text-xs font-mono w-10 text-right">{act.time}</span>
+                      <span className="text-white/65 text-xs font-mono w-10 text-right">{act.time}</span>
                       {i < day.activities.length - 1 && (
                         <div className="w-px flex-1 bg-white/[0.06] my-1" />
                       )}
@@ -303,7 +304,7 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
                         <p className="text-white/80 text-sm font-medium">{act.title}</p>
                         {act.hiddenGem && <span className="gem-badge text-[8px]">Gem</span>}
                       </div>
-                      <p className="text-white/40 text-xs leading-relaxed mt-0.5">{act.description}</p>
+                      <p className="text-white/70 text-xs leading-relaxed mt-0.5">{act.description}</p>
                     </div>
                   </div>
                 ))}
@@ -313,7 +314,7 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
               <div className="grid grid-cols-3 gap-2">
                 {day.meals.map((meal, i) => (
                   <div key={i} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                    <p className="text-white/30 text-[10px] font-mono uppercase tracking-wider">{meal.meal}</p>
+                    <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider">{meal.meal}</p>
                     <p className="text-white/60 text-xs mt-1">{meal.localDish}</p>
                   </div>
                 ))}
@@ -322,22 +323,22 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
               {/* Transport */}
               {day.transport?.from !== day.transport?.to && (
                 <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                  <span className="text-white/30 text-sm">🚌</span>
+                  <EmojiIcon glyph="🚌" size={16} className="text-white/75" />
                   <div className="flex-1">
                     <p className="text-white/60 text-xs">
                       {day.transport.from} → {day.transport.to} · {day.transport.method}
                     </p>
-                    <p className="text-white/30 text-xs">{day.transport.duration} · ${day.transport.estimatedCostUsd}</p>
+                    <p className="text-white/65 text-xs">{day.transport.duration} · ${day.transport.estimatedCostUsd}</p>
                   </div>
                 </div>
               )}
 
               {/* Accommodation */}
               <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                <span className="text-white/30 text-sm">🏨</span>
+                <EmojiIcon glyph="🏨" size={16} className="text-white/75" />
                 <div>
                   <p className="text-white/60 text-xs font-medium">{day.accommodation.name}</p>
-                  <p className="text-white/30 text-xs">{day.accommodation.type} · ~${day.accommodation.estimatedCostUsd}/night</p>
+                  <p className="text-white/65 text-xs">{day.accommodation.type} · ~${day.accommodation.estimatedCostUsd}/night</p>
                 </div>
               </div>
 
@@ -345,8 +346,8 @@ function DayCard({ day, isActive, onClick }: { day: ItineraryDay; isActive: bool
               {day.tips?.length > 0 && (
                 <div className="space-y-1">
                   {day.tips.map((tip, i) => (
-                    <p key={i} className="text-white/35 text-xs flex gap-2">
-                      <span className="text-brand-400 shrink-0">💡</span> {tip}
+                    <p key={i} className="text-white/65 text-xs flex gap-2">
+                      <EmojiIcon glyph="💡" size={15} className="text-brand-400 mt-0.5" /> {tip}
                     </p>
                   ))}
                 </div>
@@ -377,7 +378,7 @@ function ItineraryResult({ itinerary }: { itinerary: GeneratedItinerary }) {
           AI Generated
         </div>
         <h2 className="text-display-sm text-white mb-2">{itinerary.title}</h2>
-        <p className="text-white/45 text-sm leading-relaxed max-w-xl mx-auto">{itinerary.summary}</p>
+        <p className="text-white/70 text-sm leading-relaxed max-w-xl mx-auto">{itinerary.summary}</p>
       </div>
 
       {/* Budget breakdown */}
@@ -386,7 +387,7 @@ function ItineraryResult({ itinerary }: { itinerary: GeneratedItinerary }) {
         <div className="grid grid-cols-4 gap-4">
           {Object.entries(itinerary.totalBudgetBreakdown).map(([key, val]) => (
             <div key={key}>
-              <p className="text-white/25 text-[10px] font-mono uppercase tracking-wider">{key}</p>
+              <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider">{key}</p>
               <p className="text-white/80 text-lg font-display mt-0.5">${val}</p>
               <div className="mt-1.5 h-1 bg-white/[0.07] rounded-full overflow-hidden">
                 <div
@@ -417,14 +418,14 @@ function ItineraryResult({ itinerary }: { itinerary: GeneratedItinerary }) {
       {/* Hidden gems */}
       {itinerary.hiddenGems?.length > 0 && (
         <div className="glass-card p-5 border-gold-500/20">
-          <p className="text-gold-400 text-xs font-mono tracking-wider uppercase mb-4">✦ Hidden Gems in this Itinerary</p>
+          <p className="text-gold-400 text-xs font-mono tracking-wider uppercase mb-4 flex items-center gap-2"><EmojiIcon glyph="✦" size={14} /> Hidden Gems in this Itinerary</p>
           <div className="space-y-3">
             {itinerary.hiddenGems.map((gem, i) => (
               <div key={i} className="flex gap-3">
                 <span className="text-gold-400 shrink-0">◈</span>
                 <div>
                   <p className="text-white/80 text-sm font-medium">{gem.name}</p>
-                  <p className="text-white/40 text-xs mt-0.5">{gem.why}</p>
+                  <p className="text-white/70 text-xs mt-0.5">{gem.why}</p>
                 </div>
               </div>
             ))}
@@ -441,7 +442,7 @@ function ItineraryResult({ itinerary }: { itinerary: GeneratedItinerary }) {
               <div key={i} className="flex justify-between items-start gap-4 py-2 border-b border-white/[0.05] last:border-0">
                 <div>
                   <p className="text-white/70 text-sm">{permit.name}</p>
-                  <p className="text-white/30 text-xs mt-0.5">{permit.whereToGet}</p>
+                  <p className="text-white/65 text-xs mt-0.5">{permit.whereToGet}</p>
                 </div>
                 <span className="text-brand-400 text-sm font-mono whitespace-nowrap">{permit.cost}</span>
               </div>
@@ -536,7 +537,7 @@ export default function PlanPage() {
             <br />
             <em className="italic text-brand-400">built in seconds</em>
           </h1>
-          <p className="text-white/40 text-base font-light max-w-md mx-auto">
+          <p className="text-white/70 text-base font-light max-w-md mx-auto">
             Answer three questions. Get a full day-by-day Nepal itinerary with hidden gems, local food, and transport details.
           </p>
         </div>
@@ -594,7 +595,7 @@ export default function PlanPage() {
                         Generating...
                       </>
                     ) : (
-                      <><span>✦</span> Generate Itinerary</>
+                      <><EmojiIcon glyph="✦" size={16} /> Generate Itinerary</>
                     )}
                   </button>
                 )}
@@ -624,8 +625,8 @@ export default function PlanPage() {
 
                 {isGenerating && streamingText && (
                   <div className="mt-6 pt-6 border-t border-white/[0.07]">
-                    <p className="text-white/25 text-xs font-mono mb-2">AI writing your journey...</p>
-                    <p className="text-white/40 text-xs leading-relaxed line-clamp-4">
+                    <p className="text-white/65 text-xs font-mono mb-2">AI writing your journey...</p>
+                    <p className="text-white/70 text-xs leading-relaxed line-clamp-4">
                       {streamingText.slice(-200)}
                     </p>
                   </div>
@@ -644,7 +645,7 @@ export default function PlanPage() {
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-white/30 text-xs font-mono uppercase tracking-wider">{label}</dt>
+      <dt className="text-white/65 text-xs font-mono uppercase tracking-wider">{label}</dt>
       <dd className="text-white/70 text-sm capitalize text-right">{value}</dd>
     </div>
   );

@@ -37,7 +37,7 @@ export default async function BudgetPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               How much<br /><span className="italic text-brand-400 font-normal">does Nepal cost?</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed max-w-2xl">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed max-w-2xl">
               Realistic estimates based on current prices. Nepal is one of the most affordable destinations in Asia — but trekking permits, guides, and remote areas add up quickly.
             </p>
           </AnimatedSection>

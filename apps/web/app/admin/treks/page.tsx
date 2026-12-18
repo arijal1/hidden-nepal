@@ -25,7 +25,7 @@ export default async function AdminTreksPage({
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Trek Routes</h1>
-          <p className="text-white/35 text-sm mt-1">{count ?? 0} total</p>
+          <p className="text-white/65 text-sm mt-1">{count ?? 0} total</p>
         </div>
         <Link href="/admin/treks/new" className="btn-primary text-sm px-5 py-2.5 rounded-xl">
           + Add Trek
@@ -38,7 +38,7 @@ export default async function AdminTreksPage({
           <thead>
             <tr className="border-b border-white/[0.07]">
               {["__bulk__", "Name", "Difficulty", "Duration", "Max Elev", "Permit", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
+                <th key={h} className="text-left px-4 py-3 text-white/65 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
@@ -50,7 +50,7 @@ export default async function AdminTreksPage({
                 <td className="px-4 py-3 w-10"><BulkCheckbox id={trek.id} /></td>
                   <td className="px-4 py-3">
                     <p className="text-white/80 font-medium">{trek.name}</p>
-                    <p className="text-white/25 text-xs font-mono">{trek.slug}</p>
+                    <p className="text-white/65 text-xs font-mono">{trek.slug}</p>
                   </td>
                   <td className="px-4 py-3">
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full border capitalize"
@@ -58,10 +58,10 @@ export default async function AdminTreksPage({
                       {cfg.label}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-white/50 text-xs font-mono">{trek.duration_days}d</td>
-                  <td className="px-4 py-3 text-white/50 text-xs font-mono">{trek.max_elevation_m?.toLocaleString("en-US")}m</td>
+                  <td className="px-4 py-3 text-white/75 text-xs font-mono">{trek.duration_days}d</td>
+                  <td className="px-4 py-3 text-white/75 text-xs font-mono">{trek.max_elevation_m?.toLocaleString("en-US")}m</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs ${trek.permit_required ? "text-gold-400" : "text-white/30"}`}>
+                    <span className={`text-xs ${trek.permit_required ? "text-gold-400" : "text-white/65"}`}>
                       {trek.permit_required ? "Required" : "None"}
                     </span>
                   </td>
@@ -69,14 +69,14 @@ export default async function AdminTreksPage({
                     <span className={`text-xs px-2 py-0.5 rounded-full border ${
                       trek.is_published
                         ? "text-brand-400 border-brand-500/25 bg-brand-500/[0.07]"
-                        : "text-white/30 border-white/10"
+                        : "text-white/65 border-white/10"
                     }`}>
                       {trek.is_published ? "Published" : "Draft"}
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-3">
-                      <Link href={`/treks/${trek.slug}`} target="_blank" className="text-white/25 text-xs hover:text-white/60">View</Link>
+                      <Link href={`/treks/${trek.slug}`} target="_blank" className="text-white/65 text-xs hover:text-white/60">View</Link>
                       <Link href={`/admin/treks/${trek.id}/edit`} className="text-brand-400 text-xs hover:text-brand-300">Edit</Link>
                     </div>
                   </td>

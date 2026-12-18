@@ -51,7 +51,7 @@ export default function SubmitGemPage() {
         <div className="text-center max-w-md">
           <p className="text-6xl mb-6">✦</p>
           <h2 className="text-white font-display text-3xl mb-4">Gem submitted!</h2>
-          <p className="text-white/45 text-base leading-relaxed mb-8">
+          <p className="text-white/70 text-base leading-relaxed mb-8">
             Our Nepal-based team will verify your submission on the ground. If approved, it'll be published within 7 days.
           </p>
           <button onClick={() => router.push("/hidden-gems")} className="btn-primary px-8 py-3 rounded-xl">
@@ -68,7 +68,7 @@ export default function SubmitGemPage() {
         <div className="container max-w-[720px] mx-auto">
           <p className="section-label mb-3">Community</p>
           <h1 className="text-display-md text-white mb-3">Submit a Hidden Gem</h1>
-          <p className="text-white/40 text-sm">
+          <p className="text-white/70 text-sm">
             Know a place most people never find? Share it. Our team verifies every submission.
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function SubmitGemPage() {
               rows={5}
               className="form-input resize-none"
             />
-            <p className="text-white/20 text-xs mt-1 text-right">{form.story.length} chars</p>
+            <p className="text-white/65 text-xs mt-1 text-right">{form.story.length} chars</p>
           </Field>
 
           {/* Location */}
@@ -169,7 +169,7 @@ export default function SubmitGemPage() {
             )}
           </button>
 
-          <p className="text-white/20 text-xs text-center">
+          <p className="text-white/65 text-xs text-center">
             By submitting you confirm this is a real place and you have personally visited or have direct knowledge of it.
           </p>
         </div>
@@ -188,7 +188,7 @@ export default function SubmitGemPage() {
           transition: border-color 0.2s;
           font-family: var(--font-body);
         }
-        .form-input:focus { border-color: rgba(82,183,136,0.4); }
+        .form-input:focus { border-color: rgba(255,123,123,0.4); }
         .form-input::placeholder { color: rgba(255,255,255,0.2); }
       `}</style>
     </div>
@@ -198,9 +198,9 @@ export default function SubmitGemPage() {
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="text-white/50 text-xs font-mono uppercase tracking-wider block mb-2">{label}</label>
+      <label className="text-white/75 text-xs font-mono uppercase tracking-wider block mb-2">{label}</label>
       {children}
-      {hint && <p className="text-white/20 text-xs mt-1">{hint}</p>}
+      {hint && <p className="text-white/65 text-xs mt-1">{hint}</p>}
     </div>
   );
 }

@@ -90,10 +90,10 @@ export function TrekRouteMap({ route }: { route: TrekRoute }) {
           el.style.cssText = `
             width: ${isFirst || isLast || isHighlight ? "26px" : "18px"};
             height: ${isFirst || isLast || isHighlight ? "26px" : "18px"};
-            background: ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
+            background: ${isFirst ? "#ff7b7b" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
             border: 3px solid #0f1217;
             border-radius: 50%;
-            box-shadow: 0 0 0 2px ${isFirst ? "#52b788" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
+            box-shadow: 0 0 0 2px ${isFirst ? "#ff7b7b" : isLast ? "#c84630" : isHighlight ? "#e9a829" : "#c8283c"};
             cursor: pointer;
           `;
 
@@ -123,7 +123,7 @@ export function TrekRouteMap({ route }: { route: TrekRoute }) {
 
   if (error) {
     return (
-      <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 text-center text-white/50">
+      <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 text-center text-white/75">
         Map unavailable (missing Mapbox token)
       </div>
     );

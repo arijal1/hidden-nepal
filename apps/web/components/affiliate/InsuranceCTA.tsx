@@ -33,13 +33,13 @@ export function InsuranceCTA({ variant = "default" }: { variant?: "default" | "c
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-white text-sm font-semibold mb-0.5">Travel insurance for Nepal</p>
-            <p className="text-white/55 text-xs leading-snug">SafetyWing covers altitude trekking, hospital, evacuation. From ~$45/month.</p>
+            <p className="text-white/75 text-xs leading-snug">SafetyWing covers altitude trekking, hospital, evacuation. From ~$45/month.</p>
             <span className="inline-flex items-center gap-1 text-emerald-400 text-[11px] font-mono mt-2 group-hover:gap-1.5 transition-all">
               Get a quote <ExternalLink className="w-3 h-3" />
             </span>
           </div>
         </div>
-        <p className="text-white/25 text-[10px] mt-3 font-mono uppercase tracking-wider">Affiliate · Hideout Nepal earns a small commission</p>
+        <p className="text-white/65 text-[10px] mt-3 font-mono uppercase tracking-wider">Affiliate · Hideout Nepal earns a small commission</p>
       </a>
     );
   }
@@ -81,7 +81,7 @@ export function InsuranceCTA({ variant = "default" }: { variant?: "default" | "c
         Get a SafetyWing quote
         <ExternalLink className="w-4 h-4" />
       </a>
-      <p className="text-white/30 text-[10px] mt-4 font-mono uppercase tracking-wider">
+      <p className="text-white/65 text-[10px] mt-4 font-mono uppercase tracking-wider">
         Affiliate disclosure: Hideout Nepal earns a small commission on qualifying purchases. Helps keep our content free.
       </p>
     </div>

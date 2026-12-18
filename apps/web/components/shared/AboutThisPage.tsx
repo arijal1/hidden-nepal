@@ -56,17 +56,17 @@ export function AboutThisPage({
             {allSources.map((s) => (
               <li key={s.name}>
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-white/55 hover:text-white">
-                    {s.name} <span className="text-white/30">↗</span>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-white">
+                    {s.name} <span className="text-white/65">↗</span>
                   </a>
                 ) : (
-                  <span className="text-white/55">{s.name}</span>
+                  <span className="text-white/75">{s.name}</span>
                 )}
               </li>
             ))}
           </ul>
           {(imageCreditName || imageCreditUrl) && (
-            <p className="text-white/40 text-xs mt-4">
+            <p className="text-white/70 text-xs mt-4">
               Cover image:{" "}
               {imageCreditUrl ? (
                 <a href={imageCreditUrl} target="_blank" rel="noopener noreferrer" className="text-white/65 hover:text-white">
@@ -78,7 +78,7 @@ export function AboutThisPage({
             </p>
           )}
           {updatedAt && (
-            <p className="text-white/30 text-xs font-mono mt-3">
+            <p className="text-white/65 text-xs font-mono mt-3">
               Last updated · {new Date(updatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
             </p>
           )}
@@ -115,7 +115,7 @@ export function AboutThisPage({
         </div>
       </div>
 
-      <p className="text-white/30 text-[10px] font-mono uppercase tracking-widest mt-10 text-center">
+      <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest mt-10 text-center">
         Hideout Nepal — Editorial travel platform. See <a href="/about" className="text-white/60 hover:text-white">about</a> for full disclaimer.
       </p>
     </section>

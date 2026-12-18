@@ -71,9 +71,9 @@ export function MapSearchBar({ onSelect }: Props) {
           onChange={(e) => handleChange(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder="Search any place in Nepal..."
-          className="w-full bg-base-950/90 backdrop-blur-md border border-white/[0.15] rounded-xl px-4 py-3 pr-10 text-white text-sm placeholder:text-white/40 outline-none focus:border-brand-500/50 transition-colors shadow-2xl"
+          className="w-full bg-base-950/90 backdrop-blur-md border border-white/[0.15] rounded-xl px-4 py-3 pr-10 text-white text-sm placeholder:text-white/70 outline-none focus:border-brand-500/50 transition-colors shadow-2xl"
         />
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 text-base">
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 text-base">
           {loading ? "⋯" : "🔍"}
         </span>
       </div>
@@ -89,7 +89,7 @@ export function MapSearchBar({ onSelect }: Props) {
               <span className="text-brand-400 text-sm mt-0.5 shrink-0">📍</span>
               <div className="min-w-0">
                 <p className="text-white/85 text-sm font-medium truncate">{r.name}</p>
-                <p className="text-white/35 text-xs truncate mt-0.5">{r.fullName}</p>
+                <p className="text-white/65 text-xs truncate mt-0.5">{r.fullName}</p>
               </div>
             </button>
           ))}
@@ -98,7 +98,7 @@ export function MapSearchBar({ onSelect }: Props) {
 
       {open && results.length === 0 && !loading && query.length >= 3 && (
         <div className="absolute top-full left-0 right-0 mt-2 bg-base-950/95 backdrop-blur-md border border-white/[0.12] rounded-xl px-4 py-3 shadow-2xl">
-          <p className="text-white/40 text-sm">No results in Nepal for "{query}"</p>
+          <p className="text-white/70 text-sm">No results in Nepal for "{query}"</p>
         </div>
       )}
     </div>

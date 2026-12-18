@@ -83,7 +83,7 @@ export default async function ContentAdminPage({ searchParams }: { searchParams:
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">All Content</h1>
-        <p className="text-white/40 text-sm">Manage destinations, adventures, and treks in one place.</p>
+        <p className="text-white/70 text-sm">Manage destinations, adventures, and treks in one place.</p>
       </div>
 
       {/* Filter pills + search */}
@@ -114,21 +114,21 @@ export default async function ContentAdminPage({ searchParams }: { searchParams:
             type="text"
             defaultValue={sp.q}
             placeholder="Search by name or slug…"
-            className="flex-1 bg-white/[0.04] border border-white/[0.1] rounded px-3 py-2 text-white text-sm placeholder:text-white/30 focus:border-brand-500 outline-none"
+            className="flex-1 bg-white/[0.04] border border-white/[0.1] rounded px-3 py-2 text-white text-sm placeholder:text-white/65 focus:border-brand-500 outline-none"
           />
           {sp.type && <input type="hidden" name="type" value={sp.type} />}
           <button type="submit" className="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded text-sm">Search</button>
           {(sp.q || sp.type) && (
-            <Link href="/admin/content" className="text-white/50 hover:text-white text-sm px-3">Clear</Link>
+            <Link href="/admin/content" className="text-white/75 hover:text-white text-sm px-3">Clear</Link>
           )}
         </form>
       </div>
 
-      <p className="text-white/40 text-xs mb-3">{filtered.length} result{filtered.length === 1 ? "" : "s"}</p>
+      <p className="text-white/70 text-xs mb-3">{filtered.length} result{filtered.length === 1 ? "" : "s"}</p>
 
       <div className="bg-base-900 border border-white/[0.08] rounded-xl overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="text-white/40 text-xs font-mono uppercase tracking-widest border-b border-white/[0.08]">
+          <thead className="text-white/70 text-xs font-mono uppercase tracking-widest border-b border-white/[0.08]">
             <tr>
               <th className="text-left py-3 px-4 w-20">Type</th>
               <th className="text-left py-3 px-4">Name</th>
@@ -149,7 +149,7 @@ export default async function ContentAdminPage({ searchParams }: { searchParams:
                     {r.imageUrl && <img src={r.imageUrl} alt="" className="w-10 h-10 rounded object-cover" />}
                     <div>
                       <p className="text-white font-medium">{r.name}</p>
-                      <p className="text-white/30 text-xs font-mono">{r.slug}</p>
+                      <p className="text-white/65 text-xs font-mono">{r.slug}</p>
                     </div>
                   </div>
                 </td>
@@ -158,11 +158,11 @@ export default async function ContentAdminPage({ searchParams }: { searchParams:
                 <td className="text-center py-3 px-4">
                   {r.isPublished
                     ? <span className="text-emerald-400 text-xs">Published</span>
-                    : <span className="text-white/30 text-xs">Draft</span>}
+                    : <span className="text-white/65 text-xs">Draft</span>}
                 </td>
                 <td className="text-right py-3 px-4">
                   <div className="flex gap-2 justify-end items-center">
-                    <Link href={viewPath(r)} target="_blank" className="text-white/40 text-xs hover:text-white/80">View</Link>
+                    <Link href={viewPath(r)} target="_blank" className="text-white/70 text-xs hover:text-white/80">View</Link>
                     <Link href={editPath(r)} className="text-brand-400 text-xs hover:text-brand-300">Edit</Link>
                     <DeleteButton id={r.id} name={r.name} resource={apiResource(r.type)} />
                   </div>

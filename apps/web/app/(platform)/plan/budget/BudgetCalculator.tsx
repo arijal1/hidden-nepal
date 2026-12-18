@@ -145,7 +145,7 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
           {Object.entries(STYLES).map(([k, s]: [string, any]) => (
             <button key={k} onClick={() => setStyle(k)} className={`text-left p-3 rounded-lg border transition-all ${style === k ? "border-brand-500 bg-brand-500/10" : "border-white/[0.08] hover:border-white/20"}`}>
               <p className="text-white text-sm font-medium">{s.name}</p>
-              <p className="text-white/40 text-[10px] mt-1 leading-tight">{s.desc}</p>
+              <p className="text-white/70 text-[10px] mt-1 leading-tight">{s.desc}</p>
               <p className="text-brand-400 text-xs mt-1 font-mono">${s.accom + s.food + s.transport}/day</p>
             </button>
           ))}
@@ -166,7 +166,7 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
             <select value={season} onChange={(e) => setSeason(e.target.value)} className={inputCls}>
               {Object.entries(SEASONS).map(([k, s]: [string, any]) => <option key={k} value={k}>{s.name}</option>)}
             </select>
-            <p className="text-white/40 text-xs mt-1">{result.seasonNote}</p>
+            <p className="text-white/70 text-xs mt-1">{result.seasonNote}</p>
           </div>
         </div>
       </Section>
@@ -221,13 +221,13 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
       {/* Results */}
       <div className="border-t border-white/[0.08] pt-6">
         <div className="flex items-baseline justify-between mb-4 flex-wrap gap-2">
-          <p className="text-white/40 text-xs font-mono uppercase tracking-widest">Estimated total</p>
-          <p className="text-white/40 text-xs">~${Math.round(result.dailyPerPerson)}/person/day before extras</p>
+          <p className="text-white/70 text-xs font-mono uppercase tracking-widest">Estimated total</p>
+          <p className="text-white/70 text-xs">~${Math.round(result.dailyPerPerson)}/person/day before extras</p>
         </div>
         <p className="font-display text-brand-400 mb-2" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}>
           ${result.grandTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}
         </p>
-        <p className="text-white/40 text-sm mb-6">For {travelers} {travelers === 1 ? "traveler" : "travelers"}, {days} days, {(SEASONS[season]?.name ?? "").toLowerCase()}</p>
+        <p className="text-white/70 text-sm mb-6">For {travelers} {travelers === 1 ? "traveler" : "travelers"}, {days} days, {(SEASONS[season]?.name ?? "").toLowerCase()}</p>
 
         {/* Visual breakdown bar */}
         <div className="flex h-3 rounded-full overflow-hidden mb-3">
@@ -238,7 +238,7 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6">
           {chartItems.filter(i => i.value > 0).map((item) => (
             <div key={item.label} className="text-xs">
-              <div className="flex items-center gap-1.5 mb-0.5"><span className="w-2 h-2 rounded-full" style={{ background: item.color }} /><span className="text-white/55">{item.label}</span></div>
+              <div className="flex items-center gap-1.5 mb-0.5"><span className="w-2 h-2 rounded-full" style={{ background: item.color }} /><span className="text-white/75">{item.label}</span></div>
               <p className="text-white font-mono">${Math.round(item.value).toLocaleString("en-US")}</p>
             </div>
           ))}
@@ -256,7 +256,7 @@ export function BudgetCalculator({ pricing }: { pricing: PricingData }) {
         </details>
       </div>
 
-      <p className="text-white/35 text-xs leading-relaxed pt-4 border-t border-white/[0.06]">
+      <p className="text-white/65 text-xs leading-relaxed pt-4 border-t border-white/[0.06]">
         Prices reflect late 2025 research averaged across Kathmandu, Pokhara, and trekking regions. Real costs vary by exact route, season, group dynamics, and personal spending. Add 10-15% buffer for unexpected expenses. Always verify current rates before booking — fuel and inflation move prices each year.
       </p>
     </div>

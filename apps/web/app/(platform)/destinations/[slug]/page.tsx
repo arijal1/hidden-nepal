@@ -1,5 +1,6 @@
 // app/(platform)/destinations/[slug]/page.tsx
 
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getDestinationBySlug, getAllDestinationSlugs } from "@/lib/supabase/queries/destinations";
@@ -80,7 +81,7 @@ export default async function DestinationPage({
         {/* ── Hero ─────────────────────────────────────────── */}
         <DestinationHero destination={destination} />
         {(destination as any).coverImageCredit && (
-          <p className="container max-w-[1200px] mx-auto px-5 pt-2 text-[11px] text-white/35">
+          <p className="container max-w-[1200px] mx-auto px-5 pt-2 text-[11px] text-white/65">
             Cover photo:{" "}
             {(destination as any).coverImageSourceUrl ? (
               <a href={(destination as any).coverImageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60">
@@ -189,7 +190,7 @@ export default async function DestinationPage({
                 <AnimatedSection delay={0.2}>
                   <div className="p-6 rounded-2xl bg-gold-500/[0.06] border border-gold-500/20">
                     <h3 className="text-gold-400 font-mono text-xs tracking-widest uppercase mb-4">
-                      ⚠ Travel Notes
+                      <EmojiIcon glyph="⚠" size={16} className="mr-2" />Travel Notes
                     </h3>
                     <ul className="space-y-3">
                       {destination.warnings.map((warning, i) => (
@@ -215,7 +216,7 @@ export default async function DestinationPage({
                     href={`/plan?destination=${destination.slug}`}
                     className="btn-ghost flex items-center justify-center gap-2 w-full text-sm"
                   >
-                    ✦ Plan a trip here
+                    <EmojiIcon glyph="✦" size={16} className="mr-2" />Plan a trip here
                   </a>
                 </div>
               </AnimatedSection>
@@ -259,7 +260,7 @@ export default async function DestinationPage({
                       {destination.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs font-mono text-white/40 border border-white/[0.08] rounded-full px-3 py-1 hover:border-brand-500/40 hover:text-brand-400 cursor-pointer transition-colors"
+                          className="text-xs font-mono text-white/70 border border-white/[0.08] rounded-full px-3 py-1 hover:border-brand-500/40 hover:text-brand-400 cursor-pointer transition-colors"
                         >
                           {tag}
                         </span>
@@ -315,7 +316,7 @@ function SectionHeader({
       <p className="section-label mb-2">{label}</p>
       <h2 className="text-display-sm text-white">{title}</h2>
       {description && (
-        <p className="text-white/40 text-sm mt-2 font-light">{description}</p>
+        <p className="text-white/70 text-sm mt-2 font-light">{description}</p>
       )}
     </div>
   );
@@ -324,9 +325,9 @@ function SectionHeader({
 function StatItem({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-base">{icon}</span>
+      <span className="text-brand-400"><EmojiIcon glyph={icon} size={18} /></span>
       <div>
-        <span className="text-white/30 text-xs font-mono tracking-wider uppercase block">
+        <span className="text-white/65 text-xs font-mono tracking-wider uppercase block">
           {label}
         </span>
         <span className="text-white/80 text-sm">{value}</span>
@@ -346,7 +347,7 @@ function FactRow({
 }) {
   return (
     <div className="flex justify-between items-start gap-4">
-      <dt className="text-white/30 text-xs font-mono uppercase tracking-wider shrink-0">
+      <dt className="text-white/65 text-xs font-mono uppercase tracking-wider shrink-0">
         {label}
       </dt>
       <dd className={`text-sm text-right ${valueClass ?? "text-white/70"}`}>

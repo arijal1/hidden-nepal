@@ -45,7 +45,7 @@ export default async function ProvincesPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               Nepal's seven<br /><span className="italic text-brand-400 font-normal">provinces.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed">
               From the eastern Himalayas of Koshi to the remote far-western corners of Sudurpashchim — every province is a different country.
             </p>
           </AnimatedSection>
@@ -63,14 +63,14 @@ export default async function ProvincesPage() {
                   className="block bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 hover:border-brand-500/40 hover:bg-white/[0.05] transition-all group"
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <span className="text-white/30 text-[10px] font-mono uppercase tracking-widest">{p.region}</span>
+                    <span className="text-white/65 text-[10px] font-mono uppercase tracking-widest">{p.region}</span>
                     <span className="text-brand-400 text-xs font-mono">{count} {count === 1 ? "place" : "places"}</span>
                   </div>
                   <h2 className="font-display text-white text-3xl leading-tight mb-1">{p.name}</h2>
-                  <p className="text-white/40 text-sm mb-4">{p.nameNepali}</p>
-                  <p className="text-white/55 text-sm leading-relaxed mb-5">{p.description}</p>
+                  <p className="text-white/70 text-sm mb-4">{p.nameNepali}</p>
+                  <p className="text-white/75 text-sm leading-relaxed mb-5">{p.description}</p>
                   <div className="flex items-center justify-between pt-4 border-t border-white/[0.05]">
-                    <span className="text-white/40 text-xs font-mono">Capital · {p.capital}</span>
+                    <span className="text-white/70 text-xs font-mono">Capital · {p.capital}</span>
                     <span className="text-brand-400 text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </div>
                 </Link>

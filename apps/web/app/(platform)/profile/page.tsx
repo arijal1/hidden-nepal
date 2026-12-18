@@ -33,7 +33,7 @@ export default async function ProfilePage() {
             )}
             <div className="flex-1">
               <h1 className="text-white font-display text-2xl font-medium">{user?.fullName ?? "Traveler"}</h1>
-              <p className="text-white/40 text-sm mt-1">{user?.primaryEmailAddress?.emailAddress}</p>
+              <p className="text-white/70 text-sm mt-1">{user?.primaryEmailAddress?.emailAddress}</p>
               <div className="flex gap-4 mt-3">
                 <Stat label="Reviews" value={reviewCount ?? 0} />
                 <Stat label="Itineraries" value={itineraries.length} />
@@ -67,11 +67,11 @@ export default async function ProfilePage() {
                         <Link href={`/destinations/${r.destinations?.slug}`} className="text-white/70 text-sm hover:text-white transition-colors">
                           {r.destinations?.name ?? "Unknown"}
                         </Link>
-                        {r.title && <p className="text-white/50 text-xs mt-0.5">{r.title}</p>}
+                        {r.title && <p className="text-white/75 text-xs mt-0.5">{r.title}</p>}
                       </div>
                       <span className="text-gold-400 text-sm">{"★".repeat(r.rating)}</span>
                     </div>
-                    <p className="text-white/25 text-xs font-mono mt-2">
+                    <p className="text-white/65 text-xs font-mono mt-2">
                       {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                     </p>
                   </div>
@@ -94,7 +94,7 @@ export default async function ProfilePage() {
                   <div key={it.id} className="glass-card p-4 flex items-center justify-between gap-4">
                     <div>
                       <p className="text-white/75 text-sm font-medium">{it.title ?? `${it.days}-Day Trip`}</p>
-                      <p className="text-white/30 text-xs font-mono mt-0.5 capitalize">{it.days} days · {it.travel_style}</p>
+                      <p className="text-white/65 text-xs font-mono mt-0.5 capitalize">{it.days} days · {it.travel_style}</p>
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <Link href={`/itineraries/${it.share_token}`} className="text-brand-400 text-xs hover:text-brand-300">View</Link>
@@ -113,7 +113,7 @@ export default async function ProfilePage() {
             <Link href="/saved" className="text-brand-400 text-xs">View all</Link>
           </div>
           <div className="glass-card p-6 text-center">
-            <p className="text-white/30 text-sm">
+            <p className="text-white/65 text-sm">
               Destinations you've saved offline are stored on this device. View them in the{" "}
               <Link href="/saved" className="text-brand-400 hover:text-brand-300">Saved page</Link>.
             </p>
@@ -128,7 +128,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-center gap-1.5">
       <span className="text-white font-mono font-semibold">{value}</span>
-      <span className="text-white/35 text-xs">{label}</span>
+      <span className="text-white/65 text-xs">{label}</span>
     </div>
   );
 }
@@ -137,8 +137,8 @@ function EmptyState({ icon, text, sub }: { icon: string; text: string; sub: stri
   return (
     <div className="text-center py-10 border border-dashed border-white/[0.07] rounded-2xl">
       <p className="text-2xl mb-2" style={{ color: "rgba(255,255,255,0.2)" }}>{icon}</p>
-      <p className="text-white/40 text-sm">{text}</p>
-      <p className="text-white/20 text-xs mt-1">{sub}</p>
+      <p className="text-white/70 text-sm">{text}</p>
+      <p className="text-white/65 text-xs mt-1">{sub}</p>
     </div>
   );
 }

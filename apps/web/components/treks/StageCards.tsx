@@ -22,21 +22,21 @@ export function StageCards({ stages }: { stages: TrekStage[] }) {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white/80 text-sm font-medium">{stage.name}</p>
-              <p className="text-white/30 text-xs font-mono mt-0.5">
+              <p className="text-white/65 text-xs font-mono mt-0.5">
                 {stage.startPoint} → {stage.endPoint}
               </p>
             </div>
             <div className="text-right shrink-0 space-y-0.5">
               {stage.durationHours && (
-                <p className="text-white/50 text-xs font-mono">{formatDuration(stage.durationHours)}</p>
+                <p className="text-white/75 text-xs font-mono">{formatDuration(stage.durationHours)}</p>
               )}
               {stage.distanceKm && (
-                <p className="text-white/30 text-xs font-mono">{stage.distanceKm}km</p>
+                <p className="text-white/65 text-xs font-mono">{stage.distanceKm}km</p>
               )}
             </div>
             <motion.span
               animate={{ rotate: expanded === stage.stageNumber ? 180 : 0 }}
-              className="text-white/20 text-sm shrink-0"
+              className="text-white/65 text-sm shrink-0"
             >↓</motion.span>
           </div>
 
@@ -52,21 +52,21 @@ export function StageCards({ stages }: { stages: TrekStage[] }) {
                 <div className="px-4 pb-4 pt-0 space-y-3">
                   <div className="h-px bg-white/[0.06]" />
                   {stage.description && (
-                    <p className="text-white/50 text-sm leading-relaxed">{stage.description}</p>
+                    <p className="text-white/75 text-sm leading-relaxed">{stage.description}</p>
                   )}
                   <div className="flex flex-wrap gap-4 text-xs font-mono">
                     {stage.elevationGainM && (
                       <span className="text-brand-400">↑ +{stage.elevationGainM}m gain</span>
                     )}
                     {stage.maxElevationM && (
-                      <span className="text-white/40">Max: {stage.maxElevationM.toLocaleString("en-US")}m</span>
+                      <span className="text-white/70">Max: {stage.maxElevationM.toLocaleString("en-US")}m</span>
                     )}
                     {stage.accommodation && (
-                      <span className="text-white/40">🏨 {stage.accommodation}</span>
+                      <span className="text-white/70">🏨 {stage.accommodation}</span>
                     )}
                   </div>
                   {stage.mealsAvailable?.length > 0 && (
-                    <p className="text-white/30 text-xs">
+                    <p className="text-white/65 text-xs">
                       Meals: {stage.mealsAvailable.join(", ")}
                     </p>
                   )}

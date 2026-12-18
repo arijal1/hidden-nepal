@@ -51,7 +51,7 @@ export function NewsletterSignup({
     return (
       <div>
         {title && <p className="text-white text-sm font-medium mb-2">{title}</p>}
-        {subtitle && <p className="text-white/45 text-xs leading-relaxed mb-4">{subtitle}</p>}
+        {subtitle && <p className="text-white/70 text-xs leading-relaxed mb-4">{subtitle}</p>}
         <form onSubmit={onSubmit} className="space-y-2">
           <input
             type="email"
@@ -104,7 +104,7 @@ export function NewsletterSignup({
       </form>
       {status === "success" && <p className="text-emerald-400 text-sm mt-3">{message}</p>}
       {status === "error" && <p className="text-red-400 text-sm mt-3">{message}</p>}
-      <p className="text-white/30 text-[10px] mt-3">No spam. Unsubscribe with one click anytime.</p>
+      <p className="text-white/65 text-[10px] mt-3">No spam. Unsubscribe with one click anytime.</p>
     </div>
   );
 }

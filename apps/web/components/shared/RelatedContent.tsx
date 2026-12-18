@@ -38,7 +38,7 @@ export function RelatedContent({
       <div className="mb-7">
         <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2">More to explore</p>
         <h2 className="text-white font-display text-2xl sm:text-3xl">{title}</h2>
-        {subtitle && <p className="text-white/45 text-sm mt-2">{subtitle}</p>}
+        {subtitle && <p className="text-white/70 text-sm mt-2">{subtitle}</p>}
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {items.map((item) => (
@@ -77,7 +77,7 @@ export function RelatedContent({
             </div>
             <div className="absolute inset-x-0 bottom-0 p-4">
               <h3 className="text-white font-display text-base leading-tight">{item.name}</h3>
-              {item.tagline && <p className="text-white/55 text-xs mt-1.5 line-clamp-2">{item.tagline}</p>}
+              {item.tagline && <p className="text-white/75 text-xs mt-1.5 line-clamp-2">{item.tagline}</p>}
             </div>
           </Link>
         ))}

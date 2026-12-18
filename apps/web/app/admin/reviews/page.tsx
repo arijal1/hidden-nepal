@@ -24,7 +24,7 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Reviews</h1>
-          <p className="text-white/35 text-sm mt-1">Moderate community reviews</p>
+          <p className="text-white/65 text-sm mt-1">Moderate community reviews</p>
         </div>
       </div>
 
@@ -40,7 +40,7 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
             className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
               filter === f.value || (!filter && !f.value)
                 ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-white/[0.08] text-white/40 hover:text-white/70"
+                : "border-white/[0.08] text-white/70 hover:text-white/70"
             }`}
           >
             {f.label}

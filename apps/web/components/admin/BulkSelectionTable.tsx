@@ -136,7 +136,7 @@ function BulkActionsBar({ resource, allIds }: { resource: Resource; allIds: stri
       <div className="h-5 w-px bg-white/[0.1]" />
       <button
         onClick={clear}
-        className="text-white/40 hover:text-white/70 text-xs"
+        className="text-white/70 hover:text-white/70 text-xs"
       >
         Clear
       </button>

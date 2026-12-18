@@ -104,7 +104,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
             placeholder="Search destinations, treks, hidden gems..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-white placeholder:text-white/55 text-lg outline-none font-body py-1"
+            className="flex-1 bg-transparent text-white placeholder:text-white/75 text-lg outline-none font-body py-1"
           />
           <button type="button" onClick={onClose} className="text-white/70 hover:text-white transition-colors text-xs font-semibold tracking-wider">ESC</button>
         </div>

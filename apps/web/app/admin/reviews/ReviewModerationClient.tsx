@@ -22,7 +22,7 @@ export function ReviewModerationClient({ reviews: initial }: { reviews: any[] })
   };
 
   if (reviews.length === 0) {
-    return <p className="text-white/25 text-sm text-center py-12">No reviews found</p>;
+    return <p className="text-white/65 text-sm text-center py-12">No reviews found</p>;
   }
 
   return (
@@ -43,8 +43,8 @@ export function ReviewModerationClient({ reviews: initial }: { reviews: any[] })
                 {review.is_published && <span className="text-brand-400 text-xs">● Live</span>}
               </div>
               {review.title && <p className="text-white/75 text-sm font-medium mb-1">{review.title}</p>}
-              <p className="text-white/45 text-sm leading-relaxed line-clamp-3">{review.body}</p>
-              <p className="text-white/20 text-xs font-mono mt-2">
+              <p className="text-white/70 text-sm leading-relaxed line-clamp-3">{review.body}</p>
+              <p className="text-white/65 text-xs font-mono mt-2">
                 {review.profiles?.full_name ?? review.profiles?.username ?? "Anonymous"} ·{" "}
                 {new Date(review.created_at).toLocaleDateString("en-US")}
               </p>
@@ -58,7 +58,7 @@ export function ReviewModerationClient({ reviews: initial }: { reviews: any[] })
               )}
               {review.is_published && (
                 <button onClick={() => update(review.id, { is_published: false })}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/40 hover:text-white/70 transition-colors">
+                  className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/70 hover:text-white/70 transition-colors">
                   Unpublish
                 </button>
               )}
@@ -69,7 +69,7 @@ export function ReviewModerationClient({ reviews: initial }: { reviews: any[] })
                 </button>
               ) : (
                 <button onClick={() => update(review.id, { is_flagged: false, is_published: false })}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/40 hover:text-white/70 transition-colors">
+                  className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/70 hover:text-white/70 transition-colors">
                   Unflag
                 </button>
               )}

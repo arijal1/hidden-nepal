@@ -14,7 +14,7 @@ export default function Error({
         <h2 className="text-white font-display text-2xl font-medium mb-3">
           Something went wrong
         </h2>
-        <p className="text-white/40 text-sm leading-relaxed mb-8">
+        <p className="text-white/70 text-sm leading-relaxed mb-8">
           An unexpected error occurred loading this page. Please try again.
         </p>
         <div className="flex gap-3 justify-center">

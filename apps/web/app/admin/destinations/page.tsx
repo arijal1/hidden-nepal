@@ -39,7 +39,7 @@ export default async function AdminDestinationsPage({
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Destinations</h1>
-          <p className="text-white/35 text-sm mt-1">{count ?? 0} total</p>
+          <p className="text-white/65 text-sm mt-1">{count ?? 0} total</p>
         </div>
         <Link href="/admin/destinations/new" className="btn-primary text-sm px-5 py-2.5 rounded-xl">
           + Add Destination
@@ -61,7 +61,7 @@ export default async function AdminDestinationsPage({
             className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
               sp.filter === f.value || (!sp.filter && !f.value)
                 ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-white/[0.08] text-white/40 hover:text-white/70"
+                : "border-white/[0.08] text-white/70 hover:text-white/70"
             }`}
           >
             {f.label}
@@ -75,7 +75,7 @@ export default async function AdminDestinationsPage({
           <thead>
             <tr className="border-b border-white/[0.07]">
               {["__bulk__", "Name", "Category", "Province", "Rating", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
+                <th key={h} className="text-left px-4 py-3 text-white/65 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
@@ -86,14 +86,14 @@ export default async function AdminDestinationsPage({
                 <td className="px-4 py-3">
                   <div>
                     <p className="text-white/80 font-medium">{dest.name}</p>
-                    <p className="text-white/25 text-xs font-mono">{dest.slug}</p>
+                    <p className="text-white/65 text-xs font-mono">{dest.slug}</p>
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-white/50 text-xs capitalize">{dest.category?.replace("_", " ")}</span>
+                  <span className="text-white/75 text-xs capitalize">{dest.category?.replace("_", " ")}</span>
                   {dest.is_hidden_gem && <span className="ml-2 gem-badge text-[8px]">Gem</span>}
                 </td>
-                <td className="px-4 py-3 text-white/40 text-xs">{dest.province}</td>
+                <td className="px-4 py-3 text-white/70 text-xs">{dest.province}</td>
                 <td className="px-4 py-3 text-gold-400 text-xs font-mono">
                   ★ {dest.avg_rating} ({dest.review_count})
                 </td>
@@ -101,14 +101,14 @@ export default async function AdminDestinationsPage({
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
                     dest.is_published
                       ? "text-brand-400 border-brand-500/25 bg-brand-500/[0.07]"
-                      : "text-white/30 border-white/10"
+                      : "text-white/65 border-white/10"
                   }`}>
                     {dest.is_published ? "Published" : "Draft"}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex gap-3">
-                    <Link href={`/destinations/${dest.slug}`} target="_blank" className="text-white/25 text-xs hover:text-white/60">View</Link>
+                    <Link href={`/destinations/${dest.slug}`} target="_blank" className="text-white/65 text-xs hover:text-white/60">View</Link>
                     <Link href={`/admin/destinations/${dest.id}/edit`} className="text-brand-400 text-xs hover:text-brand-300">Edit</Link>
                     <DeleteButton id={dest.id} name={dest.name} resource="destinations" />
                   </div>
@@ -125,7 +125,7 @@ export default async function AdminDestinationsPage({
           {page > 1 && (
             <Link href={`/admin/destinations?page=${page - 1}`} className="btn-ghost px-4 py-2 rounded-lg text-sm">← Prev</Link>
           )}
-          <span className="text-white/30 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 20)}</span>
+          <span className="text-white/65 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 20)}</span>
           {page < Math.ceil((count ?? 0) / 20) && (
             <Link href={`/admin/destinations?page=${page + 1}`} className="btn-primary px-4 py-2 rounded-lg text-sm">Next →</Link>
           )}

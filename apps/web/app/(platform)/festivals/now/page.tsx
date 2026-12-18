@@ -38,7 +38,7 @@ export default async function FestivalsNowPage() {
             Live calendar
           </p>
           <h1 className="font-display text-white text-4xl sm:text-5xl mb-3">Festivals happening in Nepal now</h1>
-          <p className="text-white/55 max-w-2xl">A live, daily-updated calendar of every festival and jatra currently happening, starting soon, or upcoming this month. Plan around them — they're often the most extraordinary moments to be in Nepal.</p>
+          <p className="text-white/75 max-w-2xl">A live, daily-updated calendar of every festival and jatra currently happening, starting soon, or upcoming this month. Plan around them — they're often the most extraordinary moments to be in Nepal.</p>
         </header>
 
         {/* CURRENTLY LIVE */}
@@ -50,7 +50,7 @@ export default async function FestivalsNowPage() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
               </span>
               <h2 className="text-white font-display text-2xl">Live Right Now</h2>
-              <span className="text-white/35 text-sm font-mono">({current.length})</span>
+              <span className="text-white/65 text-sm font-mono">({current.length})</span>
             </div>
             <FestivalGrid festivals={current} />
           </section>
@@ -61,7 +61,7 @@ export default async function FestivalsNowPage() {
           <section className="mb-16">
             <div className="mb-6 flex items-center gap-3">
               <h2 className="text-white font-display text-2xl">Starting this week</h2>
-              <span className="text-white/35 text-sm font-mono">({thisWeek.length})</span>
+              <span className="text-white/65 text-sm font-mono">({thisWeek.length})</span>
             </div>
             <FestivalGrid festivals={thisWeek} />
           </section>
@@ -72,7 +72,7 @@ export default async function FestivalsNowPage() {
           <section className="mb-16">
             <div className="mb-6 flex items-center gap-3">
               <h2 className="text-white font-display text-2xl">Coming up this month</h2>
-              <span className="text-white/35 text-sm font-mono">({thisMonth.length})</span>
+              <span className="text-white/65 text-sm font-mono">({thisMonth.length})</span>
             </div>
             <FestivalGrid festivals={thisMonth} />
           </section>
@@ -80,7 +80,7 @@ export default async function FestivalsNowPage() {
 
         {current.length === 0 && thisWeek.length === 0 && thisMonth.length === 0 && (
           <div className="text-center py-20">
-            <p className="text-white/55 text-lg mb-4">No major festivals scheduled in the next 30 days.</p>
+            <p className="text-white/75 text-lg mb-4">No major festivals scheduled in the next 30 days.</p>
             <Link href="/festivals" className="text-brand-400 hover:text-brand-300">View all festivals →</Link>
           </div>
         )}
@@ -128,10 +128,10 @@ function FestivalGrid({ festivals }: { festivals: any[] }) {
             </div>
             <div className="p-4">
               <h3 className="text-white font-display text-lg leading-tight">{f.name}</h3>
-              {f.nameNepali && <p className="text-white/55 text-sm mt-0.5">{f.nameNepali}</p>}
-              {f.tagline && <p className="text-white/50 text-xs mt-2 line-clamp-2">{f.tagline}</p>}
+              {f.nameNepali && <p className="text-white/75 text-sm mt-0.5">{f.nameNepali}</p>}
+              {f.tagline && <p className="text-white/75 text-xs mt-2 line-clamp-2">{f.tagline}</p>}
               {f.startDate && (
-                <p className="text-white/35 text-[11px] font-mono mt-3">
+                <p className="text-white/65 text-[11px] font-mono mt-3">
                   {new Date(f.startDate).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                   {f.endDate && f.endDate !== f.startDate && ` — ${new Date(f.endDate).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`}
                 </p>

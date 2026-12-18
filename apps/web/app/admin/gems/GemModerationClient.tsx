@@ -42,7 +42,7 @@ export function GemModerationClient({ gems: initialGems }: { gems: any[] }) {
 
       {/* Verified */}
       <div>
-        <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-4">
+        <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-4">
           ✓ Verified ({verified.length})
         </p>
         <div className="space-y-3">
@@ -65,10 +65,10 @@ function GemRow({ gem, onUpdate }: { gem: any; onUpdate: (id: string, u: any) =>
             {gem.is_verified && <span className="text-brand-400 text-xs">✓ Verified</span>}
             {gem.is_published && <span className="text-brand-400 text-xs">● Live</span>}
           </div>
-          <p className="text-white/40 text-xs font-mono mb-2">📍 {gem.region} {gem.province && `· ${gem.province}`}</p>
-          <p className="text-white/50 text-sm leading-relaxed line-clamp-3">{gem.story}</p>
+          <p className="text-white/70 text-xs font-mono mb-2">📍 {gem.region} {gem.province && `· ${gem.province}`}</p>
+          <p className="text-white/75 text-sm leading-relaxed line-clamp-3">{gem.story}</p>
           {gem.profiles && (
-            <p className="text-white/25 text-xs mt-2">
+            <p className="text-white/65 text-xs mt-2">
               Submitted by {gem.profiles.full_name ?? gem.profiles.username ?? "Anonymous"}
             </p>
           )}
@@ -93,7 +93,7 @@ function GemRow({ gem, onUpdate }: { gem: any; onUpdate: (id: string, u: any) =>
           {gem.is_published && (
             <button
               onClick={() => onUpdate(gem.id, { is_published: false })}
-              className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/40 hover:text-white/70 transition-colors"
+              className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/70 hover:text-white/70 transition-colors"
             >
               Unpublish
             </button>

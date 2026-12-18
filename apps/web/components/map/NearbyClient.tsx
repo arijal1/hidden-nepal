@@ -43,7 +43,7 @@ export function NearbyClient() {
         <div className="text-center py-16 glass-card rounded-2xl">
           <p className="text-5xl mb-5">📍</p>
           <h2 className="text-white/70 font-display text-xl mb-3">Share your location</h2>
-          <p className="text-white/35 text-sm mb-8 max-w-sm mx-auto">
+          <p className="text-white/65 text-sm mb-8 max-w-sm mx-auto">
             We'll find Nepal destinations, treks, and hidden gems near where you are right now.
           </p>
           <button onClick={handleGetLocation} className="btn-primary px-8 py-3 rounded-xl">
@@ -56,7 +56,7 @@ export function NearbyClient() {
       {loading && (
         <div className="text-center py-16">
           <div className="w-8 h-8 border-2 border-white/20 border-t-brand-400 rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-white/40 text-sm">Getting your location…</p>
+          <p className="text-white/70 text-sm">Getting your location…</p>
         </div>
       )}
 
@@ -68,12 +68,12 @@ export function NearbyClient() {
               <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse-slow" />
               <div>
                 <p className="text-white/70 text-sm font-medium">Location found</p>
-                <p className="text-white/30 text-xs font-mono">{lat.toFixed(4)}°N, {lng.toFixed(4)}°E</p>
+                <p className="text-white/65 text-xs font-mono">{lat.toFixed(4)}°N, {lng.toFixed(4)}°E</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-white/40 text-xs font-mono">RADIUS</span>
+                <span className="text-white/70 text-xs font-mono">RADIUS</span>
                 <select
                   value={radius}
                   onChange={(e) => setRadius(+e.target.value)}
@@ -102,13 +102,13 @@ export function NearbyClient() {
 
           {!fetching && results.length === 0 && (
             <div className="text-center py-12">
-              <p className="text-white/30 text-sm">No destinations found within {radius}km. Try increasing the radius.</p>
+              <p className="text-white/65 text-sm">No destinations found within {radius}km. Try increasing the radius.</p>
             </div>
           )}
 
           {!fetching && results.length > 0 && (
             <div>
-              <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-5">
+              <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-5">
                 {results.length} destinations within {radius}km
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -126,9 +126,9 @@ export function NearbyClient() {
                       )}
                     </div>
                     <div className="p-4 bg-white/[0.02]">
-                      <p className="text-white/30 text-[10px] font-mono uppercase tracking-wider mb-1">{dest.category}</p>
+                      <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider mb-1">{dest.category}</p>
                       <p className="text-white/85 font-medium text-sm">{dest.name}</p>
-                      <p className="text-white/40 text-xs mt-1 line-clamp-1">{dest.tagline}</p>
+                      <p className="text-white/70 text-xs mt-1 line-clamp-1">{dest.tagline}</p>
                     </div>
                   </Link>
                 ))}

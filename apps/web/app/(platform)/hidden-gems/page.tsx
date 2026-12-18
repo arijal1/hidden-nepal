@@ -27,7 +27,7 @@ export default async function HiddenGemsPage() {
               Places even locals<br />
               <em className="italic text-gold-400">keep to themselves</em>
             </h1>
-            <p className="text-white/40 text-base font-light leading-relaxed">
+            <p className="text-white/70 text-base font-light leading-relaxed">
               Community-sourced discoveries, verified by local experts. No tours. No crowds. Just Nepal as it truly is.
             </p>
           </AnimatedSection>
@@ -67,9 +67,9 @@ export default async function HiddenGemsPage() {
                 { step: "03", title: "Published here", desc: "Verified gems go live with full travel info and coordinates" },
               ].map((item) => (
                 <div key={item.step} className="text-center">
-                  <p className="text-white/15 font-display text-5xl font-medium mb-4">{item.step}</p>
+                  <p className="text-white/65 font-display text-5xl font-medium mb-4">{item.step}</p>
                   <h3 className="text-white/80 font-semibold mb-2">{item.title}</h3>
-                  <p className="text-white/35 text-sm leading-relaxed">{item.desc}</p>
+                  <p className="text-white/65 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -86,13 +86,13 @@ function GemCard({ gem, index }: { gem: any; index: number }) {
       <div className="flex justify-between items-start mb-4">
         <span className="gem-badge">✦ Verified Gem</span>
         {gem.upvotes > 0 && (
-          <span className="text-white/30 text-xs font-mono">▲ {gem.upvotes}</span>
+          <span className="text-white/65 text-xs font-mono">▲ {gem.upvotes}</span>
         )}
       </div>
       <h3 className="text-white font-display font-semibold text-xl mb-2">{gem.title}</h3>
-      <p className="text-white/45 text-sm leading-relaxed line-clamp-3">{gem.story}</p>
+      <p className="text-white/70 text-sm leading-relaxed line-clamp-3">{gem.story}</p>
       <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
-        <span className="text-white/25 text-xs font-mono uppercase tracking-wider">📍 {gem.region}</span>
+        <span className="text-white/65 text-xs font-mono uppercase tracking-wider">📍 {gem.region}</span>
         <span className="text-brand-400 text-xs">View →</span>
       </div>
     </Link>

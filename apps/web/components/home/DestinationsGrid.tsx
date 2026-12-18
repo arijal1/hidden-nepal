@@ -21,7 +21,7 @@ export function DestinationsGrid({ destinations, totalCount }: { destinations: D
               Destinations<br />
               <span className="italic text-brand-400 font-normal">worth the journey.</span>
             </h2>
-            <p className="text-white/55 text-base font-light mt-5 max-w-md leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 max-w-md leading-relaxed">
               Curated places that don't show up on Instagram. Yet.
             </p>
           </div>
@@ -68,7 +68,7 @@ function DestCard({ dest, large }: { dest: Destination; large: boolean }) {
       <div className="absolute inset-0 bg-card-gradient" />
       <div className="absolute bottom-0 left-0 right-0 p-6">
         {dest.isHiddenGem && <span className="gem-badge mb-2 inline-block">Hidden Gem</span>}
-        <p className="text-white/50 text-[10px] font-mono tracking-widest uppercase mb-1">
+        <p className="text-white/75 text-[10px] font-mono tracking-widest uppercase mb-1">
           {dest.province} · {dest.category}
         </p>
         <h3 className={`text-white font-display font-semibold ${large ? "text-2xl" : "text-lg"}`}>
@@ -77,8 +77,8 @@ function DestCard({ dest, large }: { dest: Destination; large: boolean }) {
         <p className="text-white/60 text-sm mt-1">{dest.tagline}</p>
         <div className="flex items-center gap-3 mt-3">
           <span className="text-gold-400 text-sm">★ {dest.avgRating}</span>
-          <span className="text-white/20 text-xs">·</span>
-          <span className="text-white/40 text-xs font-mono">{dest.bestSeason?.slice(0,2).join(" & ")}</span>
+          <span className="text-white/65 text-xs">·</span>
+          <span className="text-white/70 text-xs font-mono">{dest.bestSeason?.slice(0,2).join(" & ")}</span>
         </div>
       </div>
       <motion.div

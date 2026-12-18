@@ -1,3 +1,4 @@
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -61,7 +62,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
           <div className="absolute inset-0 bg-hero-gradient" />
           <div className="absolute bottom-0 left-0 right-0 p-8 container max-w-[1200px] mx-auto">
             {/* Breadcrumb */}
-            <nav className="flex gap-2 text-white/30 text-xs font-mono uppercase tracking-wider mb-6">
+            <nav className="flex gap-2 text-white/65 text-xs font-mono uppercase tracking-wider mb-6">
               <Link href="/" className="hover:text-white/60">Home</Link>
               <span>/</span>
               <Link href="/treks" className="hover:text-white/60">Treks</Link>
@@ -83,10 +84,10 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               />
             </div>
             <div className="flex flex-wrap items-center gap-6 text-sm font-mono">
-              <span className="text-white/50">📅 {trek.durationDays} days</span>
-              <span className="text-white/50">↑ {trek.maxElevationM?.toLocaleString("en-US")}m max</span>
-              <span className="text-white/50">📏 {trek.distanceKm}km</span>
-              <span className="text-white/50">🚩 {trek.startPoint} → {trek.endPoint}</span>
+              <span className="text-white/75"><EmojiIcon glyph="📅" size={15} className="mr-1.5" />{trek.durationDays} days</span>
+              <span className="text-white/75">↑ {trek.maxElevationM?.toLocaleString("en-US")}m max</span>
+              <span className="text-white/75"><EmojiIcon glyph="📏" size={15} className="mr-1.5" />{trek.distanceKm}km</span>
+              <span className="text-white/75"><EmojiIcon glyph="🚩" size={15} className="mr-1.5" />{trek.startPoint} → {trek.endPoint}</span>
             </div>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               {/* About */}
               <AnimatedSection>
                 <SectionLabel>About</SectionLabel>
-                <p className="text-white/55 text-base leading-relaxed font-light mt-4">{trek.description}</p>
+                <p className="text-white/75 text-base leading-relaxed font-light mt-4">{trek.description}</p>
                 {trek.highlights?.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                     {trek.highlights.map((h: string, i: number) => (
@@ -118,7 +119,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   <div className="mt-4 rounded-2xl overflow-hidden border border-white/[0.08]" style={{ height: 480 }}>
                     <TrekRouteMap route={trekRoute} />
                   </div>
-                  <p className="text-white/35 text-xs mt-3">Tap any waypoint for elevation and day info. {trekRoute.waypoints.length} stops along the route.</p>
+                  <p className="text-white/65 text-xs mt-3">Tap any waypoint for elevation and day info. {trekRoute.waypoints.length} stops along the route.</p>
                 </AnimatedSection>
               )}
               {/* Elevation Profile */}
@@ -143,8 +144,8 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   <SectionLabel>Packing List</SectionLabel>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
                     {trek.packingList.map((item: string, i: number) => (
-                      <div key={i} className="flex items-center gap-2 text-white/50 text-sm">
-                        <span className="text-brand-400 text-xs shrink-0">✓</span> {item}
+                      <div key={i} className="flex items-center gap-2 text-white/75 text-sm">
+                        <EmojiIcon glyph="✓" size={14} className="text-brand-400 mr-1.5" />{item}
                       </div>
                     ))}
                   </div>
@@ -155,13 +156,13 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               {trek.emergencyContacts?.length > 0 && (
                 <AnimatedSection delay={0.2}>
                   <div className="p-6 rounded-2xl border border-gold-500/20 bg-gold-500/[0.04]">
-                    <h3 className="text-gold-400 text-xs font-mono tracking-widest uppercase mb-4">⚠ Emergency Contacts</h3>
+                    <h3 className="text-gold-400 text-xs font-mono tracking-widest uppercase mb-4"><EmojiIcon glyph="⚠" size={14} className="mr-1.5" />Emergency Contacts</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {trek.emergencyContacts.map((c: any, i: number) => (
                         <div key={i}>
                           <p className="text-white/70 text-sm font-medium">{c.name}</p>
                           <p className="text-brand-400 text-sm font-mono mt-0.5">{c.phone}</p>
-                          <p className="text-white/30 text-xs capitalize mt-0.5">{c.type}</p>
+                          <p className="text-white/65 text-xs capitalize mt-0.5">{c.type}</p>
                         </div>
                       ))}
                     </div>
@@ -193,16 +194,16 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   <h3 className="section-label mb-4">Permits</h3>
                   {trek.permitRequired ? (
                     <>
-                      <p className="text-gold-400 text-sm mb-3">🎫 Permit required</p>
+                      <p className="text-gold-400 text-sm mb-3"><EmojiIcon glyph="🎫" size={15} className="mr-1.5" />Permit required</p>
                       {trek.permitCostUsd && (
                         <p className="text-white/70 text-sm mb-2">~${trek.permitCostUsd} USD total</p>
                       )}
                       {trek.permitInfo && (
-                        <p className="text-white/40 text-xs leading-relaxed">{trek.permitInfo}</p>
+                        <p className="text-white/70 text-xs leading-relaxed">{trek.permitInfo}</p>
                       )}
                     </>
                   ) : (
-                    <p className="text-brand-400 text-sm">✓ No restricted area permit needed</p>
+                    <p className="text-brand-400 text-sm"><EmojiIcon glyph="✓" size={15} className="mr-1.5" />No restricted area permit needed</p>
                   )}
                 </div>
               </AnimatedSection>
@@ -224,7 +225,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               {/* CTA */}
               <AnimatedSection delay={0.15}>
                 <Link href={`/plan?trek=${trek.slug}`} className="btn-primary w-full flex items-center justify-center gap-2 py-4 rounded-xl text-sm">
-                  ✦ Plan This Trek
+                  <EmojiIcon glyph="✦" size={16} className="mr-2" />Plan This Trek
                 </Link>
               </AnimatedSection>
             </aside>
@@ -254,7 +255,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function FactRow({ label, value, valueStyle }: { label: string; value: string; valueStyle?: React.CSSProperties }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-white/25 text-xs font-mono uppercase tracking-wider shrink-0">{label}</dt>
+      <dt className="text-white/65 text-xs font-mono uppercase tracking-wider shrink-0">{label}</dt>
       <dd className="text-white/70 text-sm text-right" style={valueStyle}>{value}</dd>
     </div>
   );

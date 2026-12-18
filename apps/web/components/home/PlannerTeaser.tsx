@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -25,7 +26,7 @@ export function PlannerTeaser() {
             Your trip,<br />
             <span className="italic text-brand-400 font-normal">drafted in minutes.</span>
           </h2>
-          <p className="text-white/55 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
+          <p className="text-white/75 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
             Tell us your days, budget, and style. We'll plan the rest.
           </p>
         </AnimatedSection>
@@ -37,7 +38,7 @@ export function PlannerTeaser() {
               min={3} max={30} value={days}
               displayValue={`${days} days`}
               onChange={setDays}
-              color="#52b788"
+              color="#ff7b7b"
             />
             <Slider
               label="BUDGET"
@@ -47,7 +48,7 @@ export function PlannerTeaser() {
               color="#f2b33d"
             />
             <div className="mb-6">
-              <p className="text-white/40 text-xs font-mono tracking-widest uppercase mb-3">TRAVEL STYLE</p>
+              <p className="text-white/70 text-xs font-mono tracking-widest uppercase mb-3">TRAVEL STYLE</p>
               <div className="flex flex-wrap gap-2">
                 {["Adventure", "Cultural", "Luxury", "Backpacker", "Photography"].map((s) => (
                   <button
@@ -56,7 +57,7 @@ export function PlannerTeaser() {
                     className={`px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
                       style === s
                         ? "border-brand-500/50 bg-brand-500/12 text-brand-400"
-                        : "border-white/10 text-white/40 hover:border-white/20 hover:text-white/60"
+                        : "border-white/10 text-white/70 hover:border-white/20 hover:text-white/60"
                     }`}
                   >
                     {s}
@@ -68,9 +69,9 @@ export function PlannerTeaser() {
               href={`/plan?days=${days}&budget=${budget}&style=${style}`}
               className="btn-primary w-full flex items-center justify-center gap-2 py-4 rounded-xl text-base"
             >
-              <span>✦</span> Generate {days}-Day {style} Itinerary
+              <EmojiIcon glyph="✦" size={16} className="mr-2" /> Generate {days}-Day {style} Itinerary
             </Link>
-            <p className="text-white/20 text-xs text-center mt-3 font-mono">
+            <p className="text-white/65 text-xs text-center mt-3 font-mono">
               Includes transport, accommodation & hidden gems
             </p>
           </div>
@@ -85,7 +86,7 @@ function Slider({ label, min, max, step = 1, value, displayValue, onChange, colo
   return (
     <div className="mb-6">
       <div className="flex justify-between mb-2">
-        <span className="text-white/40 text-xs font-mono tracking-widest uppercase">{label}</span>
+        <span className="text-white/70 text-xs font-mono tracking-widest uppercase">{label}</span>
         <span className="text-sm font-mono font-medium" style={{ color }}>{displayValue}</span>
       </div>
       <input
@@ -108,7 +109,7 @@ const FESTIVALS = [
   { name: "Dashain", month: 9, color: "#e0a022" },
   { name: "Tihar", month: 10, color: "#f2b33d" },
   { name: "Holi", month: 2, color: "#e9c46a" },
-  { name: "Indra Jatra", month: 8, color: "#2d6a4f" },
+  { name: "Indra Jatra", month: 8, color: "#c8283c" },
   { name: "Shivaratri", month: 1, color: "#6b4c7d" },
   { name: "Buddha Jayanti", month: 4, color: "#f2b33d" },
 ];
@@ -134,7 +135,7 @@ export function FestivalCalendar() {
                   borderColor: fest ? `${fest.color}35` : "rgba(255,255,255,0.06)",
                 }}
               >
-                <p className="text-white/30 text-[10px] font-mono mb-1">{m}</p>
+                <p className="text-white/65 text-[10px] font-mono mb-1">{m}</p>
                 {fest && <p style={{ color: fest.color }} className="text-[9px] font-semibold leading-tight">{fest.name}</p>}
               </div>
             );
@@ -149,9 +150,9 @@ export function FestivalCalendar() {
               { icon: "🍛", title: "Local Food", desc: "Dal Bhat, Momo, Sel Roti — taste Nepal's authentic culinary heritage" },
             ].map((item) => (
               <div key={item.title} className="bg-base-950 p-8 hover:bg-white/[0.02] transition-colors cursor-pointer">
-                <div className="text-3xl mb-4">{item.icon}</div>
+                <div className="mb-4 text-brand-400"><EmojiIcon glyph={item.icon} size={30} /></div>
                 <h3 className="text-white font-display font-semibold text-xl mb-2">{item.title}</h3>
-                <p className="text-white/40 text-sm leading-relaxed">{item.desc}</p>
+                <p className="text-white/70 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -169,7 +170,7 @@ export function SafetyBanner() {
       <div className="container max-w-[1200px] mx-auto flex items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2 shrink-0">
           <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse-slow" />
-          <span className="text-white/25 text-[10px] font-mono tracking-widest uppercase">Live Safety</span>
+          <span className="text-white/65 text-[10px] font-mono tracking-widest uppercase">Live Safety</span>
         </div>
         <div className="flex gap-6 flex-1 flex-wrap">
           {[
@@ -210,12 +211,12 @@ export function HomeCTA() {
           Nepal is waiting.<br />
           <span className="italic text-brand-400 font-normal">Are you?</span>
         </h2>
-        <p className="text-white/55 text-base font-light mb-10 max-w-md mx-auto leading-relaxed">
+        <p className="text-white/75 text-base font-light mb-10 max-w-md mx-auto leading-relaxed">
           Pack lightly. Walk slowly. The best Nepal is the one nobody told you about.
         </p>
         <div className="flex gap-3 justify-center flex-wrap">
           <Link href="/plan" className="btn-primary px-10 py-4 rounded-xl text-base flex items-center gap-2">
-            Start Planning for Free ✦
+            Start Planning for Free
           </Link>
           <Link href="/destinations" className="btn-ghost px-10 py-4 rounded-xl text-base">
             Browse Destinations

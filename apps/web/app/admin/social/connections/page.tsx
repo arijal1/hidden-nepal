@@ -37,8 +37,8 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
         <p>Refresh destination pages and notify Bing/Yandex (IndexNow) after bulk content edits.</p>
         <button className="rounded bg-emerald-500 px-3 py-1.5 text-xs font-medium hover:bg-emerald-600">Resubmit pages</button>
       </form>
-      {tiktokConfigured() && <p className="text-xs text-white/50">Client key in use: {tiktokKeyHint()} (production keys start "aw", sandbox keys start "sb")</p>}
-      <p className="text-xs text-white/40">TikTok requires a one-time login by the account owner; after that, posting and token refresh run on the server.</p>
+      {tiktokConfigured() && <p className="text-xs text-white/75">Client key in use: {tiktokKeyHint()} (production keys start "aw", sandbox keys start "sb")</p>}
+      <p className="text-xs text-white/70">TikTok requires a one-time login by the account owner; after that, posting and token refresh run on the server.</p>
     </div>
   );
 }

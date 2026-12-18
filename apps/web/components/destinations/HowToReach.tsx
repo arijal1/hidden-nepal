@@ -28,7 +28,7 @@ export function HowToReach({ routes }: { routes: TransportRoute[] }) {
 
   if (!routes || routes.length === 0) {
     return (
-      <p className="text-white/30 text-sm py-8 text-center">
+      <p className="text-white/65 text-sm py-8 text-center">
         Transport information coming soon.
       </p>
     );
@@ -53,10 +53,10 @@ export function HowToReach({ routes }: { routes: TransportRoute[] }) {
 
       {/* Emergency Note */}
       <div className="mt-6 p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-        <p className="text-white/30 text-xs font-mono tracking-wider uppercase mb-1">
+        <p className="text-white/65 text-xs font-mono tracking-wider uppercase mb-1">
           📞 Emergency
         </p>
-        <p className="text-white/50 text-sm">
+        <p className="text-white/75 text-sm">
           Nepal Police: <strong className="text-white/70">100</strong> ·
           Tourist Police: <strong className="text-white/70">+977-1-4247041</strong> ·
           Ambulance: <strong className="text-white/70">102</strong>
@@ -108,7 +108,7 @@ function RouteCard({
               </span>
             )}
           </div>
-          <p className="text-white/40 text-xs font-mono mt-0.5 tracking-wide">
+          <p className="text-white/70 text-xs font-mono mt-0.5 tracking-wide">
             From {route.fromLocation}
           </p>
         </div>
@@ -121,7 +121,7 @@ function RouteCard({
             </p>
           )}
           {route.costMinNpr && route.costMaxNpr && (
-            <p className="text-white/30 text-xs mt-0.5">
+            <p className="text-white/65 text-xs mt-0.5">
               {formatNPR(route.costMinNpr)} – {formatNPR(route.costMaxNpr)}
             </p>
           )}
@@ -131,7 +131,7 @@ function RouteCard({
         <motion.span
           animate={{ rotate: isExpanded ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className="text-white/25 text-sm shrink-0"
+          className="text-white/65 text-sm shrink-0"
         >
           ↓
         </motion.span>
@@ -151,14 +151,14 @@ function RouteCard({
               <div className="h-px bg-white/[0.06]" />
 
               {/* Description */}
-              <p className="text-white/55 text-sm leading-relaxed">
+              <p className="text-white/75 text-sm leading-relaxed">
                 {route.description}
               </p>
 
               {/* Road condition */}
               {condition && (
                 <div className="flex items-center gap-2">
-                  <span className="text-white/30 text-xs font-mono tracking-wider uppercase">
+                  <span className="text-white/65 text-xs font-mono tracking-wider uppercase">
                     Road condition:
                   </span>
                   <span className={`text-xs font-semibold ${condition.color}`}>

@@ -23,7 +23,7 @@ export default function AboutPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               The Nepal we<br /><span className="italic text-brand-400 font-normal">wanted to read about.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed max-w-2xl">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed max-w-2xl">
               Hideout Nepal is a curated travel platform built around a simple idea — that the most interesting Nepal isn't in the brochures. We focus on the places, people, and stories that don't show up in the first ten Google results.
             </p>
           </AnimatedSection>
@@ -56,19 +56,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4">
               <p className="text-white font-medium mb-1">OpenStreetMap</p>
-              <p className="text-white/55">Coordinates, elevation, place categories. © OSM contributors, ODbL-licensed.</p>
+              <p className="text-white/75">Coordinates, elevation, place categories. © OSM contributors, ODbL-licensed.</p>
             </div>
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4">
               <p className="text-white font-medium mb-1">Wikipedia & Wikivoyage</p>
-              <p className="text-white/55">Historical and cultural context. Content under CC BY-SA 3.0.</p>
+              <p className="text-white/75">Historical and cultural context. Content under CC BY-SA 3.0.</p>
             </div>
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4">
               <p className="text-white font-medium mb-1">Wikimedia Commons</p>
-              <p className="text-white/55">All destination imagery is sourced from Wikimedia Commons under permissive licenses (CC BY, CC BY-SA, or Public Domain). Attribution preserved on each file's source.</p>
+              <p className="text-white/75">All destination imagery is sourced from Wikimedia Commons under permissive licenses (CC BY, CC BY-SA, or Public Domain). Attribution preserved on each file's source.</p>
             </div>
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4">
               <p className="text-white font-medium mb-1">Mapbox</p>
-              <p className="text-white/55">Interactive maps and satellite imagery. Used under Mapbox's standard developer terms.</p>
+              <p className="text-white/75">Interactive maps and satellite imagery. Used under Mapbox's standard developer terms.</p>
             </div>
           </div>
         </AnimatedSection>
@@ -114,7 +114,7 @@ export default function AboutPage() {
 
         {/* CTA */}
         <AnimatedSection className="text-center pt-8 border-t border-white/[0.06]">
-          <p className="text-white/55 mb-4">Ready to explore?</p>
+          <p className="text-white/75 mb-4">Ready to explore?</p>
           <Link href="/destinations" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
             Browse destinations <span>→</span>
           </Link>
