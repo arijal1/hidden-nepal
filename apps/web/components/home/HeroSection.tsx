@@ -1,29 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+
+const WORDS = ["Nepal,", "off", "the", "main", "trail."];
 
 export function HeroSection({ destinationCount, trekCount }: { destinationCount?: number; trekCount?: number } = {}) {
-  const [scrollY, setScrollY] = useState(0);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const ridgeRefs = useRef<(SVGGElement | null)[]>([]);
+  const cueRef = useRef<HTMLDivElement>(null);
 
+  // Scroll effects write straight to the DOM in one rAF per frame: no React re-renders while scrolling.
   useEffect(() => {
-    const handler = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const y = window.scrollY;
+      if (y > 1200) return;
+      if (bgRef.current) bgRef.current.style.transform = `translate3d(0, ${y * 0.3}px, 0) scale(1.1)`;
+      const f = [0.06, 0.14, 0.24];
+      ridgeRefs.current.forEach((g, i) => { if (g) g.style.transform = `translate3d(0, ${-y * f[i] * 0.4}px, 0)`; });
+      if (cueRef.current) cueRef.current.style.opacity = y > 80 ? "0" : "1";
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   return (
     <section className="relative h-screen min-h-[700px] overflow-hidden">
-      {/* BG image with parallax */}
-      <div
-        className="absolute inset-0 will-change-transform"
-        style={{
-          transform: `translateY(${scrollY * 0.3}px) scale(1.1)`,
-          backgroundImage: "url('https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=2000&q=85')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+      {/* BG image with parallax (optimised, preloaded for fast first paint) */}
+      <div ref={bgRef} className="absolute inset-0 will-change-transform bg-[#171b22]" style={{ transform: "scale(1.1)" }}>
+        <Image
+          src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=1600&q=70"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={65}
+          className="object-cover"
+        />
+      </div>
 
       {/* Subtle gradient overlay — keeps photo visible */}
       <div
@@ -64,8 +84,13 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
           <h1
             className="font-display text-white leading-[0.98] tracking-[-0.02em] max-w-[11em]"
             style={{ fontSize: "clamp(3rem, 8.4vw, 8rem)" }}
+            aria-label="Nepal, off the main trail."
           >
-            Nepal, off the main trail.
+            {WORDS.map((w, i) => (
+              <span key={w} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.12em] mr-[0.22em]">
+                <span className="word-rise inline-block" style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{w}</span>
+              </span>
+            ))}
           </h1>
         </div>
 
@@ -100,10 +125,24 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
         </div>
       </div>
 
+      {/* Layered ridgelines: draw in on load, drift at different speeds on scroll */}
+      <svg className="absolute inset-x-0 bottom-0 w-full h-[22vh] min-h-[130px] pointer-events-none" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <g ref={(el) => { ridgeRefs.current[0] = el; }}>
+          <path d="M0 150L80 120L160 140L260 90L340 125L430 70L520 118L610 95L700 140L790 85L880 130L980 60L1070 120L1160 100L1250 140L1340 105L1440 130V220H0Z" fill="rgba(15,18,23,0.55)" />
+          <path className="ridge-draw" pathLength={1} d="M0 150L80 120L160 140L260 90L340 125L430 70L520 118L610 95L700 140L790 85L880 130L980 60L1070 120L1160 100L1250 140L1340 105L1440 130" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        </g>
+        <g ref={(el) => { ridgeRefs.current[1] = el; }}>
+          <path d="M0 175L110 140L210 165L320 120L430 160L540 135L640 170L760 125L880 165L990 130L1100 170L1210 140L1320 168L1440 150V220H0Z" fill="rgba(15,18,23,0.78)" />
+        </g>
+        <g ref={(el) => { ridgeRefs.current[2] = el; }}>
+          <path d="M0 200L150 175L290 195L430 170L580 198L720 180L880 200L1030 176L1180 198L1320 182L1440 196V221H0Z" fill="#0f1217" />
+        </g>
+      </svg>
+
       {/* Scroll cue */}
       <div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
-        style={{ opacity: scrollY > 80 ? 0 : 1, transition: "opacity 0.3s" }}
+        ref={cueRef}
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 transition-opacity duration-300"
       >
         <div className="w-px h-8 bg-gradient-to-b from-white/40 to-transparent animate-pulse" />
       </div>
