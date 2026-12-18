@@ -335,3 +335,34 @@ h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .flag-wave { animation: none; }
 }
+
+
+/* ─── Nepali motifs and motion (design stage 6) ──────── */
+.dhaka-band { height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2212%22 viewBox=%220 0 32 12%22%3E%3Crect width=%2232%22 height=%2212%22 fill=%22%2310294b%22/%3E%3Cpath d=%22M0 6L8 0L16 6L8 12Z%22 fill=%22%23c8283c%22/%3E%3Cpath d=%22M16 6L24 0L32 6L24 12Z%22 fill=%22%23f2b33d%22/%3E%3Cpath d=%22M6 6L8 4L10 6L8 8Z%22 fill=%22%23f3f0ea%22/%3E%3Cpath d=%22M22 6L24 4L26 6L24 8Z%22 fill=%22%2310294b%22/%3E%3C/svg%3E") repeat-x 0 0 / 32px 12px; }
+.dhaka-band-lg { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2212%22 viewBox=%220 0 32 12%22%3E%3Crect width=%2232%22 height=%2212%22 fill=%22%2310294b%22/%3E%3Cpath d=%22M0 6L8 0L16 6L8 12Z%22 fill=%22%23c8283c%22/%3E%3Cpath d=%22M16 6L24 0L32 6L24 12Z%22 fill=%22%23f2b33d%22/%3E%3Cpath d=%22M6 6L8 4L10 6L8 8Z%22 fill=%22%23f3f0ea%22/%3E%3Cpath d=%22M22 6L24 4L26 6L24 8Z%22 fill=%22%2310294b%22/%3E%3C/svg%3E") repeat-x 0 0 / 48px 18px; }
+.flag-divider { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2218%22 viewBox=%220 0 100 18%22%3E%3Crect width=%22100%22 height=%221.5%22 fill=%22%23f3f0ea%22 fill-opacity=%22.55%22/%3E%3Cpath d=%22M1 1.5H19L10 16Z%22 fill=%22%233d6aa8%22/%3E%3Cpath d=%22M21 1.5H39L30 16Z%22 fill=%22%23f3f0ea%22/%3E%3Cpath d=%22M41 1.5H59L50 16Z%22 fill=%22%23c8283c%22/%3E%3Cpath d=%22M61 1.5H79L70 16Z%22 fill=%22%234a8a5a%22/%3E%3Cpath d=%22M81 1.5H99L90 16Z%22 fill=%22%23f2b33d%22/%3E%3C/svg%3E") repeat-x 0 0 / 100px 18px; opacity: .95; }
+.deva { font-family: var(--font-mukta), sans-serif; font-weight: 500; }
+
+/* Sharper cards and crisp hover */
+.glass-card { border-radius: 2px !important; border-color: rgba(255,255,255,0.18); }
+.destination-card, .glass-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .35s; }
+.destination-card:hover, .glass-card:hover { transform: translateY(-4px); border-color: #ff7b7b; box-shadow: 0 14px 0 -8px #c8283c, 0 24px 48px rgba(0,0,0,.45); }
+
+/* Link underline draw */
+.link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s ease; }
+.link-draw:hover { background-size: 100% 2px; }
+
+@keyframes revealUp { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes drawX { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+@supports (animation-timeline: view()) {
+  main > section:not(:first-child), main > div > section:not(:first-child) {
+    animation: revealUp linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+  }
+  .flag-divider, .dhaka-band, .dhaka-band-lg { animation: drawX linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section, .flag-divider, .dhaka-band, .dhaka-band-lg { animation: none !important; }
+  .destination-card:hover, .glass-card:hover { transform: none; }
+}
