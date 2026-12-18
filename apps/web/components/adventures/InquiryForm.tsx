@@ -73,14 +73,14 @@ export function InquiryForm({
             <p className="text-brand-400 text-xs font-mono uppercase tracking-widest mb-1">Inquiry</p>
             <h3 className="text-white font-display text-2xl leading-tight">{adventureName}</h3>
           </div>
-          <button onClick={() => { setOpen(false); setSuccess(false); setError(null); }} className="text-white/40 hover:text-white text-2xl leading-none">×</button>
+          <button onClick={() => { setOpen(false); setSuccess(false); setError(null); }} className="text-white/70 hover:text-white text-2xl leading-none">×</button>
         </div>
 
         {success ? (
           <div className="py-8 text-center">
             <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-brand-500/20 flex items-center justify-center text-brand-400 text-2xl">✓</div>
             <p className="text-white font-display text-xl mb-2">We've got your inquiry.</p>
-            <p className="text-white/55 text-sm mb-5">We'll match you with a vetted operator and reply within 24 hours.</p>
+            <p className="text-white/75 text-sm mb-5">We'll match you with a vetted operator and reply within 24 hours.</p>
             <button onClick={() => { setOpen(false); setSuccess(false); }} className="text-brand-400 text-sm hover:text-brand-300">Close</button>
           </div>
         ) : (
@@ -103,7 +103,7 @@ export function InquiryForm({
               I'm flexible with dates
             </label>
             <div>
-              <label className="text-white/50 text-xs font-mono uppercase tracking-wider mb-1.5 block">Anything else?</label>
+              <label className="text-white/75 text-xs font-mono uppercase tracking-wider mb-1.5 block">Anything else?</label>
               <textarea
                 name="message"
                 rows={3}
@@ -117,7 +117,7 @@ export function InquiryForm({
             <button type="submit" disabled={sending} className="w-full bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-md font-medium disabled:opacity-50">
               {sending ? "Sending…" : "Send inquiry"}
             </button>
-            <p className="text-white/30 text-xs text-center">No payment now. We'll quote within 24hr.</p>
+            <p className="text-white/65 text-xs text-center">No payment now. We'll quote within 24hr.</p>
           </form>
         )}
       </div>
@@ -128,7 +128,7 @@ export function InquiryForm({
 function Field({ label, name, type = "text", required, placeholder, defaultValue, min }: any) {
   return (
     <div>
-      <label className="text-white/50 text-xs font-mono uppercase tracking-wider mb-1.5 block">{label}</label>
+      <label className="text-white/75 text-xs font-mono uppercase tracking-wider mb-1.5 block">{label}</label>
       <input
         name={name}
         type={type}

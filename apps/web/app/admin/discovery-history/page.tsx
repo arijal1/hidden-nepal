@@ -35,7 +35,7 @@ export default async function DiscoveryHistoryPage({
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Discovery History</h1>
-        <p className="text-white/40 text-sm">Every candidate ever discovered. Mark them as imported, rejected, or save for later.</p>
+        <p className="text-white/70 text-sm">Every candidate ever discovered. Mark them as imported, rejected, or save for later.</p>
       </div>
 
       {/* Status filter pills */}
@@ -69,7 +69,7 @@ export default async function DiscoveryHistoryPage({
         </form>
       </div>
 
-      <p className="text-white/40 text-xs mb-3">{candidates?.length ?? 0} candidates shown</p>
+      <p className="text-white/70 text-xs mb-3">{candidates?.length ?? 0} candidates shown</p>
 
       <div className="space-y-2">
         {(candidates ?? []).map((c: any) => {
@@ -81,12 +81,12 @@ export default async function DiscoveryHistoryPage({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap mb-1">
                     <p className="text-white font-medium truncate">{c.name}</p>
-                    {c.name_nepali && <p className="text-white/40 text-xs">{c.name_nepali}</p>}
+                    {c.name_nepali && <p className="text-white/70 text-xs">{c.name_nepali}</p>}
                     <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${STATUS_COLORS[c.status]}`}>{c.status}</span>
                     <span className={`text-xs font-mono border px-2 py-0.5 rounded ${tsColor}`}>{c.trust_score}</span>
                   </div>
-                  <p className="text-white/40 text-xs">{c.category} · {c.province} {c.elevation_m ? `· ${c.elevation_m}m` : ""}</p>
-                  {c.wiki_summary && <p className="text-white/55 text-xs mt-2 line-clamp-2">{c.wiki_summary}</p>}
+                  <p className="text-white/70 text-xs">{c.category} · {c.province} {c.elevation_m ? `· ${c.elevation_m}m` : ""}</p>
+                  {c.wiki_summary && <p className="text-white/75 text-xs mt-2 line-clamp-2">{c.wiki_summary}</p>}
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {(c.trust_reasons ?? []).slice(0, 3).map((r: string, i: number) => (
                       <span key={i} className="text-[10px] font-mono text-emerald-400/70 bg-emerald-400/5 px-1.5 py-0.5 rounded">{r}</span>

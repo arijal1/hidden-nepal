@@ -26,7 +26,7 @@ export function SocialClient({ entities }: { entities: any }) {
         <header className="mb-8">
           <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2">Admin</p>
           <h1 className="text-white font-display text-3xl md:text-4xl">Social Dashboard</h1>
-          <p className="text-white/55 text-sm mt-2">Draft, review, approve. Nothing posts without your approval. Reels and carousels: use Reel Studio.</p>
+          <p className="text-white/75 text-sm mt-2">Draft, review, approve. Nothing posts without your approval. Reels and carousels: use Reel Studio.</p>
         </header>
 
         <div className="flex gap-1 border-b border-white/[0.08] mb-6">
@@ -38,7 +38,7 @@ export function SocialClient({ entities }: { entities: any }) {
               key={t.id}
               onClick={() => setTab(t.id as any)}
               className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
-                tab === t.id ? "text-brand-400 border-brand-500" : "text-white/45 border-transparent hover:text-white/70"
+                tab === t.id ? "text-brand-400 border-brand-500" : "text-white/70 border-transparent hover:text-white/70"
               }`}
             >
               {t.label}
@@ -112,7 +112,7 @@ function GenerateTab({ entities }: { entities: any }) {
             onClick={() => { setEntityType(t as any); setSelectedEntity(null); }}
             className={`px-4 py-2 rounded-md text-sm transition-colors ${
               entityType === t ? "bg-brand-500/15 text-brand-400 border border-brand-500/30"
-                              : "bg-white/[0.03] text-white/55 border border-white/[0.08] hover:bg-white/[0.06]"
+                              : "bg-white/[0.03] text-white/75 border border-white/[0.08] hover:bg-white/[0.06]"
             }`}
           >
             {t.charAt(0).toUpperCase() + t.slice(1)}s
@@ -122,7 +122,7 @@ function GenerateTab({ entities }: { entities: any }) {
 
       {/* Entity grid */}
       <div>
-        <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Pick a {entityType} to generate posts about</p>
+        <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Pick a {entityType} to generate posts about</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 max-h-80 overflow-y-auto">
           {entityList.map((e: any) => (
             <button
@@ -136,7 +136,7 @@ function GenerateTab({ entities }: { entities: any }) {
               {e.cover_image_url && <img src={e.cover_image_url} alt="" className="w-10 h-10 object-cover rounded" />}
               <div className="min-w-0">
                 <p className="text-white text-xs font-medium truncate">{e.name}</p>
-                {e.province && <p className="text-white/35 text-[10px] truncate">{e.province}</p>}
+                {e.province && <p className="text-white/65 text-[10px] truncate">{e.province}</p>}
               </div>
             </button>
           ))}
@@ -146,7 +146,7 @@ function GenerateTab({ entities }: { entities: any }) {
       {/* Platform selector */}
       {selectedEntity && (
         <div>
-          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Platforms to generate for</p>
+          <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Platforms to generate for</p>
           <div className="flex flex-wrap gap-2">
             {PLATFORMS.map(p => {
               const active = selectedPlatforms.has(p.id);
@@ -156,7 +156,7 @@ function GenerateTab({ entities }: { entities: any }) {
                   onClick={() => togglePlatform(p.id)}
                   className={`px-3 py-1.5 rounded-md text-sm transition-colors border ${
                     active ? "bg-brand-500/15 text-brand-400 border-brand-500/30"
-                           : "bg-white/[0.03] text-white/55 border-white/[0.08] hover:bg-white/[0.06]"
+                           : "bg-white/[0.03] text-white/75 border-white/[0.08] hover:bg-white/[0.06]"
                   }`}
                 >
                   <span className={p.color + " mr-1"}>{p.icon}</span> {p.label}
@@ -170,7 +170,7 @@ function GenerateTab({ entities }: { entities: any }) {
       {/* Template picker */}
       {selectedEntity && (
         <div>
-          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Content template</p>
+          <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Content template</p>
           <select
             value={templateId}
             onChange={(e) => setTemplateId(e.target.value)}
@@ -181,12 +181,12 @@ function GenerateTab({ entities }: { entities: any }) {
             ))}
           </select>
           {templateId && (
-            <p className="text-white/35 text-[11px] mt-1.5 italic">
+            <p className="text-white/65 text-[11px] mt-1.5 italic">
               {TEMPLATES_UI.find(t => t.id === templateId)?.desc}
             </p>
           )}
           {!templateId && (
-            <p className="text-white/35 text-[11px] mt-1.5 italic">
+            <p className="text-white/65 text-[11px] mt-1.5 italic">
               The system will auto-pick a template based on entity type + variety (avoiding recently-used ones).
             </p>
           )}
@@ -196,13 +196,13 @@ function GenerateTab({ entities }: { entities: any }) {
       {/* Image style toggle */}
       {selectedEntity && (
         <div>
-          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Image style</p>
+          <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Image style</p>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setUseRawImage(false)}
               className={`flex-1 px-4 py-3 rounded-md border text-sm transition-all ${
-                !useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/55 hover:bg-white/[0.06]"
+                !useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/75 hover:bg-white/[0.06]"
               }`}
             >
               🎨 Branded card<span className="block text-[10px] mt-0.5 opacity-60">Photo + text overlay + brand</span>
@@ -211,7 +211,7 @@ function GenerateTab({ entities }: { entities: any }) {
               type="button"
               onClick={() => setUseRawImage(true)}
               className={`flex-1 px-4 py-3 rounded-md border text-sm transition-all ${
-                useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/55 hover:bg-white/[0.06]"
+                useRawImage ? "bg-brand-500/15 border-brand-500/40 text-brand-400" : "bg-white/[0.03] border-white/[0.08] text-white/75 hover:bg-white/[0.06]"
               }`}
             >
               📷 Raw photo<span className="block text-[10px] mt-0.5 opacity-60">Just the destination photo</span>
@@ -223,7 +223,7 @@ function GenerateTab({ entities }: { entities: any }) {
       {/* Carousel toggle — only for Instagram */}
       {selectedEntity && selectedPlatforms.has("instagram") && (
         <div>
-          <p className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2">Instagram format</p>
+          <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Instagram format</p>
           <label className="flex items-center gap-3 p-3 rounded-md bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:bg-white/[0.06]">
             <input
               type="checkbox"
@@ -233,7 +233,7 @@ function GenerateTab({ entities }: { entities: any }) {
             />
             <div className="flex-1">
               <div className="text-white text-sm">📑 Generate as Carousel (5 slides)</div>
-              <div className="text-white/40 text-[11px] mt-0.5">Multi-slide swipeable post. Higher engagement on IG. Each slide is a different angle on the destination.</div>
+              <div className="text-white/70 text-[11px] mt-0.5">Multi-slide swipeable post. Higher engagement on IG. Each slide is a different angle on the destination.</div>
             </div>
           </label>
         </div>
@@ -368,13 +368,13 @@ function QueueTab() {
     }
   }
 
-  if (loading) return <p className="text-white/45 text-sm">Loading queue…</p>;
+  if (loading) return <p className="text-white/70 text-sm">Loading queue…</p>;
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         {["draft", "approved", "scheduled", "published", "rejected", "failed"].map(s => (
-          <button key={s} onClick={() => setStatusFilter(s)} className={`text-xs px-3 py-1 rounded capitalize ${statusFilter === s ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/55"}`}>{s === "scheduled" ? "📅 scheduled" : s}</button>
+          <button key={s} onClick={() => setStatusFilter(s)} className={`text-xs px-3 py-1 rounded capitalize ${statusFilter === s ? "bg-brand-500/15 text-brand-400" : "bg-white/[0.04] text-white/75"}`}>{s === "scheduled" ? "📅 scheduled" : s}</button>
         ))}
         {statusFilter === "published" && (
           <button onClick={refreshEngagement} className="text-xs px-3 py-1 rounded bg-purple-500/15 text-purple-400 hover:bg-purple-500/25 border border-purple-500/30">
@@ -389,7 +389,7 @@ function QueueTab() {
 
       {posts.length === 0 && (
         <div className="bg-base-900 border border-white/[0.08] rounded-xl p-12 text-center">
-          <p className="text-white/40 text-2xl mb-2">📭</p>
+          <p className="text-white/70 text-2xl mb-2">📭</p>
           <p className="text-white/65">No drafts. Generate some in the Generate tab.</p>
         </div>
       )}
@@ -404,8 +404,8 @@ function QueueTab() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <span className={`${plat?.color} text-lg`}>{plat?.icon}</span>
-                    <span className="text-white/45 text-xs font-mono uppercase">{plat?.label}</span>
-                    <span className="text-white/35 text-xs">→ {p.entity_name}</span>
+                    <span className="text-white/70 text-xs font-mono uppercase">{plat?.label}</span>
+                    <span className="text-white/65 text-xs">→ {p.entity_name}</span>
                     {p.template && (
                       <span className="bg-purple-500/15 text-purple-400 text-[10px] px-2 py-0.5 rounded font-mono uppercase tracking-wider">
                         {p.template.replace(/_/g, " ")}
@@ -424,7 +424,7 @@ function QueueTab() {
 
               <div className="space-y-2">
                 <div>
-                  <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Title</label>
+                  <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Title</label>
                   <input
                     type="text"
                     defaultValue={p.title}
@@ -433,7 +433,7 @@ function QueueTab() {
                   />
                 </div>
                 <div>
-                  <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Caption ({p.caption?.length ?? 0} chars)</label>
+                  <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Caption ({p.caption?.length ?? 0} chars)</label>
                   <textarea
                     defaultValue={p.caption}
                     onChange={e => setEditing({ ...editing, [p.id]: { ...editing[p.id], caption: e.target.value } })}
@@ -443,11 +443,11 @@ function QueueTab() {
                 </div>
                 {p.hashtags?.length > 0 && (
                   <div>
-                    <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider block mb-1">Hashtags</label>
+                    <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Hashtags</label>
                     <p className="text-brand-400/85 text-xs font-mono break-all">{p.hashtags.map((h: string) => h.startsWith("#") ? h : "#" + h).join(" ")}</p>
                   </div>
                 )}
-                <p className="text-white/30 text-[10px] font-mono truncate">→ {p.link_url}</p>
+                <p className="text-white/65 text-[10px] font-mono truncate">→ {p.link_url}</p>
               </div>
 
               <div className="pt-3 mt-3 border-t border-white/[0.06] space-y-2">
@@ -457,28 +457,28 @@ function QueueTab() {
                     {p.scheduled_for ? (
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-white/45 text-[10px] font-mono uppercase">Scheduled</p>
+                          <p className="text-white/70 text-[10px] font-mono uppercase">Scheduled</p>
                           <p className="text-emerald-400 text-xs font-mono">📅 {new Date(p.scheduled_for).toLocaleString()}</p>
-                          <p className="text-white/35 text-[10px] mt-0.5">
+                          <p className="text-white/65 text-[10px] mt-0.5">
                             {new Date(p.scheduled_for) > new Date() 
                               ? `in ${Math.round((new Date(p.scheduled_for).getTime() - Date.now()) / 60000)} min`
                               : "(due now — will publish next cron run)"}
                           </p>
                         </div>
-                        <button onClick={() => unschedule(p)} className="bg-white/[0.04] hover:bg-white/[0.08] text-white/55 border border-white/[0.08] text-[11px] px-2.5 py-1.5 rounded">
+                        <button onClick={() => unschedule(p)} className="bg-white/[0.04] hover:bg-white/[0.08] text-white/75 border border-white/[0.08] text-[11px] px-2.5 py-1.5 rounded">
                           ✕ Unschedule
                         </button>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2">
-                        <label className="text-white/45 text-[10px] font-mono uppercase whitespace-nowrap">Schedule:</label>
+                        <label className="text-white/70 text-[10px] font-mono uppercase whitespace-nowrap">Schedule:</label>
                         <input
                           type="datetime-local"
                           onChange={(e) => e.target.value && schedule(p, e.target.value)}
                           className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-2 py-1.5 text-white text-xs focus:border-brand-500 outline-none"
                           min={new Date(Date.now() + 60000).toISOString().slice(0, 16)}
                         />
-                        <span className="text-white/30 text-[10px]">or publish now ↓</span>
+                        <span className="text-white/65 text-[10px]">or publish now ↓</span>
                       </div>
                     )}
                   </div>
@@ -511,7 +511,7 @@ function QueueTab() {
                   )}
                   {p.status === "published" && p.engagement_data?.latest && (
                     <div className="w-full bg-white/[0.02] border border-white/[0.06] rounded p-3 mb-2 flex items-center gap-4 text-xs font-mono">
-                      <span className="text-white/40 uppercase tracking-wider">Engagement</span>
+                      <span className="text-white/70 uppercase tracking-wider">Engagement</span>
                       {typeof p.engagement_data.latest.likes === "number" && (
                         <span className="text-white/75">❤ {p.engagement_data.latest.likes.toLocaleString()}</span>
                       )}
@@ -525,9 +525,9 @@ function QueueTab() {
                         <span className="text-white/75">🔖 {p.engagement_data.latest.saved.toLocaleString()}</span>
                       )}
                       {typeof p.engagement_data.latest.reach === "number" && p.engagement_data.latest.reach > 0 && (
-                        <span className="text-white/55">👁 {p.engagement_data.latest.reach.toLocaleString()}</span>
+                        <span className="text-white/75">👁 {p.engagement_data.latest.reach.toLocaleString()}</span>
                       )}
-                      <span className="ml-auto text-white/30 text-[10px]">
+                      <span className="ml-auto text-white/65 text-[10px]">
                         as of {new Date(p.engagement_data.latest.fetched_at).toLocaleString()}
                       </span>
                     </div>

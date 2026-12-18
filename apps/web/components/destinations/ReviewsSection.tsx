@@ -32,7 +32,7 @@ export async function ReviewsSection({
     <div className="space-y-4">
       {reviews.length === 0 ? (
         <div className="text-center py-10 border border-dashed border-white/[0.08] rounded-2xl">
-          <p className="text-white/30 text-sm mb-4">
+          <p className="text-white/65 text-sm mb-4">
             No reviews yet. Be the first to share your experience.
           </p>
           <button className="btn-ghost text-sm px-6 py-3">
@@ -44,7 +44,7 @@ export async function ReviewsSection({
           {reviews.map((review) => (
             <ReviewCard key={review.id} review={review} />
           ))}
-          <button className="w-full text-center text-white/30 text-sm hover:text-white/60 transition-colors py-2">
+          <button className="w-full text-center text-white/65 text-sm hover:text-white/60 transition-colors py-2">
             View all reviews →
           </button>
         </>
@@ -77,7 +77,7 @@ function ReviewCard({ review }: { review: Review }) {
             <p className="text-white/80 text-sm font-medium">
               {review.user?.fullName ?? "Traveler"}
             </p>
-            <p className="text-white/30 text-xs font-mono">
+            <p className="text-white/65 text-xs font-mono">
               {review.visitedAt
                 ? new Date(review.visitedAt).toLocaleDateString("en-US", {
                     month: "short",
@@ -93,10 +93,10 @@ function ReviewCard({ review }: { review: Review }) {
       {review.title && (
         <p className="text-white/80 text-sm font-medium mb-1">{review.title}</p>
       )}
-      <p className="text-white/50 text-sm leading-relaxed">{review.body}</p>
+      <p className="text-white/75 text-sm leading-relaxed">{review.body}</p>
 
       <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/[0.05]">
-        <button className="text-white/30 text-xs hover:text-white/60 transition-colors flex items-center gap-1">
+        <button className="text-white/65 text-xs hover:text-white/60 transition-colors flex items-center gap-1">
           <span>👍</span> Helpful ({review.helpfulCount})
         </button>
       </div>

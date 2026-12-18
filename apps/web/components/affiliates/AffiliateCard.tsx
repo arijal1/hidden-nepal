@@ -48,12 +48,12 @@ export function AffiliateCard({ partner, partnerName, url, contentType, contentI
         <div className="flex items-center gap-2 mb-3">
           <span className="text-brand-400 text-[10px] font-mono tracking-[0.3em] uppercase">Sponsored</span>
           <div className="h-px w-8 bg-brand-500/40" />
-          <span className="text-white/40 text-xs">via {partnerName}</span>
+          <span className="text-white/70 text-xs">via {partnerName}</span>
         </div>
 
         <h3 className="text-white font-display text-2xl md:text-3xl mb-2 leading-tight">{title}</h3>
         {subtitle && <p className="text-white/65 text-sm mb-4">{subtitle}</p>}
-        {description && <p className="text-white/55 text-sm mb-5 leading-relaxed">{description}</p>}
+        {description && <p className="text-white/75 text-sm mb-5 leading-relaxed">{description}</p>}
 
         
         <a
@@ -68,12 +68,12 @@ export function AffiliateCard({ partner, partnerName, url, contentType, contentI
         </a>
 
         <div className="absolute bottom-3 right-4 inline-flex items-center gap-1.5 group/disc">
-          <span className="text-white/30 text-[10px] cursor-help" tabIndex={0} aria-label="Affiliate disclosure">
+          <span className="text-white/65 text-[10px] cursor-help" tabIndex={0} aria-label="Affiliate disclosure">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="inline">
               <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
           </span>
-          <span className="text-white/35 text-[10px]">Disclosure</span>
+          <span className="text-white/65 text-[10px]">Disclosure</span>
           <span className="invisible group-hover/disc:visible focus-within:visible absolute bottom-full right-0 mb-2 w-64 p-2.5 bg-base-900 border border-white/[0.12] rounded-md text-white/70 text-[11px] leading-snug shadow-xl z-10">
             We may earn a small commission if you book through this link, at no extra cost to you.
           </span>

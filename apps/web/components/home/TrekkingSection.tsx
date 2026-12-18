@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
@@ -25,7 +26,7 @@ export function TrekkingSection({ treks }: { treks: Trek[] }) {
               Pick your<br />
               <span className="italic text-brand-400 font-normal">line.</span>
             </h2>
-            <p className="text-white/55 text-base font-light leading-relaxed mb-8 max-w-md">
+            <p className="text-white/75 text-base font-light leading-relaxed mb-8 max-w-md">
               Elevation profiles, permit info, real costs, emergency contacts. From easy day hikes to 22-day Himalayan epics.
             </p>
             <div className="flex flex-wrap gap-2 mb-8">
@@ -64,14 +65,14 @@ function TrekCard({ trek }: { trek: any }) {
       onMouseLeave={() => setHovered(false)}
       className="block glass-card p-5 hover:-translate-y-1 hover:border-white/15 transition-all duration-300"
     >
-      <div className="text-2xl mb-3">{trek.icon ?? "🏔️"}</div>
+      <div className="mb-3 text-brand-400"><EmojiIcon glyph={trek.icon ?? "🏔️"} size={28} /></div>
       <h3 className="text-white font-display font-semibold text-base mb-2">{trek.name}</h3>
       <div className="flex flex-wrap gap-2 text-xs font-mono">
-        <span className="text-white/40">{trek.durationDays ?? trek.days} days</span>
-        <span className="text-white/20">·</span>
+        <span className="text-white/70">{trek.durationDays ?? trek.days} days</span>
+        <span className="text-white/65">·</span>
         <span style={{ color: cfg.color }}>{cfg.label}</span>
-        <span className="text-white/20">·</span>
-        <span className="text-white/40">↑ {trek.maxElevationM?.toLocaleString("en-US") ?? trek.elevation}m</span>
+        <span className="text-white/65">·</span>
+        <span className="text-white/70">↑ {trek.maxElevationM?.toLocaleString("en-US") ?? trek.elevation}m</span>
       </div>
       <div className="mt-3 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
         <div

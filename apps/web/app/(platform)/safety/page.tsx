@@ -1,3 +1,4 @@
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
@@ -47,12 +48,12 @@ export default async function SafetyPage() {
           <AnimatedSection>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse-slow" />
-              <span className="text-white/30 text-xs font-mono tracking-widest uppercase">Live Updates</span>
+              <span className="text-white/65 text-xs font-mono tracking-widest uppercase">Live Updates</span>
             </div>
             <h1 className="text-display-lg text-white mb-3">
               Nepal Safety &amp; Alerts
             </h1>
-            <p className="text-white/40 text-base font-light max-w-lg">
+            <p className="text-white/70 text-base font-light max-w-lg">
               Real-time road conditions, weather advisories, and travel warnings. Updated by our Nepal-based team.
             </p>
           </AnimatedSection>
@@ -68,7 +69,7 @@ export default async function SafetyPage() {
                 <div className="text-center py-16 border border-dashed border-white/[0.08] rounded-2xl">
                   <p className="text-3xl mb-4">✓</p>
                   <p className="text-white/60 font-display text-xl mb-2">All clear</p>
-                  <p className="text-white/30 text-sm">No active alerts at this time. Nepal is open for travel.</p>
+                  <p className="text-white/65 text-sm">No active alerts at this time. Nepal is open for travel.</p>
                 </div>
               </AnimatedSection>
             ) : (
@@ -93,10 +94,10 @@ export default async function SafetyPage() {
                   <StaggerItem key={i}>
                     <div className="glass-card p-5">
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl shrink-0">{tip.icon}</span>
+                        <span className="shrink-0 text-brand-400"><EmojiIcon glyph={tip.icon} size={26} /></span>
                         <div>
                           <p className="text-white/80 text-sm font-semibold mb-1">{tip.title}</p>
-                          <p className="text-white/40 text-xs leading-relaxed">{tip.desc}</p>
+                          <p className="text-white/70 text-xs leading-relaxed">{tip.desc}</p>
                         </div>
                       </div>
                     </div>
@@ -122,7 +123,7 @@ export default async function SafetyPage() {
                     { name: "CAAN (Civil Aviation)", number: "01-4262388" },
                   ].map((c) => (
                     <div key={c.name} className="flex justify-between items-center">
-                      <span className="text-white/50 text-xs">{c.name}</span>
+                      <span className="text-white/75 text-xs">{c.name}</span>
                       <a href={`tel:${c.number}`} className="text-brand-400 text-sm font-mono hover:text-brand-300 transition-colors">
                         {c.number}
                       </a>
@@ -146,7 +147,7 @@ export default async function SafetyPage() {
                     { route: "Rara Lake road", status: "Seasonal", color: "text-gold-400" },
                   ].map((r) => (
                     <div key={r.route} className="flex justify-between items-center py-1.5 border-b border-white/[0.04] last:border-0">
-                      <span className="text-white/45 text-xs">{r.route}</span>
+                      <span className="text-white/70 text-xs">{r.route}</span>
                       <span className={`text-xs font-semibold ${r.color}`}>{r.status}</span>
                     </div>
                   ))}
@@ -157,7 +158,7 @@ export default async function SafetyPage() {
             <AnimatedSection delay={0.15}>
               <div className="glass-card p-6">
                 <h3 className="section-label mb-3">Report an Issue</h3>
-                <p className="text-white/35 text-xs leading-relaxed mb-4">
+                <p className="text-white/65 text-xs leading-relaxed mb-4">
                   Know about a road closure, safety hazard, or condition not listed here?
                 </p>
                 <a href="mailto:safety@hideoutnepal.com" className="btn-ghost w-full text-center block text-sm py-2.5 rounded-xl">
@@ -185,20 +186,20 @@ function AlertGroup({ title, alerts, severity }: { title: string; alerts: any[];
             style={{ background: cfg.bg, borderColor: cfg.border }}
           >
             <div className="flex items-start gap-3">
-              <span className="text-lg shrink-0 mt-0.5">{cfg.icon}</span>
+              <span className="shrink-0 mt-0.5"><EmojiIcon glyph={cfg.icon} size={20} /></span>
               <div className="flex-1">
                 <div className="flex items-center gap-3 flex-wrap mb-1">
                   <h3 className="font-semibold text-sm" style={{ color: cfg.color }}>
                     {alert.title}
                   </h3>
                   {alert.province && (
-                    <span className="text-xs font-mono text-white/30 border border-white/[0.08] rounded-full px-2 py-0.5">
+                    <span className="text-xs font-mono text-white/65 border border-white/[0.08] rounded-full px-2 py-0.5">
                       {alert.province}
                     </span>
                   )}
                 </div>
-                <p className="text-white/55 text-sm leading-relaxed">{alert.body}</p>
-                <p className="text-white/20 text-xs font-mono mt-2">
+                <p className="text-white/75 text-sm leading-relaxed">{alert.body}</p>
+                <p className="text-white/65 text-xs font-mono mt-2">
                   {new Date(alert.created_at).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
                   {alert.expires_at && ` · Expires ${new Date(alert.expires_at).toLocaleDateString("en-US", { day: "numeric", month: "short" })}`}
                 </p>

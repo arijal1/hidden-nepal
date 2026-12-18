@@ -61,7 +61,7 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
               <span className="text-brand-400 text-xs font-mono tracking-wider">✦ AI GENERATED ITINERARY</span>
             </div>
             <h1 className="text-display-lg text-white mb-3">{plan?.title ?? `${itinerary.days}-Day Nepal Journey`}</h1>
-            <p className="text-white/40 text-base font-light">{plan?.summary}</p>
+            <p className="text-white/70 text-base font-light">{plan?.summary}</p>
 
             <div className="flex flex-wrap gap-3 justify-center mt-6">
               <Badge label={`${itinerary.days} days`} icon="📅" />
@@ -81,7 +81,7 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {Object.entries(plan.totalBudgetBreakdown).map(([k, v]: [string, any]) => (
                   <div key={k} className="text-center">
-                    <p className="text-white/25 text-[10px] font-mono uppercase tracking-wider capitalize">{k}</p>
+                    <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider capitalize">{k}</p>
                     <p className="text-white/75 text-lg font-display mt-1">${v}</p>
                   </div>
                 ))}
@@ -100,7 +100,7 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
                 </div>
                 <div>
                   <p className="text-white/80 font-medium">{day.location}</p>
-                  <p className="text-white/35 text-xs italic">{day.theme}</p>
+                  <p className="text-white/65 text-xs italic">{day.theme}</p>
                 </div>
               </div>
               <div className="p-5 space-y-4">
@@ -108,20 +108,20 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
                 <div className="space-y-3">
                   {day.activities?.map((act: any, j: number) => (
                     <div key={j} className="flex gap-3">
-                      <span className="text-white/25 text-xs font-mono w-12 shrink-0 mt-0.5">{act.time}</span>
+                      <span className="text-white/65 text-xs font-mono w-12 shrink-0 mt-0.5">{act.time}</span>
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-white/75 text-sm">{act.title}</p>
                           {act.hiddenGem && <span className="gem-badge text-[7px]">Gem</span>}
                         </div>
-                        <p className="text-white/35 text-xs mt-0.5">{act.description}</p>
+                        <p className="text-white/65 text-xs mt-0.5">{act.description}</p>
                       </div>
                     </div>
                   ))}
                 </div>
                 {/* Accommodation */}
                 {day.accommodation && (
-                  <div className="flex items-center gap-2 pt-3 border-t border-white/[0.05] text-xs text-white/35 font-mono">
+                  <div className="flex items-center gap-2 pt-3 border-t border-white/[0.05] text-xs text-white/65 font-mono">
                     <span>🏨</span>
                     <span>{day.accommodation.name} · ~${day.accommodation.estimatedCostUsd}/night</span>
                   </div>
@@ -141,7 +141,7 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
                   <div key={i} className="flex justify-between items-start gap-4">
                     <div>
                       <p className="text-white/70 text-sm">{p.name}</p>
-                      <p className="text-white/30 text-xs mt-0.5">{p.whereToGet}</p>
+                      <p className="text-white/65 text-xs mt-0.5">{p.whereToGet}</p>
                     </div>
                     <span className="text-brand-400 text-sm font-mono shrink-0">{p.cost}</span>
                   </div>
@@ -154,7 +154,7 @@ export default async function SharedItineraryPage({ params }: { params: Promise<
         {/* CTA */}
         <AnimatedSection>
           <div className="text-center py-6 border border-dashed border-white/[0.08] rounded-2xl">
-            <p className="text-white/40 text-sm mb-4">Want a personalised itinerary like this?</p>
+            <p className="text-white/70 text-sm mb-4">Want a personalised itinerary like this?</p>
             <Link href="/plan" className="btn-primary px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
               <span>✦</span> Build My Own Itinerary
             </Link>

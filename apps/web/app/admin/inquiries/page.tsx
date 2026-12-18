@@ -8,7 +8,7 @@ const STATUS_COLORS: Record<string, string> = {
   contacted: "text-yellow-400 border-yellow-400/30 bg-yellow-400/10",
   quoted: "text-purple-400 border-purple-400/30 bg-purple-400/10",
   converted: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
-  closed: "text-white/40 border-white/15 bg-white/[0.04]",
+  closed: "text-white/70 border-white/15 bg-white/[0.04]",
   spam: "text-red-400 border-red-400/30 bg-red-400/10",
 };
 
@@ -40,7 +40,7 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Inquiries</h1>
-        <p className="text-white/40 text-sm">Leads from adventure & destination pages</p>
+        <p className="text-white/70 text-sm">Leads from adventure & destination pages</p>
       </div>
 
       {/* Status pills */}
@@ -52,7 +52,7 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
       </div>
 
       {list.length === 0 ? (
-        <p className="text-white/40 text-center py-16">No inquiries yet.</p>
+        <p className="text-white/70 text-center py-16">No inquiries yet.</p>
       ) : (
         <div className="space-y-3">
           {list.map((i: any) => (
@@ -63,14 +63,14 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
                     <p className="text-white font-medium">{i.name}</p>
                     <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${STATUS_COLORS[i.status]}`}>{i.status}</span>
                   </div>
-                  <p className="text-white/55 text-sm">
+                  <p className="text-white/75 text-sm">
                     <a href={`mailto:${i.email}`} className="hover:text-white">{i.email}</a>
                     {i.phone && <> · <a href={`tel:${i.phone}`} className="hover:text-white">{i.phone}</a></>}
                     {i.country && <> · {i.country}</>}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-white/40 text-xs font-mono">{new Date(i.created_at).toLocaleString("en-US")}</p>
+                  <p className="text-white/70 text-xs font-mono">{new Date(i.created_at).toLocaleString("en-US")}</p>
                   {i.adventure && <p className="text-brand-400 text-sm mt-1">{i.adventure.name}</p>}
                   {i.destination && <p className="text-brand-400 text-sm mt-1">{i.destination.name}</p>}
                 </div>
@@ -104,7 +104,7 @@ export default async function InquiriesAdminPage({ searchParams }: { searchParam
 function StatusPill({ href, label, count, active }: any) {
   return (
     <a href={href} className={`px-3 py-1.5 rounded-full text-sm border transition-all ${active ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-white/15 text-white/60 hover:border-white/40"}`}>
-      <span className="capitalize">{label}</span> <span className="text-white/40 text-xs">{count}</span>
+      <span className="capitalize">{label}</span> <span className="text-white/70 text-xs">{count}</span>
     </a>
   );
 }
@@ -112,7 +112,7 @@ function StatusPill({ href, label, count, active }: any) {
 function Stat({ label, value }: any) {
   return (
     <div>
-      <p className="text-white/35 text-[10px] font-mono uppercase tracking-wider">{label}</p>
+      <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider">{label}</p>
       <p className="text-white/80">{value}</p>
     </div>
   );

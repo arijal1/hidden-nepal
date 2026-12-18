@@ -17,7 +17,7 @@ export function StatsBanner({ destinationCount, trekCount }: { destinationCount?
           {STATS.map((s, i) => (
             <AnimatedSection key={i} delay={i * 0.08}>
               <p className="text-display-lg text-white leading-none mb-2">{s.value}</p>
-              <p className="text-white/35 text-sm">{s.label}</p>
+              <p className="text-white/65 text-sm">{s.label}</p>
             </AnimatedSection>
           ))}
         </div>

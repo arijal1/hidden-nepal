@@ -109,7 +109,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
     }
   }
 
-  if (loading) return <p className="text-white/45 text-sm">Loading transport routes...</p>;
+  if (loading) return <p className="text-white/70 text-sm">Loading transport routes...</p>;
 
   return (
     <div className="space-y-3">
@@ -117,7 +117,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
         <div key={r.id ?? `new-${idx}`} className="bg-white/[0.03] border border-white/[0.08] rounded-lg p-4 space-y-2">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">From</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">From</label>
               <input
                 type="text"
                 value={r.from_location}
@@ -127,7 +127,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
               />
             </div>
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Type</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Type</label>
               <select
                 value={r.transport_type}
                 onChange={(e) => updateField(idx, "transport_type", e.target.value)}
@@ -137,7 +137,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
               </select>
             </div>
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Duration (hrs)</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Duration (hrs)</label>
               <input
                 type="number"
                 step="0.5"
@@ -150,7 +150,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Cost min (NPR)</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Cost min (NPR)</label>
               <input
                 type="number"
                 value={r.cost_min_npr ?? ""}
@@ -160,7 +160,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
               />
             </div>
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Cost max (NPR)</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Cost max (NPR)</label>
               <input
                 type="number"
                 value={r.cost_max_npr ?? ""}
@@ -170,7 +170,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
               />
             </div>
             <div>
-              <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Road condition</label>
+              <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Road condition</label>
               <select
                 value={r.road_condition ?? ""}
                 onChange={(e) => updateField(idx, "road_condition", e.target.value || null)}
@@ -181,7 +181,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
             </div>
           </div>
           <div>
-            <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Description</label>
+            <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Description</label>
             <input
               type="text"
               value={r.description ?? ""}
@@ -191,7 +191,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
             />
           </div>
           <div>
-            <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">Notes (optional)</label>
+            <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">Notes (optional)</label>
             <textarea
               value={r.notes ?? ""}
               onChange={(e) => updateField(idx, "notes", e.target.value)}
@@ -239,7 +239,7 @@ export function TransportRoutesEditor({ destinationId }: { destinationId: string
       </button>
 
       {routes.length === 0 && (
-        <p className="text-white/35 text-xs text-center">No transport routes yet. Add the first one above.</p>
+        <p className="text-white/65 text-xs text-center">No transport routes yet. Add the first one above.</p>
       )}
     </div>
   );

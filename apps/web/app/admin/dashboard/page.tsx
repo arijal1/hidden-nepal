@@ -43,7 +43,7 @@ export default async function AdminDashboard() {
     <div>
       <div className="mb-8">
         <h1 className="text-white font-display text-2xl font-semibold">Dashboard</h1>
-        <p className="text-white/35 text-sm mt-1">Hideout Nepal CMS</p>
+        <p className="text-white/65 text-sm mt-1">Hideout Nepal CMS</p>
       </div>
 
       {/* Stats grid */}
@@ -61,7 +61,7 @@ export default async function AdminDashboard() {
           >
             <p className="text-2xl mb-2">{stat.icon}</p>
             <p className={`text-2xl font-display font-medium ${stat.urgent ? "text-gold-400" : "text-white"}`}>{stat.value ?? 0}</p>
-            <p className="text-white/35 text-xs mt-0.5">{stat.label}</p>
+            <p className="text-white/65 text-xs mt-0.5">{stat.label}</p>
           </a>
         ))}
       </div>
@@ -74,14 +74,14 @@ export default async function AdminDashboard() {
             <a href="/admin/gems" className="text-brand-400 text-xs hover:text-brand-300">View all →</a>
           </div>
           {activity.recentGems.length === 0 ? (
-            <p className="text-white/25 text-sm">No recent submissions</p>
+            <p className="text-white/65 text-sm">No recent submissions</p>
           ) : (
             <div className="space-y-3">
               {activity.recentGems.map((gem: any) => (
                 <div key={gem.id} className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-white/70 text-sm">{gem.title}</p>
-                    <p className="text-white/30 text-xs font-mono">{gem.region}</p>
+                    <p className="text-white/65 text-xs font-mono">{gem.region}</p>
                   </div>
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
                     gem.is_verified
@@ -103,7 +103,7 @@ export default async function AdminDashboard() {
             <a href="/admin/reviews" className="text-brand-400 text-xs hover:text-brand-300">View all →</a>
           </div>
           {activity.recentReviews.length === 0 ? (
-            <p className="text-white/25 text-sm">No recent reviews</p>
+            <p className="text-white/65 text-sm">No recent reviews</p>
           ) : (
             <div className="space-y-3">
               {activity.recentReviews.map((review: any) => (
@@ -115,7 +115,7 @@ export default async function AdminDashboard() {
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
                     review.is_published
                       ? "text-brand-400 border-brand-500/25"
-                      : "text-white/30 border-white/10"
+                      : "text-white/65 border-white/10"
                   }`}>
                     {review.is_published ? "Live" : "Pending"}
                   </span>
@@ -128,7 +128,7 @@ export default async function AdminDashboard() {
 
       {/* Quick actions */}
       <div className="mt-6 p-5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
-        <p className="text-white/35 text-xs font-mono uppercase tracking-wider mb-4">Quick Actions</p>
+        <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-4">Quick Actions</p>
         <div className="flex flex-wrap gap-3">
           {[
             { label: "Add Destination", href: "/admin/destinations/new" },

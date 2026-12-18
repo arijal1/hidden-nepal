@@ -12,7 +12,7 @@ export default async function EditTrekPage({ params }: { params: Promise<{ id: s
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <h1 className="text-white font-display text-2xl mb-1">Edit Trek</h1>
-      <p className="text-white/35 text-sm mb-8 font-mono">{trek.slug}</p>
+      <p className="text-white/65 text-sm mb-8 font-mono">{trek.slug}</p>
       <TrekEditClient trek={trek} />
     </div>
   );

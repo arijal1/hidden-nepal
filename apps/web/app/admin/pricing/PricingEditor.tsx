@@ -64,10 +64,10 @@ function Row({ item }: { item: any }) {
       <div className="flex items-start justify-between gap-4 mb-3 flex-wrap">
         <div>
           <p className="text-white font-medium">{item.name}</p>
-          <p className="text-white/35 text-[10px] font-mono mt-0.5">{item.key}</p>
+          <p className="text-white/65 text-[10px] font-mono mt-0.5">{item.key}</p>
         </div>
         <div className="text-right">
-          <p className={`text-[10px] font-mono ${isStale ? "text-yellow-400" : "text-white/30"}`}>
+          <p className={`text-[10px] font-mono ${isStale ? "text-yellow-400" : "text-white/65"}`}>
             {lastUpdate ? `Updated ${lastUpdate.toLocaleDateString("en-US")}` : "Never edited"}
           </p>
         </div>
@@ -76,7 +76,7 @@ function Row({ item }: { item: any }) {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {fields.map((field) => (
           <div key={field}>
-            <label className="text-white/40 text-[10px] font-mono uppercase tracking-wider mb-1 block">{field}</label>
+            <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider mb-1 block">{field}</label>
             <input
               type={typeof data[field] === "number" ? "number" : "text"}
               value={data[field] ?? ""}

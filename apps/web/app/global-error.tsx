@@ -33,7 +33,7 @@ export default function GlobalError({
             <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
               <button
                 onClick={reset}
-                style={{ padding: "12px 24px", borderRadius: 10, background: "linear-gradient(135deg,#2d6a4f,#52b788)", border: "none", color: "white", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
+                style={{ padding: "12px 24px", borderRadius: 10, background: "linear-gradient(135deg,#c8283c,#ff7b7b)", border: "none", color: "white", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
               >
                 Try again
               </button>

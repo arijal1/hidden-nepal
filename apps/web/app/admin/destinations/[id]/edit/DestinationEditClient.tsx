@@ -101,7 +101,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
         <div className="lg:col-span-2 space-y-5">
           {/* Main info */}
           <div className="glass-card p-5 space-y-4">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Basic Info</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Basic Info</h3>
             <AdminInput label="Name" value={form.name} onChange={(v) => set("name", v)} />
             <AdminInput label="Nepali Name" value={form.nameNepali} onChange={(v) => set("nameNepali", v)} />
             <AdminInput label="Tagline" value={form.tagline} onChange={(v) => set("tagline", v)} />
@@ -110,14 +110,14 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 
           {/* SEO */}
           <div className="glass-card p-5 space-y-4">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">SEO</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">SEO</h3>
             <AdminInput label="SEO Title" value={form.seoTitle} onChange={(v) => set("seoTitle", v)} />
             <AdminTextarea label="SEO Description" value={form.seoDescription} onChange={(v) => set("seoDescription", v)} rows={3} />
           </div>
 
           {/* Media */}
           <div className="glass-card p-5 space-y-4">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
             <AdminInput label="Image URL" value={form.coverImageUrl} onChange={(v) => set("coverImageUrl", v)} placeholder="https://..." />
             {form.coverImageUrl && <img src={form.coverImageUrl} alt="" className="rounded-xl h-40 w-full object-cover" />}
             <button
@@ -151,7 +151,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
             {/* Gallery editor */}
             {form.galleryUrls && form.galleryUrls.length > 0 && (
               <div>
-                <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">Gallery ({form.galleryUrls.length})</p>
+                <p className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2">Gallery ({form.galleryUrls.length})</p>
                 <div className="grid grid-cols-3 gap-2">
                   {form.galleryUrls.map((url: string, i: number) => (
                     <div key={url} className="relative group rounded-lg overflow-hidden border border-white/[0.08]">
@@ -180,15 +180,15 @@ export function DestinationEditClient({ destination: initial }: { destination: a
                     </div>
                   ))}
                 </div>
-                <p className="text-white/30 text-[10px] mt-2">Hover any photo to remove or set as cover. Click Save Changes when done.</p>
+                <p className="text-white/65 text-[10px] mt-2">Hover any photo to remove or set as cover. Click Save Changes when done.</p>
               </div>
             )}
           </div>
 
           {/* Transport routes */}
           <div className="glass-card p-5 space-y-3">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">🚌 Transport Routes (How to get there)</h3>
-            <p className="text-white/30 text-[10px]">Each entry shows on the destination page as a transport option.</p>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">🚌 Transport Routes (How to get there)</h3>
+            <p className="text-white/65 text-[10px]">Each entry shows on the destination page as a transport option.</p>
             <TransportRoutesEditor destinationId={initial.id} />
           </div>
         </div>
@@ -196,26 +196,26 @@ export function DestinationEditClient({ destination: initial }: { destination: a
         <div className="space-y-5">
           {/* Slug + Video URL */}
           <div className="glass-card p-5 space-y-3">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">URL & Video</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">URL & Video</h3>
             <AdminInput label="Slug (URL path)" value={form.slug} onChange={(v) => set("slug", v)} placeholder="e.g. namche-bazaar" />
-            <p className="text-white/30 text-[10px]">⚠ Changing slug breaks existing links and SEO. Only edit if necessary.</p>
+            <p className="text-white/65 text-[10px]">⚠ Changing slug breaks existing links and SEO. Only edit if necessary.</p>
             <AdminInput label="Video URL (YouTube/Vimeo)" value={form.videoUrl} onChange={(v) => set("videoUrl", v)} placeholder="https://www.youtube.com/watch?v=..." />
           </div>
 
           {/* Coordinates */}
           <div className="glass-card p-5 space-y-3">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">📍 Coordinates</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">📍 Coordinates</h3>
             <div className="grid grid-cols-2 gap-2">
               <AdminInput label="Latitude" value={form.latitude} onChange={(v) => set("latitude", v)} placeholder="27.8054" />
               <AdminInput label="Longitude" value={form.longitude} onChange={(v) => set("longitude", v)} placeholder="86.7140" />
             </div>
-            <p className="text-white/30 text-[10px]">Used for map markers, weather widget, and nearby destinations.</p>
+            <p className="text-white/65 text-[10px]">Used for map markers, weather widget, and nearby destinations.</p>
           </div>
 
           {/* Highlights */}
           <div className="glass-card p-5 space-y-2">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">✨ Highlights (Quick Facts)</h3>
-            <p className="text-white/30 text-[10px]">Short phrases shown on the destination page.</p>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">✨ Highlights (Quick Facts)</h3>
+            <p className="text-white/65 text-[10px]">Short phrases shown on the destination page.</p>
             {form.highlights.map((h: string, i: number) => (
               <div key={i} className="flex gap-2">
                 <input
@@ -248,8 +248,8 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 
           {/* Warnings */}
           <div className="glass-card p-5 space-y-2">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">⚠ Warnings & Safety</h3>
-            <p className="text-white/30 text-[10px]">Cautions travelers should know.</p>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">⚠ Warnings & Safety</h3>
+            <p className="text-white/65 text-[10px]">Cautions travelers should know.</p>
             {form.warnings.map((w: string, i: number) => (
               <div key={i} className="flex gap-2">
                 <input
@@ -282,7 +282,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 
           {/* Classification */}
           <div className="glass-card p-5 space-y-4">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Classification</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Classification</h3>
             <AdminSelect label="Province" value={form.province} options={PROVINCES} onChange={(v) => set("province", v)} />
             <AdminSelect label="Category" value={form.category} options={CATEGORIES} onChange={(v) => set("category", v)} />
             <div className="space-y-2">
@@ -301,19 +301,19 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 
           {/* Seasons */}
           <div className="glass-card p-5">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider mb-3">Best Seasons</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider mb-3">Best Seasons</h3>
             <div className="flex flex-wrap gap-2">
               {["Spring", "Summer", "Autumn", "Winter"].map((s) => (
                 <button key={s} type="button" onClick={() => toggleSeason(s)}
                   className={`px-3 py-1.5 rounded-full border text-xs transition-all ${
-                    form.bestSeason.includes(s) ? "border-brand-500/50 bg-brand-500/10 text-brand-400" : "border-white/[0.08] text-white/40"
+                    form.bestSeason.includes(s) ? "border-brand-500/50 bg-brand-500/10 text-brand-400" : "border-white/[0.08] text-white/70"
                   }`}>{s}</button>
               ))}
             </div>
           </div>
 
           <div className="glass-card p-5">
-            <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider mb-3">Details</h3>
+            <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider mb-3">Details</h3>
             <AdminInput label="Elevation (m)" value={form.elevationM} onChange={(v) => set("elevationM", v)} type="number" />
             <div className="mt-3">
               <AdminInput label="Tags (comma-separated)" value={form.tags} onChange={(v) => set("tags", v)} />
@@ -329,7 +329,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 
       <style jsx>{`
         :global(.admin-i) { width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:0.625rem; padding:0.625rem 0.875rem; color:white; font-size:0.8125rem; outline:none; transition:border-color 0.2s; }
-        :global(.admin-i:focus) { border-color:rgba(82,183,136,0.4); }
+        :global(.admin-i:focus) { border-color:rgba(255,123,123,0.4); }
         :global(.admin-i::placeholder) { color:rgba(255,255,255,0.2); }
         :global(.admin-i option) { background:#0a0f0a; }
       `}</style>
@@ -340,8 +340,8 @@ export function DestinationEditClient({ destination: initial }: { destination: a
 function AdminInput({ label, value, onChange, type = "text", placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/30 text-xs font-mono block mb-1">{label}</label>
-      <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="admin-i w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/20" />
+      <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>
+      <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="admin-i w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/65" />
     </div>
   );
 }
@@ -349,7 +349,7 @@ function AdminInput({ label, value, onChange, type = "text", placeholder = "" }:
 function AdminTextarea({ label, value, onChange, rows = 4 }: any) {
   return (
     <div>
-      <label className="text-white/30 text-xs font-mono block mb-1">{label}</label>
+      <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>
       <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={rows} className="admin-i w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors resize-none" />
     </div>
   );
@@ -358,7 +358,7 @@ function AdminTextarea({ label, value, onChange, rows = 4 }: any) {
 function AdminSelect({ label, value, options, onChange }: any) {
   return (
     <div>
-      <label className="text-white/30 text-xs font-mono block mb-1">{label}</label>
+      <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>
       <select value={value} onChange={(e) => onChange(e.target.value)} className="admin-i w-full bg-[#0a0f0a] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors capitalize">
         <option value="">Select {label.toLowerCase()}</option>
         {options.map((o: string) => <option key={o} value={o} className="capitalize">{o.replace("_", " ")}</option>)}

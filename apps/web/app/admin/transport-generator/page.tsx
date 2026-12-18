@@ -47,7 +47,7 @@ export default function TransportGeneratorPage() {
     <div className="max-w-3xl mx-auto p-6 space-y-6">
       <div>
         <h1 className="text-display-md text-white mb-2">Transport Route Generator</h1>
-        <p className="text-white/40 text-sm">
+        <p className="text-white/70 text-sm">
           Auto-generate realistic transport routes (flight, bus, jeep) from Kathmandu and Pokhara for destinations missing them.
         </p>
       </div>
@@ -78,7 +78,7 @@ export default function TransportGeneratorPage() {
         </button>
 
         {dryRun && <p className="text-yellow-400/80 text-xs">⚠ Dry run — nothing will be saved</p>}
-        <p className="text-white/30 text-xs">
+        <p className="text-white/65 text-xs">
           Cost estimate: ~$0.0005 per destination (Claude Haiku) · ~3-5 seconds per destination
         </p>
       </div>

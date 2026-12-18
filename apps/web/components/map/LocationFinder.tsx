@@ -154,7 +154,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
                 onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder="Type any Nepal place name… (e.g. Gosaikunda, Bandipur, Nagarkot)"
                 disabled={stage === "enriching" || stage === "importing"}
-                className="w-full bg-white/[0.05] border border-white/[0.1] rounded-xl px-4 py-3 text-white placeholder:text-white/25 text-sm outline-none focus:border-brand-500/40 transition-colors disabled:opacity-50"
+                className="w-full bg-white/[0.05] border border-white/[0.1] rounded-xl px-4 py-3 text-white placeholder:text-white/65 text-sm outline-none focus:border-brand-500/40 transition-colors disabled:opacity-50"
               />
               {stage === "geocoding" && (
                 <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -181,8 +181,8 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
                   <span className="text-brand-400 text-base mt-0.5 shrink-0">📍</span>
                   <div>
                     <p className="text-white/85 text-sm font-medium">{result.name}</p>
-                    <p className="text-white/35 text-xs mt-0.5">{result.fullName}</p>
-                    <p className="text-white/20 text-xs font-mono mt-1">
+                    <p className="text-white/65 text-xs mt-0.5">{result.fullName}</p>
+                    <p className="text-white/65 text-xs font-mono mt-1">
                       {result.lat.toFixed(4)}°N, {result.lng.toFixed(4)}°E
                       {result.placeType.length > 0 && ` · ${result.placeType[0]}`}
                     </p>
@@ -194,7 +194,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
         </div>
 
         {selectedGeocode && stage !== "idle" && (
-          <div className="mt-3 flex items-center gap-2 text-xs text-white/40 font-mono">
+          <div className="mt-3 flex items-center gap-2 text-xs text-white/70 font-mono">
             <span className="text-brand-400">✓</span>
             Selected: {selectedGeocode.fullName}
           </div>
@@ -206,7 +206,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
         <div className="glass-card p-8 text-center">
           <div className="w-10 h-10 border-2 border-brand-500/30 border-t-brand-400 rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/60 font-display text-lg mb-1">AI is researching this location…</p>
-          <p className="text-white/30 text-sm">
+          <p className="text-white/65 text-sm">
             Generating description, tags, highlights, best seasons, SEO data
           </p>
         </div>
@@ -221,7 +221,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
               {enriched.isHiddenGem && (
                 <span className="gem-badge text-[9px]">✦ Hidden Gem</span>
               )}
-              <span className="text-xs font-mono text-white/30 border border-white/[0.08] rounded-full px-2 py-0.5 capitalize">
+              <span className="text-xs font-mono text-white/65 border border-white/[0.08] rounded-full px-2 py-0.5 capitalize">
                 {enriched.category}
               </span>
             </div>
@@ -242,20 +242,20 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
               )}
 
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-1">Tagline</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-1">Tagline</p>
                 <p className="text-white/70 text-sm italic">{enriched.tagline}</p>
               </div>
 
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-1">Description</p>
-                <p className="text-white/55 text-sm leading-relaxed line-clamp-4">{enriched.description}</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-1">Description</p>
+                <p className="text-white/75 text-sm leading-relaxed line-clamp-4">{enriched.description}</p>
               </div>
 
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-2">Highlights</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-2">Highlights</p>
                 <div className="space-y-1">
                   {enriched.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2 text-sm text-white/55">
+                    <div key={i} className="flex items-start gap-2 text-sm text-white/75">
                       <span className="text-brand-400 shrink-0">◈</span> {h}
                     </div>
                   ))}
@@ -266,7 +266,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
             {/* Right — metadata */}
             <div className="space-y-4">
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-2">Best Seasons</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-2">Best Seasons</p>
                 <div className="flex flex-wrap gap-2">
                   {enriched.bestSeason.map((s) => (
                     <span key={s} className="text-xs font-mono text-brand-400 border border-brand-500/25 bg-brand-500/[0.07] rounded-full px-3 py-1">
@@ -277,10 +277,10 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
               </div>
 
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-2">Tags</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-2">Tags</p>
                 <div className="flex flex-wrap gap-2">
                   {enriched.tags.map((t) => (
-                    <span key={t} className="text-xs text-white/35 border border-white/[0.08] rounded-full px-2 py-0.5 font-mono">
+                    <span key={t} className="text-xs text-white/65 border border-white/[0.08] rounded-full px-2 py-0.5 font-mono">
                       {t}
                     </span>
                   ))}
@@ -289,7 +289,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
 
               {enriched.warnings.length > 0 && (
                 <div>
-                  <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-2">⚠ Warnings</p>
+                  <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-2">⚠ Warnings</p>
                   <div className="space-y-1">
                     {enriched.warnings.map((w, i) => (
                       <p key={i} className="text-gold-400/70 text-xs">{w}</p>
@@ -300,12 +300,12 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
 
               {/* Cover image URL input */}
               <div>
-                <p className="text-white/30 text-xs font-mono uppercase tracking-wider mb-1.5">Cover Image URL</p>
+                <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-1.5">Cover Image URL</p>
                 <input
                   value={coverImageUrl}
                   onChange={(e) => setCoverImageUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/20"
+                  className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/65"
                 />
                 {coverImageUrl && (
                   <div className="mt-2 h-24 rounded-lg overflow-hidden">
@@ -335,9 +335,9 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
 
           {/* SEO preview */}
           <div className="mt-4 p-4 bg-white/[0.02] rounded-xl border border-white/[0.05]">
-            <p className="text-white/25 text-xs font-mono uppercase tracking-wider mb-2">SEO Preview</p>
+            <p className="text-white/65 text-xs font-mono uppercase tracking-wider mb-2">SEO Preview</p>
             <p className="text-sky-400 text-sm">{enriched.seoTitle}</p>
-            <p className="text-white/35 text-xs mt-1 leading-relaxed">{enriched.seoDescription}</p>
+            <p className="text-white/65 text-xs mt-1 leading-relaxed">{enriched.seoDescription}</p>
           </div>
 
           {/* Import button */}
@@ -369,7 +369,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
           <p className="text-white font-display text-xl mb-2">
             "{selectedGeocode?.name}" is now on Hideout Nepal!
           </p>
-          <p className="text-white/40 text-sm mb-6">
+          <p className="text-white/70 text-sm mb-6">
             {isPublished ? "Live at:" : "Saved as draft:"}
             <span className="text-brand-400 font-mono ml-2">/destinations/{importedSlug}</span>
           </p>
@@ -400,8 +400,8 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
 function InfoRow({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-white/25 text-xs font-mono uppercase tracking-wider shrink-0">{label}</dt>
-      <dd className={`text-sm text-right ${mono ? "font-mono text-white/50" : "text-white/70"}`}>{value}</dd>
+      <dt className="text-white/65 text-xs font-mono uppercase tracking-wider shrink-0">{label}</dt>
+      <dd className={`text-sm text-right ${mono ? "font-mono text-white/75" : "text-white/70"}`}>{value}</dd>
     </div>
   );
 }

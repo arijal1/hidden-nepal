@@ -59,7 +59,7 @@ export function DiscoveryClient() {
         <header className="mb-8">
           <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2">Admin</p>
           <h1 className="text-white font-display text-3xl md:text-4xl">Discovery Dashboard</h1>
-          <p className="text-white/55 text-sm mt-2">Find Nepal locations across OSM, Wikipedia, Wikidata, and Mapbox.</p>
+          <p className="text-white/75 text-sm mt-2">Find Nepal locations across OSM, Wikipedia, Wikidata, and Mapbox.</p>
         </header>
 
         {/* Tabs */}
@@ -73,7 +73,7 @@ export function DiscoveryClient() {
               key={t.id}
               onClick={() => setTab(t.id as any)}
               className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
-                tab === t.id ? "text-brand-400 border-brand-500" : "text-white/45 border-transparent hover:text-white/70"
+                tab === t.id ? "text-brand-400 border-brand-500" : "text-white/70 border-transparent hover:text-white/70"
               }`}
             >
               {t.label}
@@ -107,11 +107,11 @@ export function DiscoveryClient() {
             )}
 
             {loading && (
-              <p className="text-white/45 text-sm">Querying OSM + Wikipedia + Wikidata + Mapbox in parallel...</p>
+              <p className="text-white/70 text-sm">Querying OSM + Wikipedia + Wikidata + Mapbox in parallel...</p>
             )}
 
             {hits.length > 0 && (
-              <p className="text-white/55 text-sm mb-4">Found {hits.length} candidates, ranked by confidence:</p>
+              <p className="text-white/75 text-sm mb-4">Found {hits.length} candidates, ranked by confidence:</p>
             )}
 
             <div className="space-y-3">
@@ -138,7 +138,7 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
   const scoreColor =
     hit.confidence_score >= 70 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" :
     hit.confidence_score >= 40 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" :
-    "bg-white/[0.05] text-white/50 border-white/[0.1]";
+    "bg-white/[0.05] text-white/75 border-white/[0.1]";
 
   async function addToQueue(entityType: string) {
     setSaving(true);
@@ -164,7 +164,7 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
               <h3 className="text-white font-display text-lg leading-tight">{hit.name}</h3>
-              {hit.name_nepali && <p className="text-white/45 text-sm font-mono mt-0.5">{hit.name_nepali}</p>}
+              {hit.name_nepali && <p className="text-white/70 text-sm font-mono mt-0.5">{hit.name_nepali}</p>}
             </div>
             <div className={`px-2.5 py-1 rounded-md text-xs font-mono border ${scoreColor}`}>
               {hit.confidence_score}
@@ -172,8 +172,8 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
           </div>
 
           <div className="flex flex-wrap gap-1.5 mb-2 text-[10px] font-mono">
-            {hit.category && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{hit.category}</span>}
-            {hit.elevation_m && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{hit.elevation_m}m</span>}
+            {hit.category && <span className="bg-white/[0.05] border border-white/[0.08] text-white/75 px-2 py-0.5 rounded">{hit.category}</span>}
+            {hit.elevation_m && <span className="bg-white/[0.05] border border-white/[0.08] text-white/75 px-2 py-0.5 rounded">{hit.elevation_m}m</span>}
             {hit.merged_sources.map(s => (
               <span key={s} className="bg-brand-500/10 border border-brand-500/20 text-brand-400 px-2 py-0.5 rounded">{s}</span>
             ))}
@@ -183,12 +183,12 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
             <p className="text-white/65 text-sm leading-relaxed line-clamp-2 mb-2">{hit.description}</p>
           )}
 
-          <div className="text-white/30 text-[11px] font-mono mb-3">
+          <div className="text-white/65 text-[11px] font-mono mb-3">
             {hit.confidence_reasons.join(" · ")}
           </div>
 
           {hit.latitude && hit.longitude && (
-            <p className="text-white/30 text-[11px] font-mono mb-3">{hit.latitude.toFixed(4)}, {hit.longitude.toFixed(4)}</p>
+            <p className="text-white/65 text-[11px] font-mono mb-3">{hit.latitude.toFixed(4)}, {hit.longitude.toFixed(4)}</p>
           )}
 
           <div className="flex gap-2 flex-wrap">
@@ -202,7 +202,7 @@ function HitCard({ hit }: { hit: EnrichedHit }) {
               </>
             )}
             {hit.wikipedia_title && (
-              <a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(hit.wikipedia_title)}`} target="_blank" rel="noopener noreferrer" className="text-white/35 hover:text-white/55 text-xs px-3 py-1.5 rounded border border-white/[0.08] transition-colors">Wikipedia ↗</a>
+              <a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(hit.wikipedia_title)}`} target="_blank" rel="noopener noreferrer" className="text-white/65 hover:text-white/55 text-xs px-3 py-1.5 rounded border border-white/[0.08] transition-colors">Wikipedia ↗</a>
             )}
           </div>
         </div>
@@ -282,14 +282,14 @@ function QueueTab() {
     }
   }
 
-  if (loading) return <p className="text-white/45 text-sm">Loading queue...</p>;
+  if (loading) return <p className="text-white/70 text-sm">Loading queue...</p>;
 
   if (candidates.length === 0) {
     return (
       <div className="bg-base-900 border border-white/[0.08] rounded-xl p-12 text-center">
-        <p className="text-white/40 text-2xl mb-2">🎉</p>
+        <p className="text-white/70 text-2xl mb-2">🎉</p>
         <p className="text-white/65 text-base">Queue is empty</p>
-        <p className="text-white/35 text-sm mt-2">All candidates reviewed. Search or run Bulk Find to add more.</p>
+        <p className="text-white/65 text-sm mt-2">All candidates reviewed. Search or run Bulk Find to add more.</p>
       </div>
     );
   }
@@ -297,7 +297,7 @@ function QueueTab() {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <p className="text-white/55 text-sm">
+        <p className="text-white/75 text-sm">
           <span className="text-white">{currentIdx + 1}</span> of {candidates.length} pending
         </p>
         <button onClick={loadQueue} className="text-brand-400 hover:text-brand-300 text-xs font-mono">↻ Reload</button>
@@ -323,12 +323,12 @@ function QueueTab() {
                   onChange={e => setEditing({ ...editing, name: e.target.value })}
                   className="bg-transparent text-white font-display text-2xl border-b border-white/[0.08] focus:border-brand-500 outline-none w-full pb-1"
                 />
-                {current.name_nepali && <p className="text-white/45 text-sm font-mono mt-1">{current.name_nepali}</p>}
+                {current.name_nepali && <p className="text-white/70 text-sm font-mono mt-1">{current.name_nepali}</p>}
               </div>
               <div className={`px-3 py-1.5 rounded-md text-sm font-mono border ${
                 current.confidence_score >= 70 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" :
                 current.confidence_score >= 40 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" :
-                "bg-white/[0.05] text-white/50 border-white/[0.1]"
+                "bg-white/[0.05] text-white/75 border-white/[0.1]"
               }`}>
                 {current.confidence_score}/100
               </div>
@@ -336,15 +336,15 @@ function QueueTab() {
 
             <div className="flex flex-wrap gap-1.5 mb-4 text-[10px] font-mono">
               <span className="bg-brand-500/15 border border-brand-500/30 text-brand-400 px-2 py-0.5 rounded uppercase">{current.entity_type}</span>
-              {current.category && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{current.category}</span>}
-              {current.elevation_m && <span className="bg-white/[0.05] border border-white/[0.08] text-white/55 px-2 py-0.5 rounded">{current.elevation_m}m</span>}
+              {current.category && <span className="bg-white/[0.05] border border-white/[0.08] text-white/75 px-2 py-0.5 rounded">{current.category}</span>}
+              {current.elevation_m && <span className="bg-white/[0.05] border border-white/[0.08] text-white/75 px-2 py-0.5 rounded">{current.elevation_m}m</span>}
               {(current.raw_data?.merged_sources ?? [current.source]).map((s: string) => (
-                <span key={s} className="bg-white/[0.04] border border-white/[0.08] text-white/45 px-2 py-0.5 rounded">{s}</span>
+                <span key={s} className="bg-white/[0.04] border border-white/[0.08] text-white/70 px-2 py-0.5 rounded">{s}</span>
               ))}
             </div>
 
             <div className="mb-4">
-              <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-2 block">Description</label>
+              <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-2 block">Description</label>
               <textarea
                 defaultValue={current.description ?? ""}
                 onChange={e => setEditing({ ...editing, description: e.target.value })}
@@ -355,7 +355,7 @@ function QueueTab() {
 
             <div className="grid grid-cols-3 gap-3 mb-4">
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Slug</label>
+                <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Slug</label>
                 <input
                   type="text"
                   defaultValue={current.slug_suggested ?? ""}
@@ -364,7 +364,7 @@ function QueueTab() {
                 />
               </div>
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Province *</label>
+                <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Province *</label>
                 <select
                   defaultValue={current.province ?? "Bagmati"}
                   onChange={e => setEditing({ ...editing, province: e.target.value })}
@@ -374,7 +374,7 @@ function QueueTab() {
                 </select>
               </div>
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Category *</label>
+                <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Category *</label>
                 <select
                   defaultValue={current.category ?? "hidden_gem"}
                   onChange={e => setEditing({ ...editing, category: e.target.value })}
@@ -387,7 +387,7 @@ function QueueTab() {
 
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Latitude *</label>
+                <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Latitude *</label>
                 <input
                   type="number"
                   step="0.0001"
@@ -398,7 +398,7 @@ function QueueTab() {
                 />
               </div>
               <div>
-                <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Longitude *</label>
+                <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Longitude *</label>
                 <input
                   type="number"
                   step="0.0001"
@@ -411,7 +411,7 @@ function QueueTab() {
             </div>
 
             {current.confidence_reasons?.length > 0 && (
-              <div className="text-white/35 text-[11px] font-mono mb-4">
+              <div className="text-white/65 text-[11px] font-mono mb-4">
                 {current.confidence_reasons.join(" · ")}
               </div>
             )}
@@ -508,19 +508,19 @@ function BulkFindTab() {
       <div className="bg-base-900 border border-white/[0.08] rounded-xl p-5 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
           <div>
-            <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Category</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Category</label>
             <select value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm focus:border-brand-500 outline-none">
               {BULK_CATS.map(c => <option key={c} value={c}>{c.replace("_", " ")}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Province (optional)</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Province (optional)</label>
             <select value={province} onChange={e => setProvince(e.target.value)} className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm focus:border-brand-500 outline-none">
               {PROVINCES_LIST.map(p => <option key={p} value={p}>{p || "All Nepal"}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-white/45 text-xs font-mono uppercase tracking-wider mb-1 block">Limit</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider mb-1 block">Limit</label>
             <input type="number" value={limit} onChange={e => setLimit(parseInt(e.target.value))} min={10} max={300} className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm focus:border-brand-500 outline-none font-mono" />
           </div>
           <div className="flex items-end">
@@ -532,9 +532,9 @@ function BulkFindTab() {
         <label className="flex items-center gap-2 cursor-pointer mb-2">
           <input type="checkbox" checked={notableOnly} onChange={e => setNotableOnly(e.target.checked)} className="accent-brand-500 w-4 h-4" />
           <span className="text-white/75 text-sm">⭐ Notable only (require Wikipedia or Wikidata reference)</span>
-          <span className="text-white/35 text-[10px] ml-2">— cuts ~90% of noise</span>
+          <span className="text-white/65 text-[10px] ml-2">— cuts ~90% of noise</span>
         </label>
-        <p className="text-white/35 text-[11px]">Queries OpenStreetMap Overpass API directly. Duplicates (already in queue) are auto-filtered.</p>
+        <p className="text-white/65 text-[11px]">Queries OpenStreetMap Overpass API directly. Duplicates (already in queue) are auto-filtered.</p>
       </div>
 
       {msg && (
@@ -544,7 +544,7 @@ function BulkFindTab() {
       {stats && (
         <div className="flex items-center gap-4 mb-4 text-sm">
           <span className="text-white/65"><span className="text-white font-medium">{stats.fresh}</span> new candidates</span>
-          {stats.duplicates > 0 && <span className="text-white/35">({stats.duplicates} duplicates filtered)</span>}
+          {stats.duplicates > 0 && <span className="text-white/65">({stats.duplicates} duplicates filtered)</span>}
         </div>
       )}
 
@@ -554,7 +554,7 @@ function BulkFindTab() {
             <button onClick={toggleAll} className="text-brand-400 hover:text-brand-300 text-xs font-mono">
               {selected.size === hits.length ? "Deselect all" : "Select all"}
             </button>
-            <span className="text-white/45 text-xs">{selected.size} selected</span>
+            <span className="text-white/70 text-xs">{selected.size} selected</span>
             <div className="flex-1" />
             {selected.size > 0 && (
               <div className="flex gap-2">
@@ -589,11 +589,11 @@ function BulkFindTab() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="text-white text-sm font-medium truncate">{h.name}</p>
-                      {h.elevation_m && <span className="text-white/40 text-[10px] font-mono">{h.elevation_m}m</span>}
+                      {h.elevation_m && <span className="text-white/70 text-[10px] font-mono">{h.elevation_m}m</span>}
                       {h.wikipedia_title && <span className="bg-emerald-500/15 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded font-mono">wiki</span>}
                     </div>
-                    {h.name_nepali && <p className="text-white/35 text-[11px] font-mono">{h.name_nepali}</p>}
-                    <p className="text-white/30 text-[10px] font-mono">{h.latitude?.toFixed(4)}, {h.longitude?.toFixed(4)}</p>
+                    {h.name_nepali && <p className="text-white/65 text-[11px] font-mono">{h.name_nepali}</p>}
+                    <p className="text-white/65 text-[10px] font-mono">{h.latitude?.toFixed(4)}, {h.longitude?.toFixed(4)}</p>
                   </div>
                 </div>
               );
@@ -604,7 +604,7 @@ function BulkFindTab() {
 
       {hits.length === 0 && stats && (
         <div className="bg-base-900 border border-white/[0.08] rounded-xl p-8 text-center">
-          <p className="text-white/40 text-sm">All {stats.total} results are already in your queue or approved. Try a different category or province.</p>
+          <p className="text-white/70 text-sm">All {stats.total} results are already in your queue or approved. Try a different category or province.</p>
         </div>
       )}
     </div>

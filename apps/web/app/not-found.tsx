@@ -18,7 +18,7 @@ export default function NotFound() {
           <h1 className="text-white font-display text-3xl font-medium mb-3">
           Lost in the Himalayas
         </h1>
-        <p className="text-white/40 text-base font-light leading-relaxed mb-8">
+        <p className="text-white/70 text-base font-light leading-relaxed mb-8">
           This trail doesn't exist on our map. The page you're looking for has moved, been removed, or never existed.
         </p>
 
@@ -33,7 +33,7 @@ export default function NotFound() {
 
         {/* Suggestions */}
         <div className="mt-12 pt-8 border-t border-white/[0.06]">
-          <p className="text-white/25 text-xs font-mono uppercase tracking-widest mb-5">
+          <p className="text-white/65 text-xs font-mono uppercase tracking-widest mb-5">
             You might be looking for
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
@@ -47,7 +47,7 @@ export default function NotFound() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs font-mono text-white/40 border border-white/[0.08] rounded-full px-3 py-1.5 hover:text-white/70 hover:border-white/20 transition-colors"
+                className="text-xs font-mono text-white/70 border border-white/[0.08] rounded-full px-3 py-1.5 hover:text-white/70 hover:border-white/20 transition-colors"
               >
                 {item.label}
               </Link>

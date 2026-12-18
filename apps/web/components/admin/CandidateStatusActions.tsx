@@ -68,7 +68,7 @@ export function CandidateStatusActions({ id, currentStatus }: { id: string; curr
           Reject
         </button>
       )}
-      {msg && <p className={`text-[10px] mt-1 ${msg.startsWith("✓") ? "text-emerald-400" : msg.startsWith("✗") ? "text-red-400" : "text-white/50"}`}>{msg}</p>}
+      {msg && <p className={`text-[10px] mt-1 ${msg.startsWith("✓") ? "text-emerald-400" : msg.startsWith("✗") ? "text-red-400" : "text-white/75"}`}>{msg}</p>}
     </div>
   );
 }

@@ -57,7 +57,7 @@ export function AltitudeScale({ items }: { items: AltitudeItem[] }) {
               </span>
             </Link>
           ))}
-          <div className="border-t border-white/10 flex justify-between pt-2 text-xs text-white/45">
+          <div className="border-t border-white/10 flex justify-between pt-2 text-xs text-white/70">
             <span>0 m</span>
             <span>{max.toLocaleString("en-US")} m</span>
           </div>

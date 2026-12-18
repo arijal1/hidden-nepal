@@ -35,7 +35,7 @@ export default function SavedPage() {
             )}
           </div>
           <h1 className="text-display-md text-white">Saved for offline</h1>
-          <p className="text-white/40 text-sm mt-2 max-w-md">
+          <p className="text-white/70 text-sm mt-2 max-w-md">
             Destinations saved to this device. Available without internet — perfect for treks with no connectivity.
           </p>
         </div>
@@ -53,8 +53,8 @@ export default function SavedPage() {
         {!loading && saved.length === 0 && (
           <div className="text-center py-20">
             <p className="text-4xl mb-5">♡</p>
-            <h2 className="text-white/50 font-display text-xl mb-3">Nothing saved yet</h2>
-            <p className="text-white/25 text-sm mb-8">
+            <h2 className="text-white/75 font-display text-xl mb-3">Nothing saved yet</h2>
+            <p className="text-white/65 text-sm mb-8">
               On any destination page, tap "Save for offline" to access it without internet.
             </p>
             <Link href="/destinations" className="btn-primary px-7 py-3 rounded-xl text-sm inline-block">
@@ -78,11 +78,11 @@ export default function SavedPage() {
                   </div>
                 )}
                 <div className="p-4">
-                  <p className="text-white/30 text-[10px] font-mono uppercase tracking-wider mb-1">
+                  <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider mb-1">
                     {dest.province} · {dest.category}
                   </p>
                   <h3 className="text-white/85 font-display font-semibold">{dest.name}</h3>
-                  <p className="text-white/40 text-xs mt-1 line-clamp-2">{dest.tagline}</p>
+                  <p className="text-white/70 text-xs mt-1 line-clamp-2">{dest.tagline}</p>
                   <div className="flex gap-3 mt-4">
                     <Link href={`/destinations/${dest.slug}`} className="btn-primary flex-1 text-center text-xs py-2 rounded-lg">
                       View

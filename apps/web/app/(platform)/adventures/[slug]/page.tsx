@@ -148,11 +148,11 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
               )}
               {adv.whatsExcluded.length > 0 && (
                 <section className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-                  <h3 className="text-white/50 text-xs font-mono uppercase tracking-widest mb-3">Not Included</h3>
+                  <h3 className="text-white/75 text-xs font-mono uppercase tracking-widest mb-3">Not Included</h3>
                   <ul className="space-y-1.5">
                     {adv.whatsExcluded.map((x, i) => (
-                      <li key={i} className="text-white/55 text-sm flex gap-2">
-                        <span className="text-white/30">·</span><span>{x}</span>
+                      <li key={i} className="text-white/75 text-sm flex gap-2">
+                        <span className="text-white/65">·</span><span>{x}</span>
                       </li>
                     ))}
                   </ul>
@@ -188,12 +188,12 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
             <div className="bg-white/[0.04] border border-white/[0.1] rounded-2xl p-6">
               {adv.priceFrom && (
                 <div className="mb-5">
-                  <p className="text-white/45 text-[10px] font-mono uppercase tracking-widest mb-1">From</p>
+                  <p className="text-white/70 text-[10px] font-mono uppercase tracking-widest mb-1">From</p>
                   <p className="font-display text-white text-4xl leading-none"><Price amount={adv.priceFrom} from={adv.currency ?? "USD"} showCode /></p>
                   {adv.priceTo && adv.priceTo > adv.priceFrom && (
-                    <p className="text-white/45 text-sm mt-1">up to <Price amount={adv.priceTo} from={adv.currency ?? "USD"} /></p>
+                    <p className="text-white/70 text-sm mt-1">up to <Price amount={adv.priceTo} from={adv.currency ?? "USD"} /></p>
                   )}
-                  {adv.priceNote && <p className="text-white/45 text-xs mt-2">{adv.priceNote}</p>}
+                  {adv.priceNote && <p className="text-white/70 text-xs mt-2">{adv.priceNote}</p>}
                 </div>
               )}
 
@@ -205,31 +205,31 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
               <div className="mt-5 pt-5 border-t border-white/[0.08] space-y-3">
                 {adv.durationLabel && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-white/45">Duration</span>
+                    <span className="text-white/70">Duration</span>
                     <span className="text-white">{adv.durationLabel}</span>
                   </div>
                 )}
                 {adv.difficulty && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-white/45">Difficulty</span>
+                    <span className="text-white/70">Difficulty</span>
                     <span className="text-white capitalize">{adv.difficulty}</span>
                   </div>
                 )}
                 {adv.bestSeason.length > 0 && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-white/45">Best season</span>
+                    <span className="text-white/70">Best season</span>
                     <span className="text-white text-right">{adv.bestSeason.join(", ")}</span>
                   </div>
                 )}
                 {adv.minAge !== undefined && adv.minAge !== null && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-white/45">Min age</span>
+                    <span className="text-white/70">Min age</span>
                     <span className="text-white">{adv.minAge}+</span>
                   </div>
                 )}
                 {adv.groupSizeMin && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-white/45">Group size</span>
+                    <span className="text-white/70">Group size</span>
                     <span className="text-white">{adv.groupSizeMin}{adv.groupSizeMax ? `–${adv.groupSizeMax}` : "+"}</span>
                   </div>
                 )}
@@ -238,9 +238,9 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
 
             {adv.operatorName && (
               <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-5">
-                <p className="text-white/40 text-[10px] font-mono uppercase tracking-widest mb-2">Operated by</p>
+                <p className="text-white/70 text-[10px] font-mono uppercase tracking-widest mb-2">Operated by</p>
                 <p className="text-white font-medium">{adv.operatorName}</p>
-                {adv.operatorPhone && <p className="text-white/55 text-sm mt-1">{adv.operatorPhone}</p>}
+                {adv.operatorPhone && <p className="text-white/75 text-sm mt-1">{adv.operatorPhone}</p>}
               </div>
             )}
           </aside>

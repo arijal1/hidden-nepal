@@ -45,11 +45,11 @@ export function ExploreMap({ markers }: ExploreMapProps) {
           const el = document.createElement("div");
           el.style.cssText = `
             width: 28px; height: 28px;
-            background: linear-gradient(135deg, #2d6a4f, #52b788);
+            background: linear-gradient(135deg, #c8283c, #ff7b7b);
             border-radius: 50% 50% 50% 0;
             transform: rotate(-45deg);
             border: 2px solid white;
-            box-shadow: 0 4px 12px rgba(45,106,79,0.5);
+            box-shadow: 0 4px 12px rgba(200,40,60,0.5);
             cursor: pointer;
           `;
 
@@ -59,7 +59,7 @@ export function ExploreMap({ markers }: ExploreMapProps) {
                 <p style="color: rgba(255,255,255,0.4); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 3px;">Nepal</p>
                 <p style="color: white; font-size: 14px; font-weight: 600; margin: 0;">${marker.label}</p>
                 <a href="/destinations/${marker.slug}"
-                  style="color: #52b788; font-size: 11px; text-decoration: none; display: block; margin-top: 6px;"
+                  style="color: #ff7b7b; font-size: 11px; text-decoration: none; display: block; margin-top: 6px;"
                   onclick="event.stopPropagation()">
                   View destination →
                 </a>
@@ -90,13 +90,13 @@ export function ExploreMap({ markers }: ExploreMapProps) {
     <div className="relative rounded-2xl overflow-hidden border border-white/[0.07]" style={{ height: 560 }}>
       {!loaded && (
         <div className="absolute inset-0 skeleton flex items-center justify-center z-10">
-          <p className="text-white/30 text-sm font-mono">Loading map…</p>
+          <p className="text-white/65 text-sm font-mono">Loading map…</p>
         </div>
       )}
       <div ref={mapRef} className="w-full h-full" />
 
       {/* Legend */}
-      <div className="absolute bottom-4 left-4 glass-card px-3 py-2 text-xs font-mono text-white/40">
+      <div className="absolute bottom-4 left-4 glass-card px-3 py-2 text-xs font-mono text-white/70">
         {markers.length} destinations mapped
       </div>
     </div>

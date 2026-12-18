@@ -53,7 +53,7 @@ export function TrekRouteEditor({ trekId, slug, initialWaypoints }: { trekId: st
 
   return (
     <div className="space-y-3">
-      <div className="text-white/50 text-xs">
+      <div className="text-white/75 text-xs">
         <p>Paste an array of waypoints. Required: <code className="text-brand-400">name, lng, lat, elevation</code>. Optional: <code className="text-brand-400">day, note</code>.</p>
       </div>
       <textarea

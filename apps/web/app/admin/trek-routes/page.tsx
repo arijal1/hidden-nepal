@@ -16,7 +16,7 @@ export default async function TrekRoutesAdminPage() {
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Trek Routes</h1>
-        <p className="text-white/40 text-sm">Manage route waypoints. DB values override hardcoded ones.</p>
+        <p className="text-white/70 text-sm">Manage route waypoints. DB values override hardcoded ones.</p>
       </div>
 
       <div className="space-y-3">
@@ -32,7 +32,7 @@ export default async function TrekRoutesAdminPage() {
               <summary className="p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02]">
                 <div className="flex-1 min-w-0">
                   <p className="text-white font-medium">{trek.name}</p>
-                  <p className="text-white/40 text-xs font-mono mt-0.5">{trek.slug}</p>
+                  <p className="text-white/70 text-xs font-mono mt-0.5">{trek.slug}</p>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   {hasDb ? (
@@ -40,7 +40,7 @@ export default async function TrekRoutesAdminPage() {
                   ) : hasHardcoded ? (
                     <span className="text-blue-400 border border-blue-400/30 px-2 py-1 rounded">Hardcoded · {hardcodedCount} pts</span>
                   ) : (
-                    <span className="text-white/30 border border-white/15 px-2 py-1 rounded">No route</span>
+                    <span className="text-white/65 border border-white/15 px-2 py-1 rounded">No route</span>
                   )}
                 </div>
               </summary>

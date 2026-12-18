@@ -42,14 +42,14 @@ export default async function ReportPage() {
       <h2 className="text-lg font-semibold">{title}</h2>
       <div className="overflow-x-auto rounded-xl border border-white/10">
         <table className="w-full text-left text-xs">
-          <thead className="bg-white/[0.04] text-white/50"><tr>{["", "Posts", "Avg score", "Likes", "Comments", "Saves", "Shares", "Reach/views", "Clicks", "Verdict"].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
+          <thead className="bg-white/[0.04] text-white/75"><tr>{["", "Posts", "Avg score", "Likes", "Comments", "Saves", "Shares", "Reach/views", "Clicks", "Verdict"].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
           <tbody>{items.map((g) => (
             <tr key={g.k} className="border-t border-white/[0.06]">
               <td className="px-3 py-2 font-medium">{g.k}</td><td className="px-3 py-2">{g.posts}</td><td className="px-3 py-2">{g.score.toFixed(1)}</td>
               <td className="px-3 py-2">{g.likes}</td><td className="px-3 py-2">{g.comments}</td><td className="px-3 py-2">{g.saves}</td><td className="px-3 py-2">{g.shares}</td>
               <td className="px-3 py-2">{g.reach}</td><td className="px-3 py-2">{g.clicks}</td><td className="px-3 py-2 text-brand-400">{verdict(g)}</td>
             </tr>))}
-            {!items.length && <tr><td className="px-3 py-4 text-white/40" colSpan={10}>No published posts in the last 30 days.</td></tr>}
+            {!items.length && <tr><td className="px-3 py-4 text-white/70" colSpan={10}>No published posts in the last 30 days.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -60,7 +60,7 @@ export default async function ReportPage() {
     <div className="max-w-5xl space-y-8 p-6 text-white">
       <div>
         <h1 className="text-2xl font-bold">Social report</h1>
-        <p className="text-sm text-white/50">Last 30 days · {rows.length} posts · score = likes + 2×comments + 3×saves + 4×shares. Numbers refresh daily at 06:00 UTC.</p>
+        <p className="text-sm text-white/75">Last 30 days · {rows.length} posts · score = likes + 2×comments + 3×saves + 4×shares. Numbers refresh daily at 06:00 UTC.</p>
       </div>
       <Table title="By series" items={bySeries} />
       <Table title="By platform" items={byPlatform} />
@@ -69,11 +69,11 @@ export default async function ReportPage() {
         {top.map((r) => (
           <p key={r.id} className="text-sm">
             <span className="text-brand-400">{score(r.engagement_data)}</span> · {r.platform} · {r.title ?? r.entity_name}{" "}
-            {r.platform_post_url && <a href={r.platform_post_url} target="_blank" rel="noopener noreferrer" className="text-white/40 underline">open</a>}
+            {r.platform_post_url && <a href={r.platform_post_url} target="_blank" rel="noopener noreferrer" className="text-white/70 underline">open</a>}
           </p>
         ))}
       </section>
-      <p className="text-xs text-white/40">Rule of thumb from the strategy: keep series with above-average saves and shares; drop any with 3 flat posts in a row.</p>
+      <p className="text-xs text-white/70">Rule of thumb from the strategy: keep series with above-average saves and shares; drop any with 3 flat posts in a row.</p>
     </div>
   );
 }

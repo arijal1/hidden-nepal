@@ -1,3 +1,4 @@
+import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -59,7 +60,7 @@ export default function VisaPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               How to come<br /><span className="italic text-brand-400 font-normal">to Nepal.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed max-w-2xl">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed max-w-2xl">
               Practical entry information — tourist visas, fees, airports, and land border crossings. Nepal is one of the easiest countries in Asia to enter for most travelers.
             </p>
           </AnimatedSection>
@@ -78,14 +79,14 @@ export default function VisaPage() {
               <ul className="space-y-1 text-sm text-white/65">
                 {SAARC_VISA_FREE.map((c) => <li key={c}>• {c}</li>)}
               </ul>
-              <p className="text-white/40 text-xs mt-3 leading-relaxed">Just bring your passport. Indian nationals can also enter with an election ID card.</p>
+              <p className="text-white/70 text-xs mt-3 leading-relaxed">Just bring your passport. Indian nationals can also enter with an election ID card.</p>
             </div>
 
             <div className="bg-brand-500/[0.05] border border-brand-500/20 rounded-xl p-5">
               <p className="text-brand-400 text-xs font-mono uppercase tracking-widest mb-2">Group B · Visa on arrival</p>
               <p className="text-white text-lg font-medium mb-3">Most nationalities</p>
               <p className="text-white/65 text-sm leading-relaxed mb-3">USA, UK, Canada, Australia, New Zealand, EU countries, Japan, South Korea, Singapore, China, and ~140 other nationalities.</p>
-              <p className="text-white/40 text-xs leading-relaxed">Just arrive at Kathmandu airport (or any open border), fill the form, pay the fee in USD cash, get the visa.</p>
+              <p className="text-white/70 text-xs leading-relaxed">Just arrive at Kathmandu airport (or any open border), fill the form, pay the fee in USD cash, get the visa.</p>
             </div>
 
             <div className="bg-red-400/[0.05] border border-red-400/20 rounded-xl p-5">
@@ -94,7 +95,7 @@ export default function VisaPage() {
               <ul className="space-y-1 text-sm text-white/65">
                 {VISA_NOT_AVAILABLE_ON_ARRIVAL.map((c) => <li key={c}>• {c}</li>)}
               </ul>
-              <p className="text-white/40 text-xs mt-3 leading-relaxed">Apply at the nearest Nepali embassy or consulate before travel.</p>
+              <p className="text-white/70 text-xs mt-3 leading-relaxed">Apply at the nearest Nepali embassy or consulate before travel.</p>
             </div>
           </div>
         </AnimatedSection>
@@ -108,7 +109,7 @@ export default function VisaPage() {
           <div className="bg-base-900 border border-white/[0.08] rounded-xl overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-white/[0.08] text-white/40 text-xs font-mono uppercase tracking-widest">
+                <tr className="border-b border-white/[0.08] text-white/70 text-xs font-mono uppercase tracking-widest">
                   <th className="text-left py-3 px-5">Duration</th>
                   <th className="text-left py-3 px-5">Price</th>
                   <th className="text-left py-3 px-5">Notes</th>
@@ -119,13 +120,13 @@ export default function VisaPage() {
                   <tr key={i} className="border-b border-white/[0.04] last:border-0">
                     <td className="py-3 px-5 text-white font-medium">{f.duration}</td>
                     <td className="py-3 px-5 text-brand-400 font-mono font-semibold">{f.price}</td>
-                    <td className="py-3 px-5 text-white/55 text-sm">{f.notes}</td>
+                    <td className="py-3 px-5 text-white/75 text-sm">{f.notes}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-white/40 text-xs mt-3">Fees in USD cash preferred. EUR, GBP, AUD, CAD, SGD, HKD, CHF, JPY, CNY also accepted at airport exchange counter.</p>
+          <p className="text-white/70 text-xs mt-3">Fees in USD cash preferred. EUR, GBP, AUD, CAD, SGD, HKD, CHF, JPY, CNY also accepted at airport exchange counter.</p>
         </AnimatedSection>
 
         {/* How to apply */}
@@ -149,7 +150,7 @@ export default function VisaPage() {
                     <li>4. Take the receipt to the immigration counter</li>
                     <li>5. Visa sticker pasted in passport — done</li>
                   </ol>
-                  <p className="text-white/40 text-xs mt-3">Time: 20-40 minutes depending on queue. Bring 1 passport photo (or use airport photo booth).</p>
+                  <p className="text-white/70 text-xs mt-3">Time: 20-40 minutes depending on queue. Bring 1 passport photo (or use airport photo booth).</p>
                 </div>
               </div>
             </div>
@@ -185,11 +186,11 @@ export default function VisaPage() {
           </div>
           <div className="bg-base-900 border border-white/[0.08] rounded-xl p-5">
             <ul className="space-y-3 text-white/75 leading-relaxed">
-              <li className="flex items-start gap-3"><span className="text-brand-400 shrink-0">✓</span><span><strong className="text-white">Passport</strong> — valid for at least 6 months past your arrival date, with 2+ blank pages</span></li>
-              <li className="flex items-start gap-3"><span className="text-brand-400 shrink-0">✓</span><span><strong className="text-white">Passport-sized photo</strong> — 1 photo for the visa (35×45mm recommended). Photo booths available at TIA if you forget.</span></li>
-              <li className="flex items-start gap-3"><span className="text-brand-400 shrink-0">✓</span><span><strong className="text-white">Visa fee in USD cash</strong> — exact change preferred. Bank counter at airport accepts other major currencies but rate is not optimal.</span></li>
-              <li className="flex items-start gap-3"><span className="text-brand-400 shrink-0">✓</span><span><strong className="text-white">Onward/return ticket</strong> — rarely checked, but airlines sometimes require it</span></li>
-              <li className="flex items-start gap-3"><span className="text-brand-400 shrink-0">✓</span><span><strong className="text-white">Accommodation address</strong> — for the arrival card (any hotel name works)</span></li>
+              <li className="flex items-start gap-3"><EmojiIcon glyph="✓" size={16} className="text-brand-400 mt-1" /><span><strong className="text-white">Passport</strong> — valid for at least 6 months past your arrival date, with 2+ blank pages</span></li>
+              <li className="flex items-start gap-3"><EmojiIcon glyph="✓" size={16} className="text-brand-400 mt-1" /><span><strong className="text-white">Passport-sized photo</strong> — 1 photo for the visa (35×45mm recommended). Photo booths available at TIA if you forget.</span></li>
+              <li className="flex items-start gap-3"><EmojiIcon glyph="✓" size={16} className="text-brand-400 mt-1" /><span><strong className="text-white">Visa fee in USD cash</strong> — exact change preferred. Bank counter at airport accepts other major currencies but rate is not optimal.</span></li>
+              <li className="flex items-start gap-3"><EmojiIcon glyph="✓" size={16} className="text-brand-400 mt-1" /><span><strong className="text-white">Onward/return ticket</strong> — rarely checked, but airlines sometimes require it</span></li>
+              <li className="flex items-start gap-3"><EmojiIcon glyph="✓" size={16} className="text-brand-400 mt-1" /><span><strong className="text-white">Accommodation address</strong> — for the arrival card (any hotel name works)</span></li>
             </ul>
           </div>
         </AnimatedSection>
@@ -206,8 +207,8 @@ export default function VisaPage() {
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div className="flex-1 min-w-0">
                     <p className="text-white font-medium">{a.name}</p>
-                    <p className="text-white/55 text-sm mt-0.5">{a.city}</p>
-                    <p className="text-white/40 text-xs mt-2 leading-relaxed">{a.notes}</p>
+                    <p className="text-white/75 text-sm mt-0.5">{a.city}</p>
+                    <p className="text-white/70 text-xs mt-2 leading-relaxed">{a.notes}</p>
                   </div>
                 </div>
               </div>
@@ -223,7 +224,7 @@ export default function VisaPage() {
           <div className="bg-base-900 border border-white/[0.08] rounded-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/[0.08] text-white/40 text-xs font-mono uppercase tracking-widest">
+                <tr className="border-b border-white/[0.08] text-white/70 text-xs font-mono uppercase tracking-widest">
                   <th className="text-left py-3 px-5">Nepal Side</th>
                   <th className="text-left py-3 px-5">India Side</th>
                   <th className="text-left py-3 px-5">Region</th>
@@ -235,14 +236,14 @@ export default function VisaPage() {
                   <tr key={b.name} className="border-b border-white/[0.04] last:border-0">
                     <td className="py-3 px-5 text-white font-medium">{b.name}</td>
                     <td className="py-3 px-5 text-white/70">{b.indianSide}</td>
-                    <td className="py-3 px-5 text-white/55 text-xs">{b.region}</td>
-                    <td className="py-3 px-5 text-white/55 text-xs">{b.access}</td>
+                    <td className="py-3 px-5 text-white/75 text-xs">{b.region}</td>
+                    <td className="py-3 px-5 text-white/75 text-xs">{b.access}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-white/40 text-xs mt-3">All India border crossings issue visa-on-arrival for Group B travelers. Open daily 6am – 10pm (varies). Indian/Nepali nationals cross freely.</p>
+          <p className="text-white/70 text-xs mt-3">All India border crossings issue visa-on-arrival for Group B travelers. Open daily 6am – 10pm (varies). Indian/Nepali nationals cross freely.</p>
         </AnimatedSection>
 
         <AnimatedSection>
@@ -252,7 +253,7 @@ export default function VisaPage() {
               <div key={b.name} className="bg-base-900 border border-white/[0.08] rounded-xl p-4 flex items-start justify-between gap-4 flex-wrap">
                 <div className="flex-1 min-w-0">
                   <p className="text-white font-medium">{b.name} ↔ {b.chineseSide}</p>
-                  <p className="text-white/55 text-xs mt-1">{b.region}</p>
+                  <p className="text-white/75 text-xs mt-1">{b.region}</p>
                 </div>
                 <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${b.status.startsWith("Open") ? "border-emerald-400/30 text-emerald-400 bg-emerald-400/10" : "border-red-400/30 text-red-400 bg-red-400/10"}`}>
                   {b.status}
@@ -260,7 +261,7 @@ export default function VisaPage() {
               </div>
             ))}
           </div>
-          <p className="text-white/40 text-xs mt-3">China-Nepal land crossings have restricted access. Most travelers from China enter Nepal by air via Kathmandu.</p>
+          <p className="text-white/70 text-xs mt-3">China-Nepal land crossings have restricted access. Most travelers from China enter Nepal by air via Kathmandu.</p>
         </AnimatedSection>
 
         {/* Trekking permits */}
@@ -277,7 +278,7 @@ export default function VisaPage() {
               <li><strong className="text-white">Sagarmatha NP Entry</strong> — Everest region. NPR 3,000.</li>
               <li><strong className="text-white">Restricted Area Permits</strong> — required for Upper Mustang, Upper Dolpo, Manaslu, Tsum Valley, Kanchenjunga, Nar/Phu, Tibetan border zones. Must trek with a licensed guide and minimum 2 trekkers. USD 100-500 depending on region and duration.</li>
             </ul>
-            <p className="text-white/55 text-xs">Always verify current fees with Nepal Tourism Board (ntb.gov.np) before your trip.</p>
+            <p className="text-white/75 text-xs">Always verify current fees with Nepal Tourism Board (ntb.gov.np) before your trip.</p>
           </div>
         </AnimatedSection>
 
@@ -295,7 +296,7 @@ export default function VisaPage() {
               <li>• <strong className="text-white">Pokhara office:</strong> Lakeside (much shorter queues than Kathmandu)</li>
             </ul>
             <p className="text-sm">Extension fees: USD 45 for 15 days, USD 3 per additional day. Bring passport, photos, current visa.</p>
-            <p className="text-white/40 text-xs">Tip: extensions in Pokhara are typically faster (1 hour vs half-day in Kathmandu).</p>
+            <p className="text-white/70 text-xs">Tip: extensions in Pokhara are typically faster (1 hour vs half-day in Kathmandu).</p>
           </div>
         </AnimatedSection>
 
@@ -308,19 +309,19 @@ export default function VisaPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <a href="https://nepaliport.immigration.gov.np" target="_blank" rel="noopener noreferrer" className="bg-base-900 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition-all">
               <p className="text-white font-medium">Department of Immigration ↗</p>
-              <p className="text-white/55 text-xs mt-1">nepaliport.immigration.gov.np — visa pre-application portal</p>
+              <p className="text-white/75 text-xs mt-1">nepaliport.immigration.gov.np — visa pre-application portal</p>
             </a>
             <a href="https://www.mofa.gov.np" target="_blank" rel="noopener noreferrer" className="bg-base-900 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition-all">
               <p className="text-white font-medium">Ministry of Foreign Affairs ↗</p>
-              <p className="text-white/55 text-xs mt-1">mofa.gov.np — list of Nepali embassies worldwide</p>
+              <p className="text-white/75 text-xs mt-1">mofa.gov.np — list of Nepali embassies worldwide</p>
             </a>
             <a href="https://www.tourism.gov.np" target="_blank" rel="noopener noreferrer" className="bg-base-900 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition-all">
               <p className="text-white font-medium">Department of Tourism ↗</p>
-              <p className="text-white/55 text-xs mt-1">tourism.gov.np — trekking permits and fees</p>
+              <p className="text-white/75 text-xs mt-1">tourism.gov.np — trekking permits and fees</p>
             </a>
             <a href="https://www.ntb.gov.np" target="_blank" rel="noopener noreferrer" className="bg-base-900 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition-all">
               <p className="text-white font-medium">Nepal Tourism Board ↗</p>
-              <p className="text-white/55 text-xs mt-1">ntb.gov.np — TIMS cards and trekking info</p>
+              <p className="text-white/75 text-xs mt-1">ntb.gov.np — TIMS cards and trekking info</p>
             </a>
           </div>
         </AnimatedSection>

@@ -52,7 +52,7 @@ export default async function AffiliatesAdminPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Affiliate Analytics</h1>
-        <p className="text-white/40 text-sm">Click tracking across all affiliate partners. Conversions tracked separately by each partner's dashboard.</p>
+        <p className="text-white/70 text-sm">Click tracking across all affiliate partners. Conversions tracked separately by each partner's dashboard.</p>
       </div>
 
       {/* Top stats */}
@@ -66,7 +66,7 @@ export default async function AffiliatesAdminPage() {
         {/* By partner */}
         <Card title="Clicks by partner">
           {Object.entries(partnerCounts).length === 0 ? (
-            <p className="text-white/40 text-sm">No clicks yet</p>
+            <p className="text-white/70 text-sm">No clicks yet</p>
           ) : (
             <div className="space-y-2">
               {Object.entries(partnerCounts).sort((a, b) => b[1] - a[1]).map(([partner, count]) => (
@@ -79,7 +79,7 @@ export default async function AffiliatesAdminPage() {
         {/* By content type */}
         <Card title="Clicks by content type">
           {Object.entries(typeCounts).length === 0 ? (
-            <p className="text-white/40 text-sm">No clicks yet</p>
+            <p className="text-white/70 text-sm">No clicks yet</p>
           ) : (
             <div className="space-y-2">
               {Object.entries(typeCounts).sort((a, b) => b[1] - a[1]).map(([type, count]) => (
@@ -93,11 +93,11 @@ export default async function AffiliatesAdminPage() {
       {/* Top performing content */}
       <Card title="Top 10 pages driving clicks" className="mb-6">
         {topContent.length === 0 ? (
-          <p className="text-white/40 text-sm">No clicks yet — share your URLs and start tracking</p>
+          <p className="text-white/70 text-sm">No clicks yet — share your URLs and start tracking</p>
         ) : (
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-white/40 text-xs uppercase">
+              <tr className="border-b border-white/[0.06] text-white/70 text-xs uppercase">
                 <th className="text-left py-2 font-mono">#</th>
                 <th className="text-left py-2 font-mono">Type</th>
                 <th className="text-left py-2 font-mono">Page</th>
@@ -107,7 +107,7 @@ export default async function AffiliatesAdminPage() {
             <tbody>
               {topContent.map((item, i) => (
                 <tr key={`${item.type}-${item.slug}`} className="border-b border-white/[0.04]">
-                  <td className="py-2 text-white/40 font-mono">{i + 1}</td>
+                  <td className="py-2 text-white/70 font-mono">{i + 1}</td>
                   <td className="py-2 text-white/60">{item.type}</td>
                   <td className="py-2"><a href={`/${item.type === "destination" ? "destinations" : item.type === "trek" ? "treks" : "adventures"}/${item.slug}`} target="_blank" className="text-brand-400 hover:text-brand-300">{item.slug}</a></td>
                   <td className="py-2 text-right text-white font-mono">{item.count}</td>
@@ -125,7 +125,7 @@ export default async function AffiliatesAdminPage() {
             {topCountries.map(([country, count]) => (
               <div key={country} className="bg-white/[0.02] rounded-lg p-3">
                 <p className="text-white font-mono text-lg">{country}</p>
-                <p className="text-white/40 text-xs">{count} clicks</p>
+                <p className="text-white/70 text-xs">{count} clicks</p>
               </div>
             ))}
           </div>
@@ -135,7 +135,7 @@ export default async function AffiliatesAdminPage() {
       {/* Recent activity */}
       <Card title="Recent activity (last 20 clicks)">
         {clicks.length === 0 ? (
-          <p className="text-white/40 text-sm">No clicks yet</p>
+          <p className="text-white/70 text-sm">No clicks yet</p>
         ) : (
           <div className="space-y-1.5 text-sm">
             {clicks.slice(0, 20).map((c: any) => (
@@ -143,16 +143,16 @@ export default async function AffiliatesAdminPage() {
                 <div>
                   <span className="text-brand-400 text-xs font-mono uppercase mr-2">{c.partner}</span>
                   <span className="text-white/70">{c.content_type}/{c.content_slug}</span>
-                  {c.country_code && <span className="text-white/30 text-xs ml-2">· {c.country_code}</span>}
+                  {c.country_code && <span className="text-white/65 text-xs ml-2">· {c.country_code}</span>}
                 </div>
-                <span className="text-white/30 text-xs font-mono">{new Date(c.created_at).toLocaleString("en-US")}</span>
+                <span className="text-white/65 text-xs font-mono">{new Date(c.created_at).toLocaleString("en-US")}</span>
               </div>
             ))}
           </div>
         )}
       </Card>
 
-      <p className="text-white/30 text-xs mt-8 leading-relaxed">
+      <p className="text-white/65 text-xs mt-8 leading-relaxed">
         Clicks ≠ bookings. Actual conversion data is in each partner's dashboard (e.g., Booking.com Partner Hub → Statistics). Compare click counts here against confirmed reservations there to calculate conversion rate.
       </p>
     </div>
@@ -162,7 +162,7 @@ export default async function AffiliatesAdminPage() {
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="bg-base-900 border border-white/[0.08] rounded-xl p-5">
-      <p className="text-white/40 text-xs font-mono uppercase tracking-widest mb-2">{label}</p>
+      <p className="text-white/70 text-xs font-mono uppercase tracking-widest mb-2">{label}</p>
       <p className="text-white font-display text-4xl">{value.toLocaleString("en-US")}</p>
     </div>
   );

@@ -186,7 +186,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
           {/* LEFT: main content */}
           <div className="lg:col-span-2 space-y-5">
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Basics</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Basics</h3>
               <Input label="Name" value={form.name} onChange={(v) => set("name", v)} />
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Slug" value={form.slug} onChange={(v) => set("slug", v)} />
@@ -197,7 +197,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">📍 Location</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">📍 Location</h3>
               <Input label="Location name (e.g. Sarangkot)" value={form.location_name} onChange={(v) => set("location_name", v)} />
               <Select label="Province" value={form.province} options={["", ...PROVINCES]} onChange={(v) => set("province", v)} />
               <div className="grid grid-cols-2 gap-3">
@@ -207,7 +207,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">💵 Pricing</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">💵 Pricing</h3>
               <div className="grid grid-cols-3 gap-3">
                 <Input label="From" value={form.price_from} onChange={(v) => set("price_from", v)} type="number" />
                 <Input label="To" value={form.price_to} onChange={(v) => set("price_to", v)} type="number" />
@@ -217,7 +217,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">⏱ Logistics</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">⏱ Logistics</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Duration (hours)" value={form.duration_hours} onChange={(v) => set("duration_hours", v)} type="number" />
                 <Input label="Duration label" value={form.duration_label} onChange={(v) => set("duration_label", v)} placeholder="e.g. Half day" />
@@ -234,7 +234,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">🏢 Operator</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">🏢 Operator</h3>
               <Input label="Operator name" value={form.operator_name} onChange={(v) => set("operator_name", v)} />
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Phone" value={form.operator_phone} onChange={(v) => set("operator_phone", v)} />
@@ -254,7 +254,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
           {/* RIGHT: sidebar */}
           <div className="space-y-5">
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
               {form.cover_image_url && <img src={form.cover_image_url} alt="" className="w-full aspect-video object-cover rounded" />}
               <Input label="Cover URL" value={form.cover_image_url} onChange={(v) => set("cover_image_url", v)} />
               <button type="button" onClick={enrichPhotos} disabled={enriching} className="w-full bg-brand-500/15 hover:bg-brand-500/25 text-brand-400 border border-brand-500/30 text-xs py-2.5 rounded disabled:opacity-50">
@@ -272,7 +272,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Status</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Status</h3>
               {[
                 { key: "is_published", label: "Published (live)" },
                 { key: "is_featured", label: "Featured" },
@@ -286,10 +286,10 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Best Season</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Best Season</h3>
               <div className="flex flex-wrap gap-2">
                 {SEASONS.map(s => (
-                  <button key={s} type="button" onClick={() => toggleSeason(s)} className={`px-3 py-1 rounded text-xs capitalize ${form.best_season.includes(s) ? "bg-brand-500/15 text-brand-400 border border-brand-500/30" : "bg-white/[0.04] text-white/55 border border-white/[0.08]"}`}>
+                  <button key={s} type="button" onClick={() => toggleSeason(s)} className={`px-3 py-1 rounded text-xs capitalize ${form.best_season.includes(s) ? "bg-brand-500/15 text-brand-400 border border-brand-500/30" : "bg-white/[0.04] text-white/75 border border-white/[0.08]"}`}>
                     {s}
                   </button>
                 ))}
@@ -297,7 +297,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
               {form.gallery_urls.length > 0 && (
                 <div className="grid grid-cols-3 gap-1">
                   {form.gallery_urls.map((url: string, i: number) => (
@@ -315,7 +315,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">SEO</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">SEO</h3>
               <Input label="SEO Title" value={form.seo_title} onChange={(v) => set("seo_title", v)} />
               <Textarea label={`SEO Description (${form.seo_description.length} chars)`} value={form.seo_description} onChange={(v) => set("seo_description", v)} rows={3} />
             </div>
@@ -329,7 +329,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
 function Input({ label, value, onChange, type = "text", placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none" />
     </div>
   );
@@ -338,7 +338,7 @@ function Input({ label, value, onChange, type = "text", placeholder = "" }: any)
 function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={rows} placeholder={placeholder} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none resize-y" />
     </div>
   );
@@ -347,7 +347,7 @@ function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
 function Select({ label, value, options, onChange }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none capitalize">
         {options.map((o: string) => <option key={o} value={o}>{o || "—"}</option>)}
       </select>
@@ -358,8 +358,8 @@ function Select({ label, value, options, onChange }: any) {
 function ArrayEditor({ title, hint, items, onChange }: any) {
   return (
     <div className="glass-card p-5 space-y-2">
-      <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">{title}</h3>
-      {hint && <p className="text-white/30 text-[10px]">{hint}</p>}
+      <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">{title}</h3>
+      {hint && <p className="text-white/65 text-[10px]">{hint}</p>}
       {items.map((it: string, i: number) => (
         <div key={i} className="flex gap-2">
           <input type="text" value={it} onChange={(e) => { const next = [...items]; next[i] = e.target.value; onChange(next); }} className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-sm focus:border-brand-500 outline-none" />

@@ -137,7 +137,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
           <div className="lg:col-span-2 space-y-5">
             {/* Basics */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Basics</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Basics</h3>
               <Input label="Name" value={form.name} onChange={(v) => set("name", v)} />
               <Input label="Slug (URL)" value={form.slug} onChange={(v) => set("slug", v)} />
               <Textarea label={`Description (${form.description.length} chars)`} value={form.description} onChange={(v) => set("description", v)} rows={8} />
@@ -145,7 +145,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Stats */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Trek Stats</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Trek Stats</h3>
               <div className="grid grid-cols-3 gap-3">
                 <Input label="Duration (days)" value={form.duration_days} onChange={(v) => set("duration_days", v)} type="number" />
                 <Input label="Distance (km)" value={form.distance_km} onChange={(v) => set("distance_km", v)} type="number" />
@@ -160,7 +160,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Permits */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">🎫 Permits</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">🎫 Permits</h3>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.permit_required} onChange={(e) => set("permit_required", e.target.checked)} className="accent-brand-500" />
                 <span className="text-white/75 text-sm">Permit required</span>
@@ -191,8 +191,8 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Emergency contacts */}
             <div className="glass-card p-5 space-y-2">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">🚨 Emergency Contacts</h3>
-              <p className="text-white/30 text-[10px]">Local contacts trekkers can reach in emergencies.</p>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">🚨 Emergency Contacts</h3>
+              <p className="text-white/65 text-[10px]">Local contacts trekkers can reach in emergencies.</p>
               {form.emergency_contacts.map((c: any, i: number) => (
                 <div key={i} className="grid grid-cols-12 gap-2">
                   <input
@@ -251,7 +251,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
           <div className="space-y-5">
             {/* Cover image */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Cover image</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Cover image</h3>
               {form.cover_image_url && (
                 <img src={form.cover_image_url} alt="" className="w-full aspect-video object-cover rounded" />
               )}
@@ -287,7 +287,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Status */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Status</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Status</h3>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-brand-500" />
                 <span className="text-white/75 text-sm">Published (live on site)</span>
@@ -296,14 +296,14 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Best season */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Best Season</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Best Season</h3>
               <div className="flex flex-wrap gap-2">
                 {SEASONS.map(s => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => toggleSeason(s)}
-                    className={`px-3 py-1 rounded text-xs capitalize ${form.best_season.includes(s) ? "bg-brand-500/15 text-brand-400 border border-brand-500/30" : "bg-white/[0.04] text-white/55 border border-white/[0.08]"}`}
+                    className={`px-3 py-1 rounded text-xs capitalize ${form.best_season.includes(s) ? "bg-brand-500/15 text-brand-400 border border-brand-500/30" : "bg-white/[0.04] text-white/75 border border-white/[0.08]"}`}
                   >
                     {s}
                   </button>
@@ -313,7 +313,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
 
             {/* Gallery */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
               {form.gallery_urls.length > 0 && (
                 <div className="grid grid-cols-3 gap-1">
                   {form.gallery_urls.map((url: string, i: number) => (
@@ -364,7 +364,7 @@ export function TrekEditClient({ trek }: { trek: any }) {
 function Input({ label, value, onChange, type = "text", placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <input
         type={type}
         value={value}
@@ -379,7 +379,7 @@ function Input({ label, value, onChange, type = "text", placeholder = "" }: any)
 function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -394,7 +394,7 @@ function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
 function Select({ label, value, options, onChange }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -409,8 +409,8 @@ function Select({ label, value, options, onChange }: any) {
 function ArrayEditor({ title, hint, items, onChange }: any) {
   return (
     <div className="glass-card p-5 space-y-2">
-      <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">{title}</h3>
-      {hint && <p className="text-white/30 text-[10px]">{hint}</p>}
+      <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">{title}</h3>
+      {hint && <p className="text-white/65 text-[10px]">{hint}</p>}
       {items.map((it: string, i: number) => (
         <div key={i} className="flex gap-2">
           <input

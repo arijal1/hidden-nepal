@@ -40,7 +40,7 @@ export default async function FestivalsPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
               Nepal moves<br /><span className="italic text-brand-400 font-normal">to its festivals.</span>
             </h1>
-            <p className="text-white/55 text-base md:text-lg font-light mt-6 leading-relaxed max-w-2xl">
+            <p className="text-white/75 text-base md:text-lg font-light mt-6 leading-relaxed max-w-2xl">
               Hindu, Buddhist, Newari, Tamang, Sherpa, Tharu — every community brings its own calendar. The result is a year that almost never stops celebrating something. Here's the complete guide.
             </p>
           </AnimatedSection>
@@ -53,7 +53,7 @@ export default async function FestivalsPage() {
           <AnimatedSection>
             <div className="flex items-baseline justify-between mb-5">
               <h2 className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em]">Coming up next</h2>
-              <Link href="/festivals/kathmandu-valley-jatra" className="text-white/40 hover:text-white text-xs">Kathmandu Valley Jatras →</Link>
+              <Link href="/festivals/kathmandu-valley-jatra" className="text-white/70 hover:text-white text-xs">Kathmandu Valley Jatras →</Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {upcoming.map((f) => (
@@ -63,9 +63,9 @@ export default async function FestivalsPage() {
                     {f.isJatra && <span className="text-[10px] text-amber-400 font-mono">JATRA</span>}
                   </div>
                   <h3 className="text-white font-display text-2xl mb-1 group-hover:text-brand-400 transition-colors">{f.name}</h3>
-                  {f.nameNepali && <p className="text-white/40 text-sm mb-2">{f.nameNepali}</p>}
-                  <p className="text-white/55 text-sm leading-relaxed mb-3">{f.tagline ?? f.description}</p>
-                  <div className="flex items-center gap-2 text-xs text-white/40 font-mono">
+                  {f.nameNepali && <p className="text-white/70 text-sm mb-2">{f.nameNepali}</p>}
+                  <p className="text-white/75 text-sm leading-relaxed mb-3">{f.tagline ?? f.description}</p>
+                  <div className="flex items-center gap-2 text-xs text-white/70 font-mono">
                     <span>{f.startDate && new Date(f.startDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                     <span>·</span>
                     <span>{f.primaryRegion}</span>
@@ -83,7 +83,7 @@ export default async function FestivalsPage() {
             {SEASONS.map((s) => (
               <Link key={s.id} href={`/festivals/${s.id}`} className={`block bg-gradient-to-br ${s.color} border border-white/[0.08] hover:border-brand-500/40 rounded-xl p-5 transition-all group`}>
                 <p className="text-white font-display text-2xl mb-1 group-hover:text-brand-400 transition-colors">{s.label}</p>
-                <p className="text-white/50 text-xs font-mono mb-3">{s.months}</p>
+                <p className="text-white/75 text-xs font-mono mb-3">{s.months}</p>
                 <p className="text-white/70 text-xs">{bySeason[s.id]?.length ?? 0} festivals</p>
               </Link>
             ))}
@@ -117,9 +117,9 @@ export default async function FestivalsPage() {
               <Link key={f.id} href={`/festivals/${f.slug}`} className="flex items-center justify-between bg-base-900 hover:bg-base-800 border border-white/[0.04] rounded-lg px-4 py-3 transition-all">
                 <div>
                   <p className="text-white text-sm font-medium">{f.name}</p>
-                  <p className="text-white/40 text-[11px] font-mono">{f.primaryRegion}</p>
+                  <p className="text-white/70 text-[11px] font-mono">{f.primaryRegion}</p>
                 </div>
-                <span className="text-white/40 text-xs">→</span>
+                <span className="text-white/70 text-xs">→</span>
               </Link>
             ))}
           </div>

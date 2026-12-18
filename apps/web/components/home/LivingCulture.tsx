@@ -35,7 +35,7 @@ const FESTIVALS: Festival[] = [
 ];
 
 const SEASON_INFO = {
-  spring: { label: "Spring", months: "Mar – May", color: "#52b788" },
+  spring: { label: "Spring", months: "Mar – May", color: "#ff7b7b" },
   summer: { label: "Monsoon", months: "Jun – Aug", color: "#4a7c4e" },
   autumn: { label: "Autumn", months: "Sep – Nov", color: "#c8283c" },
   winter: { label: "Winter", months: "Dec – Feb", color: "#2a5d8f" },
@@ -128,7 +128,7 @@ export function LivingCulture() {
             A country that<br />
             <span className="italic text-brand-400 font-normal">never stops celebrating.</span>
           </h2>
-          <p className="text-white/55 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
+          <p className="text-white/75 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
             Over 50 festivals a year. Time your trip around one.
           </p>
         </AnimatedSection>
@@ -138,10 +138,10 @@ export function LivingCulture() {
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 md:items-center pl-3">
               <div>
-                <p className="text-white/35 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Today in Nepal</p>
+                <p className="text-white/65 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Today in Nepal</p>
                 <p className="text-white font-display text-2xl leading-tight">{bs.monthEn} {bs.year} BS</p>
-                <p className="text-white/45 text-sm mt-1">{bs.dayName} · {bs.monthNp}</p>
-                <p className="text-white/30 text-xs font-mono mt-2">{today.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" })}</p>
+                <p className="text-white/70 text-sm mt-1">{bs.dayName} · {bs.monthNp}</p>
+                <p className="text-white/65 text-xs font-mono mt-2">{today.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" })}</p>
               </div>
               {current ? (
                 <div>
@@ -150,19 +150,19 @@ export function LivingCulture() {
                     Happening Now
                   </p>
                   <p className="text-white font-display text-2xl leading-tight">{current.name}</p>
-                  <p className="text-white/50 text-sm mt-1">{current.region}</p>
+                  <p className="text-white/75 text-sm mt-1">{current.region}</p>
                 </div>
               ) : next ? (
                 <div>
                   <p className="text-brand-400 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Next Up</p>
                   <p className="text-white font-display text-2xl leading-tight">{next.name}</p>
-                  <p className="text-white/50 text-sm mt-1">in {getFestivalStatus(next, today).daysAway} days · {next.region}</p>
+                  <p className="text-white/75 text-sm mt-1">in {getFestivalStatus(next, today).daysAway} days · {next.region}</p>
                 </div>
               ) : null}
               <div className="md:text-right">
-                <p className="text-white/35 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">This year</p>
+                <p className="text-white/65 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">This year</p>
                 <p className="text-white font-display text-2xl leading-tight">{FESTIVALS.length} festivals</p>
-                <p className="text-white/45 text-sm mt-1">across 7 provinces</p>
+                <p className="text-white/70 text-sm mt-1">across 7 provinces</p>
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function LivingCulture() {
         <AnimatedSection delay={0.15} className="mb-14">
           <div className="flex items-center justify-between mb-5">
             <h3 className="text-white/70 text-sm font-mono uppercase tracking-[0.2em]">Coming up</h3>
-            <span className="text-white/30 text-xs font-mono">{upcoming.length} of {FESTIVALS.length}</span>
+            <span className="text-white/65 text-xs font-mono">{upcoming.length} of {FESTIVALS.length}</span>
           </div>
           <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible -mx-5 px-5 md:mx-0 md:px-0 snap-x snap-mandatory">
             {upcoming.map((f) => {
@@ -181,12 +181,12 @@ export function LivingCulture() {
                 <article key={f.name} className="min-w-[280px] md:min-w-0 snap-start bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 hover:border-white/20 transition-colors flex flex-col" style={{ borderTop: "3px solid " + accent }}>
                   <div className="flex items-start justify-between mb-4">
                     <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: accent + "18", color: accent }}>{f.type}</span>
-                    <span className="text-white/40 text-xs font-mono">{daysAway === 0 ? "Today" : daysAway + "d"}</span>
+                    <span className="text-white/70 text-xs font-mono">{daysAway === 0 ? "Today" : daysAway + "d"}</span>
                   </div>
                   <h4 className="text-white font-display text-2xl leading-tight mb-1">{f.name}</h4>
-                  <p className="text-white/40 text-sm mb-3">{f.nameNepali}</p>
-                  <p className="text-white/55 text-sm leading-relaxed mb-4 flex-1">{f.description}</p>
-                  <div className="flex items-center gap-2 text-xs text-white/40 font-mono pt-3 border-t border-white/[0.06]">
+                  <p className="text-white/70 text-sm mb-3">{f.nameNepali}</p>
+                  <p className="text-white/75 text-sm leading-relaxed mb-4 flex-1">{f.description}</p>
+                  <div className="flex items-center gap-2 text-xs text-white/70 font-mono pt-3 border-t border-white/[0.06]">
                     <span>{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                     <span>·</span>
                     <span className="truncate">{f.region}</span>
@@ -211,10 +211,10 @@ export function LivingCulture() {
                       <div className="w-1.5 h-12 rounded-full" style={{ background: info.color }} />
                       <div className="text-left">
                         <p className="text-white font-display text-xl">{info.label}</p>
-                        <p className="text-white/40 text-xs font-mono mt-0.5">{info.months} · {fests.length} festivals</p>
+                        <p className="text-white/70 text-xs font-mono mt-0.5">{info.months} · {fests.length} festivals</p>
                       </div>
                     </div>
-                    <span className="text-white/40 text-xl transition-transform" style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
+                    <span className="text-white/70 text-xl transition-transform" style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
                   </button>
                   {isOpen && (
                     <div className="px-5 pb-5 pt-2 border-t border-white/[0.04] grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -223,7 +223,7 @@ export function LivingCulture() {
                           <div className="w-1 self-stretch rounded-full shrink-0" style={{ background: TYPE_COLORS[f.type] }} />
                           <div className="min-w-0">
                             <p className="text-white font-display text-base leading-tight">{f.name}</p>
-                            <p className="text-white/45 text-xs mt-0.5">{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {f.region}</p>
+                            <p className="text-white/70 text-xs mt-0.5">{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {f.region}</p>
                           </div>
                         </div>
                       ))}

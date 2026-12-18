@@ -89,7 +89,7 @@ export default async function DestinationsPage({
               All of Nepal,<br />
               <span className="italic text-brand-400 font-normal">by province.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed">
               {total} destinations across 7 provinces. Filter, sort, or browse by region.
             </p>
           </AnimatedSection>
@@ -106,7 +106,7 @@ export default async function DestinationsPage({
               name="q"
               defaultValue={sp.q}
               placeholder="Search destinations…"
-              className="w-full bg-white/[0.04] border border-white/[0.1] rounded-md px-4 py-2.5 text-white text-sm placeholder:text-white/30 focus:border-brand-500 outline-none"
+              className="w-full bg-white/[0.04] border border-white/[0.1] rounded-md px-4 py-2.5 text-white text-sm placeholder:text-white/65 focus:border-brand-500 outline-none"
             />
             {/* preserve other filters */}
             {sp.category && <input type="hidden" name="category" value={sp.category} />}
@@ -169,7 +169,7 @@ export default async function DestinationsPage({
           {/* Active filters */}
           {activeFilters.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
-              <span className="text-white/35 text-[10px] font-mono uppercase tracking-widest">Filters:</span>
+              <span className="text-white/65 text-[10px] font-mono uppercase tracking-widest">Filters:</span>
               {activeFilters.map((f) => (
                 <Link
                   key={f.removeKey}
@@ -179,7 +179,7 @@ export default async function DestinationsPage({
                   {f.label} ✕
                 </Link>
               ))}
-              <Link href="/destinations" className="text-xs text-white/40 hover:text-white/70 underline ml-2">Clear all</Link>
+              <Link href="/destinations" className="text-xs text-white/70 hover:text-white/70 underline ml-2">Clear all</Link>
             </div>
           )}
         </div>
@@ -189,13 +189,13 @@ export default async function DestinationsPage({
       {showGrouped && (
         <div className="container max-w-[1200px] mx-auto px-5 py-6 border-b border-white/[0.04]">
           <div className="flex flex-wrap gap-2">
-            <span className="text-white/35 text-xs font-mono uppercase mr-2 self-center">Jump to:</span>
+            <span className="text-white/65 text-xs font-mono uppercase mr-2 self-center">Jump to:</span>
             {PROVINCES.map((p) => {
               const count = grouped[p]?.length ?? 0;
               if (count === 0) return null;
               return (
                 <a key={p} href={`#${p}`} className="text-xs px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-white/70 hover:text-white hover:border-white/20">
-                  {p} <span className="text-white/40">{count}</span>
+                  {p} <span className="text-white/70">{count}</span>
                 </a>
               );
             })}
@@ -207,7 +207,7 @@ export default async function DestinationsPage({
       <div className="container max-w-[1200px] mx-auto px-5 py-10">
         {destinations.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-white/40 mb-4">No destinations match your filters.</p>
+            <p className="text-white/70 mb-4">No destinations match your filters.</p>
             <Link href="/destinations" className="text-brand-400 hover:text-brand-300 text-sm">Clear filters</Link>
           </div>
         ) : showGrouped ? (
@@ -234,7 +234,7 @@ export default async function DestinationsPage({
         ) : (
           // ─── Flat sorted grid ──────────────────────
           <>
-            <p className="text-white/40 text-sm mb-5">{total} {total === 1 ? "result" : "results"}</p>
+            <p className="text-white/70 text-sm mb-5">{total} {total === 1 ? "result" : "results"}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {destinations.map((d: any) => <DestCard key={d.id} d={d} showProvince />)}
             </div>
@@ -259,11 +259,11 @@ function DestCard({ d, showProvince }: { d: any; showProvince?: boolean }) {
       </div>
       <div className="p-5">
         <h3 className="text-white font-display text-xl leading-tight mb-1">{d.name}</h3>
-        <p className="text-white/45 text-xs font-mono mb-2">
+        <p className="text-white/70 text-xs font-mono mb-2">
           {showProvince && d.province ? `${d.province} · ` : ""}{d.category}
           {d.elevationM ? ` · ${d.elevationM}m` : ""}
         </p>
-        {d.tagline && <p className="text-white/55 text-sm leading-relaxed line-clamp-2">{d.tagline}</p>}
+        {d.tagline && <p className="text-white/75 text-sm leading-relaxed line-clamp-2">{d.tagline}</p>}
       </div>
     </Link>
   );

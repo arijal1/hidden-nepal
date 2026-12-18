@@ -66,7 +66,7 @@ export default async function SearchPage({
             <p className="section-label mb-4">Search</p>
             <SearchBox initialQuery={query} />
             {query && (
-              <p className="text-white/30 text-sm mt-4 font-mono">
+              <p className="text-white/65 text-sm mt-4 font-mono">
                 {total > 0
                   ? `${total} results for "${query}"`
                   : `No results for "${query}"`}
@@ -81,8 +81,8 @@ export default async function SearchPage({
         {!query && (
           <AnimatedSection className="text-center py-16">
             <p className="text-5xl mb-4">🔍</p>
-            <p className="text-white/50 font-display text-xl mb-2">Search Nepal</p>
-            <p className="text-white/25 text-sm">
+            <p className="text-white/75 font-display text-xl mb-2">Search Nepal</p>
+            <p className="text-white/65 text-sm">
               Try "Rara Lake", "EBC trek", "hidden waterfall", or "Mustang"
             </p>
           </AnimatedSection>
@@ -91,8 +91,8 @@ export default async function SearchPage({
         {query && total === 0 && (
           <AnimatedSection className="text-center py-16">
             <p className="text-5xl mb-4">◈</p>
-            <p className="text-white/50 font-display text-xl mb-2">Nothing found</p>
-            <p className="text-white/25 text-sm mb-8">
+            <p className="text-white/75 font-display text-xl mb-2">Nothing found</p>
+            <p className="text-white/65 text-sm mb-8">
               Try different keywords or browse by category
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
@@ -121,8 +121,8 @@ export default async function SearchPage({
                       <div className="flex-1 min-w-0">
                         {d.is_hidden_gem && <span className="gem-badge text-[8px] mb-1 inline-block">Gem</span>}
                         <p className="text-white/85 text-sm font-medium truncate">{d.name}</p>
-                        <p className="text-white/35 text-xs font-mono mt-0.5">{d.province} · {d.category}</p>
-                        <p className="text-white/40 text-xs mt-1 line-clamp-1">{d.tagline}</p>
+                        <p className="text-white/65 text-xs font-mono mt-0.5">{d.province} · {d.category}</p>
+                        <p className="text-white/70 text-xs mt-1 line-clamp-1">{d.tagline}</p>
                       </div>
                     </Link>
                   </StaggerItem>
@@ -146,8 +146,8 @@ export default async function SearchPage({
                       </div>
                       <div>
                         <p className="text-white/85 text-sm font-medium">{t.name}</p>
-                        <p className="text-white/35 text-xs font-mono mt-0.5 capitalize">{t.difficulty} · {t.duration_days} days</p>
-                        <p className="text-white/30 text-xs mt-1">↑ {t.max_elevation_m?.toLocaleString("en-US")}m</p>
+                        <p className="text-white/65 text-xs font-mono mt-0.5 capitalize">{t.difficulty} · {t.duration_days} days</p>
+                        <p className="text-white/65 text-xs mt-1">↑ {t.max_elevation_m?.toLocaleString("en-US")}m</p>
                       </div>
                     </Link>
                   </StaggerItem>
@@ -167,8 +167,8 @@ export default async function SearchPage({
                     <div className="glass-card p-5 border-gold-500/[0.1]">
                       <span className="gem-badge mb-3 inline-block">Hidden Gem</span>
                       <p className="text-white/80 text-sm font-medium mb-1">{g.title}</p>
-                      <p className="text-white/40 text-xs leading-relaxed line-clamp-2">{g.story}</p>
-                      <p className="text-white/25 text-[10px] font-mono mt-3">📍 {g.region}</p>
+                      <p className="text-white/70 text-xs leading-relaxed line-clamp-2">{g.story}</p>
+                      <p className="text-white/65 text-[10px] font-mono mt-3">📍 {g.region}</p>
                     </div>
                   </StaggerItem>
                 ))}
@@ -187,7 +187,7 @@ function ResultSection({ title, count, href, children }: { title: string; count:
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           <h2 className="text-white/70 font-display text-lg">{title}</h2>
-          <span className="text-xs font-mono text-white/30 border border-white/[0.08] rounded-full px-2 py-0.5">{count}</span>
+          <span className="text-xs font-mono text-white/65 border border-white/[0.08] rounded-full px-2 py-0.5">{count}</span>
         </div>
         <Link href={href} className="text-brand-400 text-xs hover:text-brand-300 transition-colors">View all →</Link>
       </div>

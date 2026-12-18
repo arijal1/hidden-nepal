@@ -52,24 +52,24 @@ export function WeatherWidget({ lat, lng, elevationM, name }: WeatherWidgetProps
           <span className="text-4xl">{weather.icon}</span>
           <div>
             <p className="text-white text-2xl font-semibold">{weather.temp}°C</p>
-            <p className="text-white/40 text-sm">{weather.condition}</p>
+            <p className="text-white/70 text-sm">{weather.condition}</p>
           </div>
         </div>
         <div className="text-right space-y-1">
-          <p className="text-white/40 text-xs font-mono">
+          <p className="text-white/70 text-xs font-mono">
             💧 {weather.humidity}%
           </p>
-          <p className="text-white/40 text-xs font-mono">
+          <p className="text-white/70 text-xs font-mono">
             💨 {weather.windKph} km/h
           </p>
           {elevationM && (
-            <p className="text-white/20 text-xs font-mono">
+            <p className="text-white/65 text-xs font-mono">
               ↑ {elevationM.toLocaleString("en-US")}m
             </p>
           )}
         </div>
       </div>
-      <p className="text-white/20 text-xs font-mono mt-3">
+      <p className="text-white/65 text-xs font-mono mt-3">
         Live data · {name}
       </p>
     </div>

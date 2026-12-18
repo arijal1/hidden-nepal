@@ -51,7 +51,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-white/45 hover:text-white/80 hover:bg-white/[0.05] transition-all text-sm"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-white/70 hover:text-white/80 hover:bg-white/[0.05] transition-all text-sm"
             >
               <span className="text-base">{item.icon}</span>
               {item.label}
@@ -59,7 +59,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           ))}
         </nav>
         <div className="p-4 border-t border-white/[0.07]">
-          <Link href="/" className="text-white/25 text-xs hover:text-white/50 transition-colors">
+          <Link href="/" className="text-white/65 text-xs hover:text-white/50 transition-colors">
             ← Back to site
           </Link>
         </div>

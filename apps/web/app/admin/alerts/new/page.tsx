@@ -47,14 +47,14 @@ export default function NewAlertPage() {
       <div className="space-y-5">
         <div className="glass-card p-5 space-y-4">
           <div>
-            <label className="text-white/40 text-xs font-mono uppercase tracking-wider block mb-2">Severity *</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider block mb-2">Severity *</label>
             <div className="flex gap-3">
               {["info","warning","critical"].map((s) => (
                 <button key={s} type="button" onClick={() => set("severity", s)}
                   className={`px-4 py-2 rounded-full border text-xs font-semibold transition-all capitalize ${
                     form.severity === s
                       ? `border-current bg-current/10 ${severityColors[s]}`
-                      : "border-white/[0.08] text-white/35"
+                      : "border-white/[0.08] text-white/65"
                   }`}>
                   {s}
                 </button>
@@ -63,23 +63,23 @@ export default function NewAlertPage() {
           </div>
 
           <div>
-            <label className="text-white/40 text-xs font-mono uppercase tracking-wider block mb-1.5">Title *</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider block mb-1.5">Title *</label>
             <input value={form.title} onChange={(e) => set("title", e.target.value)}
-              placeholder="e.g. Monsoon landslide risk — Karnali roads" className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/20" />
+              placeholder="e.g. Monsoon landslide risk — Karnali roads" className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-brand-500/40 transition-colors placeholder:text-white/65" />
           </div>
 
           <div>
-            <label className="text-white/40 text-xs font-mono uppercase tracking-wider block mb-1.5">Body *</label>
+            <label className="text-white/70 text-xs font-mono uppercase tracking-wider block mb-1.5">Body *</label>
             <textarea value={form.body} onChange={(e) => set("body", e.target.value)} rows={4} placeholder="Full alert details, affected areas, recommended actions..."
-              className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-brand-500/40 transition-colors resize-none placeholder:text-white/20" />
+              className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-brand-500/40 transition-colors resize-none placeholder:text-white/65" />
           </div>
         </div>
 
         <div className="glass-card p-5 space-y-4">
-          <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Scope</h3>
+          <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Scope</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-white/30 text-xs font-mono block mb-1.5">Province</label>
+              <label className="text-white/65 text-xs font-mono block mb-1.5">Province</label>
               <select value={form.province} onChange={(e) => set("province", e.target.value)}
                 className="w-full bg-[#0a0f0a] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors">
                 <option value="">All Nepal</option>
@@ -87,7 +87,7 @@ export default function NewAlertPage() {
               </select>
             </div>
             <div>
-              <label className="text-white/30 text-xs font-mono block mb-1.5">Expires</label>
+              <label className="text-white/65 text-xs font-mono block mb-1.5">Expires</label>
               <input type="date" value={form.expiresAt} onChange={(e) => set("expiresAt", e.target.value)}
                 className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-brand-500/40 transition-colors" />
             </div>

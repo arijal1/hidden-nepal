@@ -29,7 +29,7 @@ export default async function PricingAdminPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Pricing Config</h1>
-        <p className="text-white/40 text-sm">Edit the data behind the Budget Calculator. Changes reflect immediately on /plan/budget.</p>
+        <p className="text-white/70 text-sm">Edit the data behind the Budget Calculator. Changes reflect immediately on /plan/budget.</p>
         {oldestUpdate && (
           <p className="text-yellow-400 text-xs mt-2 font-mono">
             Oldest entry last updated: {(oldestUpdate as Date).toLocaleDateString("en-US", { dateStyle: "long" })}

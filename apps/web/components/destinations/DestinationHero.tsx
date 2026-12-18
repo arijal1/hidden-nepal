@@ -113,7 +113,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
               <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-sm">
                 <span className="text-gold-400">★</span>
                 <span className="text-white font-semibold text-lg">{destination.avgRating}</span>
-                <span className="text-white/40 text-sm">({destination.reviewCount} reviews)</span>
+                <span className="text-white/70 text-sm">({destination.reviewCount} reviews)</span>
               </div>
               {destination.elevationM ? (
                 <p className="font-display text-white text-5xl lg:text-6xl tabular-nums leading-none">

@@ -41,7 +41,7 @@ export async function NearbyAttractions({
               <p className="text-white text-sm font-medium leading-tight">
                 {destination.name}
               </p>
-              <p className="text-white/40 text-xs font-mono mt-0.5">
+              <p className="text-white/70 text-xs font-mono mt-0.5">
                 {destination.category}
               </p>
             </div>

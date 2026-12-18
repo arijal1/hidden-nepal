@@ -60,12 +60,12 @@ export function SeasonView({ season, festivals }: { season: string; festivals: F
                 <div className="flex items-start justify-between mb-3 gap-3">
                   <div>
                     <h3 className="text-white font-display text-2xl mb-1 group-hover:text-brand-400 transition-colors">{f.name}</h3>
-                    {f.nameNepali && <p className="text-white/40 text-sm">{f.nameNepali}</p>}
+                    {f.nameNepali && <p className="text-white/70 text-sm">{f.nameNepali}</p>}
                   </div>
                   {f.isJatra && <span className="text-[10px] text-amber-400 font-mono bg-amber-400/10 px-2 py-0.5 rounded shrink-0">JATRA</span>}
                 </div>
                 <p className="text-white/85 text-sm leading-relaxed mb-3">{f.tagline ?? f.description}</p>
-                <div className="flex items-center gap-2 text-xs text-white/40 font-mono">
+                <div className="flex items-center gap-2 text-xs text-white/70 font-mono">
                   <span>{f.startDate && new Date(f.startDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                   <span>·</span>
                   <span>{f.primaryRegion}</span>

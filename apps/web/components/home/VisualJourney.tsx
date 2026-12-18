@@ -17,7 +17,7 @@ export function VisualJourney({ frames }: { frames: Destination[] }) {
             One country,<br />
             <span className="italic text-brand-400 font-normal">eight landscapes.</span>
           </h2>
-          <p className="text-white/55 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
+          <p className="text-white/75 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
             From the world's highest peaks to subtropical jungles, all within 200km of each other.
           </p>
         </AnimatedSection>
@@ -48,7 +48,7 @@ export function VisualJourney({ frames }: { frames: Destination[] }) {
           ))}
         </div>
 
-        <p className="text-white/30 text-[10px] font-mono uppercase tracking-widest text-center mt-8">
+        <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest text-center mt-8">
           Photography from Wikimedia Commons under permissive licenses
         </p>
       </div>

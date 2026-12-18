@@ -58,7 +58,7 @@ export default function NewDestinationPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">New Destination</h1>
-          <p className="text-white/35 text-sm mt-1">
+          <p className="text-white/65 text-sm mt-1">
             Slug will be: <span className="font-mono text-brand-400">{slugify(form.name) || "auto-generated"}</span>
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function NewDestinationPage() {
                   className={`px-3 py-1.5 rounded-full border text-xs transition-all ${
                     form.bestSeason.includes(s)
                       ? "border-brand-500/50 bg-brand-500/10 text-brand-400"
-                      : "border-white/[0.08] text-white/40 hover:text-white/70"
+                      : "border-white/[0.08] text-white/70 hover:text-white/70"
                   }`}>
                   {s}
                 </button>
@@ -177,7 +177,7 @@ export default function NewDestinationPage() {
 
       <style jsx>{`
         .admin-input { width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:0.625rem; padding:0.625rem 0.875rem; color:white; font-size:0.8125rem; outline:none; transition:border-color 0.2s; font-family:var(--font-body); }
-        .admin-input:focus { border-color:rgba(82,183,136,0.4); }
+        .admin-input:focus { border-color:rgba(255,123,123,0.4); }
         .admin-input::placeholder { color:rgba(255,255,255,0.2); }
         .admin-input option { background:#0a0f0a; }
       `}</style>
@@ -188,7 +188,7 @@ export default function NewDestinationPage() {
 function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="glass-card p-5 space-y-4">
-      <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">{title}</h3>
+      <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">{title}</h3>
       {children}
     </div>
   );
@@ -197,7 +197,7 @@ function FormSection({ title, children }: { title: string; children: React.React
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="text-white/35 text-xs font-mono block mb-1.5">{label}</label>
+      <label className="text-white/65 text-xs font-mono block mb-1.5">{label}</label>
       {children}
     </div>
   );

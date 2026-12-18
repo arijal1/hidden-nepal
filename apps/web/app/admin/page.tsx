@@ -63,7 +63,7 @@ export default async function AdminLandingPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-display-md text-white mb-2">Admin</h1>
-        <p className="text-white/40 text-sm">Hideout Nepal control center</p>
+        <p className="text-white/70 text-sm">Hideout Nepal control center</p>
       </div>
 
       {/* Stats overview */}
@@ -81,17 +81,17 @@ export default async function AdminLandingPage() {
         <div className="lg:col-span-1 bg-base-900 border border-white/[0.08] rounded-xl p-5">
           <h2 className="text-white/80 text-sm font-mono uppercase tracking-widest mb-4">Recent Inquiries</h2>
           {o.recentInquiries.length === 0 ? (
-            <p className="text-white/40 text-sm">No inquiries yet.</p>
+            <p className="text-white/70 text-sm">No inquiries yet.</p>
           ) : (
             <div className="space-y-3">
               {o.recentInquiries.map((i: any) => (
                 <Link key={i.id} href="/admin/inquiries" className="block p-3 rounded-lg hover:bg-white/[0.03] border border-white/[0.06]">
                   <div className="flex items-start justify-between gap-2 mb-1">
                     <p className="text-white text-sm font-medium truncate">{i.name}</p>
-                    <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${i.status === "new" ? "bg-blue-400/15 text-blue-400" : "bg-white/5 text-white/40"}`}>{i.status}</span>
+                    <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${i.status === "new" ? "bg-blue-400/15 text-blue-400" : "bg-white/5 text-white/70"}`}>{i.status}</span>
                   </div>
-                  <p className="text-white/40 text-xs truncate">{i.adventure?.name ?? i.inquiry_type}</p>
-                  <p className="text-white/30 text-[10px] font-mono mt-1">{new Date(i.created_at).toLocaleString("en-US")}</p>
+                  <p className="text-white/70 text-xs truncate">{i.adventure?.name ?? i.inquiry_type}</p>
+                  <p className="text-white/65 text-[10px] font-mono mt-1">{new Date(i.created_at).toLocaleString("en-US")}</p>
                 </Link>
               ))}
             </div>
@@ -103,12 +103,12 @@ export default async function AdminLandingPage() {
         <div className="lg:col-span-2 space-y-5">
           {QUICK_ACTIONS.map((section) => (
             <div key={section.label}>
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-widest mb-3">{section.label}</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-widest mb-3">{section.label}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {section.items.map((item) => (
                   <Link key={item.name} href={item.href} className="block p-3 rounded-lg bg-base-900 border border-white/[0.06] hover:border-white/20 hover:bg-white/[0.02] transition-all">
                     <p className="text-white text-sm font-medium">{item.name}</p>
-                    <p className="text-white/40 text-xs mt-0.5">{item.desc}</p>
+                    <p className="text-white/70 text-xs mt-0.5">{item.desc}</p>
                   </Link>
                 ))}
               </div>
@@ -123,7 +123,7 @@ export default async function AdminLandingPage() {
 function StatTile({ label, value, href, highlight }: { label: string; value: number; href: string; highlight?: boolean }) {
   return (
     <Link href={href} className={`block bg-base-900 border rounded-xl p-4 hover:border-white/20 transition-all ${highlight ? "border-brand-500/40 bg-brand-500/[0.04]" : "border-white/[0.08]"}`}>
-      <p className="text-white/35 text-[10px] font-mono uppercase tracking-widest">{label}</p>
+      <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest">{label}</p>
       <p className={`font-display text-3xl mt-1 ${highlight ? "text-brand-400" : "text-white"}`}>{value}</p>
     </Link>
   );

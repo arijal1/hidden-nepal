@@ -33,11 +33,11 @@ export function CurrencySelector({ variant = "compact" }: { variant?: "compact" 
                     <span className="font-mono w-6">{CURRENCY_SYMBOLS[c]}</span>
                     <span>{c}</span>
                   </span>
-                  <span className="text-white/40 text-xs">{CURRENCY_LABELS[c]}</span>
+                  <span className="text-white/70 text-xs">{CURRENCY_LABELS[c]}</span>
                 </button>
               ))}
               {source && (
-                <div className="border-t border-white/[0.06] mt-1 px-3 py-2 text-[10px] text-white/30 font-mono">
+                <div className="border-t border-white/[0.06] mt-1 px-3 py-2 text-[10px] text-white/65 font-mono">
                   Rates: {source}
                 </div>
               )}

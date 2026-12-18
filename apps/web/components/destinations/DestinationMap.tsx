@@ -56,11 +56,11 @@ export function DestinationMap({ coordinates, name }: DestinationMapProps) {
         el.innerHTML = `
           <div style="
             width: 48px; height: 48px;
-            background: linear-gradient(135deg, #2d6a4f, #52b788);
+            background: linear-gradient(135deg, #c8283c, #ff7b7b);
             border-radius: 50% 50% 50% 0;
             transform: rotate(-45deg);
             border: 3px solid white;
-            box-shadow: 0 8px 24px rgba(45,106,79,0.5);
+            box-shadow: 0 8px 24px rgba(200,40,60,0.5);
             display: flex; align-items: center; justify-content: center;
           ">
             <span style="transform: rotate(45deg); font-size: 18px;">◈</span>
@@ -102,7 +102,7 @@ export function DestinationMap({ coordinates, name }: DestinationMapProps) {
   if (error) {
     return (
       <div className="h-64 rounded-2xl border border-white/[0.07] bg-white/[0.02] flex items-center justify-center">
-        <p className="text-white/30 text-sm font-mono">
+        <p className="text-white/65 text-sm font-mono">
           📍 {coordinates.lat.toFixed(4)}°N, {coordinates.lng.toFixed(4)}°E
         </p>
       </div>

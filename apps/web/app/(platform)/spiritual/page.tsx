@@ -56,7 +56,7 @@ export default async function SpiritualPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               Sacred Nepal,<br /><span className="italic text-brand-400 font-normal">walked for centuries.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed">
               Hinduism, Buddhism, and Newari syncretism — Nepal is one of the world's most religiously layered countries. Temples are not museums here; they are still in daily use.
             </p>
             <div className="flex flex-wrap gap-3 mt-6">
@@ -84,7 +84,7 @@ export default async function SpiritualPage() {
                   <span className="text-4xl leading-none" style={{ color: p.color }}>{p.icon}</span>
                   <div>
                     <h3 className="text-white font-display text-2xl leading-tight">{p.title}</h3>
-                    <p className="text-white/40 text-xs font-mono mt-1">{p.nepali}</p>
+                    <p className="text-white/70 text-xs font-mono mt-1">{p.nepali}</p>
                   </div>
                 </div>
                 <p className="text-white/60 text-sm leading-relaxed mb-4">{p.description}</p>
@@ -108,7 +108,7 @@ export default async function SpiritualPage() {
           <div className="flex items-end justify-between mb-6 flex-wrap gap-3">
             <div>
               <h2 className="text-white font-display text-3xl md:text-4xl">Sacred destinations</h2>
-              <p className="text-white/45 text-sm mt-2">Temples and pilgrimage sites across Nepal</p>
+              <p className="text-white/70 text-sm mt-2">Temples and pilgrimage sites across Nepal</p>
             </div>
             <Link href="/destinations?category=temple" className="text-sm text-white/60 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-md">View all temples →</Link>
           </div>
@@ -123,8 +123,8 @@ export default async function SpiritualPage() {
                 </div>
                 <div className="p-5">
                   <h3 className="text-white font-display text-xl leading-tight mb-1">{d.name}</h3>
-                  <p className="text-white/45 text-xs font-mono mb-2">{d.province}</p>
-                  {d.tagline && <p className="text-white/55 text-sm leading-relaxed line-clamp-2">{d.tagline}</p>}
+                  <p className="text-white/70 text-xs font-mono mb-2">{d.province}</p>
+                  {d.tagline && <p className="text-white/75 text-sm leading-relaxed line-clamp-2">{d.tagline}</p>}
                 </div>
               </Link>
             ))}

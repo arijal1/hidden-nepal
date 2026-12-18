@@ -130,7 +130,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
           {/* LEFT: main content */}
           <div className="lg:col-span-2 space-y-5">
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Basics</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Basics</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Name (English)" value={form.name} onChange={(v) => set("name", v)} />
                 <Input label="Name (Nepali)" value={form.name_nepali} onChange={(v) => set("name_nepali", v)} placeholder="दशैं" />
@@ -143,7 +143,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">📅 Classification</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">📅 Classification</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Select label="Type" value={form.festival_type} options={FESTIVAL_TYPES} onChange={(v) => set("festival_type", v)} />
                 <Select label="Season" value={form.season} options={["", ...SEASONS]} onChange={(v) => set("season", v)} />
@@ -168,7 +168,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">📍 Where</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">📍 Where</h3>
               <Select label="Primary region" value={form.primary_region} options={PROVINCES} onChange={(v) => set("primary_region", v)} />
             </div>
             <ArrayEditor title="🏙 Cities" hint="Cities where this festival is celebrated" items={form.cities} onChange={(v) => set("cities", v)} />
@@ -182,7 +182,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
           {/* RIGHT */}
           <div className="space-y-5">
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Cover Image</h3>
               {form.cover_image_url && <img src={form.cover_image_url} alt="" className="w-full aspect-video object-cover rounded" />}
               <Input label="Cover URL" value={form.cover_image_url} onChange={(v) => set("cover_image_url", v)} />
               <button type="button" onClick={enrichPhotos} disabled={enriching} className="w-full bg-brand-500/15 hover:bg-brand-500/25 text-brand-400 border border-brand-500/30 text-xs py-2.5 rounded disabled:opacity-50">
@@ -199,7 +199,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Status</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Status</h3>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-brand-500" />
                 <span className="text-white/75 text-sm">Published (live on site)</span>
@@ -207,7 +207,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">Gallery ({form.gallery_urls.length})</h3>
               {form.gallery_urls.length > 0 && (
                 <div className="grid grid-cols-3 gap-1">
                   {form.gallery_urls.map((url: string, i: number) => (
@@ -225,7 +225,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
             </div>
 
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">SEO</h3>
+              <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">SEO</h3>
               <Input label="SEO Title" value={form.seo_title} onChange={(v) => set("seo_title", v)} />
               <Textarea label={`SEO Description (${form.seo_description.length} chars)`} value={form.seo_description} onChange={(v) => set("seo_description", v)} rows={3} />
             </div>
@@ -239,7 +239,7 @@ export function FestivalEditClient({ festival }: { festival: any }) {
 function Input({ label, value, onChange, type = "text", placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none" />
     </div>
   );
@@ -247,7 +247,7 @@ function Input({ label, value, onChange, type = "text", placeholder = "" }: any)
 function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={rows} placeholder={placeholder} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none resize-y" />
     </div>
   );
@@ -255,7 +255,7 @@ function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
 function Select({ label, value, options, onChange }: any) {
   return (
     <div>
-      <label className="text-white/45 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
+      <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
       <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white/[0.03] border border-white/[0.08] rounded px-3 py-2 text-white text-sm focus:border-brand-500 outline-none capitalize">
         {options.map((o: string) => <option key={o} value={o}>{o || "—"}</option>)}
       </select>
@@ -265,8 +265,8 @@ function Select({ label, value, options, onChange }: any) {
 function ArrayEditor({ title, hint, items, onChange }: any) {
   return (
     <div className="glass-card p-5 space-y-2">
-      <h3 className="text-white/40 text-xs font-mono uppercase tracking-wider">{title}</h3>
-      {hint && <p className="text-white/30 text-[10px]">{hint}</p>}
+      <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">{title}</h3>
+      {hint && <p className="text-white/65 text-[10px]">{hint}</p>}
       {items.map((it: string, i: number) => (
         <div key={i} className="flex gap-2">
           <input type="text" value={it} onChange={(e) => { const next = [...items]; next[i] = e.target.value; onChange(next); }} className="flex-1 bg-white/[0.03] border border-white/[0.08] rounded px-3 py-1.5 text-white text-sm focus:border-brand-500 outline-none" />

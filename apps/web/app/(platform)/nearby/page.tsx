@@ -16,7 +16,7 @@ export default function NearbyPage() {
           <h1 className="text-display-lg text-white mb-3">
             Destinations near you
           </h1>
-          <p className="text-white/40 text-sm max-w-md">
+          <p className="text-white/70 text-sm max-w-md">
             We'll use your GPS location to find Nepal destinations, treks, and hidden gems within your reach.
           </p>
         </div>

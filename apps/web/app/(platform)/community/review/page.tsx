@@ -29,7 +29,7 @@ function WriteReviewInner() {
         <div className="text-center max-w-sm">
           <p className="text-4xl mb-5">★</p>
           <h2 className="text-white font-display text-2xl mb-3">Sign in to review</h2>
-          <p className="text-white/40 text-sm mb-6">You need an account to write reviews.</p>
+          <p className="text-white/70 text-sm mb-6">You need an account to write reviews.</p>
           <a href={`/sign-in?redirect_url=${encodeURIComponent("/community/review")}`} className="btn-primary px-7 py-3 rounded-xl text-sm block text-center">
             Sign In
           </a>
@@ -44,7 +44,7 @@ function WriteReviewInner() {
         <div className="text-center max-w-sm">
           <p className="text-5xl mb-5">★</p>
           <h2 className="text-white font-display text-2xl mb-3">Review submitted!</h2>
-          <p className="text-white/40 text-sm mb-8">
+          <p className="text-white/70 text-sm mb-8">
             Your review will be visible after a quick moderation check — usually within 24 hours.
           </p>
           <button onClick={() => router.back()} className="btn-primary px-7 py-3 rounded-xl text-sm">
@@ -81,7 +81,7 @@ function WriteReviewInner() {
         <div className="container max-w-[720px] mx-auto">
           <p className="section-label mb-3">Community</p>
           <h1 className="text-display-md text-white mb-2">Write a Review</h1>
-          <p className="text-white/40 text-sm">
+          <p className="text-white/70 text-sm">
             {destinationSlug
               ? `Reviewing: ${destinationSlug.replace(/-/g, " ")}`
               : trekSlug
@@ -95,7 +95,7 @@ function WriteReviewInner() {
         <div className="container max-w-[720px] mx-auto space-y-6">
           {/* Star rating */}
           <div>
-            <label className="text-white/50 text-xs font-mono uppercase tracking-wider block mb-3">
+            <label className="text-white/75 text-xs font-mono uppercase tracking-wider block mb-3">
               Overall Rating *
             </label>
             <div className="flex gap-2">
@@ -112,7 +112,7 @@ function WriteReviewInner() {
                 </button>
               ))}
               {rating > 0 && (
-                <span className="text-white/40 text-sm self-center ml-2">
+                <span className="text-white/70 text-sm self-center ml-2">
                   {["", "Poor", "Fair", "Good", "Very Good", "Excellent"][rating]}
                 </span>
               )}
@@ -138,7 +138,7 @@ function WriteReviewInner() {
               rows={6}
               className="form-input resize-none"
             />
-            <p className="text-white/20 text-xs mt-1 text-right">{form.body.length} chars</p>
+            <p className="text-white/65 text-xs mt-1 text-right">{form.body.length} chars</p>
           </Field>
 
           {/* Visit details */}
@@ -176,7 +176,7 @@ function WriteReviewInner() {
             }
           </button>
 
-          <p className="text-white/20 text-xs text-center">
+          <p className="text-white/65 text-xs text-center">
             Reviews are moderated before publishing. Honest experiences only — no spam or promotional content.
           </p>
         </div>
@@ -195,7 +195,7 @@ function WriteReviewInner() {
           transition: border-color 0.2s;
           font-family: var(--font-body);
         }
-        .form-input:focus { border-color: rgba(82,183,136,0.4); }
+        .form-input:focus { border-color: rgba(255,123,123,0.4); }
         .form-input::placeholder { color: rgba(255,255,255,0.2); }
         .form-input option { background: #0a0f0a; }
       `}</style>
@@ -206,9 +206,9 @@ function WriteReviewInner() {
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="text-white/50 text-xs font-mono uppercase tracking-wider block mb-2">{label}</label>
+      <label className="text-white/75 text-xs font-mono uppercase tracking-wider block mb-2">{label}</label>
       {children}
-      {hint && <p className="text-white/20 text-xs mt-1">{hint}</p>}
+      {hint && <p className="text-white/65 text-xs mt-1">{hint}</p>}
     </div>
   );
 }

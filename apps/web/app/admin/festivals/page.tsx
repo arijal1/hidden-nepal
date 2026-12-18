@@ -38,7 +38,7 @@ export default async function AdminFestivalsPage({
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-white font-display text-2xl font-semibold">Festivals</h1>
-          <p className="text-white/35 text-sm mt-1">{count ?? 0} total</p>
+          <p className="text-white/65 text-sm mt-1">{count ?? 0} total</p>
         </div>
         <Link href="/admin/festivals/new" className="btn-primary text-sm px-5 py-2.5 rounded-xl">
           + Add Festival
@@ -61,7 +61,7 @@ export default async function AdminFestivalsPage({
             className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
               sp.filter === f.value || (!sp.filter && !f.value)
                 ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-white/[0.08] text-white/40 hover:text-white/70"
+                : "border-white/[0.08] text-white/70 hover:text-white/70"
             }`}
           >
             {f.label}
@@ -74,7 +74,7 @@ export default async function AdminFestivalsPage({
           <thead>
             <tr className="border-b border-white/[0.07]">
               {["__bulk__", "", "Name", "Type", "Date", "Status", ""].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-white/30 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
+                <th key={h} className="text-left px-4 py-3 text-white/65 text-xs font-mono uppercase tracking-wider">{h === "__bulk__" ? <BulkSelectAll allIds={allIds} /> : h}</th>
               ))}
             </tr>
           </thead>
@@ -87,36 +87,36 @@ export default async function AdminFestivalsPage({
                     <img src={f.cover_image_url} alt="" className="w-10 h-10 object-cover rounded" />
                   ) : (
                     <div className="w-10 h-10 bg-white/[0.04] rounded flex items-center justify-center">
-                      <span className="text-white/20 text-[10px]">no img</span>
+                      <span className="text-white/65 text-[10px]">no img</span>
                     </div>
                   )}
                 </td>
                 <td className="px-4 py-3">
                   <div>
                     <p className="text-white/80 font-medium">{f.name}</p>
-                    {f.name_nepali && <p className="text-white/35 text-xs">{f.name_nepali}</p>}
+                    {f.name_nepali && <p className="text-white/65 text-xs">{f.name_nepali}</p>}
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-white/50 text-xs capitalize">{f.festival_type ?? "—"}</span>
+                  <span className="text-white/75 text-xs capitalize">{f.festival_type ?? "—"}</span>
                   {f.is_jatra && <span className="ml-2 text-[8px] text-purple-400 border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 rounded-full uppercase font-mono">Jatra</span>}
                 </td>
-                <td className="px-4 py-3 text-white/40 text-xs">
+                <td className="px-4 py-3 text-white/70 text-xs">
                   {f.start_date ? new Date(f.start_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}
-                  {f.season && <span className="block text-white/30 text-[10px] capitalize">{f.season}</span>}
+                  {f.season && <span className="block text-white/65 text-[10px] capitalize">{f.season}</span>}
                 </td>
                 <td className="px-4 py-3">
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
                     f.is_published
                       ? "text-brand-400 border-brand-500/25 bg-brand-500/[0.07]"
-                      : "text-white/30 border-white/10"
+                      : "text-white/65 border-white/10"
                   }`}>
                     {f.is_published ? "Published" : "Draft"}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex gap-3">
-                    <Link href={`/festivals/${f.slug}`} target="_blank" className="text-white/25 text-xs hover:text-white/60">View</Link>
+                    <Link href={`/festivals/${f.slug}`} target="_blank" className="text-white/65 text-xs hover:text-white/60">View</Link>
                     <Link href={`/admin/festivals/${f.id}/edit`} className="text-brand-400 text-xs hover:text-brand-300">Edit</Link>
                     <DeleteButton id={f.id} name={f.name} resource="festivals" />
                   </div>
@@ -132,7 +132,7 @@ export default async function AdminFestivalsPage({
           {page > 1 && (
             <Link href={`/admin/festivals?page=${page - 1}${sp.filter ? `&filter=${sp.filter}` : ""}`} className="btn-ghost px-4 py-2 rounded-lg text-sm">← Prev</Link>
           )}
-          <span className="text-white/30 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 30)}</span>
+          <span className="text-white/65 text-sm self-center">Page {page} of {Math.ceil((count ?? 0) / 30)}</span>
           {page < Math.ceil((count ?? 0) / 30) && (
             <Link href={`/admin/festivals?page=${page + 1}${sp.filter ? `&filter=${sp.filter}` : ""}`} className="btn-primary px-4 py-2 rounded-lg text-sm">Next →</Link>
           )}

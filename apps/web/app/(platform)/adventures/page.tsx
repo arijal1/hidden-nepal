@@ -48,7 +48,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               Adrenaline,<br /><span className="italic text-brand-400 font-normal">Himalayan-scale.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed">
               Rafting on glacier-fed rivers. Paragliding over Phewa Lake. The world's 2nd highest bungee jump. Curated by us, operated by Nepal's most experienced adventure outfits.
             </p>
           </AnimatedSection>
@@ -64,7 +64,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
         </div>
 
         {adventures.length === 0 ? (
-          <p className="text-white/40 text-center py-20">No adventures found in this category.</p>
+          <p className="text-white/70 text-center py-20">No adventures found in this category.</p>
         ) : (
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {adventures.map(adv => {
@@ -80,11 +80,11 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
                     </div>
                     <div className="p-5">
                       <h3 className="text-white font-display text-xl leading-tight mb-1">{adv.name}</h3>
-                      <p className="text-white/45 text-xs font-mono mb-3">{adv.locationName}</p>
+                      <p className="text-white/70 text-xs font-mono mb-3">{adv.locationName}</p>
                       {adv.tagline && <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">{adv.tagline}</p>}
                       <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-                        <div>{adv.priceFrom && <><p className="text-white/40 text-[10px] font-mono uppercase">From</p><p className="text-white font-semibold"><Price amount={adv.priceFrom} from={adv.currency ?? "USD"} /></p></>}</div>
-                        <div className="text-right">{adv.durationLabel && <p className="text-white/40 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}{adv.difficulty && <p className="text-white/60 text-xs capitalize">{adv.difficulty}</p>}</div>
+                        <div>{adv.priceFrom && <><p className="text-white/70 text-[10px] font-mono uppercase">From</p><p className="text-white font-semibold"><Price amount={adv.priceFrom} from={adv.currency ?? "USD"} /></p></>}</div>
+                        <div className="text-right">{adv.durationLabel && <p className="text-white/70 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}{adv.difficulty && <p className="text-white/60 text-xs capitalize">{adv.difficulty}</p>}</div>
                       </div>
                     </div>
                   </Link>

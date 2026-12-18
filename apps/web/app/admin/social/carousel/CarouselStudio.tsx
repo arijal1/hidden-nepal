@@ -94,7 +94,7 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
     <div className="max-w-5xl space-y-6 p-6 text-white">
       <div>
         <h1 className="text-2xl font-bold">Carousel Studio</h1>
-        <p className="text-sm text-white/50">6 slides from a destination page, photos auto-picked from licence-safe Commons results, credits slide built for you.</p>
+        <p className="text-sm text-white/75">6 slides from a destination page, photos auto-picked from licence-safe Commons results, credits slide built for you.</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <select value={slug} onChange={(e) => setSlug(e.target.value)} className="rounded-lg border border-white/15 bg-base-900 px-3 py-2 text-sm">
@@ -117,7 +117,7 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
                 <div key={i} className="space-y-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={s.headline} className="w-full rounded-lg bg-white/5" style={{ aspectRatio: "4 / 5" }} />
-                  <div className="flex items-center gap-2 text-[11px] text-white/50">
+                  <div className="flex items-center gap-2 text-[11px] text-white/75">
                     <a href={src} download={`slide-${i + 1}.jpg`} className="underline">Download</a>
                     {!last && (options[i]?.length ?? 0) > 1 && (
                       <button onClick={() => {
@@ -127,14 +127,14 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
                     )}
                     {!last && !p && <span className="text-amber-400">no photo found</span>}
                   </div>
-                  {p && <p className="text-[10px] leading-tight text-white/35">{p.license}{p.shareAlike ? " · share-alike" : ""} · {p.credit}</p>}
+                  {p && <p className="text-[10px] leading-tight text-white/65">{p.license}{p.shareAlike ? " · share-alike" : ""} · {p.credit}</p>}
                 </div>
               );
             })}
             <div className="space-y-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={creditsUrl} alt="Credits" className="w-full rounded-lg bg-white/5" style={{ aspectRatio: "4 / 5" }} />
-              <a href={creditsUrl} download="slide-credits.jpg" className="text-[11px] text-white/50 underline">Download credits slide</a>
+              <a href={creditsUrl} download="slide-credits.jpg" className="text-[11px] text-white/75 underline">Download credits slide</a>
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export function CarouselStudio({ destinations }: { destinations: { slug: string;
             </div>
             {(!allowed || !when) && <p className="text-xs text-amber-400">{!allowed ? "Publish and Schedule are locked until the fact-check above passes (or you tick the override)." : "Pick a date and time to enable Schedule."}</p>}
             {postMsg.map((m, i) => <p key={i} className={`break-all text-xs ${m.startsWith("✓") ? "text-emerald-400" : "text-red-400"}`}>{m}</p>)}
-            <p className="text-xs text-white/40">Or post manually: slides in order, then the credits slide last. Put the link in the first comment, not the caption.</p>
+            <p className="text-xs text-white/70">Or post manually: slides in order, then the credits slide last. Put the link in the first comment, not the caption.</p>
           </div>
 
           <details className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">

@@ -197,7 +197,7 @@ export function ChatWidget() {
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-base-950/60">
             <div>
               <p className="text-white text-sm font-medium">Hideout Nepal assistant</p>
-              <p className="text-white/40 text-xs">Instant answers from our guides</p>
+              <p className="text-white/70 text-xs">Instant answers from our guides</p>
             </div>
             <div className="flex items-center gap-1">
               {messages.length > 0 && (
@@ -213,7 +213,7 @@ export function ChatWidget() {
               >
                 Message team
               </a>
-              <button onClick={() => setOpen(false)} aria-label="Close chat" className="w-8 h-8 rounded-lg text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <button onClick={() => setOpen(false)} aria-label="Close chat" className="w-8 h-8 rounded-lg text-white/75 hover:text-white hover:bg-white/[0.06]">
                 ✕
               </button>
             </div>
@@ -264,7 +264,7 @@ export function ChatWidget() {
             ))}
             {lastIsAnswer && (
               <div className="pt-1 space-y-2">
-                <p className="text-[11px] uppercase tracking-wide text-white/30">Anything else?</p>
+                <p className="text-[11px] uppercase tracking-wide text-white/65">Anything else?</p>
                 <div className="flex flex-wrap gap-2">
                   {moreChips.map((c) => (
                     <button
@@ -315,7 +315,7 @@ export function ChatWidget() {
               rows={1}
               maxLength={1500}
               placeholder="Ask about Nepal…"
-              className="flex-1 resize-none bg-white/[0.05] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-400 max-h-28"
+              className="flex-1 resize-none bg-white/[0.05] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white placeholder:text-white/65 focus:outline-none focus:border-brand-400 max-h-28"
             />
             {busy ? (
               <button type="button" onClick={() => abortRef.current?.abort()} className="h-9 px-3 rounded-xl border border-white/15 text-white/70 text-sm hover:bg-white/[0.06]">
@@ -327,7 +327,7 @@ export function ChatWidget() {
               </button>
             )}
           </form>
-          <p className="px-4 pb-2 text-[10px] text-white/25 bg-base-950/60">Answers come from Hideout Nepal guides. Confirm visas, permits and prices before you travel.</p>
+          <p className="px-4 pb-2 text-[10px] text-white/65 bg-base-950/60">Answers come from Hideout Nepal guides. Confirm visas, permits and prices before you travel.</p>
         </div>
       )}
     </>

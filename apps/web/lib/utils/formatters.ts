@@ -56,9 +56,9 @@ export const difficultyConfig: Record<
 > = {
   easy: {
     label: "Easy",
-    color: "#52b788",
-    bg: "rgba(82,183,136,0.1)",
-    border: "rgba(82,183,136,0.25)",
+    color: "#ff7b7b",
+    bg: "rgba(255,123,123,0.1)",
+    border: "rgba(255,123,123,0.25)",
   },
   moderate: {
     label: "Moderate",

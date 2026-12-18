@@ -150,7 +150,7 @@ export default function PackingPage() {
             <h1 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
               What to bring<br /><span className="italic text-brand-400 font-normal">to Nepal.</span>
             </h1>
-            <p className="text-white/55 text-base font-light mt-5 leading-relaxed max-w-2xl">
+            <p className="text-white/75 text-base font-light mt-5 leading-relaxed max-w-2xl">
               Tick off items as you pack. Most trekking gear can be rented in Thamel (Kathmandu) for $1-3/day — useful if you only need cold-weather kit for one trek.
             </p>
           </AnimatedSection>
