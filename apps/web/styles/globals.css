@@ -366,3 +366,10 @@ h5, h6 {
   main > section, .flag-divider, .dhaka-band, .dhaka-band-lg { animation: none !important; }
   .destination-card:hover, .glass-card:hover { transform: none; }
 }
+
+/* Hero motion (design stage 7) */
+@keyframes wordRise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.word-rise { animation: wordRise .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ridgeDraw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.ridge-draw { stroke-dasharray: 1; animation: ridgeDraw 2.4s cubic-bezier(.4,0,.2,1) .4s both; }
+@media (prefers-reduced-motion: reduce) { .word-rise, .ridge-draw { animation: none; } }
