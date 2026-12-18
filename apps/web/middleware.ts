@@ -26,10 +26,13 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
 
   // Admin routes — check for admin role
   if (isAdminRoute(req)) {
-    const { sessionClaims } = await auth();
+    const { userId, sessionClaims } = await auth();
     const role = (sessionClaims?.metadata as { role?: string })?.role;
 
     if (role !== "admin") {
+      // Signed in but not admin: go home. Sending them to /sign-in would bounce
+      // straight back to /admin (Clerk redirects signed-in users) and loop.
+      if (userId) return NextResponse.redirect(new URL("/", req.url));
       const signInUrl = new URL("/sign-in", req.url);
       signInUrl.searchParams.set("redirect_url", req.url);
       return NextResponse.redirect(signInUrl);
