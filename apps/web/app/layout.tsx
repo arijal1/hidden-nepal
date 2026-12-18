@@ -36,6 +36,16 @@ const firaSans = localFont({
   preload: true,
 });
 
+const mukta = localFont({
+  src: [
+    { path: "./fonts/mukta-devanagari-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/mukta-devanagari-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-mukta",
+  display: "swap",
+  preload: false,
+});
+
 const dmMono = localFont({
   src: [
     { path: "./fonts/dm-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -137,7 +147,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${lora.variable} ${firaSans.variable} ${dmMono.variable}`}
+      className={`${lora.variable} ${firaSans.variable} ${dmMono.variable} ${mukta.variable}`}
     >
       <head>
         {/* Preconnect to external origins */}

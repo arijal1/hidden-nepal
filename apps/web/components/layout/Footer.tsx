@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NepaliDivider } from "@/components/shared/NepaliDivider";
 import { Instagram, Facebook, Phone } from "lucide-react";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
@@ -53,6 +54,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="bg-[#0a0d11] border-t-[3px] border-t-brand-500">
+      <NepaliDivider variant="dhaka" />
       {/* Newsletter banner */}
       <div className="container max-w-[1200px] mx-auto px-5 pt-16 pb-2">
         <div className="bg-[#10294b] border-l-4 border-l-gold-400 rounded-sm p-6 md:p-8 mb-2">

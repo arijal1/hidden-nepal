@@ -4,6 +4,7 @@ import { websiteSchema } from "@/lib/seo/schema";
 import { getDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
 import { getTreks, getTrekCount } from "@/lib/supabase/queries/treks";
 import { HeroSection } from "@/components/home/HeroSection";
+import { NepaliDivider } from "@/components/shared/NepaliDivider";
 import { AltitudeScale } from "@/components/home/AltitudeScale";
 import { StatsBanner } from "@/components/home/StatsBanner";
 import { FestivalsHappeningNow } from "@/components/home/FestivalsHappeningNow";
@@ -60,16 +61,21 @@ export default async function HomePage() {
         <StatsBanner destinationCount={destinationCount} trekCount={trekCount} />
         <AltitudeScale items={altitudeItems} />
         <Suspense fallback={null}><FestivalsHappeningNow /></Suspense>
+        <NepaliDivider variant="flags" />
         <VisualJourney frames={visualFrames} />
         <DestinationsGrid destinations={destinations} totalCount={destinationCount} />
+        <NepaliDivider variant="flags" />
         <GemsSection gems={gems} />
         <TrekkingSection treks={treks} />
+        <NepaliDivider variant="flags" />
         <AdventuresSection adventures={adventures} />
         <PlannerTeaser />
+        <NepaliDivider variant="flags" />
         <LivingCulture />
         <Suspense fallback={null}>
           <SafetyBanner />
         </Suspense>
+        <NepaliDivider variant="dhaka-lg" />
         <HomeCTA />
       </main>
     </>

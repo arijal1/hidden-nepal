@@ -59,7 +59,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
 
         <div style={{ animation: "fadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.15s both" }}>
           <p className="text-white/85 text-xs font-semibold tracking-[0.16em] mb-5">
-            HIDEOUT NEPAL · TRAVEL GUIDE
+            HIDEOUT NEPAL · TRAVEL GUIDE · <span className="deva normal-case tracking-normal text-[15px]">लुकेको नेपाल</span>
           </p>
           <h1
             className="font-display text-white leading-[0.98] tracking-[-0.02em] max-w-[11em]"
