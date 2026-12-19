@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json(
-        { error: "Invalid data", details: err.errors },
+        { error: "Invalid data", details: err.issues },
         { status: 400 }
       );
     }

@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (err) {
     if (err instanceof z.ZodError) {
-      return NextResponse.json({ error: "Invalid data", details: err.errors }, { status: 400 });
+      return NextResponse.json({ error: "Invalid data", details: err.issues }, { status: 400 });
     }
     console.error("[submit-gem]", err);
     return NextResponse.json({ error: "Submission failed" }, { status: 500 });
