@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient as createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/server";
 
 export type AdventureType = "rafting" | "paragliding" | "bungee" | "mtb" | "heli" | "wildlife" | "climbing" | "kayaking" | "zipline" | "canyoning";

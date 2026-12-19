@@ -1,6 +1,6 @@
 // lib/supabase/queries/destinations.ts
 
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient as createClient } from "@/lib/supabase/server";
 import type { Destination, SearchFilters, PaginatedResponse } from "@/types";
 
 

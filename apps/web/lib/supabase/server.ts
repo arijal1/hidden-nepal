@@ -30,6 +30,16 @@ export async function createClient() {
   );
 }
 
+// Cookie-less client for public, cacheable reads. Using this (instead of createClient)
+// keeps pages static/ISR instead of forcing a server render per request.
+export async function createPublicClient() {
+  return createServerClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { cookies: { getAll: () => [], setAll: () => {} }, auth: { persistSession: false } }
+  );
+}
+
 // Admin client for server-only privileged operations (migrations, cron jobs, admin routes)
 export function createAdminClient() {
   return createServerClient<Database>(

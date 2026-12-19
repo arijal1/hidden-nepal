@@ -1,6 +1,6 @@
 import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient as createClient } from "@/lib/supabase/server";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 import { alertConfig } from "@/lib/utils/formatters";
 import type { AlertSeverity } from "@/types";

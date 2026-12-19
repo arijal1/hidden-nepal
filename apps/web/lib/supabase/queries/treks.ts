@@ -1,6 +1,6 @@
 // lib/supabase/queries/treks.ts
 
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient as createClient } from "@/lib/supabase/server";
 import type { Trek, TrekDifficulty } from "@/types";
 
 function snakeToCamel(obj: any): any {
