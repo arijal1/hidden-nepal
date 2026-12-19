@@ -13,25 +13,25 @@ export function TrekkingSection({ treks }: { treks: Trek[] }) {
   const displayTreks = treks.length > 0 ? treks : FALLBACK_TREKS;
 
   return (
-    <section className="py-20 px-5 bg-black/20">
+    <section className="py-20 px-5 bg-[#F5F2EC]">
       <div className="container max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left copy */}
           <AnimatedSection>
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 03 · Trekking</span>
-              <div className="h-px w-12 bg-brand-500/60" />
+              <span className="text-brand-600 text-xs font-mono tracking-[0.3em] uppercase">Chapter 03 · Trekking</span>
+              <div className="h-px w-12 bg-brand-600/10" />
             </div>
-            <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em] mb-5" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
+            <h2 className="font-display text-[#14161A] leading-[1.05] tracking-[-0.01em] mb-5" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
               Pick your<br />
-              <span className="italic text-brand-400 font-normal">line.</span>
+              <span className="italic text-brand-600 font-normal">line.</span>
             </h2>
-            <p className="text-white/75 text-base font-light leading-relaxed mb-8 max-w-md">
+            <p className="text-[#14161A]/80 text-base font-light leading-relaxed mb-8 max-w-md">
               Elevation profiles, permit info, real costs, emergency contacts. From easy day hikes to 22-day Himalayan epics.
             </p>
             <div className="flex flex-wrap gap-2 mb-8">
               {FEATURES.map((f) => (
-                <span key={f} className="text-xs font-mono text-brand-400 border border-brand-500/25 bg-brand-500/[0.07] rounded-full px-3 py-1.5">
+                <span key={f} className="text-xs font-mono text-brand-600 border border-brand-600/40 bg-brand-600/10 rounded-full px-3 py-1.5">
                   {f}
                 </span>
               ))}
@@ -63,18 +63,18 @@ function TrekCard({ trek }: { trek: any }) {
     <Link href={`/treks/${trek.slug}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="block glass-card p-5 hover:-translate-y-1 hover:border-white/15 transition-all duration-300"
+      className="block paper-card p-5 hover:-translate-y-1 hover:border-[#14161A]/15 transition-all duration-300"
     >
-      <div className="mb-3 text-brand-400"><EmojiIcon glyph={trek.icon ?? "🏔️"} size={28} /></div>
-      <h3 className="text-white font-display font-semibold text-base mb-2">{trek.name}</h3>
+      <div className="mb-3 text-brand-600"><EmojiIcon glyph={trek.icon ?? "🏔️"} size={28} /></div>
+      <h3 className="text-[#14161A] font-display font-semibold text-base mb-2">{trek.name}</h3>
       <div className="flex flex-wrap gap-2 text-xs font-mono">
-        <span className="text-white/70">{trek.durationDays ?? trek.days} days</span>
-        <span className="text-white/65">·</span>
+        <span className="text-[#14161A]/80">{trek.durationDays ?? trek.days} days</span>
+        <span className="text-[#14161A]/70">·</span>
         <span style={{ color: cfg.color }}>{cfg.label}</span>
-        <span className="text-white/65">·</span>
-        <span className="text-white/70">↑ {trek.maxElevationM?.toLocaleString("en-US") ?? trek.elevation}m</span>
+        <span className="text-[#14161A]/70">·</span>
+        <span className="text-[#14161A]/80">↑ {trek.maxElevationM?.toLocaleString("en-US") ?? trek.elevation}m</span>
       </div>
-      <div className="mt-3 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
+      <div className="mt-3 h-0.5 bg-[#14161A]/[0.05] rounded-full overflow-hidden">
         <div
           className="h-full bg-brand-gradient rounded-full transition-all duration-500"
           style={{ width: hovered ? "100%" : "35%" }}

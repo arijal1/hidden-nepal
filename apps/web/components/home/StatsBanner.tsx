@@ -11,13 +11,13 @@ export function StatsBanner({ destinationCount, trekCount }: { destinationCount?
   ];
 
   return (
-    <section className="py-14 bg-white/[0.02] border-y border-white/[0.06]">
+    <section className="py-14 bg-[#14161A]/[0.05] border-y border-[#14161A]/15">
       <div className="container max-w-[1200px] mx-auto px-5">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map((s, i) => (
             <AnimatedSection key={i} delay={i * 0.08}>
-              <p className="text-display-lg text-white leading-none mb-2">{s.value}</p>
-              <p className="text-white/65 text-sm">{s.label}</p>
+              <p className="text-display-lg text-[#14161A] leading-none mb-2">{s.value}</p>
+              <p className="text-[#14161A]/70 text-sm">{s.label}</p>
             </AnimatedSection>
           ))}
         </div>

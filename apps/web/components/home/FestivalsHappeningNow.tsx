@@ -16,21 +16,21 @@ export async function FestivalsHappeningNow() {
   }).slice(0, 4);
 
   return (
-    <section className="py-16 px-5 bg-gradient-to-b from-base-950 to-base-900">
+    <section className="py-16 px-5 bg-[#F5F2EC]">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 flex items-end justify-between flex-wrap gap-3">
           <div>
-            <p className="text-brand-400 text-xs font-mono uppercase tracking-[0.3em] mb-2 flex items-center gap-2">
+            <p className="text-brand-600 text-xs font-mono uppercase tracking-[0.3em] mb-2 flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
               </span>
               Happening in Nepal
             </p>
-            <h2 className="font-display text-white text-3xl sm:text-4xl">Festivals this week</h2>
-            <p className="text-white/70 text-sm mt-2 max-w-xl">Living traditions unfolding right now — the best time to experience Nepal beyond the postcard view.</p>
+            <h2 className="font-display text-[#14161A] text-3xl sm:text-4xl">Festivals this week</h2>
+            <p className="text-[#14161A]/80 text-sm mt-2 max-w-xl">Living traditions unfolding right now — the best time to experience Nepal beyond the postcard view.</p>
           </div>
-          <Link href="/festivals" className="text-brand-400 hover:text-brand-300 text-sm font-mono">All festivals →</Link>
+          <Link href="/festivals" className="text-brand-600 hover:text-brand-600 text-sm font-mono">All festivals →</Link>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

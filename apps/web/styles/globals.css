@@ -373,3 +373,10 @@ h5, h6 {
 @keyframes ridgeDraw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 .ridge-draw { stroke-dasharray: 1; animation: ridgeDraw 2.4s cubic-bezier(.4,0,.2,1) .4s both; }
 @media (prefers-reduced-motion: reduce) { .word-rise, .ridge-draw { animation: none; } }
+
+/* Paper theme (white magazine) */
+.paper-card { background:#fff; border:1px solid rgba(20,22,26,.14); border-radius:2px; box-shadow:0 1px 0 rgba(20,22,26,.04); }
+.paper-card:hover { background:#fff; transform:translateY(-3px); border-color:#14161A; box-shadow:0 10px 0 -6px #c8283c, 0 18px 36px rgba(20,22,26,.12); }
+.paper { background:#fff; color:#14161A; }
+.paper-alt { background:#F5F2EC; color:#14161A; }
+.paper .btn-primary, .paper .btn-primary:hover { color:#fff; }

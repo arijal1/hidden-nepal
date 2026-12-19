@@ -13,7 +13,6 @@ import { GemsSection } from "@/components/home/GemsSection";
 import { TrekkingSection } from "@/components/home/TrekkingSection";
 import { LivingCulture } from "@/components/home/LivingCulture";
 import { AdventuresSection } from "@/components/home/AdventuresSection";
-import { VisualJourney } from "@/components/home/VisualJourney";
 import { getSignatureAdventures } from "@/lib/supabase/queries/adventures";
 import {
   PlannerTeaser,
@@ -33,13 +32,12 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   // Fetch real data in parallel
   // Fetch everything in parallel — one round-trip instead of two
-  const [destResp, gems, treks, totalTreksResp, adventures, visualFramesResp, altitudeResp] = await Promise.all([
+  const [destResp, gems, treks, totalTreksResp, adventures, altitudeResp] = await Promise.all([
     getDestinations({}, 1, 6),
     getHiddenGems(6),
     getTreks(undefined, 6),
     getTrekCount(),
     getSignatureAdventures(),
-    getDestinations({}, 1, 24),
     getDestinations({ sortBy: "elevation" } as any, 1, 6),
   ]);
   const altitudeItems = altitudeResp.data
@@ -47,7 +45,6 @@ export default async function HomePage() {
     .map((d: any) => ({ slug: d.slug, name: d.name, elevationM: Math.round(d.elevationM) }));
   const destinations = destResp.data;
   const destinationCount = destResp.total ?? destResp.data.length;
-  const visualFrames = visualFramesResp.data.filter((d: any) => d.coverImageUrl).slice(0, 8);
   const trekCount = totalTreksResp;
 
   return (
@@ -58,11 +55,10 @@ export default async function HomePage() {
       />
       <main className="bg-base-950">
         <HeroSection destinationCount={destinationCount} trekCount={trekCount} />
+        <div className="paper">
         <StatsBanner destinationCount={destinationCount} trekCount={trekCount} />
         <AltitudeScale items={altitudeItems} />
         <Suspense fallback={null}><FestivalsHappeningNow /></Suspense>
-        <NepaliDivider variant="flags" />
-        <VisualJourney frames={visualFrames} />
         <DestinationsGrid destinations={destinations} totalCount={destinationCount} />
         <NepaliDivider variant="flags" />
         <GemsSection gems={gems} />
@@ -75,6 +71,7 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <SafetyBanner />
         </Suspense>
+        </div>
         <NepaliDivider variant="dhaka-lg" />
         <HomeCTA />
       </main>
