@@ -108,7 +108,7 @@ export function LivingCulture() {
 
   useEffect(() => { setToday(new Date()); }, []);
 
-  if (!today) return <section className="py-20 px-5"><div className="container max-w-[1200px] mx-auto"><div className="h-96 bg-white/[0.02] rounded-2xl animate-pulse" /></div></section>;
+  if (!today) return <section className="py-20 px-5"><div className="container max-w-[1200px] mx-auto"><div className="h-96 bg-[#14161A]/[0.05] rounded-2xl animate-pulse" /></div></section>;
 
   const bs = toBikramSambat(today);
   const current = getCurrent(today);
@@ -120,28 +120,28 @@ export function LivingCulture() {
       <div className="container max-w-[1200px] mx-auto">
         <AnimatedSection className="mb-12 max-w-2xl mx-auto text-center">
           <div className="inline-flex items-center gap-3 mb-5">
-            <div className="h-px w-10 bg-brand-500/60" />
-            <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 06 · Living Culture</span>
-            <div className="h-px w-10 bg-brand-500/60" />
+            <div className="h-px w-10 bg-brand-600/10" />
+            <span className="text-brand-600 text-xs font-mono tracking-[0.3em] uppercase">Chapter 06 · Living Culture</span>
+            <div className="h-px w-10 bg-brand-600/10" />
           </div>
-          <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
+          <h2 className="font-display text-[#14161A] leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
             A country that<br />
-            <span className="italic text-brand-400 font-normal">never stops celebrating.</span>
+            <span className="italic text-brand-600 font-normal">never stops celebrating.</span>
           </h2>
-          <p className="text-white/75 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
+          <p className="text-[#14161A]/80 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
             Over 50 festivals a year. Time your trip around one.
           </p>
         </AnimatedSection>
 
         <AnimatedSection delay={0.1} className="mb-10">
-          <div className="relative bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 md:p-6 overflow-hidden">
+          <div className="relative bg-[#14161A]/[0.05] border border-[#14161A]/15 rounded-2xl p-5 md:p-6 overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 md:items-center pl-3">
               <div>
-                <p className="text-white/65 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Today in Nepal</p>
-                <p className="text-white font-display text-2xl leading-tight">{bs.monthEn} {bs.year} BS</p>
-                <p className="text-white/70 text-sm mt-1">{bs.dayName} · {bs.monthNp}</p>
-                <p className="text-white/65 text-xs font-mono mt-2">{today.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" })}</p>
+                <p className="text-[#14161A]/70 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Today in Nepal</p>
+                <p className="text-[#14161A] font-display text-2xl leading-tight">{bs.monthEn} {bs.year} BS</p>
+                <p className="text-[#14161A]/80 text-sm mt-1">{bs.dayName} · {bs.monthNp}</p>
+                <p className="text-[#14161A]/70 text-xs font-mono mt-2">{today.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" })}</p>
               </div>
               {current ? (
                 <div>
@@ -149,20 +149,20 @@ export function LivingCulture() {
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Happening Now
                   </p>
-                  <p className="text-white font-display text-2xl leading-tight">{current.name}</p>
-                  <p className="text-white/75 text-sm mt-1">{current.region}</p>
+                  <p className="text-[#14161A] font-display text-2xl leading-tight">{current.name}</p>
+                  <p className="text-[#14161A]/80 text-sm mt-1">{current.region}</p>
                 </div>
               ) : next ? (
                 <div>
-                  <p className="text-brand-400 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Next Up</p>
-                  <p className="text-white font-display text-2xl leading-tight">{next.name}</p>
-                  <p className="text-white/75 text-sm mt-1">in {getFestivalStatus(next, today).daysAway} days · {next.region}</p>
+                  <p className="text-brand-600 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">Next Up</p>
+                  <p className="text-[#14161A] font-display text-2xl leading-tight">{next.name}</p>
+                  <p className="text-[#14161A]/80 text-sm mt-1">in {getFestivalStatus(next, today).daysAway} days · {next.region}</p>
                 </div>
               ) : null}
               <div className="md:text-right">
-                <p className="text-white/65 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">This year</p>
-                <p className="text-white font-display text-2xl leading-tight">{FESTIVALS.length} festivals</p>
-                <p className="text-white/70 text-sm mt-1">across 7 provinces</p>
+                <p className="text-[#14161A]/70 text-[10px] font-mono uppercase tracking-[0.25em] mb-2">This year</p>
+                <p className="text-[#14161A] font-display text-2xl leading-tight">{FESTIVALS.length} festivals</p>
+                <p className="text-[#14161A]/80 text-sm mt-1">across 7 provinces</p>
               </div>
             </div>
           </div>
@@ -170,23 +170,23 @@ export function LivingCulture() {
 
         <AnimatedSection delay={0.15} className="mb-14">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-white/70 text-sm font-mono uppercase tracking-[0.2em]">Coming up</h3>
-            <span className="text-white/65 text-xs font-mono">{upcoming.length} of {FESTIVALS.length}</span>
+            <h3 className="text-[#14161A]/80 text-sm font-mono uppercase tracking-[0.2em]">Coming up</h3>
+            <span className="text-[#14161A]/70 text-xs font-mono">{upcoming.length} of {FESTIVALS.length}</span>
           </div>
           <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible -mx-5 px-5 md:mx-0 md:px-0 snap-x snap-mandatory">
             {upcoming.map((f) => {
               const { daysAway } = getFestivalStatus(f, today);
               const accent = TYPE_COLORS[f.type];
               return (
-                <article key={f.name} className="min-w-[280px] md:min-w-0 snap-start bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 hover:border-white/20 transition-colors flex flex-col" style={{ borderTop: "3px solid " + accent }}>
+                <article key={f.name} className="min-w-[280px] md:min-w-0 snap-start bg-[#14161A]/[0.05] border border-[#14161A]/15 rounded-2xl p-6 hover:border-[#14161A]/15 transition-colors flex flex-col" style={{ borderTop: "3px solid " + accent }}>
                   <div className="flex items-start justify-between mb-4">
                     <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: accent + "18", color: accent }}>{f.type}</span>
-                    <span className="text-white/70 text-xs font-mono">{daysAway === 0 ? "Today" : daysAway + "d"}</span>
+                    <span className="text-[#14161A]/80 text-xs font-mono">{daysAway === 0 ? "Today" : daysAway + "d"}</span>
                   </div>
-                  <h4 className="text-white font-display text-2xl leading-tight mb-1">{f.name}</h4>
-                  <p className="text-white/70 text-sm mb-3">{f.nameNepali}</p>
-                  <p className="text-white/75 text-sm leading-relaxed mb-4 flex-1">{f.description}</p>
-                  <div className="flex items-center gap-2 text-xs text-white/70 font-mono pt-3 border-t border-white/[0.06]">
+                  <h4 className="text-[#14161A] font-display text-2xl leading-tight mb-1">{f.name}</h4>
+                  <p className="text-[#14161A]/80 text-sm mb-3">{f.nameNepali}</p>
+                  <p className="text-[#14161A]/80 text-sm leading-relaxed mb-4 flex-1">{f.description}</p>
+                  <div className="flex items-center gap-2 text-xs text-[#14161A]/80 font-mono pt-3 border-t border-[#14161A]/15">
                     <span>{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                     <span>·</span>
                     <span className="truncate">{f.region}</span>
@@ -198,32 +198,32 @@ export function LivingCulture() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2} className="mb-10">
-          <h3 className="text-white/70 text-sm font-mono uppercase tracking-[0.2em] mb-5">All year</h3>
+          <h3 className="text-[#14161A]/80 text-sm font-mono uppercase tracking-[0.2em] mb-5">All year</h3>
           <div className="space-y-2">
             {(Object.keys(SEASON_INFO) as Array<keyof typeof SEASON_INFO>).map((season) => {
               const info = SEASON_INFO[season];
               const fests = FESTIVALS.filter((f) => f.season === season);
               const isOpen = expanded === season;
               return (
-                <div key={season} className="bg-white/[0.025] border border-white/[0.06] rounded-xl overflow-hidden">
-                  <button onClick={() => setExpanded(isOpen ? null : season)} className="w-full p-5 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+                <div key={season} className="bg-[#14161A]/[0.05] border border-[#14161A]/15 rounded-xl overflow-hidden">
+                  <button onClick={() => setExpanded(isOpen ? null : season)} className="w-full p-5 flex items-center justify-between hover:bg-[#14161A]/[0.05] transition-colors">
                     <div className="flex items-center gap-4">
                       <div className="w-1.5 h-12 rounded-full" style={{ background: info.color }} />
                       <div className="text-left">
-                        <p className="text-white font-display text-xl">{info.label}</p>
-                        <p className="text-white/70 text-xs font-mono mt-0.5">{info.months} · {fests.length} festivals</p>
+                        <p className="text-[#14161A] font-display text-xl">{info.label}</p>
+                        <p className="text-[#14161A]/80 text-xs font-mono mt-0.5">{info.months} · {fests.length} festivals</p>
                       </div>
                     </div>
-                    <span className="text-white/70 text-xl transition-transform" style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
+                    <span className="text-[#14161A]/80 text-xl transition-transform" style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-2 border-t border-white/[0.04] grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="px-5 pb-5 pt-2 border-t border-[#14161A]/15 grid grid-cols-1 md:grid-cols-2 gap-3">
                       {fests.map((f) => (
-                        <div key={f.name} className="flex gap-3 p-3 rounded-lg hover:bg-white/[0.02]">
+                        <div key={f.name} className="flex gap-3 p-3 rounded-lg hover:bg-[#14161A]/[0.05]">
                           <div className="w-1 self-stretch rounded-full shrink-0" style={{ background: TYPE_COLORS[f.type] }} />
                           <div className="min-w-0">
-                            <p className="text-white font-display text-base leading-tight">{f.name}</p>
-                            <p className="text-white/70 text-xs mt-0.5">{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {f.region}</p>
+                            <p className="text-[#14161A] font-display text-base leading-tight">{f.name}</p>
+                            <p className="text-[#14161A]/80 text-xs mt-0.5">{new Date(f.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {f.region}</p>
                           </div>
                         </div>
                       ))}
@@ -237,11 +237,11 @@ export function LivingCulture() {
 
         <AnimatedSection delay={0.25} className="text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/festivals" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
+            <Link href="/festivals" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-[#14161A] px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
               Explore all festivals
               <span>→</span>
             </Link>
-            <Link href="/festivals/kathmandu-valley-jatra" className="inline-flex items-center gap-2 border border-brand-500/40 hover:bg-brand-500/10 text-brand-400 px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
+            <Link href="/festivals/kathmandu-valley-jatra" className="inline-flex items-center gap-2 border border-brand-600/40 hover:bg-brand-600/10 text-brand-600 px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-all">
               Kathmandu Valley Jatras
               <span>→</span>
             </Link>

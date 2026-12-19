@@ -37,18 +37,18 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
         <AnimatedSection className="flex items-end justify-between gap-4 flex-wrap mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 04 · Adventures</span>
-              <div className="h-px w-16 bg-brand-500/60" />
+              <span className="text-brand-600 text-xs font-mono tracking-[0.3em] uppercase">Chapter 04 · Adventures</span>
+              <div className="h-px w-16 bg-brand-600/10" />
             </div>
-            <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
+            <h2 className="font-display text-[#14161A] leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
               Adrenaline,<br />
-              <span className="italic text-brand-400 font-normal">Himalayan-scale.</span>
+              <span className="italic text-brand-600 font-normal">Himalayan-scale.</span>
             </h2>
-            <p className="text-white/75 text-base font-light mt-5 max-w-md leading-relaxed">
+            <p className="text-[#14161A]/80 text-base font-light mt-5 max-w-md leading-relaxed">
               Rafting on glacier-fed rivers. Paragliding over Phewa Lake. Bungee from a 228m bridge. The world's most dramatic adventures, run by Nepal's most experienced operators.
             </p>
           </div>
-          <Link href="/adventures" className="border border-white/20 hover:border-white/50 hover:bg-white/[0.04] text-white/80 px-6 py-3 rounded-md text-sm tracking-wide transition-all">
+          <Link href="/adventures" className="border-2 border-[#14161A] hover:bg-[#14161A] hover:text-white text-[#14161A] font-semibold px-6 py-3 rounded-md text-sm tracking-wide transition-all">
             View all adventures →
           </Link>
         </AnimatedSection>
@@ -60,7 +60,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
               <StaggerItem key={adv.id}>
                 <Link
                   href={`/adventures/${adv.slug}`}
-                  className="group relative block rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all"
+                  className="group relative block overflow-hidden paper-card"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     {adv.coverImageUrl && (
@@ -70,7 +70,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-base-950 via-base-950/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f1217]/55 via-transparent to-transparent" />
                     {adv.isSignature && (
                       <span className="absolute top-3 left-3 bg-brand-500/95 text-white text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full">
                         Signature
@@ -84,23 +84,23 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
                     </span>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-white font-display text-xl leading-tight mb-1">{adv.name}</h3>
-                    <p className="text-white/70 text-xs font-mono mb-3">{adv.locationName}</p>
+                    <h3 className="text-[#14161A] font-display text-xl leading-tight mb-1">{adv.name}</h3>
+                    <p className="text-[#14161A]/80 text-xs font-mono mb-3">{adv.locationName}</p>
                     {adv.tagline && (
-                      <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">{adv.tagline}</p>
+                      <p className="text-[#14161A]/70 text-sm leading-relaxed mb-4 line-clamp-2">{adv.tagline}</p>
                     )}
-                    <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#14161A]/15">
                       <div>
                         {adv.priceFrom && (
                           <>
-                            <p className="text-white/70 text-[10px] font-mono uppercase">From</p>
-                            <p className="text-white font-semibold">${adv.priceFrom}</p>
+                            <p className="text-[#14161A]/80 text-[10px] font-mono uppercase">From</p>
+                            <p className="text-[#14161A] font-semibold">${adv.priceFrom}</p>
                           </>
                         )}
                       </div>
                       <div className="text-right">
-                        {adv.durationLabel && <p className="text-white/70 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}
-                        {adv.difficulty && <p className="text-white/60 text-xs capitalize">{adv.difficulty}</p>}
+                        {adv.durationLabel && <p className="text-[#14161A]/80 text-[10px] font-mono uppercase">{adv.durationLabel}</p>}
+                        {adv.difficulty && <p className="text-[#14161A]/70 text-xs capitalize">{adv.difficulty}</p>}
                       </div>
                     </div>
                   </div>

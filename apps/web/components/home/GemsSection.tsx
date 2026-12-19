@@ -5,18 +5,18 @@ import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/sha
 export function GemsSection({ gems }: { gems: any[] }) {
   const displayGems = gems.length > 0 ? gems : FALLBACK_GEMS;
   return (
-    <section className="py-20 px-5 bg-gradient-to-b from-transparent via-gold-500/[0.03] to-transparent">
+    <section className="py-20 px-5 bg-gradient-to-b from-white to-white">
       <div className="container max-w-[1200px] mx-auto">
         <AnimatedSection className="text-center mb-14 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-3 mb-5">
-            <div className="h-px w-10 bg-gold-400/60" />
-            <span className="text-gold-400 text-xs font-mono tracking-[0.3em] uppercase">Chapter 02 · Hidden Gems</span>
-            <div className="h-px w-10 bg-gold-400/60" />
+            <div className="h-px w-10 bg-[#F2B33D]/15" />
+            <span className="text-[#9a6a00] text-xs font-mono tracking-[0.3em] uppercase">Chapter 02 · Hidden Gems</span>
+            <div className="h-px w-10 bg-[#F2B33D]/15" />
           </div>
-          <h2 className="font-display text-white leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
-            The Nepal locals<br /><span className="italic text-gold-400 font-normal">keep to themselves.</span>
+          <h2 className="font-display text-[#14161A] leading-[1.05] tracking-[-0.01em]" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
+            The Nepal locals<br /><span className="italic text-[#9a6a00] font-normal">keep to themselves.</span>
           </h2>
-          <p className="text-white/75 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
+          <p className="text-[#14161A]/80 text-base font-light mt-5 max-w-md mx-auto leading-relaxed">
             Places discovered by travelers, verified by locals. No tours. No crowds.
           </p>
         </AnimatedSection>
@@ -24,21 +24,21 @@ export function GemsSection({ gems }: { gems: any[] }) {
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
           {displayGems.slice(0, 6).map((gem, i) => (
             <StaggerItem key={gem.id ?? i}>
-              <Link href={gem.slug ? `/destinations/${gem.slug}` : "/hidden-gems"} className="block glass-card p-5 border-gold-500/[0.12] hover:border-gold-500/25 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+              <Link href={gem.slug ? `/destinations/${gem.slug}` : "/hidden-gems"} className="block paper-card p-5 border-[#9a6a00]/40 hover:border-[#9a6a00]/40 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
                 <div className="flex justify-between items-start mb-3">
                   <span className="gem-badge">Hidden Gem</span>
-                  <span className="text-white/65 group-hover:text-white/40 transition-colors">→</span>
+                  <span className="text-[#14161A]/70 group-hover:text-[#14161A]/70 transition-colors">→</span>
                 </div>
-                <h3 className="text-white font-display font-semibold text-lg mb-1">{gem.title ?? gem.name}</h3>
-                <p className="text-white/70 text-sm leading-relaxed line-clamp-2">{gem.story ?? gem.desc}</p>
-                <p className="text-white/65 text-[10px] font-mono uppercase tracking-wider mt-3">📍 {gem.region}</p>
+                <h3 className="text-[#14161A] font-display font-semibold text-lg mb-1">{gem.title ?? gem.name}</h3>
+                <p className="text-[#14161A]/80 text-sm leading-relaxed line-clamp-2">{gem.story ?? gem.desc}</p>
+                <p className="text-[#14161A]/70 text-[10px] font-mono uppercase tracking-wider mt-3">📍 {gem.region}</p>
               </Link>
             </StaggerItem>
           ))}
         </StaggerContainer>
 
         <div className="text-center">
-          <Link href="/hidden-gems" className="inline-flex items-center gap-2 border border-gold-400/25 bg-gold-400/[0.07] text-gold-400 text-sm font-semibold px-6 py-3 rounded-xl hover:bg-gold-400/[0.12] transition-colors">
+          <Link href="/hidden-gems" className="inline-flex items-center gap-2 border border-[#9a6a00]/40 bg-[#F2B33D]/15 text-[#9a6a00] text-sm font-semibold px-6 py-3 rounded-xl hover:bg-[#F2B33D]/15 transition-colors">
             Submit a Hidden Gem ✦
           </Link>
         </div>
