@@ -4,7 +4,7 @@ import { Mountain, Wheat, Landmark, Mountain as Peaks, Flower2, Droplets, Trees,
 import { getFeaturedDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
 import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { DiscoveryMap } from "@/components/map/DiscoveryMap";
+import { LazyDiscoveryMap } from "@/components/map/LazyDiscoveryMap";
 import type { MapMarkerData } from "@/types";
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ export default async function ExplorePage() {
 
       <div className="px-5 py-6">
         <div className="container max-w-[1200px] mx-auto">
-          <DiscoveryMap markers={allMarkers} height={620} showFilters />
+          <LazyDiscoveryMap markers={allMarkers} height={620} showFilters />
         </div>
       </div>
 

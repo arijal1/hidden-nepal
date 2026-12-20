@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getTreks } from "@/lib/supabase/queries/treks";
+import { unstable_cache } from "next/cache";
+import { getTreks as getTreksRaw } from "@/lib/supabase/queries/treks";
+
+const getTreks = unstable_cache(getTreksRaw, ["treks-list"], { revalidate: 3600, tags: ["treks"] });
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 import { TreksOverviewMap, type OverviewRoute } from "@/components/treks/TreksOverviewMap";
 import { ShowOnMapButton } from "@/components/treks/ShowOnMapButton";

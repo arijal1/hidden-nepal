@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Price } from "@/components/shared/Price";
 import Image from "next/image";
 import Link from "next/link";
-import { getAdventures } from "@/lib/supabase/queries/adventures";
+import { unstable_cache } from "next/cache";
+import { getAdventures as getAdventuresRaw } from "@/lib/supabase/queries/adventures";
+
+const getAdventures = unstable_cache(getAdventuresRaw, ["adventures-list"], { revalidate: 1800, tags: ["adventures"] });
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
