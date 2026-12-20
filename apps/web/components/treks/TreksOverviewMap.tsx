@@ -76,6 +76,8 @@ export function TreksOverviewMap({
       return;
     }
     let cancelled = false;
+    let loadTimer: number | undefined;
+    let ro: ResizeObserver | undefined;
 
     import("mapbox-gl")
       .then((mod) => {
@@ -168,14 +170,26 @@ export function TreksOverviewMap({
           readyRef.current = true;
           setReady(true);
         });
-        map.on("error", () => {
-          if (!readyRef.current) setUseFallback(true);
+        // Only give up on the real map for fatal problems (bad token/style), not for a
+        // single missed tile. A timeout covers the case where "load" never fires.
+        map.on("error", (e: any) => {
+          const status = e?.error?.status;
+          if (!readyRef.current && (status === 401 || status === 403 || status === 404)) setUseFallback(true);
         });
+        loadTimer = window.setTimeout(() => {
+          if (!readyRef.current) setUseFallback(true);
+        }, 15000);
+        if (typeof ResizeObserver !== "undefined" && mapEl.current) {
+          ro = new ResizeObserver(() => map.resize());
+          ro.observe(mapEl.current);
+        }
       })
       .catch(() => setUseFallback(true));
 
     return () => {
       cancelled = true;
+      if (loadTimer) window.clearTimeout(loadTimer);
+      ro?.disconnect();
       readyRef.current = false;
       setReady(false);
       if (mapRef.current) {
