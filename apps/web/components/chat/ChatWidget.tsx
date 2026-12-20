@@ -27,6 +27,31 @@ function chipsFor(path: string): string[] {
 }
 
 // Minimal safe renderer: **bold**, [text](/internal-path), line breaks. No raw HTML.
+type PlaceLink = { n: string; u: string };
+let PLACE_RE: { re: RegExp; map: Map<string, string> } | null = null;
+function setPlaces(list: PlaceLink[]) {
+  if (!list.length) return;
+  const sorted = [...list].sort((a, b) => b.n.length - a.n.length);
+  const esc = sorted.map((p) => p.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  PLACE_RE = { re: new RegExp(`(?<![\\w])(${esc.join("|")})(?![\\w])`, "gi"), map: new Map(sorted.map((p) => [p.n.toLowerCase(), p.u])) };
+}
+// Turn known place names inside plain text into links.
+function linkPlaces(text: string, key: string): ReactNode[] {
+  if (!PLACE_RE) return [text];
+  const out: ReactNode[] = [];
+  const re = new RegExp(PLACE_RE.re.source, "gi");
+  let last = 0, m: RegExpExecArray | null, i = 0;
+  while ((m = re.exec(text))) {
+    const href = PLACE_RE.map.get(m[1].toLowerCase());
+    if (!href) continue;
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(<Link key={`${key}-p${i++}`} href={href} className="text-brand-400 underline underline-offset-2 hover:text-brand-300">{m[1]}</Link>);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out.length ? out : [text];
+}
+
 function renderInline(line: string, key: number): ReactNode {
   const parts: ReactNode[] = [];
   const re = /\[([^\]]+)\]\((\/[^)\s]*)\)|\*\*([^*]+)\*\*/g;
@@ -34,7 +59,7 @@ function renderInline(line: string, key: number): ReactNode {
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(line))) {
-    if (m.index > last) parts.push(line.slice(last, m.index));
+    if (m.index > last) parts.push(...linkPlaces(line.slice(last, m.index), `${key}-a${i++}`));
     if (m[1]) {
       parts.push(
         <Link key={`${key}-${i++}`} href={m[2]} className="text-brand-400 underline underline-offset-2 hover:text-brand-300">
@@ -46,7 +71,7 @@ function renderInline(line: string, key: number): ReactNode {
     }
     last = m.index + m[0].length;
   }
-  if (last < line.length) parts.push(line.slice(last));
+  if (last < line.length) parts.push(...linkPlaces(line.slice(last), `${key}-z`));
   return <span key={key}>{parts}</span>;
 }
 
@@ -73,6 +98,11 @@ export function ChatWidget() {
   const endRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (!open || PLACE_RE) return;
+    fetch("/api/chat/links").then((r) => r.json()).then((j) => { setPlaces(j.links ?? []); setMessages((m) => [...m]); }).catch(() => {});
+  }, [open]);
 
   const hide = pathname.startsWith("/admin") || pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
 
