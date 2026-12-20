@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { postToFacebookPage, postToInstagramFeed, postToInstagramStory, postToInstagramCarousel, postToFacebookAlbum, igReelStart, igContainerStatus, igPublishContainer, igComment, postFacebookReel } from "@/lib/social/meta";
 import { tiktokPublishVideo } from "@/lib/social/tiktok";
+import { preflight } from "@/lib/social/sanitize";
 import { carouselUrls } from "@/lib/social/carousel-urls";
 
 export const runtime = "nodejs";
@@ -38,6 +39,11 @@ export async function GET(req: NextRequest) {
 
   for (const post of dueposts) {
     try {
+      // Gate: never publish empty, cut-off, placeholder or symbol-garbage copy.
+      const pf = preflight(post);
+      if (!pf.ok) throw new Error("Blocked before posting: " + pf.problems.join("; "));
+      post.caption = pf.caption;
+      post.hashtags = pf.hashtags;
       if (post.is_carousel && post.carousel_slides?.slides) {
         const urls = carouselUrls(post.carousel_slides.slides, post.carousel_slides.credits ?? []);
         const r = post.platform === "instagram"

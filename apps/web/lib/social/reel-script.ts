@@ -1,5 +1,6 @@
 // Reel script generator: grounded strictly in our own destination data.
 import Anthropic from "@anthropic-ai/sdk";
+import { cleanScript, STYLE_RULES } from "@/lib/social/sanitize";
 
 export type ReelSource = {
   name: string;
@@ -37,7 +38,7 @@ PLACE DATA (the ONLY facts you may use):
 Name: ${src.name}
 Province: ${src.province ?? "unknown"}
 Tagline: ${src.tagline ?? ""}
-Best season: ${(src.bestSeason ?? []).join("; ")}
+Best season: ${(src.bestSeason ?? []).join(", ")}
 Description: ${(src.description ?? "").slice(0, 2500)}
 
 RULES
@@ -49,6 +50,8 @@ RULES
 - CTA: one line sending viewers to hideoutnepal.com or asking them to save/share.
 - Caption: max 3 short lines, no hashtags inside. Hashtags: 5 relevant ones only.
 - factsUsed: list the exact facts you relied on, copied from PLACE DATA.
+
+${STYLE_RULES}
 
 Return ONLY JSON: {"pillar":"","hook":"","voiceover":[],"shots":[{"photoQuery":"","onScreenText":"","seconds":4}],"cta":"","caption":"","hashtags":[],"factsUsed":[]}`;
 
@@ -64,5 +67,5 @@ Return ONLY JSON: {"pillar":"","hook":"","voiceover":[],"shots":[{"photoQuery":"
   if (a < 0 || b < 0) throw new Error("No JSON in response");
   const parsed = JSON.parse(text.slice(a, b + 1)) as ReelScript;
   if (!parsed.hook || !Array.isArray(parsed.shots) || parsed.shots.length < 3) throw new Error("Script malformed");
-  return parsed;
+  return cleanScript(parsed);
 }

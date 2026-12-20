@@ -1,5 +1,6 @@
 // Carousel script generator: 6 slides grounded strictly in our own destination data.
 import Anthropic from "@anthropic-ai/sdk";
+import { cleanScript, STYLE_RULES } from "@/lib/social/sanitize";
 import type { ReelSource } from "./reel-script";
 
 export type CarouselScript = {
@@ -17,7 +18,7 @@ PLACE DATA (the ONLY facts you may use):
 Name: ${src.name}
 Province: ${src.province ?? "unknown"}
 Tagline: ${src.tagline ?? ""}
-Best season: ${(src.bestSeason ?? []).join("; ")}
+Best season: ${(src.bestSeason ?? []).join(", ")}
 Description: ${(src.description ?? "").slice(0, 2500)}
 
 RULES
@@ -26,6 +27,8 @@ RULES
 - Each slide has a photoQuery for Wikimedia Commons (include the place name; vary the subject slide to slide).
 - Caption: 2-3 short lines, no hashtags inside. 5 hashtags.
 - factsUsed: exact facts relied on, copied from PLACE DATA.
+
+${STYLE_RULES}
 
 Return ONLY JSON: {"title":"","slides":[{"headline":"","body":"","photoQuery":""}],"caption":"","hashtags":[],"factsUsed":[]}`;
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -40,5 +43,5 @@ Return ONLY JSON: {"title":"","slides":[{"headline":"","body":"","photoQuery":""
   if (a < 0 || b < 0) throw new Error("No JSON in response");
   const parsed = JSON.parse(text.slice(a, b + 1)) as CarouselScript;
   if (!Array.isArray(parsed.slides) || parsed.slides.length < 4) throw new Error("Carousel malformed");
-  return parsed;
+  return cleanScript(parsed);
 }

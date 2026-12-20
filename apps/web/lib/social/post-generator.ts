@@ -2,6 +2,7 @@
 // Generate platform-specific social posts from destination/trek/adventure/festival data
 
 import Anthropic from "@anthropic-ai/sdk";
+import { cleanText, cleanHashtags, STYLE_RULES } from "@/lib/social/sanitize";
 import { pickTemplate, getTemplateById, ContentTemplate } from "./templates";
 
 const SITE_URL = "https://hideoutnepal.com";
@@ -136,6 +137,8 @@ CONSTRAINTS:
 ${input.platform === "reddit" ? "- Suggest the most relevant subreddit (e.g. r/Nepal, r/solotravel, r/travel, r/IndiaTravel, r/backpacking)" : ""}
 ${input.platform === "facebook" ? "- Suggest one specific Facebook group type (e.g. 'Nepal Backpackers')" : ""}
 
+${STYLE_RULES}
+
 Also generate a "visualHook" — a punchy 10-18 word headline-style phrase distilled from the caption, suitable for overlaying on a branded image. This should be the SINGLE most striking idea from the post, not a summary. Plus a "visualSubtitle" (5-10 words, optional context like attribution, season, or elevation).
 
 Output ONLY valid JSON with these keys (no markdown fences, no commentary):
@@ -169,9 +172,9 @@ Output ONLY valid JSON with these keys (no markdown fences, no commentary):
   const winner = variants[bestIdx] ?? variants[0];
 
   return {
-    title: winner.title ?? input.entityName,
-    caption: winner.caption ?? "",
-    hashtags: Array.isArray(winner.hashtags) ? winner.hashtags : [],
+    title: cleanText(winner.title) || input.entityName,
+    caption: cleanText(winner.caption),
+    hashtags: cleanHashtags(winner.hashtags, input.platform),
     subreddit: parsed.subreddit,
     fbGroupSuggestion: parsed.fbGroupSuggestion,
     imageAspectRatio: spec.aspect,
@@ -250,6 +253,8 @@ Each slide needs:
 - "subtitle": 5-15 words, supporting context (optional)
 - "visualType": one of "quote" | "stat" | "fact" | "alert" — pick what visually fits the slide content
 
+${STYLE_RULES}
+
 Also write ONE caption (300-800 chars) for the whole carousel + 20 hashtags.
 
 Output ONLY valid JSON (no markdown, no commentary):
@@ -280,9 +285,9 @@ Output ONLY valid JSON (no markdown, no commentary):
   const parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1));
 
   return {
-    caption: parsed.caption ?? "",
-    hashtags: Array.isArray(parsed.hashtags) ? parsed.hashtags : [],
-    slides: Array.isArray(parsed.slides) ? parsed.slides.slice(0, 10) : [],
+    caption: cleanText(parsed.caption),
+    hashtags: cleanHashtags(parsed.hashtags),
+    slides: Array.isArray(parsed.slides) ? parsed.slides.slice(0, 10).map((s: any) => ({ ...s, headline: cleanText(s?.headline), body: cleanText(s?.body), title: cleanText(s?.title), text: cleanText(s?.text) })) : [],
     linkUrl,
     template: template.id,
     templateName: template.name,
