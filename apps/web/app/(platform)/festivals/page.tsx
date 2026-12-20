@@ -2,6 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { getAllFestivals, getUpcomingFestivals } from "@/lib/supabase/queries/festivals";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/server";
+import { parseGeo } from "@/lib/map/coords";
+import { ThemedMap, type ThemedPoint } from "@/components/map/ThemedMap";
+import { FESTIVAL_GROUPS } from "@/lib/map/themes";
+
+// Where each festival happens, taken from its first related destination.
+const getFestivalPlaces = unstable_cache(
+  async () => {
+    const supabase = await createPublicClient();
+    const { data: fests } = await supabase
+      .from("festivals")
+      .select("slug,name,primary_region,festival_type,season,related_destination_slugs")
+      .eq("is_published", true);
+    const slugs = Array.from(new Set((fests ?? []).map((f: any) => f.related_destination_slugs?.[0]).filter(Boolean)));
+    const { data: dests } = slugs.length
+      ? await supabase.from("destinations").select("slug,name,coordinates").in("slug", slugs)
+      : { data: [] as any[] };
+    const at = new Map((dests ?? []).map((d: any) => [d.slug, { name: d.name, c: parseGeo(d.coordinates) }]));
+    const out: { slug: string; name: string; type: string; season: string; place: string; lng: number; lat: number }[] = [];
+    let nationwide = 0;
+    for (const f of (fests ?? []) as any[]) {
+      if (/nationwide/i.test(f.primary_region ?? "")) { nationwide++; continue; }
+      const hit = at.get(f.related_destination_slugs?.[0]);
+      if (!hit?.c) continue;
+      out.push({ slug: f.slug, name: f.name, type: f.festival_type, season: f.season, place: hit.name, lng: hit.c.lng, lat: hit.c.lat });
+    }
+    return { out, nationwide };
+  },
+  ["festival-places"],
+  { revalidate: 3600, tags: ["festivals", "destinations"] }
+);
 
 export const revalidate = 3600;
 
@@ -19,10 +51,19 @@ const SEASONS = [
 ];
 
 export default async function FestivalsPage() {
-  const [festivals, upcoming] = await Promise.all([
+  const [festivals, upcoming, places] = await Promise.all([
     getAllFestivals(),
     getUpcomingFestivals(3),
+    getFestivalPlaces(),
   ]);
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const mapPoints: ThemedPoint[] = places.out
+    .filter((p) => FESTIVAL_GROUPS.some((g) => g.key === p.type))
+    .map((p) => ({
+      lng: p.lng,
+      lat: p.lat,
+      item: { id: p.slug, label: p.name, sub: `${p.place} · ${cap(p.season)}`, href: `/festivals/${p.slug}`, group: p.type, glyph: FESTIVAL_GROUPS.find((g) => g.key === p.type)!.glyph },
+    }));
 
   const bySeason: Record<string, typeof festivals> = { spring: [], monsoon: [], autumn: [], winter: [] };
   festivals.forEach((f) => { if (bySeason[f.season]) bySeason[f.season].push(f); });
@@ -45,6 +86,11 @@ export default async function FestivalsPage() {
             </p>
           </AnimatedSection>
         </div>
+      </section>
+
+      <section className="container max-w-[1100px] mx-auto px-5 pt-10">
+        <ThemedMap points={mapPoints} groups={FESTIVAL_GROUPS} noun="festival" />
+        <p className="mt-2 text-xs text-white/60">Pinned at the main place each festival is celebrated. Nationwide festivals such as Dashain and Tihar are not pinned.</p>
       </section>
 
       <div className="container max-w-[1100px] mx-auto px-5 py-14 space-y-16">

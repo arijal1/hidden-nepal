@@ -3,6 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { getDestinations } from "@/lib/supabase/queries/destinations";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
+import { unstable_cache } from "next/cache";
+import { ThemedMap, type ThemedPoint } from "@/components/map/ThemedMap";
+import { SPIRITUAL_GROUPS, spiritualGroup } from "@/lib/map/themes";
+
+const getSacred = unstable_cache(
+  async () => {
+    const [t, c] = await Promise.all([
+      getDestinations({ category: "temple" as any }, 1, 200),
+      getDestinations({ category: "cultural" as any }, 1, 200),
+    ]);
+    return [...t.data, ...c.data];
+  },
+  ["spiritual-map"],
+  { revalidate: 3600, tags: ["destinations"] }
+);
 
 export const metadata: Metadata = {
   alternates: { canonical: "/spiritual" },
@@ -42,6 +57,19 @@ const PILLARS = [
 export default async function SpiritualPage() {
   // Pull destinations tagged as religious/heritage or with relevant categories
   const { data: temples } = await getDestinations({ category: "temple" as any }, 1, 12);
+  const sacred = await getSacred();
+  const seen = new Set<string>();
+  const mapPoints: ThemedPoint[] = [];
+  for (const d of sacred as any[]) {
+    if (seen.has(d.id) || !d.coordinates || d.isPublished === false) continue;
+    seen.add(d.id);
+    const g = spiritualGroup(d.name);
+    mapPoints.push({
+      lng: d.coordinates.lng,
+      lat: d.coordinates.lat,
+      item: { id: d.id, label: d.name, sub: d.province ?? undefined, href: `/destinations/${d.slug}`, group: g, glyph: SPIRITUAL_GROUPS.find((x) => x.key === g)!.glyph },
+    });
+  }
 
   return (
     <div className="min-h-screen bg-base-950 pb-24">
@@ -71,6 +99,12 @@ export default async function SpiritualPage() {
             </div>
           </AnimatedSection>
         </div>
+      </section>
+
+      {/* Sacred sites map */}
+      <section className="container max-w-[1200px] mx-auto px-5 pt-8">
+        <ThemedMap points={mapPoints} groups={SPIRITUAL_GROUPS} noun="sacred site" />
+        <p className="mt-2 text-xs text-white/60">Sites are grouped by name, so some places that blend traditions may sit in one group.</p>
       </section>
 
       {/* Three pillars */}
