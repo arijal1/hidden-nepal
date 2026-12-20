@@ -4,6 +4,15 @@ import { Instagram, Facebook, Phone } from "lucide-react";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
 
+function TikTokIcon({ size = 17 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 3v11.5a4 4 0 1 1-4-4" />
+      <path d="M15 3c.4 2.6 2.1 4.4 5 4.6" />
+    </svg>
+  );
+}
+
 // ─── Data ─────────────────────────────────────────────
 
 const footerLinks = {
@@ -47,6 +56,7 @@ const footerLinks = {
 const socials = [
   { label: "Instagram", href: "https://www.instagram.com/hideoutnepal", Icon: Instagram },
   { label: "Facebook", href: "https://www.facebook.com/share/18wK52N9eC/", Icon: Facebook },
+  { label: "TikTok", href: "https://www.tiktok.com/@hideout.nepal", Icon: TikTokIcon },
 ];
 
 // ─── Footer ───────────────────────────────────────────

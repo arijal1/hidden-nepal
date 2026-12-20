@@ -15,7 +15,10 @@ export function organizationSchema() {
     name: BRAND_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/hideout-logo.png`,
-    sameAs: [],
+    sameAs: [
+      "https://www.instagram.com/hideoutnepal",
+      "https://www.tiktok.com/@hideout.nepal",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: CONTACT_PHONE_E164,
