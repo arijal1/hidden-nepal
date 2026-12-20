@@ -78,7 +78,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="block mb-5">
-              <a href="/" aria-label="Hideout Nepal — home"><img src="/hideout-logo.png" alt="Hideout Nepal" className="h-16 w-auto object-contain" /></a>
+              <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-16 w-auto object-contain" />
             </Link>
 
             <p className="text-white/75 text-sm leading-relaxed mb-6">
