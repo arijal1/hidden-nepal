@@ -343,9 +343,9 @@ export function Navbar() {
         <div className="container max-w-[1440px] mx-auto px-5 h-full flex items-center justify-between gap-6">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <a href="/" aria-label="Hideout Nepal — home" className="relative z-10 flex items-center gap-2 shrink-0 cursor-pointer">
             <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-14 w-auto object-contain" />
-          </Link>
+          </a>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center lg:ml-auto lg:mr-12">
