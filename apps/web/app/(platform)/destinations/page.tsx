@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getDestinations } from "@/lib/supabase/queries/destinations";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { DiscoveryMap } from "@/components/map/DiscoveryMap";
 import type { DestinationCategory, Province, SearchFilters } from "@/types";
 
 export const metadata: Metadata = {
@@ -93,6 +94,26 @@ export default async function DestinationsPage({
               {total} destinations across 7 provinces. Filter, sort, or browse by region.
             </p>
           </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Map of the places in the current results (tap a dot to open it) */}
+      <section id="map" className="px-5 pt-6">
+        <div className="container max-w-[1200px] mx-auto">
+          <DiscoveryMap
+            markers={destinations
+              .filter((d: any) => d.coordinates && d.coordinates.lng != null && d.coordinates.lat != null)
+              .map((d: any) => ({
+                id: d.id,
+                coordinates: d.coordinates,
+                type: d.category as any,
+                label: d.name,
+                slug: d.slug,
+                coverImageUrl: d.coverImageUrl,
+              }))}
+            height={520}
+            showFilters={false}
+          />
         </div>
       </section>
 

@@ -47,6 +47,7 @@ export function DiscoveryMap({
   const openPopupRef = useRef<((c: [number, number], p: any) => void) | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(!process.env.NEXT_PUBLIC_MAPBOX_TOKEN);
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedMarker, setSelectedMarker] = useState<MapMarkerData | null>(null);
 
@@ -66,28 +67,41 @@ export function DiscoveryMap({
       mapboxgl = module.default ?? module;
       mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
 
-      const map = new mapboxgl.Map({
-        container: mapContainerRef.current!,
-        style: "mapbox://styles/mapbox/dark-v11",
-        center: [84.124, 28.394], // Nepal center
-        zoom: 6.8,
-        pitch: 45,
-        bearing: 0,
-        antialias: true,
-      });
+      // Phones: flat map, no 3D terrain (saves memory/battery), and two-finger
+      // gestures so the page can still scroll past the map.
+      const small = window.matchMedia("(max-width: 1023px)").matches;
+      let map: any;
+      try {
+        map = new mapboxgl.Map({
+          container: mapContainerRef.current!,
+          style: "mapbox://styles/mapbox/dark-v11",
+          center: [84.124, 28.394], // Nepal center
+          zoom: small ? 5.6 : 6.8,
+          pitch: small ? 0 : 45,
+          bearing: 0,
+          antialias: !small,
+          cooperativeGestures: small,
+        });
+      } catch {
+        setFailed(true);
+        return;
+      }
 
       mapRef.current = map;
+      map.on("error", () => { if (!map.loaded()) setFailed(true); });
 
       map.on("load", () => {
 
         // ── 3D Terrain ──────────────────────────────
-        map.addSource("mapbox-dem", {
-          type: "raster-dem",
-          url: "mapbox://mapbox.mapbox-terrain-dem-v1",
-          tileSize: 512,
-          maxzoom: 14,
-        });
-        map.setTerrain({ source: "mapbox-dem", exaggeration: 1.8 });
+        if (!small) {
+          map.addSource("mapbox-dem", {
+            type: "raster-dem",
+            url: "mapbox://mapbox.mapbox-terrain-dem-v1",
+            tileSize: 512,
+            maxzoom: 14,
+          });
+          map.setTerrain({ source: "mapbox-dem", exaggeration: 1.8 });
+        }
 
         // ── Sky layer ────────────────────────────────
         map.addLayer({
@@ -306,7 +320,12 @@ export function DiscoveryMap({
 
       {/* Map */}
       <div className="order-1 lg:order-2 relative h-[460px] lg:h-[var(--map-h)]">
-        {!loaded && (
+        {failed && !loaded && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-base-950 px-6 text-center">
+            <p className="text-white/80 text-sm">The map could not load on this device. Pick a place from the list below instead.</p>
+          </div>
+        )}
+        {!loaded && !failed && (
           <div className="absolute inset-0 skeleton flex items-center justify-center z-10">
             <div className="text-center">
               <div className="w-8 h-8 border-2 border-white/20 border-t-brand-400 rounded-full animate-spin mx-auto mb-3" />
