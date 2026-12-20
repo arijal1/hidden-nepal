@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion", "date-fns", "@radix-ui/react-dialog", "@radix-ui/react-select", "@radix-ui/react-tabs"],
   },
   images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
