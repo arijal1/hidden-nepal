@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getDestinations } from "@/lib/supabase/queries/destinations";
+import { unstable_cache } from "next/cache";
+import { getDestinations as getDestinationsRaw } from "@/lib/supabase/queries/destinations";
+
+// Public data: cache per filter combination for an hour instead of hitting Supabase on every request.
+const getDestinations = unstable_cache(getDestinationsRaw, ["destinations-list"], { revalidate: 3600, tags: ["destinations"] });
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { DiscoveryMap } from "@/components/map/DiscoveryMap";
+import { LazyDiscoveryMap } from "@/components/map/LazyDiscoveryMap";
 import type { DestinationCategory, Province, SearchFilters } from "@/types";
 
 export const metadata: Metadata = {
@@ -100,7 +104,7 @@ export default async function DestinationsPage({
       {/* Map of the places in the current results (tap a dot to open it) */}
       <section id="map" className="px-5 pt-6">
         <div className="container max-w-[1200px] mx-auto">
-          <DiscoveryMap
+          <LazyDiscoveryMap
             markers={destinations
               .filter((d: any) => d.coordinates && d.coordinates.lng != null && d.coordinates.lat != null)
               .map((d: any) => ({
