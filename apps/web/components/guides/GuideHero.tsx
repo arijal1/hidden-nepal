@@ -22,7 +22,7 @@ const categoryLabels: Record<string, string> = {
 export function GuideHero({ title, subtitle, heroImageUrl, readMinutes, category, itemCount }: Props) {
   return (
     <section className="relative w-full">
-      <div className="relative h-[55vh] min-h-[420px] max-h-[640px] w-full overflow-hidden">
+      <div className="keep-dark relative h-[55vh] min-h-[420px] max-h-[640px] w-full overflow-hidden">
         {heroImageUrl ? (
           <Image src={heroImageUrl} alt={title} fill priority className="object-cover" sizes="100vw" />
         ) : (

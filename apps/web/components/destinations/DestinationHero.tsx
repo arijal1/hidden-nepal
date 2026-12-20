@@ -18,7 +18,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <div ref={containerRef} className="relative h-[70vh] sm:h-[85vh] min-h-[520px] overflow-hidden">
+    <div ref={containerRef} className="keep-dark relative h-[70vh] sm:h-[85vh] min-h-[520px] overflow-hidden">
       {/* Parallax image */}
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
         <Image

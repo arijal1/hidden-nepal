@@ -9,7 +9,7 @@ export default function PlatformLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 pt-[var(--nav-height)]">
+      <main className="flex-1 pt-[var(--nav-height)] paper-auto">
         {children}
       </main>
       <Footer />

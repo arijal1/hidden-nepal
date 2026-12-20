@@ -57,7 +57,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
 
       <main className="min-h-screen bg-base-950">
         {/* Hero */}
-        <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
+        <div className="keep-dark relative h-[70vh] min-h-[500px] overflow-hidden">
           <Image src={trek.coverImageUrl} alt={trek.name} fill priority sizes="100vw" className="object-cover scale-105" />
           <div className="absolute inset-0 bg-hero-gradient" />
           <div className="absolute bottom-0 left-0 right-0 p-8 container max-w-[1200px] mx-auto">

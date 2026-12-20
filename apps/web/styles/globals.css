@@ -386,3 +386,30 @@ h5, h6 {
 .m-carousel::-webkit-scrollbar { display:none; }
 .m-carousel > * { flex:0 0 80%; max-width:340px; scroll-snap-align:start; }
 @media (min-width:640px) { .m-carousel { display:grid; overflow:visible; margin-inline:0; padding-inline:0; scroll-snap-type:none; } .m-carousel > * { max-width:none; } }
+
+/* ===== Paper auto-theme for platform pages: remaps dark utilities to the white magazine look.
+   Photo overlays (an <img> sibling of a gradient layer) and .keep-dark stay dark. ===== */
+.paper-auto { background:#fff; color:#14161A; }
+.paper-auto .text-white { color:#14161A; }
+.paper-auto [class*="text-white/"] { color:rgba(20,22,26,.78); }
+.paper-auto .text-brand-300, .paper-auto .text-brand-400 { color:#b8152a; }
+.paper-auto .text-gold-400, .paper-auto .text-gold-300 { color:#8a5d00; }
+.paper-auto [class*="bg-base-9"] { background-color:rgba(255,255,255,.97); }
+.paper-auto [class*="bg-base-8"], .paper-auto [class*="bg-base-7"] { background-color:#F5F2EC; }
+.paper-auto [class*="bg-white/"] { background-color:rgba(20,22,26,.045); }
+.paper-auto [class*="bg-black/"] { background-color:rgba(20,22,26,.06); }
+.paper-auto [class*="border-white/"], .paper-auto .border-white { border-color:rgba(20,22,26,.16); }
+.paper-auto .divide-white\/\[0\.06\] > * + * { border-color:rgba(20,22,26,.12); }
+.paper-auto .glass-card { background:#fff; border:1px solid rgba(20,22,26,.14); box-shadow:none; backdrop-filter:none; }
+.paper-auto input, .paper-auto select, .paper-auto textarea { color:#14161A; }
+.paper-auto input::placeholder, .paper-auto textarea::placeholder { color:rgba(20,22,26,.5); }
+.paper-auto .from-base-950 { --tw-gradient-from:#fff var(--tw-gradient-from-position); }
+/* dark zones: photo heroes/cards and explicit .keep-dark */
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) { color:#fff; }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) .text-white { color:#fff; }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) [class*="text-white/"] { color:rgba(255,255,255,.86); }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) .text-brand-400 { color:#ff7b7b; }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) .text-gold-400 { color:#f2b33d; }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) .glass-card { background:rgba(15,18,23,.55); border-color:rgba(255,255,255,.25); backdrop-filter:blur(6px); }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) [class*="border-white/"] { border-color:rgba(255,255,255,.3); }
+.paper-auto :is(.keep-dark, :has(> img):has(> [class*="gradient"])) [class*="bg-white/"] { background-color:rgba(255,255,255,.12); }

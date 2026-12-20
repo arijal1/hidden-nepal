@@ -62,7 +62,7 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
   return (
     <div className="min-h-screen bg-base-950">
       {/* Hero */}
-      <section className="relative h-[60vh] min-h-[450px]">
+      <section className="keep-dark relative h-[60vh] min-h-[450px]">
         {adv.coverImageUrl && (
           <Image src={adv.coverImageUrl} alt={adv.name} fill sizes="100vw" priority className="object-cover" />
         )}
