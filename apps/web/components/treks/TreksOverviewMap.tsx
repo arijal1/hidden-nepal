@@ -54,6 +54,7 @@ export function TreksOverviewMap({
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [useFallback, setUseFallback] = useState(!process.env.NEXT_PUBLIC_MAPBOX_TOKEN);
+  const [mapNote, setMapNote] = useState<string | null>(null);
 
   const sel = useMemo(() => routes.find((r) => r.slug === selected) ?? null, [routes, selected]);
 
@@ -174,17 +175,18 @@ export function TreksOverviewMap({
         // single missed tile. A timeout covers the case where "load" never fires.
         map.on("error", (e: any) => {
           const status = e?.error?.status;
+          if (!readyRef.current) setMapNote(String(e?.error?.message ?? "map error").slice(0, 120));
           if (!readyRef.current && (status === 401 || status === 403 || status === 404)) setUseFallback(true);
         });
         loadTimer = window.setTimeout(() => {
           if (!readyRef.current) setUseFallback(true);
-        }, 15000);
+        }, 8000);
         if (typeof ResizeObserver !== "undefined" && mapEl.current) {
           ro = new ResizeObserver(() => map.resize());
           ro.observe(mapEl.current);
         }
       })
-      .catch(() => setUseFallback(true));
+      .catch((err) => { setMapNote(String(err?.message ?? "map failed to load").slice(0, 120)); setUseFallback(true); });
 
     return () => {
       cancelled = true;
@@ -213,10 +215,16 @@ export function TreksOverviewMap({
   return (
     <div className="relative rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100 shadow-sm">
       <div className="relative h-[360px] sm:h-[480px] w-full">
-        {useFallback ? (
+        {(useFallback || !ready) && (
           <FallbackMap routes={routes} selected={selected} onSelect={setSelected} />
-        ) : (
-          <div ref={mapEl} className="absolute inset-0" />
+        )}
+        {!useFallback && (
+          <div ref={mapEl} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0 pointer-events-none"}`} />
+        )}
+        {useFallback && mapNote && (
+          <p className="absolute right-3 top-3 z-10 max-w-[60%] rounded bg-white/90 px-2 py-1 text-[10px] text-neutral-600 shadow">
+            Live map unavailable: {mapNote}
+          </p>
         )}
 
         {/* Legend */}
