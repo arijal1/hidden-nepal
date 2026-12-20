@@ -380,3 +380,9 @@ h5, h6 {
 .paper { background:#fff; color:#14161A; }
 .paper-alt { background:#F5F2EC; color:#14161A; }
 .paper .btn-primary, .paper .btn-primary:hover { color:#fff; }
+
+/* Mobile: horizontal swipe carousels instead of long vertical stacks */
+.m-carousel { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; margin-inline:-20px; padding-inline:20px; padding-bottom:6px; scrollbar-width:none; }
+.m-carousel::-webkit-scrollbar { display:none; }
+.m-carousel > * { flex:0 0 80%; max-width:340px; scroll-snap-align:start; }
+@media (min-width:640px) { .m-carousel { display:grid; overflow:visible; margin-inline:0; padding-inline:0; scroll-snap-type:none; } .m-carousel > * { max-width:none; } }

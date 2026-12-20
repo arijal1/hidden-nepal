@@ -53,7 +53,7 @@ export function AdventuresSection({ adventures }: { adventures: Adventure[] }) {
           </Link>
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <StaggerContainer className="m-carousel sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {adventures.map((adv) => {
             const accent = TYPE_COLORS[adv.type] ?? "#c8283c";
             return (

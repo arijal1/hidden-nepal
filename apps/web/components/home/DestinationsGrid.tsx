@@ -30,7 +30,7 @@ export function DestinationsGrid({ destinations, totalCount }: { destinations: D
           </Link>
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <StaggerContainer className="m-carousel sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {destinations.slice(0, 6).map((dest, i) => (
             <StaggerItem key={dest.id}>
               <DestCard dest={dest} large={false} />
