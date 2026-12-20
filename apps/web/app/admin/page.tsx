@@ -1,130 +1,128 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
+import { AlertTriangle, ArrowRight, CheckCircle2, Stethoscope, Film, Images, Search, Mail, MousePointerClick, Users } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-async function getOverview() {
-  const supabase = createAdminClient();
-  const [destResp, trekResp, advResp, opsResp, inqResp, newInqResp, recentInq] = await Promise.all([
-    supabase.from("destinations").select("*", { count: "exact", head: true }).eq("is_published", true),
-    supabase.from("treks").select("*", { count: "exact", head: true }).eq("is_published", true),
-    supabase.from("adventures").select("*", { count: "exact", head: true }).eq("is_published", true),
-    supabase.from("operators").select("*", { count: "exact", head: true }),
-    supabase.from("inquiries").select("*", { count: "exact", head: true }),
-    supabase.from("inquiries").select("*", { count: "exact", head: true }).eq("status", "new"),
-    supabase.from("inquiries").select("*, adventure:adventures(name, slug)").order("created_at", { ascending: false }).limit(5),
+async function load() {
+  const db = createAdminClient();
+  const since7 = new Date(Date.now() - 7 * 864e5).toISOString();
+  const head = { count: "exact" as const, head: true };
+  const [pub7, failed, queued, drafts, dest, treks, adv, newInq, subs, clicks7, tok, nextPosts, failedRows, dq] = await Promise.all([
+    db.from("social_posts").select("id", head).eq("status", "published").gte("published_at", since7),
+    db.from("social_posts").select("id", head).eq("status", "failed"),
+    db.from("social_posts").select("id", head).eq("status", "approved"),
+    db.from("social_posts").select("id", head).eq("status", "draft"),
+    db.from("destinations").select("id", head).eq("is_published", true),
+    db.from("treks").select("id", head).eq("is_published", true),
+    db.from("adventures").select("id", head).eq("is_published", true),
+    db.from("inquiries").select("id", head).eq("status", "new"),
+    db.from("subscribers").select("id", head),
+    db.from("affiliate_clicks").select("id", head).gte("created_at", since7),
+    db.from("social_tokens").select("provider,refresh_expires_at,expires_at"),
+    db.from("social_posts").select("platform,title,scheduled_for").eq("status", "approved").order("scheduled_for", { ascending: true }).limit(5),
+    db.from("social_posts").select("id,platform,title,engagement_data").eq("status", "failed").order("created_at", { ascending: false }).limit(4),
+    db.from("destinations").select("id", head).eq("is_published", true).or("cover_image_url.is.null,description.is.null"),
   ]);
-
   return {
-    destinations: destResp.count ?? 0,
-    treks: trekResp.count ?? 0,
-    adventures: advResp.count ?? 0,
-    operators: opsResp.count ?? 0,
-    inquiriesTotal: inqResp.count ?? 0,
-    inquiriesNew: newInqResp.count ?? 0,
-    recentInquiries: recentInq.data ?? [],
+    pub7: pub7.count ?? 0, failed: failed.count ?? 0, queued: queued.count ?? 0, drafts: drafts.count ?? 0,
+    dest: dest.count ?? 0, treks: treks.count ?? 0, adv: adv.count ?? 0, newInq: newInq.count ?? 0, subs: subs.count ?? 0, clicks7: clicks7.count ?? 0,
+    tokens: tok.data ?? [], next: nextPosts.data ?? [], failedRows: failedRows.data ?? [], dq: dq.count ?? 0,
   };
 }
 
-const QUICK_ACTIONS = [
-  { label: "Content", items: [
-    { name: "Destinations", href: "/admin/destinations", desc: "Browse, edit, delete" },
-    { name: "Treks", href: "/admin/treks", desc: "Manage trek listings" },
-    { name: "Adventures", href: "/admin/adventures", desc: "Manage adventure entries, pricing, operators" },
-    { name: "Festivals", href: "/admin/festivals", desc: "Edit festival pages, dates, cultural content" },
-    { name: "Hidden Gems", href: "/admin/gems", desc: "Community submissions" },
-  ]},
-  { label: "Discovery", items: [
-    { name: "Discovery Dashboard", href: "/admin/discovery", desc: "Search OSM + Wikipedia + Wikidata + Mapbox" },
-    { name: "Trek Import", href: "/admin/trek-import", desc: "Import curated treks" },
-  ]},
-  { label: "Marketing", items: [
-    { name: "Social Posts", href: "/admin/social", desc: "Generate + approve social media posts" },
-  ]},
-  { label: "Quality & Routes", items: [
-    { name: "Data Quality", href: "/admin/data-quality", desc: "Find & AI-fill gaps" },
-    { name: "Trek Routes", href: "/admin/trek-routes", desc: "Edit waypoints" },
-    { name: "Transport", href: "/admin/transport-generator", desc: "Generate routes" },
-  ]},
-  { label: "Revenue", items: [
-    { name: "Inquiries", href: "/admin/inquiries", desc: "Leads from forms" },
-    { name: "Operators", href: "/admin/operators", desc: "Partner directory" },
-  ]},
-  { label: "Moderation", items: [
-    { name: "Reviews", href: "/admin/reviews", desc: "Approve/reject" },
-    { name: "Safety Alerts", href: "/admin/alerts", desc: "Live travel warnings" },
-  ]},
-];
-
-export default async function AdminLandingPage() {
-  const o = await getOverview();
+export default async function AdminHome() {
+  const o = await load();
+  const attention: { text: string; href: string; tone: "bad" | "warn" }[] = [];
+  if (o.failed > 0) attention.push({ text: `${o.failed} social post${o.failed > 1 ? "s" : ""} failed to publish`, href: "/admin/social/doctor", tone: "bad" });
+  if (o.newInq > 0) attention.push({ text: `${o.newInq} new inquir${o.newInq > 1 ? "ies" : "y"} waiting for a reply`, href: "/admin/inquiries?status=new", tone: "warn" });
+  if (o.dq > 0) attention.push({ text: `${o.dq} destination${o.dq > 1 ? "s" : ""} missing a photo or description`, href: "/admin/data-quality", tone: "warn" });
+  for (const t of o.tokens as any[]) {
+    const exp = t.refresh_expires_at ?? t.expires_at;
+    if (exp) { const days = Math.round((new Date(exp).getTime() - Date.now()) / 864e5); if (days < 14) attention.push({ text: `${t.provider} login expires in ${Math.max(days, 0)} day${days === 1 ? "" : "s"}`, href: "/admin/social/connections", tone: days < 3 ? "bad" : "warn" }); }
+  }
+  if (o.queued === 0 && o.drafts === 0) attention.push({ text: "Nothing is queued. Generate a reel or carousel to keep the schedule full.", href: "/admin/social/reels", tone: "warn" });
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-display-md text-white mb-2">Admin</h1>
-        <p className="text-white/70 text-sm">Hideout Nepal control center</p>
-      </div>
+    <div className="max-w-6xl">
+      <h1 className="font-display text-2xl sm:text-3xl text-white">Command centre</h1>
+      <p className="text-white/70 text-sm mt-1 mb-6">What needs you today, then your tools.</p>
 
-      {/* Stats overview */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
-        <StatTile label="Destinations" value={o.destinations} href="/admin/destinations" />
-        <StatTile label="Treks" value={o.treks} href="/admin/trek-routes" />
-        <StatTile label="Adventures" value={o.adventures} href="/admin/adventures" />
-        <StatTile label="Operators" value={o.operators} href="/admin/operators" />
-        <StatTile label="Inquiries" value={o.inquiriesTotal} href="/admin/inquiries" />
-        <StatTile label="New leads" value={o.inquiriesNew} href="/admin/inquiries?status=new" highlight={o.inquiriesNew > 0} />
-      </div>
+      <section className="mb-8">
+        <h2 className="text-white/70 text-xs font-semibold uppercase tracking-[0.16em] mb-3">Needs attention</h2>
+        {attention.length === 0 ? (
+          <div className="flex items-center gap-2 p-4 border border-white/15 bg-base-900 text-white"><CheckCircle2 className="w-5 h-5 text-green-400" /> All clear.</div>
+        ) : (
+          <div className="space-y-2">
+            {attention.map((a, i) => (
+              <Link key={i} href={a.href} className={`flex items-center gap-3 p-3.5 border bg-base-900 hover:bg-white/[0.04] ${a.tone === "bad" ? "border-red-400/40" : "border-gold-400/40"}`}>
+                <AlertTriangle className={`w-4 h-4 shrink-0 ${a.tone === "bad" ? "text-red-300" : "text-gold-400"}`} />
+                <span className="text-white text-sm flex-1">{a.text}</span>
+                <ArrowRight className="w-4 h-4 text-white/60" />
+              </Link>
+            ))}
+          </div>
+        )}
+        {o.failedRows.length > 0 && (
+          <div className="mt-3 border border-white/10 divide-y divide-white/10">
+            {o.failedRows.map((p: any) => (
+              <div key={p.id} className="px-3 py-2 text-sm"><span className="text-white">{p.title ?? "Post"}</span> <span className="text-white/60">({p.platform})</span><p className="text-red-300/90 text-xs mt-0.5 truncate">{p.engagement_data?.error ?? "No error recorded"}</p></div>
+            ))}
+          </div>
+        )}
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent inquiries */}
-        <div className="lg:col-span-1 bg-base-900 border border-white/[0.08] rounded-xl p-5">
-          <h2 className="text-white/80 text-sm font-mono uppercase tracking-widest mb-4">Recent Inquiries</h2>
-          {o.recentInquiries.length === 0 ? (
-            <p className="text-white/70 text-sm">No inquiries yet.</p>
-          ) : (
-            <div className="space-y-3">
-              {o.recentInquiries.map((i: any) => (
-                <Link key={i.id} href="/admin/inquiries" className="block p-3 rounded-lg hover:bg-white/[0.03] border border-white/[0.06]">
-                  <div className="flex items-start justify-between gap-2 mb-1">
-                    <p className="text-white text-sm font-medium truncate">{i.name}</p>
-                    <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${i.status === "new" ? "bg-blue-400/15 text-blue-400" : "bg-white/5 text-white/70"}`}>{i.status}</span>
-                  </div>
-                  <p className="text-white/70 text-xs truncate">{i.adventure?.name ?? i.inquiry_type}</p>
-                  <p className="text-white/65 text-[10px] font-mono mt-1">{new Date(i.created_at).toLocaleString("en-US")}</p>
-                </Link>
-              ))}
-            </div>
-          )}
-          <Link href="/admin/inquiries" className="text-brand-400 text-xs mt-4 inline-block hover:underline">View all →</Link>
-        </div>
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <Kpi label="Published, 7 days" value={o.pub7} />
+        <Kpi label="Queued" value={o.queued} href="/admin/social" />
+        <Kpi label="Drafts" value={o.drafts} href="/admin/social" />
+        <Kpi label="Failed" value={o.failed} href="/admin/social/doctor" bad={o.failed > 0} />
+        <Kpi label="Destinations" value={o.dest} href="/admin/destinations" />
+        <Kpi label="Treks" value={o.treks} href="/admin/treks" />
+        <Kpi label="Affiliate clicks, 7d" value={o.clicks7} href="/admin/affiliates" icon={<MousePointerClick className="w-3.5 h-3.5" />} />
+        <Kpi label="Subscribers" value={o.subs} icon={<Users className="w-3.5 h-3.5" />} />
+      </section>
 
-        {/* Quick actions */}
-        <div className="lg:col-span-2 space-y-5">
-          {QUICK_ACTIONS.map((section) => (
-            <div key={section.label}>
-              <h3 className="text-white/70 text-xs font-mono uppercase tracking-widest mb-3">{section.label}</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {section.items.map((item) => (
-                  <Link key={item.name} href={item.href} className="block p-3 rounded-lg bg-base-900 border border-white/[0.06] hover:border-white/20 hover:bg-white/[0.02] transition-all">
-                    <p className="text-white text-sm font-medium">{item.name}</p>
-                    <p className="text-white/70 text-xs mt-0.5">{item.desc}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="grid lg:grid-cols-3 gap-6">
+        <section className="lg:col-span-2">
+          <h2 className="text-white/70 text-xs font-semibold uppercase tracking-[0.16em] mb-3">Power tools</h2>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <Tool href="/admin/social/doctor" icon={<Stethoscope className="w-5 h-5" />} title="Post doctor" desc="Find broken or failed posts, clean stray symbols, requeue in one click." />
+            <Tool href="/admin/social/reels" icon={<Film className="w-5 h-5" />} title="Reel studio" desc="Fact-checked, text-led reels from your own data." />
+            <Tool href="/admin/social/carousel" icon={<Images className="w-5 h-5" />} title="Carousel studio" desc="Multi-slide posts with Commons photos and credits." />
+            <Tool href="/admin/discovery" icon={<Search className="w-5 h-5" />} title="Discovery" desc="Find new places from OSM, Wikipedia and Wikidata." />
+            <Tool href="/admin/data-quality" icon={<CheckCircle2 className="w-5 h-5" />} title="Data quality" desc="Find and AI-fill gaps in published pages." />
+            <Tool href="/admin/inquiries" icon={<Mail className="w-5 h-5" />} title="Inquiries" desc="Leads from the site forms." />
+          </div>
+        </section>
+        <section>
+          <h2 className="text-white/70 text-xs font-semibold uppercase tracking-[0.16em] mb-3">Next to publish</h2>
+          <div className="border border-white/15 bg-base-900 divide-y divide-white/10">
+            {o.next.length === 0 && <p className="p-4 text-white/70 text-sm">Queue is empty.</p>}
+            {o.next.map((p: any, i: number) => (
+              <div key={i} className="p-3"><p className="text-white text-sm truncate">{p.title ?? "Post"}</p><p className="text-white/65 text-xs mt-0.5">{p.platform} · {p.scheduled_for ? new Date(p.scheduled_for).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "unscheduled"}</p></div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
 }
 
-function StatTile({ label, value, href, highlight }: { label: string; value: number; href: string; highlight?: boolean }) {
+function Kpi({ label, value, href, bad, icon }: { label: string; value: number; href?: string; bad?: boolean; icon?: React.ReactNode }) {
+  const inner = (
+    <div className={`p-4 border bg-base-900 ${bad ? "border-red-400/50" : "border-white/15"} ${href ? "hover:border-white/40" : ""}`}>
+      <p className="text-white/65 text-[11px] uppercase tracking-wider flex items-center gap-1.5">{icon}{label}</p>
+      <p className={`font-display text-3xl mt-1 ${bad ? "text-red-300" : "text-white"}`}>{value}</p>
+    </div>
+  );
+  return href ? <Link href={href}>{inner}</Link> : inner;
+}
+function Tool({ href, icon, title, desc }: { href: string; icon: React.ReactNode; title: string; desc: string }) {
   return (
-    <Link href={href} className={`block bg-base-900 border rounded-xl p-4 hover:border-white/20 transition-all ${highlight ? "border-brand-500/40 bg-brand-500/[0.04]" : "border-white/[0.08]"}`}>
-      <p className="text-white/65 text-[10px] font-mono uppercase tracking-widest">{label}</p>
-      <p className={`font-display text-3xl mt-1 ${highlight ? "text-brand-400" : "text-white"}`}>{value}</p>
+    <Link href={href} className="flex gap-3 p-4 border border-white/15 bg-base-900 hover:border-white/40 hover:bg-white/[0.03]">
+      <span className="text-brand-400 mt-0.5">{icon}</span>
+      <span><span className="block text-white text-sm font-semibold">{title}</span><span className="block text-white/70 text-xs mt-0.5">{desc}</span></span>
     </Link>
   );
 }
