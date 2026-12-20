@@ -7,6 +7,8 @@ import { getAdventures as getAdventuresRaw } from "@/lib/supabase/queries/advent
 
 const getAdventures = unstable_cache(getAdventuresRaw, ["adventures-list"], { revalidate: 1800, tags: ["adventures"] });
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/shared/AnimatedSection";
+import { ThemedMap, type ThemedPoint } from "@/components/map/ThemedMap";
+import { ADVENTURE_GROUPS } from "@/lib/map/themes";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/adventures" },
@@ -37,7 +39,16 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
   const params = await searchParams;
   const adventures = await getAdventures({ type: params.type });
 
-  const allTypes = Array.from(new Set((await getAdventures()).map(a => a.type)));
+  const everyAdventure = await getAdventures();
+  const allTypes = Array.from(new Set(everyAdventure.map(a => a.type)));
+  const glyphOf = (t: string) => ADVENTURE_GROUPS.find((g) => g.key === t)?.glyph ?? "📍";
+  const mapPoints: ThemedPoint[] = everyAdventure
+    .filter((a) => a.coordinates && Number.isFinite(a.coordinates.lng) && Number.isFinite(a.coordinates.lat))
+    .map((a) => ({
+      lng: a.coordinates!.lng,
+      lat: a.coordinates!.lat,
+      item: { id: a.id, label: a.name, sub: a.locationName ?? TYPE_LABELS[a.type], href: `/adventures/${a.slug}`, group: a.type, glyph: glyphOf(a.type) },
+    }));
 
   return (
     <div className="min-h-screen bg-base-950 pb-24">
@@ -57,6 +68,10 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
           </AnimatedSection>
         </div>
       </section>
+
+      <div className="container max-w-[1200px] mx-auto px-5 pt-8">
+        <ThemedMap points={mapPoints} groups={ADVENTURE_GROUPS} noun="adventure" />
+      </div>
 
       <div className="container max-w-[1200px] mx-auto px-5 py-8">
         <div className="flex flex-wrap gap-2 mb-10">
