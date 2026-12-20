@@ -100,7 +100,7 @@ export default async function DestinationPage({
               {destination.elevationM && (
                 <StatItem icon="↑" label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m`} />
               )}
-              <StatItem icon="⭐" label="Rating" value={`${destination.avgRating} (${destination.reviewCount} reviews)`} />
+              {Number(destination.reviewCount) > 0 && <StatItem icon="⭐" label="Rating" value={`${Number(destination.avgRating).toFixed(1)} (${destination.reviewCount} reviews)`} />}
               <StatItem icon="📍" label="Province" value={destination.province} />
               <PinItButton
                 media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(destination.name)}&subtitle=${encodeURIComponent(destination.province + ", Nepal")}&image=${encodeURIComponent(destination.coverImageUrl ?? "")}`}
@@ -243,7 +243,7 @@ export default async function DestinationPage({
                     {destination.elevationM && (
                       <FactRow label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m / ${Math.round(destination.elevationM * 3.281).toLocaleString("en-US")}ft`} />
                     )}
-                    <FactRow label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />
+                    {(((destination as any).best_season ?? destination.bestSeason)?.length ?? 0) > 0 && <FactRow label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />}
                     {destination.isHiddenGem && (
                       <FactRow label="Type" value="✦ Hidden Gem" valueClass="text-gold-400" />
                     )}

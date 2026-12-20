@@ -61,7 +61,7 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
             <div>
               <p className="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em] mb-2">Newsletter</p>
-              <h3 className="text-white font-display font-bold text-2xl md:text-3xl mb-2 leading-tight">The Nepal we wanted to read about — in your inbox.</h3>
+              <h3 className="text-white font-display font-bold text-2xl md:text-3xl mb-2 leading-tight">The Nepal we wanted to read about, in your inbox.</h3>
               <p className="text-white/85 text-sm leading-relaxed">One thoughtful email a week. Destinations, festivals, practical updates. No spam.</p>
             </div>
             <div className="md:min-w-[320px]">
@@ -73,10 +73,10 @@ export function Footer() {
 
       {/* Main footer */}
       <div className="container max-w-[1200px] mx-auto px-5 pt-8 pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-9 lg:gap-10">
 
           {/* Brand column */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="block mb-5">
               <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-16 w-auto object-contain" />
             </Link>

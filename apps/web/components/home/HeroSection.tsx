@@ -55,7 +55,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
       />
 
       {/* Content */}
-      <div className="relative h-full container flex flex-col justify-end pb-24 lg:pb-28">
+      <div className="relative h-full container flex flex-col justify-end pb-36 sm:pb-24 lg:pb-28">
         {/* Prayer flags */}
         <svg
           className="absolute right-6 top-28 hidden md:block w-[260px] opacity-90"
@@ -105,7 +105,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
             id="hero-q"
             name="q"
             type="search"
-            placeholder="Search a lake, trek or festival"
+            placeholder="Search Nepal"
             className="min-h-[56px] flex-1 min-w-0 bg-white px-5 text-base-950 placeholder:text-base-500 outline-none rounded-l-sm"
           />
           <button type="submit" className="min-h-[56px] bg-brand-500 hover:bg-brand-600 text-white px-7 font-semibold rounded-r-sm transition-colors">
@@ -119,7 +119,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
         >
           <Link href="/explore" className="font-semibold underline underline-offset-4 decoration-2 hover:text-brand-400">Open the map →</Link>
           <Link href="/plan" className="font-semibold underline underline-offset-4 decoration-2 hover:text-brand-400">Plan a trip →</Link>
-          <span className="text-sm text-white/65">
+          <span className="hidden sm:inline text-sm text-white/65">
             {destinationCount ?? 48} destinations · {trekCount ?? 20} treks · 7 provinces
           </span>
         </div>

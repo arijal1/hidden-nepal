@@ -21,7 +21,7 @@ export function GemsSection({ gems }: { gems: any[] }) {
           </p>
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+        <StaggerContainer className="m-carousel sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
           {displayGems.slice(0, 6).map((gem, i) => (
             <StaggerItem key={gem.id ?? i}>
               <Link href={gem.slug ? `/destinations/${gem.slug}` : "/hidden-gems"} className="block paper-card p-5 border-[#9a6a00]/40 hover:border-[#9a6a00]/40 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
