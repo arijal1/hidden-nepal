@@ -259,6 +259,24 @@ export function ThemedMap({
           })}
         </div>
       )}
+
+      <ul className="max-h-64 divide-y divide-neutral-100 overflow-y-auto border-t border-neutral-200 bg-white" aria-label="Places on the map">
+        {places.map((pl) => (
+          <li key={pl.key}>
+            <button
+              type="button"
+              onClick={() => { setSelectedKey(pl.key); wrapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm ${pl.key === selectedKey ? "bg-neutral-100" : "hover:bg-neutral-50"}`}
+              style={{ color: "#1f2937" }}
+            >
+              <span aria-hidden className="text-lg">{pl.items[0].glyph}</span>
+              <span className="min-w-0 flex-1 truncate">{pl.items.map((it) => it.label).join(", ")}</span>
+              <span aria-hidden style={{ color: "#9ca3af" }}>›</span>
+            </button>
+          </li>
+        ))}
+        {places.length === 0 && <li className="px-4 py-3 text-sm" style={{ color: "#6b7280" }}>Nothing in this group yet.</li>}
+      </ul>
     </div>
   );
 }
