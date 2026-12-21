@@ -120,7 +120,12 @@ export function ThemedMap({
         });
         mapRef.current = map;
         map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
-        map.on("load", () => { readyRef.current = true; setReady(true); });
+        // Keep Nepal framed until the visitor moves the map themselves, even if the container
+        // was still settling (zero or changing size) when the map was first built.
+                const frame = () => { if (!map.__touched) { map.resize(); map.fitBounds(NEPAL_BOUNDS, { padding: 24, animate: false }); } };
+        map.on("dragstart", () => { map.__touched = true; });
+        map.on("zoomstart", (e: any) => { if (e?.originalEvent) map.__touched = true; });
+        map.on("load", () => { frame(); readyRef.current = true; setReady(true); });
         map.on("error", (e: any) => {
           const status = e?.error?.status;
           if (!readyRef.current) setNote(String(e?.error?.message ?? "map error").slice(0, 120));
@@ -128,7 +133,7 @@ export function ThemedMap({
         });
         timer = window.setTimeout(() => { if (!readyRef.current) setUseFallback(true); }, 8000);
         if (typeof ResizeObserver !== "undefined") {
-          ro = new ResizeObserver(() => map.resize());
+          ro = new ResizeObserver(() => { if (readyRef.current) frame(); else map.resize(); });
           ro.observe(mapEl.current);
         }
       })
@@ -173,6 +178,7 @@ export function ThemedMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !selected) return;
+    (map as any).__touched = true;
     map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), selected.items.length > 1 ? 10.5 : 8), speed: 1.2 });
   }, [selected, ready]);
 
