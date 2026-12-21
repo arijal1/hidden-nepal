@@ -92,10 +92,10 @@ export const metadata: Metadata = {
       "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
     images: [
       {
-        url: "/og-home.jpg",
+        url: "/og-hideout.jpg",
         width: 1200,
         height: 630,
-        alt: "Hideout Nepal — Himalayan Horizons Await",
+        alt: "Hideout Nepal: Nepal, off the main trail",
       },
     ],
   },
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     title: "Nepal Travel Guide: Hidden Gems, Treks & Festivals | Hideout Nepal",
     description:
       "Your trusted travel partner for exploring Nepal. Hidden gems, treks, festivals, and curated itineraries from people who know the country.",
-    images: ["/og-home.jpg"],
+    images: ["/og-hideout.jpg"],
   },
   robots: {
     index: true,
