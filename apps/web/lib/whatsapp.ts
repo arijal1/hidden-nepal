@@ -1,7 +1,9 @@
 // WhatsApp click-to-chat helper
 import { CONTACT_PHONE_DIGITS } from "@/lib/contact";
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? CONTACT_PHONE_DIGITS;
+// Always the single contact number in lib/contact.ts. (A build-time env override used to win here, and an empty or
+// stale value produced a broken or wrong wa.me link.)
+const WHATSAPP_NUMBER = CONTACT_PHONE_DIGITS;
 
 export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);
