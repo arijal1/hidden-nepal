@@ -344,7 +344,7 @@ export function Navbar() {
 
           {/* Logo */}
           <a href="/" aria-label="Hideout Nepal — home" className="relative z-10 flex items-center gap-2 shrink-0 cursor-pointer">
-            <img src="/hideout-logo.png" alt="Hideout Nepal" className="h-14 w-auto object-contain" />
+            <img src="/hideout-logo.png" alt="Hideout Nepal" className="bg-white/95 rounded-xl px-2 py-1 h-16 w-auto object-contain" />
           </a>
 
           {/* Desktop Nav */}

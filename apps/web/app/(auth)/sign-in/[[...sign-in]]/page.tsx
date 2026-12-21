@@ -13,7 +13,7 @@ export default function SignInPage() {
       <div className="relative w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <a href="/" className="inline-block"><img src="/hideout-logo.png" alt="Hideout Nepal" className="h-20 w-auto object-contain mx-auto" /></a>
+          <a href="/" className="inline-block"><img src="/hideout-logo.png" alt="Hideout Nepal" className="bg-white/95 rounded-xl px-2 py-1 h-20 w-auto object-contain mx-auto" /></a>
           <p className="text-white/65 text-sm mt-3">
             Sign in to save destinations, plan trips, and submit hidden gems
           </p>
