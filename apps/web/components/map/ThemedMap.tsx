@@ -173,7 +173,7 @@ export function ThemedMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !selected) return;
-    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), 8), speed: 1.2 });
+    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), selected.items.length > 1 ? 10.5 : 8), speed: 1.2 });
   }, [selected, ready]);
 
   const showSketch = useFallback || !ready;
@@ -270,7 +270,10 @@ export function ThemedMap({
               style={{ color: "#1f2937" }}
             >
               <span aria-hidden className="text-lg">{pl.items[0].glyph}</span>
-              <span className="min-w-0 flex-1 truncate">{pl.items.map((it) => it.label).join(", ")}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{pl.items.map((it) => it.label).join(", ")}</span>
+                {pl.items.length === 1 && pl.items[0].sub && <span className="block truncate text-xs" style={{ color: "#6b7280" }}>{pl.items[0].sub}</span>}
+              </span>
               <span aria-hidden style={{ color: "#9ca3af" }}>›</span>
             </button>
           </li>
