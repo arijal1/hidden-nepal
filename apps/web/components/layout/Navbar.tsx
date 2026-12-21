@@ -335,7 +335,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-400",
           scrolled || searchOpen
-            ? "bg-base-950/92 backdrop-blur-2xl border-b border-white/[0.06]"
+            ? "bg-base-950/95 backdrop-blur-2xl border-b border-white/[0.06]"
             : "bg-base-950/40 backdrop-blur-md"
         )}
         style={{ height: "var(--nav-height)", top: 3 }}
