@@ -18,7 +18,7 @@ let logoBuffer: Buffer | null = null;
 function getLogoBuffer(): Buffer | null {
   if (logoBuffer === null) {
     try {
-      const logoPath = path.join(process.cwd(), "public", "hideout-logo.png");
+      const logoPath = path.join(process.cwd(), "public", "hideout-logo-badge.png");
       logoBuffer = fs.readFileSync(logoPath);
     } catch {
       logoBuffer = Buffer.alloc(0);
