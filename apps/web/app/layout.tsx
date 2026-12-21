@@ -95,7 +95,7 @@ export const metadata: Metadata = {
         url: "/og-hideout.jpg",
         width: 1200,
         height: 630,
-        alt: "Hideout Nepal: Nepal, off the main trail",
+        alt: "Hideout Nepal: Discover Nepal Differently",
       },
     ],
   },
