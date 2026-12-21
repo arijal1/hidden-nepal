@@ -55,7 +55,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
       />
 
       {/* Content */}
-      <div className="relative h-full container flex flex-col justify-end pb-36 sm:pb-24 lg:pb-28">
+      <div className="relative z-20 h-full container flex flex-col justify-end" style={{ paddingBottom: "calc(max(22vh, 130px) + 1.25rem)" }}>
         {/* Prayer flags */}
         <svg
           className="absolute right-6 top-28 hidden md:block w-[260px] opacity-90"
@@ -126,7 +126,7 @@ export function HeroSection({ destinationCount, trekCount }: { destinationCount?
       </div>
 
       {/* Layered ridgelines: draw in on load, drift at different speeds on scroll */}
-      <svg className="absolute inset-x-0 bottom-0 w-full h-[22vh] min-h-[130px] pointer-events-none" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="absolute inset-x-0 bottom-0 z-10 w-full h-[22vh] min-h-[130px] pointer-events-none" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
         <g ref={(el) => { ridgeRefs.current[0] = el; }}>
           <path d="M0 150L80 120L160 140L260 90L340 125L430 70L520 118L610 95L700 140L790 85L880 130L980 60L1070 120L1160 100L1250 140L1340 105L1440 130V220H0Z" fill="rgba(15,18,23,0.55)" />
           <path className="ridge-draw" pathLength={1} d="M0 150L80 120L160 140L260 90L340 125L430 70L520 118L610 95L700 140L790 85L880 130L980 60L1070 120L1160 100L1250 140L1340 105L1440 130" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
