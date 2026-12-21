@@ -179,7 +179,10 @@ export function TreksOverviewMap({
           if (!readyRef.current && (status === 401 || status === 403 || status === 404)) setUseFallback(true);
         });
         loadTimer = window.setTimeout(() => {
-          if (!readyRef.current) setUseFallback(true);
+          if (!readyRef.current) {
+            setMapNote((n) => n ?? "the map took too long to load (WebGL or network blocked?)");
+            setUseFallback(true);
+          }
         }, 8000);
         if (typeof ResizeObserver !== "undefined" && mapEl.current) {
           ro = new ResizeObserver(() => map.resize());
@@ -313,12 +316,13 @@ function FallbackMap({
   const x = (lng: number) => ((lng - w0) / (e0 - w0)) * W;
   const y = (lat: number) => H - ((lat - s0) / (n0 - s0)) * H;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full bg-[#eef3ee]" role="img" aria-label="Schematic map of trek routes in Nepal">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full bg-[#e3ece3]" role="img" aria-label="Schematic map of trek routes in Nepal">
+      <text x={12} y={22} fontSize={12} fill="#4b5563">Schematic view of Nepal (west to east). Tap a route.</text>
       {[81, 82, 83, 84, 85, 86, 87, 88].map((g) => (
-        <line key={g} x1={x(g)} x2={x(g)} y1={0} y2={H} stroke="#d5ddd5" strokeWidth={1} />
+        <line key={g} x1={x(g)} x2={x(g)} y1={0} y2={H} stroke="#b9c8b9" strokeWidth={1} />
       ))}
       {[27, 28, 29, 30].map((g) => (
-        <line key={g} y1={y(g)} y2={y(g)} x1={0} x2={W} stroke="#d5ddd5" strokeWidth={1} />
+        <line key={g} y1={y(g)} y2={y(g)} x1={0} x2={W} stroke="#b9c8b9" strokeWidth={1} />
       ))}
       {routes.map((r) => {
         const pts = r.coords.map((c) => `${x(c[0])},${y(c[1])}`).join(" ");
@@ -328,6 +332,7 @@ function FallbackMap({
             <polyline points={pts} fill="none" stroke="transparent" strokeWidth={16} />
             <polyline points={pts} fill="none" stroke={colorOf(r.difficulty)} strokeWidth={on ? 5 : 3} strokeLinecap="round" strokeLinejoin="round" />
             <circle cx={x(r.coords[0][0])} cy={y(r.coords[0][1])} r={5} fill={colorOf(r.difficulty)} stroke="#fff" strokeWidth={2} />
+            <text x={x(r.coords[0][0]) + 8} y={y(r.coords[0][1]) + 4} fontSize={11} fill="#1f2937" stroke="#fff" strokeWidth={3} paintOrder="stroke">{r.name}</text>
           </g>
         );
       })}

@@ -165,8 +165,8 @@ function TrekCard({ trek, mapped }: { trek: any; mapped: boolean }) {
           <h3 className="text-white font-display font-semibold text-lg mb-3">{trek.name}</h3>
           <div className="grid grid-cols-3 gap-3 text-center">
             <Stat label="Days" value={trek.durationDays} />
-            <Stat label="Max Elev" value={`${trek.maxElevationM?.toLocaleString("en-US")}m`} />
-            <Stat label="Distance" value={`${trek.distanceKm}km`} />
+            <Stat label="Max Elev" value={trek.maxElevationM ? `${trek.maxElevationM.toLocaleString("en-US")}m` : "n/a"} />
+            <Stat label="Distance" value={trek.distanceKm ? `${trek.distanceKm}km` : "n/a"} />
           </div>
         </div>
       </Link>
