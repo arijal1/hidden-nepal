@@ -155,7 +155,7 @@ export function ThemedMap({
       const el = document.createElement("button");
       el.type = "button";
       el.setAttribute("aria-label", pl.items.map((i) => i.label).join(", "));
-      el.style.cssText = `width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid ${colorOf(pl)};box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0`;
+      el.style.cssText = `width:40px;height:40px;border-radius:9999px;background:#fff;border:2px solid ${colorOf(pl)};box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0`;
       el.textContent = pl.items[0].glyph;
       if (pl.items.length > 1) {
         const b = document.createElement("span");
