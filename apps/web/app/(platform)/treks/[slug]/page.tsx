@@ -86,7 +86,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
             <div className="flex flex-wrap items-center gap-6 text-sm font-mono">
               <span className="text-white/75"><EmojiIcon glyph="📅" size={15} className="mr-1.5" />{trek.durationDays} days</span>
               <span className="text-white/75">↑ {trek.maxElevationM?.toLocaleString("en-US")}m max</span>
-              <span className="text-white/75"><EmojiIcon glyph="📏" size={15} className="mr-1.5" />{trek.distanceKm}km</span>
+              <span className="text-white/75"><EmojiIcon glyph="📏" size={15} className="mr-1.5" />{trek.distanceKm ? `${trek.distanceKm}km` : "n/a"}</span>
               <span className="text-white/75"><EmojiIcon glyph="🚩" size={15} className="mr-1.5" />{trek.startPoint} → {trek.endPoint}</span>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
                   <dl className="space-y-3">
                     <FactRow label="Duration" value={`${trek.durationDays} days`} />
                     <FactRow label="Max Elevation" value={`${trek.maxElevationM?.toLocaleString("en-US")}m`} />
-                    <FactRow label="Distance" value={`${trek.distanceKm}km`} />
+                    <FactRow label="Distance" value={trek.distanceKm ? `${trek.distanceKm}km` : "n/a"} />
                     <FactRow label="Difficulty" value={cfg.label} valueStyle={{ color: cfg.color }} />
                     <FactRow label="Start" value={trek.startPoint} />
                     <FactRow label="End" value={trek.endPoint} />
