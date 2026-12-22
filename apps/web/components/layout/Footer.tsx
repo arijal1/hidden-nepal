@@ -88,7 +88,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="block mb-5">
-              <img src="/hideout-logo.png" alt="Hideout Nepal" className="bg-white/95 rounded-xl px-2 py-1 h-16 w-auto object-contain" />
+              <img src="/hideout-logo.png" alt="Hideout Nepal" className="drop-shadow-[0_0_3px_rgba(255,255,255,0.95)] drop-shadow-[0_0_8px_rgba(255,255,255,0.6)] h-16 w-auto object-contain" />
             </Link>
 
             <p className="text-white/75 text-sm leading-relaxed mb-6">
