@@ -15,7 +15,7 @@ export default function AboutPage() {
       <section className="pt-12 pb-10 px-5 border-b border-white/[0.06]">
         <div className="container max-w-[900px] mx-auto">
           <AnimatedSection>
-            <a href="/" aria-label="Hideout Nepal — home"><img src="/hideout-logo.png" alt="Hideout Nepal" className="bg-white/95 rounded-xl px-2 py-1 h-32 w-auto object-contain mb-6" /></a>
+            <a href="/" aria-label="Hideout Nepal — home"><img src="/hideout-logo.png" alt="Hideout Nepal" className="drop-shadow-[0_0_3px_rgba(255,255,255,0.95)] drop-shadow-[0_0_8px_rgba(255,255,255,0.6)] h-32 w-auto object-contain mb-6" /></a>
             <div className="flex items-center gap-3 mb-4">
               <span className="text-brand-400 text-xs font-mono tracking-[0.3em] uppercase">About</span>
               <div className="h-px w-16 bg-brand-500/60" />

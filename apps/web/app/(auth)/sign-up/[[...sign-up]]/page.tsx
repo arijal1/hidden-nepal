@@ -11,7 +11,7 @@ export default function SignUpPage() {
 
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
-          <a href="/" className="inline-block"><img src="/hideout-logo.png" alt="Hideout Nepal" className="bg-white/95 rounded-xl px-2 py-1 h-20 w-auto object-contain mx-auto" /></a>
+          <a href="/" className="inline-block"><img src="/hideout-logo.png" alt="Hideout Nepal" className="drop-shadow-[0_0_3px_rgba(255,255,255,0.95)] drop-shadow-[0_0_8px_rgba(255,255,255,0.6)] h-20 w-auto object-contain mx-auto" /></a>
           <p className="text-white/65 text-sm mt-3">
             Join 50,000+ travelers discovering Nepal's hidden side
           </p>
