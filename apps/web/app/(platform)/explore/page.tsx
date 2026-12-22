@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mountain, Wheat, Landmark, Mountain as Peaks, Flower2, Droplets, Trees, MapPin, List } from "lucide-react";
-import { getFeaturedDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
+import { getDestinations, getHiddenGems } from "@/lib/supabase/queries/destinations";
 import { getAdventures } from "@/lib/supabase/queries/adventures";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { LazyDiscoveryMap } from "@/components/map/LazyDiscoveryMap";
@@ -16,13 +16,15 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function ExplorePage() {
-  const [destinations, gems, adventures] = await Promise.all([
-    getFeaturedDestinations(100),
+  const [{ data: destinations }, gems, adventures] = await Promise.all([
+    getDestinations({}, 1, 200),
     getHiddenGems(50),
     getAdventures({ limit: 50 }),
   ]);
 
-  const destMarkers: MapMarkerData[] = destinations.map((d) => ({
+  const destMarkers: MapMarkerData[] = destinations
+    .filter((d: any) => d.coordinates && d.coordinates.lng != null && d.coordinates.lat != null)
+    .map((d: any) => ({
     id: d.id,
     coordinates: d.coordinates,
     type: d.category as any,
@@ -31,8 +33,10 @@ export default async function ExplorePage() {
     coverImageUrl: d.coverImageUrl,
   }));
 
+  // Hidden gems are destinations too; skip the ones already on the map above.
+  const onMap = new Set(destinations.map((d: any) => d.id));
   const gemMarkers: MapMarkerData[] = gems
-    .filter((g: any) => g.coordinates)
+    .filter((g: any) => g.coordinates && !onMap.has(g.id))
     .map((g: any) => ({
       id: g.id,
       coordinates: g.coordinates,
