@@ -14,7 +14,8 @@ export function organizationSchema() {
     "@type": "Organization",
     name: BRAND_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/hideout-logo.png`,
+    logo: `${SITE_URL}/icon-512.png`,
+    image: `${SITE_URL}/og-hideout.jpg`,
     sameAs: [
       "https://www.instagram.com/hideoutnepal",
       "https://www.tiktok.com/@hideout.nepal",
