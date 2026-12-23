@@ -1,36 +1,43 @@
 {
-  "name": "Hidden Nepal",
-  "short_name": "Hidden Nepal",
-  "description": "Discover Nepal's best-kept secrets. AI-powered travel companion.",
+  "name": "Hideout Nepal",
+  "short_name": "Hideout Nepal",
+  "description": "Discover Nepal Differently. Hidden gems, treks and festivals.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0f0a",
-  "theme_color": "#0a0f0a",
+  "background_color": "#ffffff",
+  "theme_color": "#c8283c",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "/icons/icon-72.png", "sizes": "72x72", "type": "image/png" },
-    { "src": "/icons/icon-96.png", "sizes": "96x96", "type": "image/png" },
-    { "src": "/icons/icon-128.png", "sizes": "128x128", "type": "image/png" },
-    { "src": "/icons/icon-144.png", "sizes": "144x144", "type": "image/png" },
-    { "src": "/icons/icon-152.png", "sizes": "152x152", "type": "image/png" },
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
     {
       "name": "Explore Destinations",
       "short_name": "Explore",
-      "url": "/explore",
-      "icons": [{ "src": "/icons/shortcut-explore.png", "sizes": "96x96" }]
+      "url": "/explore"
     },
     {
       "name": "Plan a Trip",
       "short_name": "Plan Trip",
-      "url": "/plan",
-      "icons": [{ "src": "/icons/shortcut-plan.png", "sizes": "96x96" }]
+      "url": "/plan"
     }
   ],
-  "categories": ["travel", "navigation", "lifestyle"],
+  "categories": [
+    "travel",
+    "navigation",
+    "lifestyle"
+  ],
   "lang": "en",
   "dir": "ltr"
 }
