@@ -8,6 +8,7 @@ import { RelatedContent } from "@/components/shared/RelatedContent";
 import { getTrekBySlug, getAllTrekSlugs } from "@/lib/supabase/queries/treks";
 import { getTrekMetadata } from "@/lib/seo/metadata";
 import { trekSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SeasonPanel } from "@/components/ui/SeasonPanel";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { difficultyConfig, formatDuration, formatNPR } from "@/lib/utils/formatters";
 import { ElevationChart } from "@/components/treks/ElevationChart";
@@ -212,13 +213,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
               <AnimatedSection delay={0.1}>
                 <div className="glass-card p-6">
                   <h3 className="section-label mb-4">Best Seasons</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {trek.bestSeason?.map((s: string) => (
-                      <span key={s} className="text-xs font-mono text-brand-400 border border-brand-500/25 bg-brand-500/[0.07] rounded-full px-3 py-1">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  <SeasonPanel seasons={trek.bestSeason} />
                 </div>
               </AnimatedSection>
 

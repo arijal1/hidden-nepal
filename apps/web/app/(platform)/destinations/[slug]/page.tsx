@@ -1,5 +1,6 @@
 // app/(platform)/destinations/[slug]/page.tsx
 
+import { SeasonPanel } from "@/components/ui/SeasonPanel";
 import { EmojiIcon } from "@/components/shared/EmojiIcon";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -243,7 +244,9 @@ export default async function DestinationPage({
                     {destination.elevationM && (
                       <FactRow label="Elevation" value={`${destination.elevationM.toLocaleString("en-US")}m / ${Math.round(destination.elevationM * 3.281).toLocaleString("en-US")}ft`} />
                     )}
-                    {(((destination as any).best_season ?? destination.bestSeason)?.length ?? 0) > 0 && <FactRow label="Best Season" value={(destination as any).best_season ?? destination.bestSeason.join(", ")} />}
+                    {(((destination as any).best_season ?? destination.bestSeason)?.length ?? 0) > 0 && (
+                      <div className="py-2"><div className="text-xs font-mono uppercase tracking-wider mb-2 opacity-70">Best Season</div><SeasonPanel compact seasons={(destination as any).best_season ?? destination.bestSeason} /></div>
+                    )}
                     {destination.isHiddenGem && (
                       <FactRow label="Type" value="✦ Hidden Gem" valueClass="text-gold-400" />
                     )}

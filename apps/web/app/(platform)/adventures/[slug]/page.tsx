@@ -1,4 +1,5 @@
 import { getRelatedAdventures } from "@/lib/related/find-related";
+import { SeasonPanel } from "@/components/ui/SeasonPanel";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { Price } from "@/components/shared/Price";
 import { notFound } from "next/navigation";
@@ -216,9 +217,9 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
                   </div>
                 )}
                 {adv.bestSeason.length > 0 && (
-                  <div className="flex justify-between text-sm">
-                    <span className="text-white/70">Best season</span>
-                    <span className="text-white text-right">{adv.bestSeason.join(", ")}</span>
+                  <div className="text-sm">
+                    <div className="text-white/70 mb-2">Best season</div>
+                    <SeasonPanel compact seasons={adv.bestSeason} />
                   </div>
                 )}
                 {adv.minAge !== undefined && adv.minAge !== null && (
