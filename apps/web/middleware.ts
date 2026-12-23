@@ -18,7 +18,31 @@ const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
 // Admin APIs (cron/* uses its own CRON_SECRET and is intentionally excluded)
 const isAdminApi = createRouteMatcher(["/api/admin(.*)"]);
 
+// Hidden admin door. When ADMIN_SECRET_PATH is set (server env, never committed), /admin only exists for browsers that
+// first visited /<ADMIN_SECRET_PATH>, which sets a short-lived cookie. Everyone else gets a normal 404, so the admin
+// area cannot be found by guessing. Clerk sign-in and the admin role check still apply on top of this.
+async function adminToken(secret: string): Promise<string> {
+  const data = new TextEncoder().encode(`hideout-admin-door:${secret}`);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export default clerkMiddleware(async (auth, req: NextRequest) => {
+  const secret = (process.env.ADMIN_SECRET_PATH ?? "").replace(/^\/+|\/+$/g, "");
+  if (secret.length >= 8) {
+    const path = req.nextUrl.pathname;
+    const token = await adminToken(secret);
+    if (path === `/${secret}` || path.startsWith(`/${secret}/`)) {
+      const rest = path.slice(secret.length + 1);
+      const res = NextResponse.redirect(new URL(`/admin${rest}`, req.url));
+      res.cookies.set("hn_adm", token, { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: 60 * 60 * 12 });
+      return res;
+    }
+    if (isAdminRoute(req) && req.cookies.get("hn_adm")?.value !== token) {
+      return NextResponse.rewrite(new URL("/__not-found", req.url), { status: 404 });
+    }
+  }
+
   // Protect authenticated routes
   if (isProtectedRoute(req)) {
     await auth.protect();

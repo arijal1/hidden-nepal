@@ -7,3 +7,8 @@
    Delete the old hideoutnepal.com DNS record first (the one pointing at Vercel).
 4. On the server: `bash setup.sh`, fill `~/hideout/.env`, then `sudo docker compose up -d`.
 5. Every push to main rebuilds the image and the server updates itself within ~5 minutes.
+
+## Secret admin door
+Set `ADMIN_SECRET_PATH` (8+ characters, letters/digits) in `~/hideout/.env`. Then `/admin` returns 404 for everyone except a browser that first
+opened `https://hideoutnepal.com/<ADMIN_SECRET_PATH>` (sets a 12 hour cookie and redirects to /admin). Clerk sign-in and the admin role still apply.
+Unset it to make /admin public again. Restart with `docker compose up -d --force-recreate web` after changing it.
