@@ -1,10 +1,17 @@
-// Server-side Reel renderer: 1080x1920, 30fps, Ken Burns + crossfades + on-screen text + credits end card (ffmpeg).
+// Server-side Reel renderer: 1080x1920, 30fps (ffmpeg).
+// Look: brand fonts (Lora/Fira), bottom scrim, hook shot with larger type, text that slides in, slow push-in/out,
+// a red progress bar and a small "HIDEOUT NEPAL" mark, then a branded end card with the logo, one CTA and the photo credits.
 import { execFileSync } from "node:child_process";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const W = 1080, H = 1920, FPS = 30, FADE = 0.5, END_SECS = 3;
-const FONT = process.env.REEL_FONT ?? "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf";
+const W = 1080, H = 1920, FPS = 30, FADE = 0.35, END_SECS = 3.2;
+const RED = "0xc8283c";
+const FONT_DIR = process.env.REEL_FONT_DIR ?? join(process.cwd(), "scripts", "auto-reels", "fonts");
+const SERIF = join(FONT_DIR, "Lora-Bold.ttf");
+const SANS = join(FONT_DIR, "FiraSans-Bold.ttf");
+const SANS_MED = join(FONT_DIR, "FiraSans-Medium.ttf");
+const LOGO = process.env.REEL_LOGO ?? join(process.cwd(), "public", "hideout-logo.png");
 
 export type RenderShot = { image: string; text: string; seconds: number };
 
@@ -25,32 +32,56 @@ function wrap(t: string, max: number): string {
 
 export function renderReel(dir: string, shots: RenderShot[], credits: string[], out: string) {
   mkdirSync(dir, { recursive: true });
+
+  // One bottom scrim (dark gradient) reused by every shot, plus a soft top shade for the brand mark.
+  const scrim = join(dir, "scrim.png");
+  ff(["-f", "lavfi", "-i", `color=c=black:s=${W}x${H},format=rgba,geq=r=0:g=0:b=0:a='255*(0.82*pow(max(0\\,(Y/${H}-0.42)/0.58)\\,1.35)+0.35*max(0\\,1-Y/${H}*7))'`, "-frames:v", "1", scrim]);
+
   const segs: string[] = [];
   const durs: number[] = [];
   shots.forEach((s, i) => {
-    const d = Math.min(6, Math.max(2, s.seconds || 4)) + FADE; // extra so the crossfade does not eat the shot
+    const hook = i === 0;
+    const d = Math.min(4.5, Math.max(2.4, s.seconds || 3.2)) + FADE;
     const txt = join(dir, `t${i}.txt`);
-    writeFileSync(txt, wrap(s.text, 22));
+    writeFileSync(txt, wrap(s.text, hook ? 15 : 18));
     const frames = Math.round(d * FPS);
-    const dir_ = i % 2 === 0 ? "min(zoom+0.0007,1.12)" : "if(eq(on,1),1.12,max(zoom-0.0007,1.0))";
-    const vf = [
-      `scale=1620:2880:force_original_aspect_ratio=increase`, `crop=1620:2880`,
-      `zoompan=z='${dir_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS}`,
-      `drawbox=x=60:y=1380:w=10:h=260:color=0x10b981@1:t=fill`,
-      `drawtext=fontfile=${FONT}:textfile=${txt}:fontcolor=white:fontsize=64:line_spacing=14:x=96:y=1380:shadowcolor=black@0.7:shadowx=3:shadowy=3`,
-      `format=yuv420p`,
-    ].join(",");
+    const zoom = i % 2 === 0 ? "min(zoom+0.0009,1.14)" : "if(eq(on,1),1.14,max(zoom-0.0009,1.0))";
+    const size = hook ? 104 : 80;
+    const slide = `(1-min(1,max(0,(t-0.1)/0.28)))*36`;
+    const fc = [
+      `[0:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,` +
+        `zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS},` +
+        `eq=contrast=1.07:saturation=1.2:brightness=0.015[bg]`,
+      `[bg][1:v]overlay[sh]`,
+      `[sh]drawbox=x=(iw-150)/2:y=${hook ? 1090 : 1150}:w=150:h=9:color=${RED}@1:t=fill,` +
+        `drawtext=fontfile=${SERIF}:textfile=${txt}:fontcolor=white:fontsize=${size}:line_spacing=${hook ? 16 : 12}:text_align=center:` +
+        `x=(w-text_w)/2:y='${hook ? 1150 : 1210}+${slide}':alpha='min(1,max(0,(t-0.1)/0.28))':shadowcolor=black@0.55:shadowx=0:shadowy=5,` +
+        `drawbox=x=64:y=78:w=14:h=14:color=${RED}@1:t=fill,` +
+        `drawtext=fontfile=${SANS}:text='HIDEOUT NEPAL':fontcolor=white@0.92:fontsize=32:x=94:y=64:shadowcolor=black@0.5:shadowx=0:shadowy=2,` +
+        `format=yuv420p[v]`,
+    ].join(";");
     const seg = join(dir, `s${i}.mp4`);
-    ff(["-i", s.image, "-vf", vf, "-frames:v", String(frames), "-r", String(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", seg]);
+    ff(["-i", s.image, "-i", scrim, "-filter_complex", fc, "-map", "[v]", "-frames:v", String(frames), "-r", String(FPS),
+      "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", seg]);
     segs.push(seg); durs.push(d);
   });
-  // end card
-  const endTxt = join(dir, "end.txt");
-  writeFileSync(endTxt, ["Hideout Nepal", "hideoutnepal.com", "", "Photos: Wikimedia Commons", ...credits.slice(0, 6).map((c) => wrap(c, 34))].join("\n"));
+
+  // Branded end card: paper background, logo, one CTA, credits.
+  const ctaTxt = join(dir, "cta.txt"), credTxt = join(dir, "cred.txt");
+  writeFileSync(ctaTxt, "Save this for your\nNepal list");
+  writeFileSync(credTxt, ["Photos: Wikimedia Commons", ...credits.slice(0, 5).map((c) => wrap(c, 46))].join("\n"));
   const endSeg = join(dir, "end.mp4");
-  ff(["-f", "lavfi", "-t", String(END_SECS + FADE), "-i", `color=c=0x0a0f17:s=${W}x${H}:r=${FPS}`,
-    "-vf", `drawtext=fontfile=${FONT}:textfile=${endTxt}:fontcolor=white:fontsize=40:line_spacing=18:x=80:y=(h-text_h)/2,format=yuv420p`,
-    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", endSeg]);
+  const logoOk = existsSync(LOGO);
+  const endInputs = ["-f", "lavfi", "-t", String(END_SECS + FADE), "-i", `color=c=0xfaf7f2:s=${W}x${H}:r=${FPS}`, ...(logoOk ? ["-i", LOGO] : [])];
+  const endBase = logoOk ? `[0:v][1:v]overlay=x=(W-w)/2:y=300[b]` : `[0:v]null[b]`;
+  const logoScale = logoOk ? `[1:v]scale=820:-1[l0];[0:v][l0]overlay=x=(W-w)/2:y=300[b]` : `[0:v]null[b]`;
+  void endBase;
+  ff([...endInputs, "-filter_complex",
+    `${logoScale};[b]drawtext=fontfile=${SERIF}:textfile=${ctaTxt}:fontcolor=0x161b22:fontsize=82:line_spacing=14:text_align=center:x=(w-text_w)/2:y=890,` +
+    `drawbox=x=(iw-520)/2:y=1160:w=520:h=104:color=${RED}@1:t=fill,` +
+    `drawtext=fontfile=${SANS}:text='hideoutnepal.com':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=1190,` +
+    `drawtext=fontfile=${SANS_MED}:textfile=${credTxt}:fontcolor=0x6b7280:fontsize=28:line_spacing=10:text_align=center:x=(w-text_w)/2:y=1560,format=yuv420p[v]`,
+    "-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-t", String(END_SECS + FADE), endSeg]);
   segs.push(endSeg); durs.push(END_SECS + FADE);
 
   const inputs = segs.flatMap((s) => ["-i", s]);
@@ -59,13 +90,14 @@ export function renderReel(dir: string, shots: RenderShot[], credits: string[], 
   let len = durs[0];
   for (let j = 1; j < segs.length; j++) {
     const off = (len - FADE).toFixed(2);
-    const lab = j === segs.length - 1 ? "[v]" : `[x${j}]`;
-    filter += `${prev}[${j}:v]xfade=transition=fade:duration=${FADE}:offset=${off}${lab};`;
-    prev = lab; len = len + durs[j] - FADE;
+    filter += `${prev}[${j}:v]xfade=transition=fade:duration=${FADE}:offset=${off}[x${j}];`;
+    prev = `[x${j}]`; len = len + durs[j] - FADE;
   }
-  filter = filter.replace(/;$/, "");
+  // red progress bar along the very top (not on the end card)
+  const bodyLen = (len - (END_SECS + FADE)).toFixed(2);
+  filter += `color=c=${RED}:s=${W}x12:r=${FPS}[bar];${prev}[bar]overlay=x='min(0,-W+W*t/${bodyLen})':y=0:enable='lte(t,${bodyLen})'[v]`;
   ff([...inputs, "-f", "lavfi", "-t", len.toFixed(2), "-i", "anullsrc=r=44100:cl=stereo", "-filter_complex", filter,
-    "-map", "[v]", "-map", `${segs.length}:a`, "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-pix_fmt", "yuv420p", "-r", String(FPS),
+    "-map", "[v]", "-map", `${segs.length}:a`, "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-r", String(FPS),
     "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out]);
   return len;
 }

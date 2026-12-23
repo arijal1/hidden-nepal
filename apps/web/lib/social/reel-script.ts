@@ -42,8 +42,8 @@ Best season: ${(src.bestSeason ?? []).join(", ")}
 Description: ${(src.description ?? "").slice(0, 2500)}
 
 RULES
-- Length 20-30 seconds total, 5-7 shots, each shot 3-5 seconds.
-- First line is a pattern-interrupt hook under 9 words (a question, a surprising contrast, or a bold claim you can back with the data).
+- Length 12-18 seconds total, 4-5 shots, each shot about 3 seconds. Shorter reels are watched to the end and get more reach.
+- First line is a pattern-interrupt hook under 7 words (a question, a surprising contrast, or a bold claim you can back with the data).
 - Use ONLY facts present in PLACE DATA. Never invent prices, distances, altitudes, dates, permit rules or opening hours. If you lack a fact, speak about feeling and experience instead.
 - Do not state the province unless it appears in PLACE DATA.
 - Each shot has a photoQuery (what to search on Wikimedia Commons, include the place name) and onScreenText (max 6 words).
