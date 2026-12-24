@@ -5,7 +5,7 @@ export type ReelShot = { text: string; seconds: number; imageUrl: string };
 export type RenderOpts = { shots: ReelShot[]; credits: string[]; onProgress?: (p: number) => void; music?: { file: Blob; volume: number } };
 export type RenderResult = { blob: Blob; mime: string; ext: "mp4" | "webm"; seconds: number };
 
-const W = 1080, H = 1920, FPS = 30, FADE = 0.35, END_CARD_S = 2.5;
+const W = 1080, H = 1920, FPS = 30, FADE = 0.35, END_CARD_S = 3.2;
 
 function pickMime(withAudio: boolean): { mime: string; ext: "mp4" | "webm" } {
   const cands: [string, "mp4" | "webm"][] = [
@@ -42,6 +42,20 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): s
   return lines;
 }
 
+// Brand look (matches the automatic reels): Lora headline, Fira labels, red accent, bottom scrim, progress bar, logo end card.
+const RED = "#c8283c";
+let SERIF = 'Georgia, "Times New Roman", serif';
+let SANS = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+async function loadBrandFonts() {
+  try {
+    const cs = getComputedStyle(document.body);
+    const lora = cs.getPropertyValue("--font-lora").trim(), fira = cs.getPropertyValue("--font-fira").trim();
+    if (lora) SERIF = `${lora}, ${SERIF}`;
+    if (fira) SANS = `${fira}, ${SANS}`;
+    await Promise.all([document.fonts.load(`700 80px ${SERIF}`), document.fonts.load(`700 32px ${SANS}`)]);
+  } catch { /* fall back to system fonts */ }
+}
+
 function drawShot(ctx: CanvasRenderingContext2D, img: ImageBitmap, t: number, dur: number, idx: number, text: string, alpha: number) {
   const prog = Math.min(1, Math.max(0, t / dur));
   const zoom = 1.04 + 0.12 * prog; // slow push-in
@@ -50,45 +64,63 @@ function drawShot(ctx: CanvasRenderingContext2D, img: ImageBitmap, t: number, du
   const panX = (idx % 2 === 0 ? -1 : 1) * (dw - W) * 0.25 * (prog - 0.5);
   ctx.globalAlpha = alpha;
   ctx.drawImage(img, (W - dw) / 2 + panX, (H - dh) / 2, dw, dh);
-  // legibility gradient
-  const g = ctx.createLinearGradient(0, H * 0.45, 0, H);
-  g.addColorStop(0, "rgba(10,15,23,0)"); g.addColorStop(1, "rgba(10,15,23,0.88)");
+  // bottom scrim for legibility + light top shade for the brand mark
+  const g = ctx.createLinearGradient(0, H * 0.42, 0, H);
+  g.addColorStop(0, "rgba(10,15,23,0)"); g.addColorStop(1, "rgba(10,15,23,0.9)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // text
-  const size = idx === 0 ? 92 : 78;
-  ctx.font = `800 ${size}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`;
-  ctx.textBaseline = "top"; ctx.fillStyle = "#fff";
-  ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 18;
-  const lines = wrapLines(ctx, text, W - 160).slice(0, 5);
-  const lh = size * 1.18, top = H - 330 - lines.length * lh;
-  const rise = (1 - Math.min(1, t / 0.4)) * 30; // text slides up as the shot starts
-  ctx.fillStyle = "#10b981"; ctx.fillRect(80, top - 36 + rise, 90, 6);
-  ctx.fillStyle = "#fff";
-  lines.forEach((l, i) => ctx.fillText(l, 80, top + i * lh + rise));
-  ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  const tg = ctx.createLinearGradient(0, 0, 0, 260);
+  tg.addColorStop(0, "rgba(10,15,23,0.45)"); tg.addColorStop(1, "rgba(10,15,23,0)");
+  ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 260);
+  // headline: centred Lora, slides up as the shot starts (hook is larger)
+  const hook = idx === 0;
+  const size = hook ? 104 : 80;
+  ctx.font = `700 ${size}px ${SERIF}`;
+  ctx.textBaseline = "top"; ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  const lines = wrapLines(ctx, text, W - 190).slice(0, 5);
+  const lh = size * 1.16, top = (hook ? 1150 : 1210);
+  const k = Math.min(1, Math.max(0, (t - 0.1) / 0.28));
+  const rise = (1 - k) * 36;
+  ctx.globalAlpha = alpha * k;
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh + rise));
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = RED; ctx.fillRect((W - 150) / 2, top - 60, 150, 9);
+  // brand mark
+  ctx.textAlign = "left";
+  ctx.fillRect(64, 78, 14, 14);
+  ctx.font = `700 32px ${SANS}`; ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.fillText("HIDEOUT NEPAL", 94, 64);
+  ctx.globalAlpha = 1;
 }
 
-function drawEnd(ctx: CanvasRenderingContext2D, credits: string[]) {
-  ctx.fillStyle = "#0a0f17"; ctx.fillRect(0, 0, W, H);
-  ctx.textBaseline = "top";
-  ctx.font = `800 84px Inter, system-ui, sans-serif`; ctx.fillStyle = "#fff";
-  ctx.fillText("Hideout Nepal", 80, 560);
-  ctx.font = `600 40px Inter, system-ui, sans-serif`; ctx.fillStyle = "#10b981";
-  ctx.fillText("hideoutnepal.com", 80, 680);
-  ctx.font = `500 28px Inter, system-ui, sans-serif`; ctx.fillStyle = "rgba(255,255,255,0.65)";
-  let y = 820;
-  for (const c of credits.slice(0, 6)) for (const l of wrapLines(ctx, c, W - 160).slice(0, 2)) { ctx.fillText(l, 80, y); y += 38; }
+function drawEnd(ctx: CanvasRenderingContext2D, credits: string[], logo: ImageBitmap | null) {
+  ctx.fillStyle = "#faf7f2"; ctx.fillRect(0, 0, W, H);
+  if (logo) { const lw = 820, lh = logo.height * (lw / logo.width); ctx.drawImage(logo, (W - lw) / 2, 300, lw, lh); }
+  ctx.textBaseline = "top"; ctx.textAlign = "center";
+  ctx.font = `700 82px ${SERIF}`; ctx.fillStyle = "#161b22";
+  ctx.fillText("Save this for your", W / 2, 890); ctx.fillText("Nepal list", W / 2, 890 + 96);
+  ctx.fillStyle = RED; ctx.beginPath(); ctx.roundRect((W - 520) / 2, 1160, 520, 104, 8); ctx.fill();
+  ctx.font = `700 46px ${SANS}`; ctx.fillStyle = "#fff";
+  ctx.fillText("hideoutnepal.com", W / 2, 1190);
+  ctx.font = `500 28px ${SANS}`; ctx.fillStyle = "#6b7280";
+  let y = 1560;
+  ctx.fillText("Photos: Wikimedia Commons", W / 2, y); y += 40;
+  for (const c of credits.slice(0, 5)) for (const l of wrapLines(ctx, c, W - 180).slice(0, 2)) { ctx.fillText(l, W / 2, y); y += 36; }
+  ctx.textAlign = "left";
 }
 
 export async function renderReel({ shots, credits, onProgress, music }: RenderOpts): Promise<RenderResult> {
   if (!shots.length) throw new Error("No shots");
   const { mime, ext } = pickMime(!!music);
+  await loadBrandFonts();
   const imgs = await Promise.all(shots.map((s) => loadBitmap(s.imageUrl)));
+  const logo = await loadBitmap("/hideout-logo.png").catch(() => null);
   const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d")!;
   const starts: number[] = []; let total = 0;
-  shots.forEach((s) => { starts.push(total); total += Math.max(2, Math.min(6, s.seconds || 4)); });
-  const durs = shots.map((s) => Math.max(2, Math.min(6, s.seconds || 4)));
+  shots.forEach((s) => { starts.push(total); total += Math.max(2.4, Math.min(4.5, s.seconds || 3.2)); });
+  const durs = shots.map((s) => Math.max(2.4, Math.min(4.5, s.seconds || 3.2)));
   const full = total + END_CARD_S;
 
   const stream = canvas.captureStream(FPS);
@@ -126,7 +158,7 @@ export async function renderReel({ shots, credits, onProgress, music }: RenderOp
       const now = (performance.now() - t0) / 1000;
       if (now >= full) return resolve();
       ctx.fillStyle = "#0a0f17"; ctx.fillRect(0, 0, W, H);
-      if (now >= total) { drawEnd(ctx, credits); }
+      if (now >= total) { drawEnd(ctx, credits, logo); }
       else {
         let i = starts.findIndex((s, k) => now >= s && now < s + durs[k]);
         if (i < 0) i = shots.length - 1;
@@ -134,6 +166,7 @@ export async function renderReel({ shots, credits, onProgress, music }: RenderOp
         // crossfade: draw previous shot underneath during the fade-in
         if (i > 0 && local < FADE) drawShot(ctx, imgs[i - 1], durs[i - 1] + local, durs[i - 1], i - 1, shots[i - 1].text, 1);
         drawShot(ctx, imgs[i], local, durs[i], i, shots[i].text, i > 0 ? Math.min(1, local / FADE) : 1);
+        ctx.fillStyle = RED; ctx.fillRect(0, 0, W * (now / total), 12); // progress bar
       }
       onProgress?.(now / full);
       requestAnimationFrame(frame);
@@ -141,6 +174,6 @@ export async function renderReel({ shots, credits, onProgress, music }: RenderOp
     frame();
   });
   src?.stop(); rec.stop(); await done; await audioCtx?.close();
-  imgs.forEach((b) => b.close());
+  imgs.forEach((b) => b.close()); logo?.close();
   return { blob: new Blob(chunks, { type: mime.split(";")[0] }), mime, ext, seconds: full };
 }
