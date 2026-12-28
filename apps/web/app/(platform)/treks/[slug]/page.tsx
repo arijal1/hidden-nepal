@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const trek = await getTrekBySlug((await params).slug);
-  if (!trek) return {};
+  if (!trek) return { title: "Trek not found", robots: { index: false, follow: false } };
   return getTrekMetadata(trek);
 }
 

@@ -19,7 +19,7 @@ import { buildCoverOgUrl } from "@/lib/seo/og-image";
 
 export async function generateMetadata({ params }: { params: Promise<{ shareToken: string }> }): Promise<Metadata> {
   const itinerary = await getItinerary((await params).shareToken);
-  if (!itinerary) return {};
+  if (!itinerary) return { robots: { index: false, follow: false } };
   const title = itinerary.title ?? `${itinerary.days}-Day Nepal Itinerary`;
   const description = `A ${itinerary.days}-day ${itinerary.travel_style} Nepal itinerary generated with Hideout Nepal AI Planner.`;
   const ogImage = buildCoverOgUrl({
@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ shareToke
   return {
     title,
     description,
+    robots: { index: false, follow: true },
+    alternates: { canonical: `https://hideoutnepal.com/itineraries/${(await params).shareToken}` },
     openGraph: {
       title,
       description,

@@ -20,7 +20,7 @@ import { stripBrand } from "@/lib/seo/title";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const adv = await getAdventure(slug);
-  if (!adv) return { title: "Adventure not found" };
+  if (!adv) return { title: "Adventure not found", robots: { index: false, follow: false } };
   const title = stripBrand(adv.seoTitle ?? `${adv.name} — Nepal Adventure`);
   const description = adv.seoDescription ?? adv.tagline ?? `${adv.name} adventure experience in Nepal.`;
   const ogImage = buildCoverOgUrl({
@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       images: [ogImage],
     },
+    alternates: { canonical: `https://hideoutnepal.com/adventures/${slug}` },
   };
 }
 

@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   // Individual festival meta
   const festival = await getFestivalBySlug(slug);
-  if (!festival) return { title: "Festival not found — Hideout Nepal" };
+  if (!festival) return { title: "Festival not found", robots: { index: false, follow: false } };
   const title = festival.seoTitle ?? `${festival.name} — ${festival.primaryRegion ?? "Nepal"} Festival Guide`;
   const description = festival.seoDescription ?? festival.description ?? festival.tagline ?? `${festival.name} festival guide`;
   const ogImage = buildCoverOgUrl({

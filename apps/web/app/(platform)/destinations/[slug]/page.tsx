@@ -38,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const destination = await getDestinationBySlug((await params).slug);
-  if (!destination) return {};
+  if (!destination) return { title: "Destination not found", robots: { index: false, follow: false } };
   return getDestinationMetadata(destination);
 }
 
