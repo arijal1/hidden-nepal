@@ -1,12 +1,12 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 async function getUserData(userId: string) {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const [{ data: profile }, { data: reviews, count: reviewCount }, { data: itineraries }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", userId).single(),
     supabase.from("reviews").select("id, rating, title, created_at, destinations(name, slug)", { count: "exact" }).eq("user_id", userId).order("created_at", { ascending: false }).limit(5),
