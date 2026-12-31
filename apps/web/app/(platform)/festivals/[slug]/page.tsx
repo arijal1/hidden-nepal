@@ -6,6 +6,7 @@ import { getFestivalBySlug, getFestivalSlugs, getFestivalsBySeason, getKathmandu
 import { SeasonView, SEASON_INFO } from "@/components/festivals/SeasonView";
 import { FestivalDetail } from "@/components/festivals/FestivalDetail";
 import { KVJatraView } from "@/components/festivals/KVJatraView";
+import { getFestivalPlaces, toFestivalMapPoints } from "@/lib/map/festival-places";
 
 export const revalidate = 3600;
 
@@ -97,8 +98,11 @@ export default async function FestivalSlugPage({ params }: { params: Promise<{ s
 
   // KV Jatra special page
   if (slug === "kathmandu-valley-jatra") {
-    const festivals = await getKathmanduValleyFestivals();
-    return <KVJatraView festivals={festivals} />;
+    const [festivals, places] = await Promise.all([
+      getKathmanduValleyFestivals(),
+      getFestivalPlaces(),
+    ]);
+    return <KVJatraView festivals={festivals} mapPoints={toFestivalMapPoints(places.out)} />;
   }
 
   // Individual festival
