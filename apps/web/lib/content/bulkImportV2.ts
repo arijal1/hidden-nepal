@@ -90,7 +90,6 @@ export async function* discoverCandidates(options: {
   category: string;
   minScore?: number;
   minTrust?: number;
-  minTrust?: number;
   maxResults?: number;
   province?: string;
   hideDuplicates?: boolean;

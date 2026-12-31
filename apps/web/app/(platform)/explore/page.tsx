@@ -40,7 +40,7 @@ export default async function ExplorePage() {
     .map((g: any) => ({
       id: g.id,
       coordinates: g.coordinates,
-      type: "hidden_gem" as const,
+      type: "gem" as const,
       label: g.title,
       slug: g.destinations?.slug ?? "hidden-gems",
       coverImageUrl: g.cover_image_url,

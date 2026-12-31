@@ -112,7 +112,7 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
             <p className="text-white/65 text-sm">{adv.locationName} · {adv.province}</p>
             <div className="mt-4">
               <PinItButton
-                media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(adv.name)}&subtitle=${encodeURIComponent("Adventure in Nepal")}&image=${encodeURIComponent(adv.cover_image_url ?? "")}`}
+                media={`https://hideoutnepal.com/api/og/pin?title=${encodeURIComponent(adv.name)}&subtitle=${encodeURIComponent("Adventure in Nepal")}&image=${encodeURIComponent(adv.coverImageUrl ?? "")}`}
                 description={`${adv.name} in ${adv.locationName}, Nepal. Save for trip planning.`}
                 size="sm"
               />

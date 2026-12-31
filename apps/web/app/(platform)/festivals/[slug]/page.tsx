@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     kicker: "Festival",
     title: festival.name,
     meta: festival.primaryRegion ? `${festival.primaryRegion}, Nepal` : "Nepal",
-    subtitle: festival.tagline,
+    subtitle: festival.tagline ?? undefined,
     imageUrl: (festival as any).coverImageUrl,
   });
 

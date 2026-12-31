@@ -337,7 +337,7 @@ export function DestinationEditClient({ destination: initial }: { destination: a
   );
 }
 
-function AdminInput({ label, value, onChange, type = "text", placeholder = "" }: any) {
+function AdminInput({ label, value, onChange, type = "text", placeholder = "" }: { label: string; value: string; onChange: (v: string) => void; type?: string; placeholder?: string }) {
   return (
     <div>
       <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>
@@ -346,7 +346,7 @@ function AdminInput({ label, value, onChange, type = "text", placeholder = "" }:
   );
 }
 
-function AdminTextarea({ label, value, onChange, rows = 4 }: any) {
+function AdminTextarea({ label, value, onChange, rows = 4 }: { label: string; value: string; onChange: (v: string) => void; rows?: number }) {
   return (
     <div>
       <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>
@@ -355,7 +355,7 @@ function AdminTextarea({ label, value, onChange, rows = 4 }: any) {
   );
 }
 
-function AdminSelect({ label, value, options, onChange }: any) {
+function AdminSelect({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
   return (
     <div>
       <label className="text-white/65 text-xs font-mono block mb-1">{label}</label>

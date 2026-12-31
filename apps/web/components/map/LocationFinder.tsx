@@ -33,7 +33,7 @@ export function LocationFinder({ onImported }: { onImported?: (slug: string) => 
   const [coverImageUrl, setCoverImageUrl] = useState("");
   const [isPublished, setIsPublished] = useState(false);
   const [importedSlug, setImportedSlug] = useState("");
-  const debounceRef = useRef<NodeJS.Timeout>();
+  const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   // Step 1 — Geocode search
   const handleSearch = useCallback(async (q: string) => {

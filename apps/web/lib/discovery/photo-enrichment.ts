@@ -79,3 +79,8 @@ export async function enrichDestinationPhotos(opts: {
   const images = await fetchWikipediaImages(title);
   return images.slice(0, max).map(i => i.url);
 }
+
+// Convenience wrapper used by admin adventure/festival/trek photo enrichment routes.
+export async function findWikipediaPhotos(query: string, maxPhotos = 6): Promise<string[]> {
+  return enrichDestinationPhotos({ destinationName: query, maxPhotos });
+}

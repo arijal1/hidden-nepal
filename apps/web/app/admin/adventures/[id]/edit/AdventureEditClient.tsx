@@ -326,7 +326,7 @@ export function AdventureEditClient({ adventure }: { adventure: any }) {
   );
 }
 
-function Input({ label, value, onChange, type = "text", placeholder = "" }: any) {
+function Input({ label, value, onChange, type = "text", placeholder = "" }: { label: string; value: string; onChange: (v: string) => void; type?: string; placeholder?: string }) {
   return (
     <div>
       <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
@@ -335,7 +335,7 @@ function Input({ label, value, onChange, type = "text", placeholder = "" }: any)
   );
 }
 
-function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
+function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: { label: string; value: string; onChange: (v: string) => void; rows?: number; placeholder?: string }) {
   return (
     <div>
       <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
@@ -344,7 +344,7 @@ function Textarea({ label, value, onChange, rows = 4, placeholder = "" }: any) {
   );
 }
 
-function Select({ label, value, options, onChange }: any) {
+function Select({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
   return (
     <div>
       <label className="text-white/70 text-[10px] font-mono uppercase tracking-wider block mb-1">{label}</label>
@@ -355,7 +355,7 @@ function Select({ label, value, options, onChange }: any) {
   );
 }
 
-function ArrayEditor({ title, hint, items, onChange }: any) {
+function ArrayEditor({ title, hint, items, onChange }: { title: string; hint?: string; items: string[]; onChange: (items: string[]) => void }) {
   return (
     <div className="glass-card p-5 space-y-2">
       <h3 className="text-white/70 text-xs font-mono uppercase tracking-wider">{title}</h3>

@@ -24,7 +24,7 @@ export function DestinationMap({ coordinates, name }: DestinationMapProps) {
       return;
     }
 
-    let mapboxgl: typeof import("mapbox-gl");
+    let mapboxgl: any;
 
     import("mapbox-gl").then((module) => {
       mapboxgl = module.default ?? module;
