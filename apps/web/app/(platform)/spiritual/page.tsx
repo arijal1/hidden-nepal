@@ -144,7 +144,7 @@ export default async function SpiritualPage() {
               <h2 className="text-white font-display text-3xl md:text-4xl">Sacred destinations</h2>
               <p className="text-white/70 text-sm mt-2">Temples and pilgrimage sites across Nepal</p>
             </div>
-            <Link href="/destinations?category=temple" className="text-sm text-white/60 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-md">View all temples →</Link>
+            <Link href="/destinations?category=temple" rel="nofollow" className="text-sm text-white/60 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-md">View all temples →</Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {temples.slice(0, 9).map((d: any) => (
@@ -163,6 +163,20 @@ export default async function SpiritualPage() {
               </Link>
             ))}
           </div>
+          {temples.length > 9 && (
+            <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+              <span className="text-white/60 text-xs font-mono uppercase tracking-wider mr-1">More sacred sites:</span>
+              {temples.slice(9).map((d: any) => (
+                <Link
+                  key={d.id}
+                  href={`/destinations/${d.slug}`}
+                  className="text-xs px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.1] text-white/80 hover:border-brand-500/60 hover:text-white transition-colors"
+                >
+                  {d.name}
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

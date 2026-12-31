@@ -34,8 +34,8 @@ const ACTIONS = [
     icon: "📖",
     title: "Share Your Story",
     desc: "Write a long-form travel story with photos and an embedded map. Inspire others to discover Nepal.",
-    href: "/community/stories/new",
-    cta: "Write a Story",
+    href: null as string | null,
+    cta: "Coming soon",
     color: "#90e0ef",
     bg: "rgba(144,224,239,0.06)",
     border: "rgba(144,224,239,0.15)",
@@ -44,8 +44,8 @@ const ACTIONS = [
     icon: "🧭",
     title: "Become a Local Guide",
     desc: "Are you a certified Nepal guide? Get verified and connect with travelers looking for authentic local expertise.",
-    href: "/community/guides/apply",
-    cta: "Apply as Guide",
+    href: "/about#contact" as string | null,
+    cta: "Get in touch",
     color: "#f2b33d",
     bg: "rgba(244,162,97,0.06)",
     border: "rgba(244,162,97,0.15)",
@@ -105,13 +105,19 @@ export default function CommunityPage() {
                   <div className="mb-4" style={{ color: action.color }}><EmojiIcon glyph={action.icon} size={30} /></div>
                   <h3 className="text-white font-display font-semibold text-xl mb-2">{action.title}</h3>
                   <p className="text-white/70 text-sm leading-relaxed mb-6">{action.desc}</p>
-                  <Link
-                    href={action.href}
-                    className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-                    style={{ color: action.color }}
-                  >
-                    {action.cta} →
-                  </Link>
+                  {action.href ? (
+                    <Link
+                      href={action.href}
+                      className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+                      style={{ color: action.color }}
+                    >
+                      {action.cta} →
+                    </Link>
+                  ) : (
+                    <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/60">
+                      {action.cta}
+                    </span>
+                  )}
                 </div>
               </StaggerItem>
             ))}

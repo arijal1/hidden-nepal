@@ -50,13 +50,14 @@ export function websiteSchema() {
 
 // ─── Tourist Attraction ───────────────────────────────
 export function destinationSchema(destination: Destination) {
+  const image = destination.galleryUrls?.[0] ?? destination.coverImageUrl ?? undefined;
   return {
     "@context": "https://schema.org",
     "@type": "TouristAttraction",
     name: destination.name,
     description: destination.description,
     url: `${SITE_URL}/destinations/${destination.slug}`,
-    image: destination.galleryUrls?.[0] ?? destination.coverImageUrl,
+    ...(image ? { image } : {}),
     ...(destination.coordinates ? {
       geo: {
         "@type": "GeoCoordinates",
@@ -92,7 +93,7 @@ export function trekSchema(trek: Trek) {
     name: trek.name,
     description: trek.description,
     url: `${SITE_URL}/treks/${trek.slug}`,
-    image: trek.coverImageUrl,
+    ...(trek.coverImageUrl ? { image: trek.coverImageUrl } : {}),
     touristType: "Trekkers, Adventure travelers",
     ...(trek.distanceKm
       ? {
@@ -117,6 +118,59 @@ export function trekSchema(trek: Trek) {
   };
 }
 
+// ─── Adventure (TouristTrip) ──────────────────────────
+export function adventureSchema(adv: {
+  slug: string;
+  name: string;
+  description?: string | null;
+  tagline?: string | null;
+  coverImageUrl?: string | null;
+  locationName?: string | null;
+  province?: string | null;
+  priceFromUsd?: number | null;
+}) {
+  const url = `${SITE_URL}/adventures/${adv.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: adv.name,
+    description: adv.description ?? adv.tagline ?? `${adv.name} adventure experience in Nepal.`,
+    url,
+    ...(adv.coverImageUrl ? { image: adv.coverImageUrl } : {}),
+    touristType: "Adventure travelers",
+    ...(adv.locationName || adv.province
+      ? {
+          itinerary: {
+            "@type": "ItemList",
+            numberOfItems: 1,
+            itemListElement: [
+              {
+                "@type": "Place",
+                name: adv.locationName ?? adv.province ?? "Nepal",
+                address: {
+                  "@type": "PostalAddress",
+                  ...(adv.province ? { addressRegion: adv.province } : {}),
+                  addressCountry: "NP",
+                },
+              },
+            ],
+          },
+        }
+      : {}),
+    ...(adv.priceFromUsd && adv.priceFromUsd > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            price: String(adv.priceFromUsd),
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
+  };
+}
+
 // ─── Festival (Event schema) ──────────────────────────
 export function festivalSchema(festival: Festival) {
   const url = `${SITE_URL}/festivals/${festival.slug}`;
@@ -128,16 +182,15 @@ export function festivalSchema(festival: Festival) {
     "@context": "https://schema.org",
     "@type": "Festival",
     name: festival.name,
-    alternateName: festival.nameNepali ?? undefined,
-    description: festival.description,
-    startDate: festival.startDate,
-    endDate: festival.endDate ?? festival.startDate,
+    ...(festival.nameNepali ? { alternateName: festival.nameNepali } : {}),
+    description: festival.description ?? festival.tagline ?? `${festival.name} festival in Nepal.`,
+    ...(festival.startDate ? { startDate: festival.startDate, endDate: festival.endDate ?? festival.startDate } : {}),
     url,
     image: [image],
     location: {
       "@type": "Place",
-      name: festival.primaryRegion ?? "Nepal",
-      address: { "@type": "PostalAddress", addressCountry: "NP", addressRegion: festival.primaryRegion ?? "" },
+      name: region,
+      address: { "@type": "PostalAddress", addressCountry: "NP", addressRegion: region },
     },
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -151,7 +204,7 @@ export function festivalSchema(festival: Festival) {
       price: "0",
       priceCurrency: "NPR",
       availability: "https://schema.org/InStock",
-      validFrom: festival.startDate,
+      ...(festival.startDate ? { validFrom: festival.startDate } : {}),
     },
   };
 }

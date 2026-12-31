@@ -100,7 +100,7 @@ export default async function ExplorePage() {
               { name:"Karnali", Icon:Droplets, highlight:"Rara Lake" },
               { name:"Sudurpashchim", Icon:Trees, highlight:"Khaptad" },
             ].map((prov) => (
-              <Link key={prov.name} href={`/destinations?province=${prov.name}`}
+              <Link key={prov.name} href={`/destinations?province=${prov.name}`} rel="nofollow"
                 className="glass-card p-4 text-center hover:-translate-y-1 hover:border-white/15 transition-all duration-300 group">
                 <prov.Icon size={26} strokeWidth={1.6} className="mx-auto mb-2 text-brand-400" />
                 <p className="text-white text-sm font-semibold group-hover:text-white transition-colors">{prov.name}</p>

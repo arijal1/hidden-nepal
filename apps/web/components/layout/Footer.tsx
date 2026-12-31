@@ -19,9 +19,10 @@ const footerLinks = {
   Explore: [
     { label: "All Destinations", href: "/destinations" },
     { label: "Hidden Gems", href: "/hidden-gems" },
+    { label: "Travel Guides", href: "/guides" },
+    { label: "Adventures", href: "/adventures" },
+    { label: "Spiritual & Cultural", href: "/spiritual" },
     { label: "By Province", href: "/explore/provinces" },
-    { label: "Near Me", href: "/nearby" },
-    { label: "Seasonal Guide", href: "/explore/seasons" },
     { label: "Festivals & Jatras", href: "/festivals" },
     { label: "Kathmandu Valley Jatras", href: "/festivals/kathmandu-valley-jatra" },
   ],
@@ -30,7 +31,7 @@ const footerLinks = {
     { label: "EBC Trek", href: "/treks/everest-base-camp" },
     { label: "Annapurna Circuit", href: "/treks/annapurna-circuit" },
     { label: "Manaslu Circuit", href: "/treks/manaslu-circuit" },
-    { label: "Permit Guide", href: "/treks/permits" },
+    { label: "Permit Guide", href: "/treks#permits" },
   ],
   Plan: [
     { label: "AI Itinerary Planner", href: "/plan" },

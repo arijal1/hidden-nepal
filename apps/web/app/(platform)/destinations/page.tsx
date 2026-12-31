@@ -80,7 +80,7 @@ export default async function DestinationsPage({
     sortBy: currentSort,
   };
 
-  const { data: destinations, total } = await getDestinations(filters, 1, 200);
+  const { data: destinations, total } = await getDestinations(filters, 1, 500);
   const showGrouped = currentSort === "province" && !sp.province;
 
   // Group by province
@@ -278,13 +278,27 @@ export default async function DestinationsPage({
                   </div>
                   <h2 className="font-display text-white text-3xl md:text-4xl">{province}</h2>
                 </div>
-                <Link href={`/destinations?province=${province}`} className="text-sm text-white/60 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-md">
+                <Link href={`/destinations?province=${province}`} rel="nofollow" className="text-sm text-white/60 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-md">
                   View all in {province} →
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {grouped[province].slice(0, 6).map((d: any) => <DestCard key={d.id} d={d} />)}
               </div>
+              {grouped[province].length > 6 && (
+                <div className="mt-4 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+                  <span className="text-white/60 text-xs font-mono uppercase tracking-wider mr-1">More in {province}:</span>
+                  {grouped[province].slice(6).map((d: any) => (
+                    <Link
+                      key={d.id}
+                      href={`/destinations/${d.slug}`}
+                      className="text-xs px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.1] text-white/80 hover:border-brand-500/60 hover:text-white transition-colors"
+                    >
+                      {d.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </section>
           ))
         ) : (

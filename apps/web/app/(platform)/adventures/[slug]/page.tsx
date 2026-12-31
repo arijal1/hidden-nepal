@@ -5,14 +5,21 @@ import { Price } from "@/components/shared/Price";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { getAdventure } from "@/lib/supabase/queries/adventures";
+import { getAdventure, getAllAdventuresForSitemap } from "@/lib/supabase/queries/adventures";
 import { InquiryForm } from "@/components/adventures/InquiryForm";
 import { WhatsAppButton } from "@/components/inquiry/WhatsAppButton";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import { TripEssentials } from "@/components/affiliates/TripEssentials";
 import { PinItButton } from "@/components/social/PinItButton";
+import { adventureSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { safeJsonLd } from "@/lib/security/json-ld";
 
 export const revalidate = 1800;
+
+export async function generateStaticParams() {
+  const adventures = await getAllAdventuresForSitemap();
+  return adventures.map((a) => ({ slug: a.slug }));
+}
 
 import { buildCoverOgUrl } from "@/lib/seo/og-image";
 import { stripBrand } from "@/lib/seo/title";
@@ -63,6 +70,19 @@ export default async function AdventureDetailPage({ params }: { params: Promise<
 
   return (
     <div className="min-h-screen bg-base-950">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(adventureSchema(adv)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbSchema([
+              { name: "Home", url: "https://hideoutnepal.com" },
+              { name: "Adventures", url: "https://hideoutnepal.com/adventures" },
+              { name: adv.name, url: `https://hideoutnepal.com/adventures/${adv.slug}` },
+            ])
+          ),
+        }}
+      />
       {/* Hero */}
       <section className="keep-dark relative h-[60vh] min-h-[450px]">
         {adv.coverImageUrl && (

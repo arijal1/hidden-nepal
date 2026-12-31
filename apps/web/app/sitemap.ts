@@ -51,13 +51,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
+  // Exclude legacy destination slugs that 301-redirect in next.config.ts so sitemap.xml only lists canonical URLs.
+  const REDIRECTED_DESTINATION_SLUGS = new Set([
+    "dubar-square-patan",
+    "pumdikot",
+    "bardia-national-park",
+    "janakpur",
+    "bhaktapur",
+  ]);
+
   // Detail pages with real lastmod from DB
-  const destinationPages: MetadataRoute.Sitemap = destinations.map((d) => ({
-    url: `${SITE_URL}/destinations/${d.slug}`,
-    lastModified: d.updated_at ? new Date(d.updated_at) : undefined,
-    changeFrequency: "weekly" as const,
-    priority: 0.85,
-  }));
+  const destinationPages: MetadataRoute.Sitemap = destinations
+    .filter((d) => !REDIRECTED_DESTINATION_SLUGS.has(d.slug))
+    .map((d) => ({
+      url: `${SITE_URL}/destinations/${d.slug}`,
+      lastModified: d.updated_at ? new Date(d.updated_at) : undefined,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
 
   const trekPages: MetadataRoute.Sitemap = treks.map((t) => ({
     url: `${SITE_URL}/treks/${t.slug}`,

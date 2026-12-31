@@ -121,7 +121,7 @@ export default async function TreksPage({
       </section>
 
       {/* Permit info strip */}
-      <section className="px-5">
+      <section id="permits" className="px-5 scroll-mt-24">
         <div className="container max-w-[1200px] mx-auto">
           <div className="p-8 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
             <h3 className="text-white font-display text-xl mb-4">Trekking Permits in Nepal</h3>
