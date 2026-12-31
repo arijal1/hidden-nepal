@@ -48,15 +48,25 @@ export default async function TreksPage({
   const routes: OverviewRoute[] = [];
   const unmapped: { slug: string; name: string }[] = [];
   for (const t of treks as any[]) {
-    const r = getTrekRoute(t.slug);
-    if (r && r.waypoints.length > 1) {
+    const dbWaypoints = Array.isArray(t.routeWaypoints)
+      ? t.routeWaypoints.filter(
+          (w: any) =>
+            w &&
+            typeof w.lng === "number" &&
+            typeof w.lat === "number" &&
+            Number.isFinite(w.lng) &&
+            Number.isFinite(w.lat)
+        )
+      : [];
+    const waypoints = dbWaypoints.length > 1 ? dbWaypoints : getTrekRoute(t.slug)?.waypoints ?? [];
+    if (waypoints.length > 1) {
       routes.push({
         slug: t.slug,
         name: t.name,
         difficulty: t.difficulty,
         days: t.durationDays ?? null,
         maxElevationM: t.maxElevationM ?? null,
-        coords: r.waypoints.map((w) => [w.lng, w.lat] as [number, number]),
+        coords: waypoints.map((w: { lng: number; lat: number }) => [w.lng, w.lat] as [number, number]),
       });
     } else {
       unmapped.push({ slug: t.slug, name: t.name });

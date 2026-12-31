@@ -179,8 +179,148 @@ export const TREK_ROUTES: Record<string, TrekRoute> = {
       { name: "Junbesi", lng: 86.5667, lat: 27.5833, elevation: 2680, day: 5, note: "Old Sherpa village" },
     ],
   },
+  "annapurna-base-camp": {
+    slug: "annapurna-base-camp",
+    name: "Annapurna Base Camp Trek",
+    waypoints: [
+      { name: "Nayapul", lng: 83.6906, lat: 28.3253, elevation: 1070, day: 1, note: "Trailhead from Pokhara" },
+      { name: "Ghandruk", lng: 83.8067, lat: 28.3781, elevation: 1940, day: 1, note: "Traditional Gurung village" },
+      { name: "Chhomrong", lng: 83.8183, lat: 28.4185, elevation: 2170, day: 2, note: "Gateway to Annapurna Sanctuary" },
+      { name: "Dovan", lng: 83.8699, lat: 28.4699, elevation: 2505, day: 3, note: "Modi Khola gorge forest camp" },
+      { name: "Machhapuchhre Base Camp", lng: 83.8981, lat: 28.5268, elevation: 3700, day: 4, note: "Beneath sacred Fishtail peak" },
+      { name: "Annapurna Base Camp", lng: 83.8778, lat: 28.5307, elevation: 4130, day: 5, note: "Glacial basin beneath Annapurna I" },
+    ],
+  },
+  "khopra-ridge": {
+    slug: "khopra-ridge",
+    name: "Khopra Ridge Trek",
+    waypoints: [
+      { name: "Nayapul", lng: 83.6906, lat: 28.3253, elevation: 1070, day: 1, note: "Trailhead from Pokhara" },
+      { name: "Tikhedhunga", lng: 83.6989, lat: 28.3603, elevation: 1480, day: 1 },
+      { name: "Ghorepani", lng: 83.6979, lat: 28.4017, elevation: 2860, day: 2 },
+      { name: "Chitre", lng: 83.6955, lat: 28.4226, elevation: 2310, day: 3 },
+      { name: "Swanta", lng: 83.6910, lat: 28.4352, elevation: 2200, day: 3, note: "Quiet Magar village" },
+      { name: "Khopra Danda", lng: 83.7094, lat: 28.4702, elevation: 3660, day: 4, note: "Community lodge ridge facing Dhaulagiri" },
+    ],
+  },
+  "mohare-danda": {
+    slug: "mohare-danda",
+    name: "Mohare Danda Trek",
+    waypoints: [
+      { name: "Beni", lng: 83.5666, lat: 28.3445, elevation: 800, day: 1, note: "Myagdi district hub" },
+      { name: "Galeshwar", lng: 83.5681, lat: 28.3745, elevation: 920, day: 1, note: "Trailhead by Kali Gandaki" },
+      { name: "Nangi Ridge Trail", lng: 83.6693, lat: 28.3494, elevation: 2300, day: 2, note: "Community eco-lodge trail" },
+      { name: "Mohare Danda", lng: 83.6794, lat: 28.3714, elevation: 3313, day: 3, note: "Community ridge viewpoint" },
+      { name: "Ghorepani", lng: 83.6979, lat: 28.4017, elevation: 2860, day: 4, note: "Connects to Poon Hill trail" },
+      { name: "Tikhedhunga", lng: 83.6989, lat: 28.3603, elevation: 1480, day: 5 },
+    ],
+  },
+  "tsum-valley": {
+    slug: "tsum-valley",
+    name: "Tsum Valley Trek",
+    waypoints: [
+      { name: "Soti Khola", lng: 84.8167, lat: 28.1167, elevation: 730, day: 1, note: "Trailhead" },
+      { name: "Machha Khola", lng: 84.8333, lat: 28.2667, elevation: 900, day: 2 },
+      { name: "Jagat", lng: 84.8000, lat: 28.3833, elevation: 1410, day: 3, note: "Restricted area checkpoint" },
+      { name: "Lokpa", lng: 84.9087, lat: 28.3835, elevation: 2030, day: 4, note: "Entry to Tsum Valley" },
+      { name: "Chumling", lng: 84.9624, lat: 28.4796, elevation: 2386, day: 5, note: "Lower Tsum village" },
+      { name: "Nile", lng: 85.1055, lat: 28.5437, elevation: 3330, day: 7, note: "Last village of Upper Tsum" },
+      { name: "Mu Gompa", lng: 85.1096, lat: 28.5860, elevation: 3700, day: 8, note: "Ancient Tibetan monastery near Tibet border" },
+    ],
+  },
+  "tamang-heritage-trail": {
+    slug: "tamang-heritage-trail",
+    name: "Tamang Heritage Trail",
+    waypoints: [
+      { name: "Syabrubesi", lng: 85.3500, lat: 28.1500, elevation: 1460, day: 1, note: "Trailhead from Kathmandu" },
+      { name: "Gatlang", lng: 85.2684, lat: 28.1628, elevation: 2280, day: 2, note: "Traditional stone-and-wood Tamang village" },
+      { name: "Tatopani", lng: 85.2988, lat: 28.2201, elevation: 2607, day: 3, note: "Natural hot springs" },
+      { name: "Nagthali", lng: 85.3158, lat: 28.2079, elevation: 3165, day: 4, note: "High pasture viewpoint over Langtang & Ganesh Himal" },
+      { name: "Thuman", lng: 85.3382, lat: 28.2103, elevation: 2250, day: 4, note: "Hilltop Tamang village" },
+      { name: "Briddim", lng: 85.3670, lat: 28.1995, elevation: 2229, day: 5, note: "Tibetan-influenced homestay village" },
+      { name: "Syabrubesi", lng: 85.3500, lat: 28.1500, elevation: 1460, day: 6, note: "Loop return" },
+    ],
+  },
+  "ruby-valley": {
+    slug: "ruby-valley",
+    name: "Ruby Valley Trek",
+    waypoints: [
+      { name: "Syabrubesi", lng: 85.3500, lat: 28.1500, elevation: 1460, day: 1, note: "Trailhead" },
+      { name: "Gatlang", lng: 85.2684, lat: 28.1628, elevation: 2280, day: 2, note: "Tamang village" },
+      { name: "Somdang", lng: 85.1995, lat: 28.1900, elevation: 3271, day: 3, note: "High settlement beneath Ganesh Himal" },
+      { name: "Pangsang Pass", lng: 85.1721, lat: 28.1627, elevation: 3842, day: 4, note: "Pass with Ganesh & Manaslu panoramas" },
+      { name: "Sertung", lng: 85.0880, lat: 28.1799, elevation: 1870, day: 6, note: "Ruby Valley Tamang village" },
+      { name: "Borang", lng: 85.0548, lat: 28.1591, elevation: 1840, day: 7, note: "Trail end in Dhading" },
+    ],
+  },
+  "naar-phu-valley": {
+    slug: "naar-phu-valley",
+    name: "Naar Phu Valley Trek",
+    waypoints: [
+      { name: "Koto", lng: 84.2593, lat: 28.5522, elevation: 2580, day: 1, note: "Restricted area checkpoint off Annapurna Circuit" },
+      { name: "Meta", lng: 84.2373, lat: 28.6554, elevation: 3560, day: 2, note: "Tibetan-style seasonal settlement" },
+      { name: "Phu Gaon", lng: 84.2381, lat: 28.7348, elevation: 4080, day: 4, note: "Ancient cliffside village & Tashi Lhakhang Gompa" },
+      { name: "Nar Gaon", lng: 84.1986, lat: 28.6811, elevation: 4110, day: 7, note: "High terraced Himalayan village" },
+      { name: "Kang La Pass", lng: 84.1241, lat: 28.6884, elevation: 5306, day: 9, note: "High pass overlooking Annapurna massif" },
+      { name: "Ngawal", lng: 84.1028, lat: 28.6483, elevation: 3660, day: 9, note: "Rejoins upper Annapurna trail" },
+      { name: "Manang", lng: 84.0167, lat: 28.6700, elevation: 3540, day: 10, note: "Trek finish" },
+    ],
+  },
+  "upper-dolpo": {
+    slug: "upper-dolpo",
+    name: "Upper Dolpo Trek",
+    waypoints: [
+      { name: "Juphal", lng: 82.8185, lat: 28.9854, elevation: 2499, day: 1, note: "Mountain airstrip from Nepalgunj" },
+      { name: "Dunai", lng: 82.8942, lat: 28.9543, elevation: 2100, day: 1, note: "Dolpa district headquarters" },
+      { name: "Ringmo", lng: 82.9365, lat: 29.1703, elevation: 3640, day: 5, note: "Bon village on Phoksundo's shore" },
+      { name: "Phoksundo Lake", lng: 82.9508, lat: 29.1959, elevation: 3612, day: 5, note: "Nepal's deepest alpine turquoise lake" },
+      { name: "Shey Gompa", lng: 82.9655, lat: 29.3524, elevation: 4340, day: 9, note: "Crystal Monastery beneath Crystal Mountain" },
+      { name: "Saldang", lng: 83.0723, lat: 29.4246, elevation: 3930, day: 11, note: "Largest village of Inner Dolpo" },
+      { name: "Dho Tarap", lng: 83.1867, lat: 29.1285, elevation: 4180, day: 16, note: "High-altitude Tibetan-culture valley" },
+      { name: "Dunai", lng: 82.8942, lat: 28.9543, elevation: 2100, day: 20, note: "Circuit return" },
+    ],
+  },
+  "khaptad-circuit": {
+    slug: "khaptad-circuit",
+    name: "Khaptad Circuit",
+    waypoints: [
+      { name: "Silgadhi", lng: 80.9833, lat: 29.2671, elevation: 1330, day: 1, note: "Doti trailhead town" },
+      { name: "Jhigrana", lng: 81.0453, lat: 29.3410, elevation: 2270, day: 2, note: "Park entrance gate" },
+      { name: "Khaptad Plateau", lng: 81.0961, lat: 29.3612, elevation: 2910, day: 3, note: "Rolling highland meadows (patans)" },
+      { name: "Khaptad Baba Ashram", lng: 81.1372, lat: 29.3862, elevation: 3110, day: 4, note: "Sacred hermitage & Triveni temple area" },
+      { name: "Khaptad Lek / Daha", lng: 81.1660, lat: 29.3876, elevation: 3300, day: 5, note: "High ridge & sacred pond" },
+    ],
+  },
+  "api-himal-base-camp": {
+    slug: "api-himal-base-camp",
+    name: "Api Himal Base Camp",
+    waypoints: [
+      { name: "Darchula (Khalanga)", lng: 80.5452, lat: 29.8455, elevation: 900, day: 1, note: "Far-west gateway on Mahakali River" },
+      { name: "Latinath", lng: 80.7640, lat: 29.7370, elevation: 1030, day: 2, note: "Chamelia valley roadhead" },
+      { name: "Ghusa", lng: 80.8706, lat: 29.8297, elevation: 2190, day: 4, note: "Last major village before Api Nampa wilderness" },
+      { name: "Api Himal Base Camp", lng: 80.9476, lat: 29.9572, elevation: 3900, day: 6, note: "Glacial basin beneath 7,132m Api Himal" },
+    ],
+  },
+};
+
+const TREK_ROUTE_ALIASES: Record<string, string> = {
+  "nar-phu-valley": "naar-phu-valley",
+  "annapurna-sanctuary": "annapurna-base-camp",
+  "khopra-danda": "khopra-ridge",
+  "khaptad-national-park": "khaptad-circuit",
+  "api-himal": "api-himal-base-camp",
+  "everest-three-passes": "three-passes",
 };
 
 export function getTrekRoute(slug: string): TrekRoute | null {
-  return TREK_ROUTES[slug] ?? null;
+  if (TREK_ROUTES[slug]) return TREK_ROUTES[slug];
+  const alias = TREK_ROUTE_ALIASES[slug];
+  if (alias && TREK_ROUTES[alias]) return TREK_ROUTES[alias];
+  const stripped = slug.replace(/-trek$/, "");
+  if (stripped !== slug) {
+    if (TREK_ROUTES[stripped]) return TREK_ROUTES[stripped];
+    const strippedAlias = TREK_ROUTE_ALIASES[stripped];
+    if (strippedAlias && TREK_ROUTES[strippedAlias]) return TREK_ROUTES[strippedAlias];
+  }
+  return null;
 }
