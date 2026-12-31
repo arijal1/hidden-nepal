@@ -12,11 +12,19 @@ import { getTrekRoute } from "@/lib/content/trek-routes";
 import { difficultyConfig } from "@/lib/utils/formatters";
 import type { TrekDifficulty } from "@/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/treks" },
-  title: "Trekking Routes in Nepal",
-  description: "Complete guide to Nepal's best trekking routes. EBC, Annapurna Circuit, Manaslu, and dozens more. Permits, elevation profiles, difficulty ratings.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ difficulty?: TrekDifficulty }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  return {
+    alternates: { canonical: "/treks" },
+    title: "Trekking Routes in Nepal",
+    description: "Complete guide to Nepal's best trekking routes. EBC, Annapurna Circuit, Manaslu, and dozens more. Permits, elevation profiles, difficulty ratings.",
+    ...(sp.difficulty ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export const revalidate = 86400;
 
@@ -34,7 +42,7 @@ export default async function TreksPage({
   searchParams: Promise<{ difficulty?: TrekDifficulty }>;
 }) {
   const sp = await searchParams;
-  const treks = await getTreks(sp.difficulty, 24);
+  const treks = await getTreks(sp.difficulty, 100);
   const active = sp.difficulty ?? "all";
 
   const routes: OverviewRoute[] = [];
@@ -76,6 +84,7 @@ export default async function TreksPage({
               <Link
                 key={d.value}
                 href={d.value === "all" ? "/treks" : `/treks?difficulty=${d.value}`}
+                rel={d.value === "all" ? undefined : "nofollow"}
                 className={`px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
                   active === d.value
                     ? "border-brand-500/50 bg-brand-500/10 text-brand-400"

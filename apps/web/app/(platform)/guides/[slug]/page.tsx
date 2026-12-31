@@ -25,7 +25,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const guide = await getGuideBySlug(slug);
-  if (!guide) return { title: "Guide not found" };
+  if (!guide) return { title: "Guide not found", robots: { index: false, follow: false } };
   const url = "https://hideoutnepal.com/guides/" + guide.slug;
   const title = stripBrand(guide.seo_title || guide.title);
   const description = guide.seo_description || guide.subtitle || "Read our in-depth guide: " + guide.title;

@@ -10,11 +10,19 @@ import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/sha
 import { ThemedMap, type ThemedPoint } from "@/components/map/ThemedMap";
 import { ADVENTURE_GROUPS } from "@/lib/map/themes";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/adventures" },
-  title: "Adventures in Nepal — Rafting, Paragliding, Bungee & More",
-  description: "Curated adrenaline experiences: world-class rafting, paragliding over Phewa Lake, the world's 2nd-highest bungee, mountain biking, jungle safaris, and helicopter tours.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  return {
+    alternates: { canonical: "/adventures" },
+    title: "Adventures in Nepal — Rafting, Paragliding, Bungee & More",
+    description: "Curated adrenaline experiences: world-class rafting, paragliding over Phewa Lake, the world's 2nd-highest bungee, mountain biking, jungle safaris, and helicopter tours.",
+    ...(params.type ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export const revalidate = 1800;
 
@@ -77,7 +85,7 @@ export default async function AdventuresPage({ searchParams }: { searchParams: P
         <div className="flex flex-wrap gap-2 mb-10">
           <Link href="/adventures" className={`text-sm px-4 py-2 rounded-full border transition-all ${!params.type ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-white/15 text-white/60 hover:border-white/40"}`}>All</Link>
           {allTypes.map(t => (
-            <Link key={t} href={`/adventures?type=${t}`} className={`text-sm px-4 py-2 rounded-full border transition-all ${params.type === t ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-white/15 text-white/60 hover:border-white/40"}`}>{TYPE_LABELS[t] ?? t}</Link>
+            <Link key={t} href={`/adventures?type=${t}`} rel="nofollow" className={`text-sm px-4 py-2 rounded-full border transition-all ${params.type === t ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-white/15 text-white/60 hover:border-white/40"}`}>{TYPE_LABELS[t] ?? t}</Link>
           ))}
         </div>
 

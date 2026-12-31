@@ -10,11 +10,28 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { LazyDiscoveryMap } from "@/components/map/LazyDiscoveryMap";
 import type { DestinationCategory, Province, SearchFilters } from "@/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/destinations" },
-  title: "Destinations — All of Nepal, by Province",
-  description: "Every destination across Nepal's 7 provinces. Hidden lakes, ancient villages, mountain viewpoints, sacred temples.",
-};
+type DestinationsSearchParams = { category?: string; province?: string; gem?: string; q?: string; sort?: string };
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<DestinationsSearchParams>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const hasFilter = Boolean(
+    (sp.category && sp.category !== "all") ||
+    sp.province ||
+    sp.gem ||
+    sp.q ||
+    sp.sort
+  );
+  return {
+    alternates: { canonical: "/destinations" },
+    title: "Destinations — All of Nepal, by Province",
+    description: "Every destination across Nepal's 7 provinces. Hidden lakes, ancient villages, mountain viewpoints, sacred temples.",
+    ...(hasFilter ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export const revalidate = 3600;
 
@@ -41,7 +58,9 @@ const SORT_OPTIONS = [
 
 function qs(base: Record<string, string | undefined>, override: Record<string, string | undefined>): string {
   const params = { ...base, ...override };
-  const entries = Object.entries(params).filter(([_, v]) => v && v !== "all");
+  const entries = Object.entries(params)
+    .filter(([_, v]) => v && v !== "all")
+    .sort(([a], [b]) => a.localeCompare(b));
   if (entries.length === 0) return "/destinations";
   return "/destinations?" + entries.map(([k, v]) => `${k}=${encodeURIComponent(v!)}`).join("&");
 }
@@ -49,7 +68,7 @@ function qs(base: Record<string, string | undefined>, override: Record<string, s
 export default async function DestinationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; province?: string; gem?: string; q?: string; sort?: string }>;
+  searchParams: Promise<DestinationsSearchParams>;
 }) {
   const sp = await searchParams;
   const currentSort = sp.sort ?? "province";
@@ -145,10 +164,12 @@ export default async function DestinationsPage({
             {/* Category chips */}
             {CATEGORIES.map((c) => {
               const isActive = (sp.category ?? "all") === c.value;
+              const href = qs(sp, { category: c.value });
               return (
                 <Link
                   key={c.value}
-                  href={qs(sp, { category: c.value })}
+                  href={href}
+                  rel={href.includes("?") ? "nofollow" : undefined}
                   className={`text-xs px-3 py-1.5 rounded-full border transition-all ${isActive ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-white/15 text-white/60 hover:border-white/40"}`}
                 >
                   {c.label}
@@ -159,12 +180,18 @@ export default async function DestinationsPage({
             <div className="h-5 w-px bg-white/10 mx-2" />
 
             {/* Gem toggle */}
-            <Link
-              href={qs(sp, { gem: sp.gem === "true" ? undefined : "true" })}
-              className={`text-xs px-3 py-1.5 rounded-full border transition-all ${sp.gem === "true" ? "border-gold-400 bg-gold-400/10 text-gold-400" : "border-white/15 text-white/60 hover:border-white/40"}`}
-            >
-              ✦ Hidden Gems
-            </Link>
+            {(() => {
+              const href = qs(sp, { gem: sp.gem === "true" ? undefined : "true" });
+              return (
+                <Link
+                  href={href}
+                  rel={href.includes("?") ? "nofollow" : undefined}
+                  className={`text-xs px-3 py-1.5 rounded-full border transition-all ${sp.gem === "true" ? "border-gold-400 bg-gold-400/10 text-gold-400" : "border-white/15 text-white/60 hover:border-white/40"}`}
+                >
+                  ✦ Hidden Gems
+                </Link>
+              );
+            })()}
 
             <div className="h-5 w-px bg-white/10 mx-2" />
 
@@ -195,15 +222,19 @@ export default async function DestinationsPage({
           {activeFilters.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
               <span className="text-white/65 text-[10px] font-mono uppercase tracking-widest">Filters:</span>
-              {activeFilters.map((f) => (
-                <Link
-                  key={f.removeKey}
-                  href={qs(sp, { [f.removeKey]: undefined })}
-                  className="text-xs px-2.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 hover:bg-brand-500/20"
-                >
-                  {f.label} ✕
-                </Link>
-              ))}
+              {activeFilters.map((f) => {
+                const href = qs(sp, { [f.removeKey]: undefined });
+                return (
+                  <Link
+                    key={f.removeKey}
+                    href={href}
+                    rel={href.includes("?") ? "nofollow" : undefined}
+                    className="text-xs px-2.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 hover:bg-brand-500/20"
+                  >
+                    {f.label} ✕
+                  </Link>
+                );
+              })}
               <Link href="/destinations" className="text-xs text-white/70 hover:text-white/70 underline ml-2">Clear all</Link>
             </div>
           )}

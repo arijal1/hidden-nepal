@@ -3,6 +3,8 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Ensure Googlebot gets blocking <head> metadata (canonical, robots) rather than Next.js 15 streamed metadata in <body>.
+  htmlLimitedBots: /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i,
   typescript: {
     ignoreBuildErrors: true,
   },
