@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
-import { AlertTriangle, ArrowRight, CheckCircle2, Stethoscope, Film, Images, Search, Mail, MousePointerClick, Users } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, Stethoscope, Film, Images, Search, Mail, MousePointerClick, Users, MessageSquarePlus } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +88,7 @@ export default async function AdminHome() {
           <h2 className="text-white/70 text-xs font-semibold uppercase tracking-[0.16em] mb-3">Power tools</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             <Tool href="/admin/social/doctor" icon={<Stethoscope className="w-5 h-5" />} title="Post doctor" desc="Find broken or failed posts, clean stray symbols, requeue in one click." />
+            <Tool href="/admin/social/community" icon={<MessageSquarePlus className="w-5 h-5" />} title="Community series" desc="Weekly fact-checked posts for Reddit, Facebook groups and newsletter." />
             <Tool href="/admin/social/reels" icon={<Film className="w-5 h-5" />} title="Reel studio" desc="Fact-checked, text-led reels from your own data." />
             <Tool href="/admin/social/carousel" icon={<Images className="w-5 h-5" />} title="Carousel studio" desc="Multi-slide posts with Commons photos and credits." />
             <Tool href="/admin/discovery" icon={<Search className="w-5 h-5" />} title="Discovery" desc="Find new places from OSM, Wikipedia and Wikidata." />
