@@ -74,11 +74,12 @@ export async function POST(req: NextRequest) {
     if (!table) return Response.json({ error: "Invalid entityType" }, { status: 400 });
 
     const selectFields = entityType === "destination" ? "*, transport_routes(*)" : "*";
-    const { data: entity, error: eErr } = await supabase
+    const { data: rawEntity, error: eErr } = await supabase
       .from(table)
       .select(selectFields)
       .eq("id", entityId)
       .single();
+    const entity: any = rawEntity;
     if (eErr || !entity) return Response.json({ error: "Entity not found" }, { status: 404 });
 
     // Find recently-used templates for this entity to encourage variety

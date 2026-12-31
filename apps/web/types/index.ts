@@ -82,6 +82,8 @@ export interface Destination {
   coverImageUrl: string;
   galleryUrls: string[];
   tags: string[];
+  highlights?: string[];
+  warnings?: string[];
   seoTitle?: string;
   seoDescription?: string;
   transportRoutes?: TransportRoute[];
@@ -112,6 +114,7 @@ export interface TransportRoute {
   costMaxNpr?: number;
   description: string;
   roadCondition?: RoadCondition;
+  isRecommended?: boolean;
   notes?: string;
 }
 
@@ -150,6 +153,7 @@ export interface TrekStage {
   distanceKm: number;
   durationHours: number;
   elevationGainM: number;
+  maxElevationM?: number;
   description: string;
   accommodation?: string;
   mealsAvailable: string[];

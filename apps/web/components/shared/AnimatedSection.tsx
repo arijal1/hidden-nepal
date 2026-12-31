@@ -13,7 +13,7 @@ interface AnimatedSectionProps {
   delay?: number;
   threshold?: number;
   once?: boolean;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }
 
 export function AnimatedSection({

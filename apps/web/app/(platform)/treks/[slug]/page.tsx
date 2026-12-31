@@ -43,7 +43,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ slu
     ? { slug: trek.slug, name: trek.name, waypoints: dbWaypoints }
     : getTrekRoute(trek.slug);
 
-  const cfg = difficultyConfig[trek.difficulty];
+  const cfg = difficultyConfig[trek.difficulty as keyof typeof difficultyConfig] ?? difficultyConfig.moderate;
 
   return (
     <>
