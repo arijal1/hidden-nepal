@@ -6,7 +6,17 @@ type Claim = { claim: string; status: "supported" | "unsupported" | "contradicte
 export type FactState = { checked: boolean; ok: boolean; override: boolean };
 
 /** Runs the fact-check and reports whether publishing is allowed (ok, or the admin explicitly overrides). */
-export function FactCheckPanel({ slug, texts, onChange }: { slug: string; texts: string[]; onChange: (allowed: boolean) => void }) {
+export function FactCheckPanel({
+  slug,
+  entityType = "destination",
+  texts,
+  onChange,
+}: {
+  slug: string;
+  entityType?: "destination" | "trek" | "festival" | "adventure";
+  texts: string[];
+  onChange: (allowed: boolean) => void;
+}) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ ok: boolean; claims: Claim[]; flaggedTokens: string[] } | null>(null);
@@ -15,7 +25,7 @@ export function FactCheckPanel({ slug, texts, onChange }: { slug: string; texts:
   async function run() {
     setBusy(true); setErr(""); setRes(null); setOverride(false); onChange(false);
     try {
-      const r = await fetch("/api/admin/social/fact-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, texts }) });
+      const r = await fetch("/api/admin/social/fact-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, entityType, texts }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? "Fact-check failed");
       setRes(j); onChange(j.ok);

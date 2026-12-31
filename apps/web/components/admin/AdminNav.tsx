@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, Search, Megaphone, Film, Images, Plug, CalendarDays, BarChart3, Stethoscope, Mail, Handshake, BadgeDollarSign, Link2, Mountain, Compass, ShieldAlert, Star, Sparkles, Menu, X, ArrowLeft, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Search, Megaphone, Film, Images, Plug, CalendarDays, BarChart3, Stethoscope, Mail, Handshake, BadgeDollarSign, Link2, Mountain, Compass, ShieldAlert, Star, Sparkles, Menu, X, ArrowLeft, MessageSquarePlus, type LucideIcon } from "lucide-react";
 
 type Item = { label: string; href: string; icon: LucideIcon };
 const GROUPS: { title: string; items: Item[] }[] = [
@@ -11,6 +11,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   { title: "Social", items: [
     { label: "Post doctor", href: "/admin/social/doctor", icon: Stethoscope },
     { label: "Posts & queue", href: "/admin/social", icon: Megaphone },
+    { label: "Community series", href: "/admin/social/community", icon: MessageSquarePlus },
     { label: "Reel studio", href: "/admin/social/reels", icon: Film },
     { label: "Carousel studio", href: "/admin/social/carousel", icon: Images },
     { label: "Calendar", href: "/admin/social/calendar", icon: CalendarDays },
