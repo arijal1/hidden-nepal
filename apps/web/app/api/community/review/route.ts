@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server";
 import { z } from "zod";
 import { rateLimit } from "@/lib/security/rate-limit";
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const data = Schema.parse(body);
-    const supabase = await createClient();
+    const supabase = createAdminClient();
 
     // Resolve destination/trek ID from slug
     let destinationId: string | null = null;
