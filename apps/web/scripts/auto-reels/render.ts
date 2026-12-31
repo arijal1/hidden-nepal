@@ -30,6 +30,48 @@ function wrap(t: string, max: number): string {
   return lines.join("\n");
 }
 
+const AUDIO_DIR = join(process.cwd(), "scripts", "auto-reels", "audio");
+
+function resolveCustomAudio(): string | null {
+  const envAudio = process.env.REEL_AUDIO?.trim();
+  if (envAudio) {
+    if (envAudio.toLowerCase() === "silent") return "silent";
+    if (existsSync(envAudio)) return envAudio;
+  }
+  for (const name of ["ambient.mp3", "ambient.m4a", "ambient.wav"]) {
+    const candidate = join(AUDIO_DIR, name);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+// Synthesize a warm D-major pentatonic singing-bowl-inspired stereo ambient bed using native
+// ffmpeg filters (fast C implementation, zero external licensing dependencies, gentle breathing LFOs).
+function synthesizeAmbientTrack(durationSec: number, outFile: string) {
+  const dur = durationSec.toFixed(2);
+  const fadeInDur = Math.min(1.2, Math.max(0.4, durationSec * 0.12)).toFixed(2);
+  const fadeOutDur = Math.min(1.6, Math.max(0.5, durationSec * 0.15)).toFixed(2);
+  const fadeOutStart = Math.max(0, durationSec - Number(fadeOutDur)).toFixed(2);
+  const vol = process.env.REEL_AUDIO_VOLUME?.trim() || "4dB";
+  // 5-voice harmonic chord (D3, A3, D4, E4, A4) with subtle left/right detuning for wide stereo warmth.
+  const fc = [
+    `sine=f=146.83:r=44100:d=${dur},tremolo=f=0.13:d=0.35,volume=1.0[l0]`,
+    `sine=f=220.00:r=44100:d=${dur},tremolo=f=0.17:d=0.38,volume=0.72[l1]`,
+    `sine=f=293.66:r=44100:d=${dur},tremolo=f=0.11:d=0.45,volume=0.48[l2]`,
+    `sine=f=329.63:r=44100:d=${dur},tremolo=f=0.19:d=0.50,volume=0.34[l3]`,
+    `sine=f=440.00:r=44100:d=${dur},tremolo=f=0.23:d=0.55,volume=0.22[l4]`,
+    `[l0][l1][l2][l3][l4]amix=inputs=5:normalize=0[lm]`,
+    `sine=f=147.25:r=44100:d=${dur},tremolo=f=0.14:d=0.35,volume=1.0[r0]`,
+    `sine=f=219.55:r=44100:d=${dur},tremolo=f=0.16:d=0.38,volume=0.72[r1]`,
+    `sine=f=294.15:r=44100:d=${dur},tremolo=f=0.12:d=0.45,volume=0.48[r2]`,
+    `sine=f=329.15:r=44100:d=${dur},tremolo=f=0.21:d=0.50,volume=0.34[r3]`,
+    `sine=f=439.40:r=44100:d=${dur},tremolo=f=0.22:d=0.55,volume=0.22[r4]`,
+    `[r0][r1][r2][r3][r4]amix=inputs=5:normalize=0[rm]`,
+    `[lm][rm]amerge=inputs=2,lowpass=f=900,aecho=0.8:0.88:110|240:0.32|0.20,volume=${vol},afade=t=in:st=0:d=${fadeInDur},afade=t=out:st=${fadeOutStart}:d=${fadeOutDur},aformat=sample_rates=44100:channel_layouts=stereo[a]`,
+  ].join(";");
+  ff(["-filter_complex", fc, "-map", "[a]", "-t", dur, "-c:a", "aac", "-b:a", "128k", outFile]);
+}
+
 export function renderReel(dir: string, shots: RenderShot[], credits: string[], out: string) {
   mkdirSync(dir, { recursive: true });
 
@@ -96,8 +138,34 @@ export function renderReel(dir: string, shots: RenderShot[], credits: string[], 
   // red progress bar along the very top (not on the end card)
   const bodyLen = (len - (END_SECS + FADE)).toFixed(2);
   filter += `color=c=${RED}:s=${W}x12:r=${FPS}[bar];${prev}[bar]overlay=x='min(0,-W+W*t/${bodyLen})':y=0:enable='lte(t,${bodyLen})'[v]`;
-  ff([...inputs, "-f", "lavfi", "-t", len.toFixed(2), "-i", "anullsrc=r=44100:cl=stereo", "-filter_complex", filter,
-    "-map", "[v]", "-map", `${segs.length}:a`, "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-r", String(FPS),
-    "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out]);
+
+  const lenStr = len.toFixed(2);
+  const fadeInDur = Math.min(1.2, Math.max(0.4, len * 0.12)).toFixed(2);
+  const fadeOutDur = Math.min(1.6, Math.max(0.5, len * 0.15)).toFixed(2);
+  const fadeOutStart = Math.max(0, len - Number(fadeOutDur)).toFixed(2);
+  const audioIdx = segs.length;
+  const customAudio = resolveCustomAudio();
+
+  let audioInputs: string[];
+  let audioMap = `${audioIdx}:a`;
+  let audioCodecArgs = ["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"];
+
+  if (customAudio === "silent") {
+    audioInputs = ["-f", "lavfi", "-t", lenStr, "-i", "anullsrc=r=44100:cl=stereo"];
+  } else if (customAudio) {
+    const vol = process.env.REEL_AUDIO_VOLUME?.trim() || "0.35";
+    audioInputs = ["-stream_loop", "-1", "-t", lenStr, "-i", customAudio];
+    filter += `;[${audioIdx}:a]volume=${vol},afade=t=in:st=0:d=${fadeInDur},afade=t=out:st=${fadeOutStart}:d=${fadeOutDur},aformat=sample_rates=44100:channel_layouts=stereo[a]`;
+    audioMap = "[a]";
+  } else {
+    const ambientPath = join(dir, "ambient.m4a");
+    synthesizeAmbientTrack(len, ambientPath);
+    audioInputs = ["-i", ambientPath];
+    audioCodecArgs = ["-c:a", "copy"];
+  }
+
+  ff([...inputs, ...audioInputs, "-filter_complex", filter,
+    "-map", "[v]", "-map", audioMap, "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-r", String(FPS),
+    ...audioCodecArgs, "-shortest", "-movflags", "+faststart", out]);
   return len;
 }
