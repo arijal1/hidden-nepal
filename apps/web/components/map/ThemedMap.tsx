@@ -14,10 +14,20 @@ export interface ThemedItem {
 }
 export interface ThemedPoint { lng: number; lat: number; item: ThemedItem }
 export interface ThemedGroup { key: string; label: string; glyph: string; color: string }
+export interface ThemedMapView {
+  key: string;
+  label: string;
+  bounds: [[number, number], [number, number]];
+  filterToBounds?: boolean;
+}
 
 interface Place { key: string; lng: number; lat: number; items: ThemedItem[] }
 
 const NEPAL_BOUNDS: [[number, number], [number, number]] = [[80.0, 26.3], [88.3, 30.5]];
+
+function inBounds(p: { lng: number; lat: number }, b: [[number, number], [number, number]]): boolean {
+  return p.lng >= b[0][0] && p.lng <= b[1][0] && p.lat >= b[0][1] && p.lat <= b[1][1];
+}
 
 function Badge({ place, color, selected, onClick, style }: {
   place: Place; color: string; selected: boolean; onClick: () => void; style?: React.CSSProperties;
@@ -41,12 +51,14 @@ function Badge({ place, color, selected, onClick, style }: {
 }
 
 export function ThemedMap({
-  points, groups, noun = "place", emptyNote,
+  points, groups, noun = "place", emptyNote, views, initialView,
 }: {
   points: ThemedPoint[];
   groups: ThemedGroup[];
   noun?: string;
   emptyNote?: string;
+  views?: ThemedMapView[];
+  initialView?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const mapEl = useRef<HTMLDivElement>(null);
@@ -60,12 +72,35 @@ export function ThemedMap({
   const [note, setNote] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [activeViewKey, setActiveViewKey] = useState<string | null>(initialView ?? views?.[0]?.key ?? null);
+
+  const activeView = useMemo(
+    () => (views && views.length > 0 ? views.find((v) => v.key === activeViewKey) ?? views[0] : null),
+    [views, activeViewKey]
+  );
+  const currentBounds = activeView?.bounds ?? NEPAL_BOUNDS;
+  const boundsRef = useRef(currentBounds);
+  boundsRef.current = currentBounds;
 
   const groupMap = useMemo(() => Object.fromEntries(groups.map((g) => [g.key, g])), [groups]);
 
+  const scopedPoints = useMemo(
+    () => (activeView?.filterToBounds ? points.filter((p) => inBounds(p, activeView.bounds)) : points),
+    [points, activeView]
+  );
+
+  const viewCounts = useMemo(() => {
+    if (!views) return {};
+    const c: Record<string, number> = {};
+    for (const v of views) {
+      c[v.key] = v.filterToBounds ? points.filter((p) => inBounds(p, v.bounds)).length : points.length;
+    }
+    return c;
+  }, [points, views]);
+
   const places = useMemo<Place[]>(() => {
     const by = new Map<string, Place>();
-    for (const p of points) {
+    for (const p of scopedPoints) {
       if (filter !== "all" && p.item.group !== filter) continue;
       const key = `${p.lng.toFixed(3)},${p.lat.toFixed(3)}`;
       const ex = by.get(key);
@@ -73,16 +108,26 @@ export function ThemedMap({
       else by.set(key, { key, lng: p.lng, lat: p.lat, items: [p.item] });
     }
     return Array.from(by.values());
-  }, [points, filter]);
+  }, [scopedPoints, filter]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const p of points) c[p.item.group] = (c[p.item.group] ?? 0) + 1;
+    for (const p of scopedPoints) c[p.item.group] = (c[p.item.group] ?? 0) + 1;
     return c;
-  }, [points]);
+  }, [scopedPoints]);
 
   const selected = places.find((p) => p.key === selectedKey) ?? null;
   const colorOf = (p: Place) => groupMap[p.items[0].group]?.color ?? "#c8283c";
+
+  const switchView = (v: ThemedMapView) => {
+    setActiveViewKey(v.key);
+    setSelectedKey(null);
+    const map = mapRef.current;
+    if (map && readyRef.current) {
+      (map as any).__touched = false;
+      map.fitBounds(v.bounds, { padding: 28, duration: 600 });
+    }
+  };
 
   // Start loading the map only when it is near the viewport.
   useEffect(() => {
@@ -114,15 +159,15 @@ export function ThemedMap({
         const map = new mapboxgl.Map({
           container: mapEl.current,
           style: "mapbox://styles/mapbox/outdoors-v12",
-          bounds: NEPAL_BOUNDS,
-          fitBoundsOptions: { padding: 24 },
+          bounds: boundsRef.current,
+          fitBoundsOptions: { padding: 28 },
           cooperativeGestures: true,
         });
         mapRef.current = map;
         map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
-        // Keep Nepal framed until the visitor moves the map themselves, even if the container
+        // Keep the active view framed until the visitor moves the map themselves, even if the container
         // was still settling (zero or changing size) when the map was first built.
-                const frame = () => { if (!map.__touched) { map.resize(); map.fitBounds(NEPAL_BOUNDS, { padding: 24, animate: false }); } };
+        const frame = () => { if (!map.__touched) { map.resize(); map.fitBounds(boundsRef.current, { padding: 28, animate: false }); } };
         map.on("dragstart", () => { map.__touched = true; });
         map.on("zoomstart", (e: any) => { if (e?.originalEvent) map.__touched = true; });
         map.on("load", () => { frame(); readyRef.current = true; setReady(true); });
@@ -179,8 +224,11 @@ export function ThemedMap({
     const map = mapRef.current;
     if (!map || !ready || !selected) return;
     (map as any).__touched = true;
-    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), selected.items.length > 1 ? 10.5 : 8), speed: 1.2 });
-  }, [selected, ready]);
+    const minZoom = activeView?.filterToBounds
+      ? (selected.items.length > 1 ? 13.5 : 12.5)
+      : (selected.items.length > 1 ? 10.5 : 8);
+    map.flyTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), minZoom), speed: 1.2 });
+  }, [selected, ready, activeView]);
 
   const showSketch = useFallback || !ready;
 
@@ -190,7 +238,9 @@ export function ThemedMap({
         {showSketch && (
           <div className="absolute inset-0 bg-[#eef2ee]">
             <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(#cfd8cf 1px,transparent 1px),linear-gradient(90deg,#cfd8cf 1px,transparent 1px)", backgroundSize: "12.5% 25%" }} />
-            <p className="absolute left-3 top-3 text-[11px] uppercase tracking-widest text-neutral-500">Nepal · schematic</p>
+            <p className={`absolute left-3 ${views && views.length > 1 ? "bottom-3" : "top-3"} text-[11px] uppercase tracking-widest text-neutral-500`}>
+              {activeView?.label ?? "Nepal"} · schematic
+            </p>
             {places.map((pl) => (
               <Badge
                 key={pl.key}
@@ -199,8 +249,8 @@ export function ThemedMap({
                 selected={pl.key === selectedKey}
                 onClick={() => setSelectedKey(pl.key)}
                 style={{
-                  left: `${((pl.lng - NEPAL_BOUNDS[0][0]) / (NEPAL_BOUNDS[1][0] - NEPAL_BOUNDS[0][0])) * 100}%`,
-                  top: `${((NEPAL_BOUNDS[1][1] - pl.lat) / (NEPAL_BOUNDS[1][1] - NEPAL_BOUNDS[0][1])) * 100}%`,
+                  left: `${((pl.lng - currentBounds[0][0]) / (currentBounds[1][0] - currentBounds[0][0])) * 100}%`,
+                  top: `${((currentBounds[1][1] - pl.lat) / (currentBounds[1][1] - currentBounds[0][1])) * 100}%`,
                 }}
               />
             ))}
@@ -208,6 +258,32 @@ export function ThemedMap({
         )}
         {!useFallback && (
           <div ref={mapEl} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0 pointer-events-none"}`} />
+        )}
+        {views && views.length > 1 && (
+          <div
+            role="group"
+            aria-label="Map region view"
+            className="absolute left-3 top-3 z-20 flex items-center gap-1 rounded-full bg-white/95 p-1 shadow-md ring-1 ring-black/10"
+          >
+            {views.map((v) => {
+              const active = activeView?.key === v.key;
+              return (
+                <button
+                  key={v.key}
+                  type="button"
+                  onClick={() => switchView(v)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors"
+                  style={{
+                    background: active ? "#161b22" : "transparent",
+                    color: active ? "#ffffff" : "#374151",
+                  }}
+                >
+                  {v.label}
+                  <span style={{ opacity: active ? 0.75 : 0.6 }}>{viewCounts[v.key] ?? 0}</span>
+                </button>
+              );
+            })}
+          </div>
         )}
         {useFallback && note && (
           <p className="absolute right-3 top-3 z-30 max-w-[60%] rounded bg-white/90 px-2 py-1 text-[10px] text-neutral-600 shadow">Live map unavailable: {note}</p>
@@ -259,7 +335,7 @@ export function ThemedMap({
               >
                 {g.glyph && <span aria-hidden>{g.glyph}</span>}
                 {g.label}
-                <span className="opacity-60">{g.key === "all" ? points.length : counts[g.key]}</span>
+                <span className="opacity-60">{g.key === "all" ? scopedPoints.length : counts[g.key]}</span>
               </button>
             );
           })}

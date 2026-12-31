@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { HotelsCard } from "@/components/affiliates/HotelsCard";
+import { ThemedMap, type ThemedPoint } from "@/components/map/ThemedMap";
+import { FESTIVAL_GROUPS } from "@/lib/map/themes";
+import { FESTIVAL_MAP_VIEWS } from "@/lib/map/festival-places";
 import type { Festival } from "@/lib/supabase/queries/festivals";
 
 const CITIES = [
@@ -10,7 +13,7 @@ const CITIES = [
   { id: "Kirtipur", label: "Kirtipur", note: "Bagh Bhairab Jatra — off the tourist trail" },
 ];
 
-export function KVJatraView({ festivals }: { festivals: Festival[] }) {
+export function KVJatraView({ festivals, mapPoints = [] }: { festivals: Festival[]; mapPoints?: ThemedPoint[] }) {
   // Group by city
   const byCity: Record<string, Festival[]> = {};
   CITIES.forEach((c) => byCity[c.id] = []);
@@ -48,6 +51,19 @@ export function KVJatraView({ festivals }: { festivals: Festival[] }) {
           </AnimatedSection>
         </div>
       </section>
+
+      {mapPoints.length > 0 && (
+        <section className="container max-w-[1100px] mx-auto px-5 pt-10">
+          <ThemedMap
+            points={mapPoints}
+            groups={FESTIVAL_GROUPS}
+            noun="festival"
+            views={FESTIVAL_MAP_VIEWS}
+            initialView="valley"
+          />
+          <p className="mt-2 text-xs text-white/60">Kathmandu, Patan, Bhaktapur, and Kirtipur shrines and festival squares. Switch to All Nepal to see festivals beyond the Valley.</p>
+        </section>
+      )}
 
       <div className="container max-w-[1100px] mx-auto px-5 py-14 space-y-16">
         {/* Cultural overview */}
