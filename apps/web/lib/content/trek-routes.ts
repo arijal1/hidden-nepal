@@ -301,6 +301,56 @@ export const TREK_ROUTES: Record<string, TrekRoute> = {
       { name: "Api Himal Base Camp", lng: 80.9476, lat: 29.9572, elevation: 3900, day: 6, note: "Glacial basin beneath 7,132m Api Himal" },
     ],
   },
+  "gosaikunda": {
+    slug: "gosaikunda",
+    name: "Gosaikunda Lake Trek",
+    waypoints: [
+      { name: "Dhunche", lng: 85.2961, lat: 28.1128, elevation: 2030, day: 1, note: "Rasuwa trailhead" },
+      { name: "Chandanbari (Sing Gompa)", lng: 85.3402, lat: 28.1109, elevation: 3300, day: 2, note: "Monastery & yak cheese factory" },
+      { name: "Laurebina", lng: 85.3798, lat: 28.0924, elevation: 3930, day: 3, note: "Ridge viewpoint over Langtang & Ganesh Himal" },
+      { name: "Gosaikunda Lake", lng: 85.4135, lat: 28.0826, elevation: 4380, day: 3, note: "Sacred alpine pilgrimage lake" },
+      { name: "Laurebina Pass", lng: 85.4293, lat: 28.0733, elevation: 4646, day: 4, note: "High pass linking to Helambu" },
+    ],
+  },
+  "makalu-base-camp": {
+    slug: "makalu-base-camp",
+    name: "Makalu Base Camp Trek",
+    waypoints: [
+      { name: "Tumlingtar", lng: 87.1941, lat: 27.3152, elevation: 401, day: 1, note: "Mountain airstrip gateway" },
+      { name: "Num", lng: 87.2845, lat: 27.5570, elevation: 1560, day: 2, note: "Arun valley ridge trailhead" },
+      { name: "Seduwa", lng: 87.2696, lat: 27.5877, elevation: 1500, day: 3, note: "Makalu Barun park checkpoint" },
+      { name: "Tashigaon", lng: 87.2324, lat: 27.6265, elevation: 2100, day: 4, note: "Last permanent Sherpa village" },
+      { name: "Shipton La", lng: 87.2041, lat: 27.6833, elevation: 4210, day: 6, note: "High pass into Barun valley" },
+      { name: "Yangle Kharka", lng: 87.1675, lat: 27.7582, elevation: 3634, day: 8, note: "Upper Barun valley meadow" },
+      { name: "Langmale Kharka", lng: 87.1265, lat: 27.7973, elevation: 4436, day: 9, note: "High yak pasture" },
+      { name: "Makalu Base Camp", lng: 87.0761, lat: 27.8353, elevation: 4870, day: 10, note: "Beneath the south face of 8,485m Makalu" },
+    ],
+  },
+  "rolwaling-tsho-rolpa": {
+    slug: "rolwaling-tsho-rolpa",
+    name: "Rolwaling & Tsho Rolpa Trek",
+    waypoints: [
+      { name: "Singati Bajar", lng: 86.1662, lat: 27.7370, elevation: 960, day: 1, note: "Dolakha roadhead" },
+      { name: "Gonggar", lng: 86.2178, lat: 27.8459, elevation: 1430, day: 1, note: "Tama Koshi valley trailhead" },
+      { name: "Simigaon", lng: 86.2306, lat: 27.8719, elevation: 2080, day: 2, note: "Hilltop Sherpa village above Rolwaling gorge" },
+      { name: "Beding", lng: 86.3755, lat: 27.9028, elevation: 3720, day: 4, note: "Main Rolwaling Sherpa village & monastery" },
+      { name: "Na Gaon", lng: 86.4295, lat: 27.8824, elevation: 4180, day: 5, note: "High seasonal settlement below Gauri Shankar" },
+      { name: "Tsho Rolpa Lake", lng: 86.4764, lat: 27.8602, elevation: 4580, day: 6, note: "One of Nepal's largest glacial lakes" },
+    ],
+  },
+  "tilicho-lake": {
+    slug: "tilicho-lake",
+    name: "Tilicho Lake Trek",
+    waypoints: [
+      { name: "Chame", lng: 84.2419, lat: 28.5475, elevation: 2710, day: 1, note: "Manang district headquarters" },
+      { name: "Pisang", lng: 84.1567, lat: 28.6325, elevation: 3200, day: 2 },
+      { name: "Manang", lng: 84.0167, lat: 28.6700, elevation: 3540, day: 3, note: "Acclimatization hub" },
+      { name: "Khangsar", lng: 83.9734, lat: 28.6697, elevation: 3734, day: 4, note: "Last village before Tilicho trail" },
+      { name: "Shree Kharka", lng: 83.9532, lat: 28.6804, elevation: 4070, day: 4, note: "Lodge stop before landslide section" },
+      { name: "Tilicho Base Camp", lng: 83.9073, lat: 28.6800, elevation: 4150, day: 5, note: "Base camp beneath Tilicho Peak" },
+      { name: "Tilicho Lake", lng: 83.8527, lat: 28.6911, elevation: 4919, day: 6, note: "One of the world's highest glacial lakes" },
+    ],
+  },
 };
 
 const TREK_ROUTE_ALIASES: Record<string, string> = {
@@ -310,6 +360,12 @@ const TREK_ROUTE_ALIASES: Record<string, string> = {
   "khaptad-national-park": "khaptad-circuit",
   "api-himal": "api-himal-base-camp",
   "everest-three-passes": "three-passes",
+  "gosaikunda-lake": "gosaikunda",
+  "gosainkunda": "gosaikunda",
+  "tsho-rolpa": "rolwaling-tsho-rolpa",
+  "rolwaling": "rolwaling-tsho-rolpa",
+  "rolwaling-valley": "rolwaling-tsho-rolpa",
+  "tilicho": "tilicho-lake",
 };
 
 export function getTrekRoute(slug: string): TrekRoute | null {
