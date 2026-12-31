@@ -34,7 +34,7 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
       </section>
       {seo && <p className="text-sm text-emerald-400">Search engines: {seo}</p>}
       <form method="post" action="/api/admin/seo/resubmit" className="flex items-center justify-between rounded-lg border border-white/10 p-3 text-sm">
-        <p>Refresh destination pages and notify Bing/Yandex (IndexNow) after bulk content edits.</p>
+        <p>Refresh all published pages &amp; sitemap and notify Bing/Yandex (IndexNow) after bulk content edits.</p>
         <button className="rounded bg-emerald-500 px-3 py-1.5 text-xs font-medium hover:bg-emerald-600">Resubmit pages</button>
       </form>
       {tiktokConfigured() && <p className="text-xs text-white/75">Client key in use: {tiktokKeyHint()} (production keys start "aw", sandbox keys start "sb")</p>}

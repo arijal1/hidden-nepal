@@ -8,7 +8,7 @@ import { getAllPublishedGuides } from "@/lib/supabase/queries/guides";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hideoutnepal.com";
 
-export const revalidate = 86400; // 24 hours
+export const revalidate = 3600; // 1 hour so newly published pages show up promptly
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [destinations, treks, adventures, festivals, guides] = await Promise.all([
@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/explore`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/explore/provinces`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/destinations`, changeFrequency: "daily", priority: 0.95 },
     { url: `${SITE_URL}/treks`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/adventures`, changeFrequency: "weekly", priority: 0.9 },
