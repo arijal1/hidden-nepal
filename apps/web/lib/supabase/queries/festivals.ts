@@ -34,6 +34,7 @@ export type Festival = {
   seoTitle: string | null;
   seoDescription: string | null;
   faqs: any[];
+  updatedAt?: string | null;
 };
 
 function transformRow(row: any): Festival {
@@ -71,6 +72,7 @@ function transformRow(row: any): Festival {
     seoTitle: row.seo_title,
     seoDescription: row.seo_description,
     faqs: row.faqs ?? [],
+    updatedAt: row.updated_at ?? null,
   };
 }
 

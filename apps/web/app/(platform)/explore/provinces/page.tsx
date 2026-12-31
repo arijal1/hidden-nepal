@@ -60,6 +60,7 @@ export default async function ProvincesPage() {
               <StaggerItem key={p.name}>
                 <Link
                   href={"/destinations?province=" + p.name}
+                  rel="nofollow"
                   className="block bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 hover:border-brand-500/40 hover:bg-white/[0.05] transition-all group"
                 >
                   <div className="flex items-start justify-between mb-4">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function HiddenGemsPage() {
-  const gems = await getHiddenGems(18);
+  const gems = await getHiddenGems(100);
 
   return (
     <div className="min-h-screen bg-base-950 pb-24">
